@@ -9,6 +9,11 @@ Autark turns an Android device into a self-contained terminal workstation — wi
   <img src="docs/screenshots/files.png" width="30%" alt="Two-pane Files tool">
   <img src="docs/screenshots/packages.png" width="30%" alt="Packages tool">
 </p>
+<p align="center">
+  <img src="docs/screenshots/settings.png" width="30%" alt="Settings tool">
+  <img src="docs/screenshots/themes.png" width="30%" alt="Themes tool">
+  <img src="docs/screenshots/ssh.png" width="30%" alt="SSH keys tool">
+</p>
 
 ## Highlights
 

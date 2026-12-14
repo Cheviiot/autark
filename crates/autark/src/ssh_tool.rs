@@ -663,9 +663,8 @@ pub fn render_ssh(app: &mut AutarkApp, _window: &mut gpui::Window, cx: &mut Cont
                         .flex_col()
                         .gap(px(3.0))
                         .child(
-                            div().flex().flex_row().items_center().gap(px(8.0))
+                            div().w_full().flex().flex_row().items_center().gap(px(8.0))
                                 .child(div().text_size(px(12.0)).font_weight(FontWeight::BOLD).child(name.clone()))
-                                .child(div().text_size(px(10.0)).text_color(c(p.muted)).child(fingerprint.clone()))
                                 .child(div().flex_1())
                                 .child(crate::ui::soft_button(div(), &p, false).child("copy public").on_mouse_down(MouseButton::Left, cx.listener(move |app, _ev, _window, cx| {
                                     platform::set_clipboard(&pubkey);
@@ -675,7 +674,8 @@ pub fn render_ssh(app: &mut AutarkApp, _window: &mut gpui::Window, cx: &mut Cont
                                     app.open_confirm("Delete SSH key?", format!("Delete {name} and its .pub file?"), "Delete", ConfirmAction::SshDeleteKey(name.clone()), cx);
                                 }))),
                         )
-                        .child(div().text_size(px(9.5)).text_color(c(p.cyan)).overflow_hidden().whitespace_nowrap().child(key.public_key.chars().take(110).collect::<String>()))
+                        .child(div().w_full().min_w_0().overflow_hidden().whitespace_nowrap().text_size(px(10.0)).text_color(c(p.muted)).child(fingerprint.clone()))
+                        .child(div().w_full().min_w_0().overflow_hidden().whitespace_nowrap().text_size(px(9.5)).text_color(c(p.cyan)).child(key.public_key.chars().take(110).collect::<String>()))
                         .into_any_element(),
                 );
             }
