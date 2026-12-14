@@ -432,8 +432,7 @@ where
     let reader_result = thread::Builder::new()
         .name("autark-pty".into())
         .spawn(move || {
-            reader_loop(master, pid, on_event);
-            exited_thread.store(true, Ordering::Release);
+            reader_loop(master, pid, on_event, exited_thread);
         });
     if let Err(e) = reader_result {
         unsafe {
@@ -460,7 +459,7 @@ fn try_clone_fd(fd: RawFd) -> io::Result<OwnedFd> {
     Ok(unsafe { OwnedFd::from_raw_fd(dup) })
 }
 
-fn reader_loop(master: OwnedFd, pid: libc::pid_t, on_event: impl Fn(SessionEvent)) {
+fn reader_loop(master: OwnedFd, pid: libc::pid_t, on_event: impl Fn(SessionEvent), exited: Arc<AtomicBool>) {
     let fd = master.as_raw_fd();
     let mut reaped: Option<ChildExit> = None;
     let mut saw_eof = false;
@@ -551,6 +550,9 @@ fn reader_loop(master: OwnedFd, pid: libc::pid_t, on_event: impl Fn(SessionEvent
         }
     }
 
+    // Mark the session finished *before* publishing the exit event so a
+    // consumer that wakes on SessionEvent::Exit observes is_exited() == true.
+    exited.store(true, Ordering::Release);
     if let Some(exit) = reaped {
         on_event(SessionEvent::Exit(exit));
     }
