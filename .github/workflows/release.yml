@@ -64,6 +64,13 @@ jobs:
           path: dist/packages/*-${{ matrix.arch }}.tar.zst
           if-no-files-found: error
           retention-days: 7
+      - name: Upload package fragments
+        uses: actions/upload-artifact@v4
+        with:
+          name: fragments-${{ matrix.arch }}
+          path: index/fragments/*-${{ matrix.arch }}.json
+          if-no-files-found: error
+          retention-days: 7
 
   apk:
     name: Build APK (${{ matrix.arch }})
@@ -150,6 +157,9 @@ jobs:
     needs: [packages, apk]
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
       - uses: dtolnay/rust-toolchain@stable
       - uses: actions/setup-java@v4
         with:
@@ -171,10 +181,34 @@ jobs:
         with:
           name: packages-x86_64
           path: dist/packages
-      - name: Verify signed index and package assets
+      - name: Download fragments (aarch64)
+        uses: actions/download-artifact@v4
+        with:
+          name: fragments-aarch64
+          path: index/fragments
+      - name: Download fragments (x86_64)
+        uses: actions/download-artifact@v4
+        with:
+          name: fragments-x86_64
+          path: index/fragments
+      - name: Sign index and verify package assets
+        env:
+          INDEX_KEY_B64: ${{ secrets.AUTARK_INDEX_KEY }}
         run: |
           set -euo pipefail
+          if [ -z "$INDEX_KEY_B64" ]; then
+            echo "AUTARK_INDEX_KEY secret is required to sign the index" >&2
+            exit 1
+          fi
+          mkdir -p "$RUNNER_TEMP/signing"
+          printf '%s\n' "$INDEX_KEY_B64" > "$RUNNER_TEMP/signing/index.key.b64"
           cargo build --release -p autark-pkg --bin autark-pkg
+          python3 tools/update_index.py \
+            --key-file "$RUNNER_TEMP/signing/index.key.b64" \
+            --key-id autark-2026 \
+            --package-base "$PACKAGE_BASE_URL" \
+            --out index/stable.json \
+            --payload-out "$RUNNER_TEMP/payload.json"
           target/release/autark-pkg verify-index --input index/stable.json
           python3 - <<'PY'
           import hashlib, json, pathlib, sys
@@ -206,6 +240,18 @@ jobs:
               --notes "Signed package archives for the Autark repository. Index: https://raw.githubusercontent.com/Cheviiot/autark/main/index/stable.json"
           fi
           gh release upload packages-v1 dist/packages/*.tar.zst --clobber
+      - name: Commit refreshed signed index to main
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index/stable.json index/fragments
+          if git diff --cached --quiet; then
+            echo "index already up to date"
+          else
+            git commit -m "packages: refresh signed index"
+            git push origin HEAD:main
+          fi
       - name: Publish Autark release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

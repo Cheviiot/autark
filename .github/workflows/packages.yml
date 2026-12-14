@@ -62,6 +62,13 @@ jobs:
           path: dist/packages/*-${{ matrix.arch }}.tar.zst
           if-no-files-found: error
           retention-days: 7
+      - name: Upload package fragments
+        uses: actions/upload-artifact@v4
+        with:
+          name: fragments-${{ matrix.arch }}
+          path: index/fragments/*-${{ matrix.arch }}.json
+          if-no-files-found: error
+          retention-days: 7
 
   publish:
     name: Sign index and publish packages-v1
@@ -69,6 +76,9 @@ jobs:
     needs: packages
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
       - uses: dtolnay/rust-toolchain@stable
       - name: Download packages (aarch64)
         uses: actions/download-artifact@v4
@@ -80,6 +90,16 @@ jobs:
         with:
           name: packages-x86_64
           path: dist/packages
+      - name: Download fragments (aarch64)
+        uses: actions/download-artifact@v4
+        with:
+          name: fragments-aarch64
+          path: index/fragments
+      - name: Download fragments (x86_64)
+        uses: actions/download-artifact@v4
+        with:
+          name: fragments-x86_64
+          path: index/fragments
       - name: Build signer
         run: cargo build --release -p autark-pkg --bin autark-pkg
       - name: Sign index
@@ -111,6 +131,18 @@ jobs:
               --notes "Signed package archives for the Autark repository. Index: https://raw.githubusercontent.com/Cheviiot/autark/main/index/stable.json"
           fi
           gh release upload packages-v1 dist/packages/*.tar.zst index/stable.json --clobber
+      - name: Commit refreshed signed index to main
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index/stable.json index/fragments
+          if git diff --cached --quiet; then
+            echo "index already up to date"
+          else
+            git commit -m "packages: refresh signed index"
+            git push origin HEAD:main
+          fi
       - name: Upload signed index artifact
         uses: actions/upload-artifact@v4
         with:
