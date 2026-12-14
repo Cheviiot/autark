@@ -1,0 +1,35 @@
+[package]
+name = "autark-pkg"
+description = "Autark package manager: signed GitHub index, resolvo dependencies, transactional installs"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lib]
+name = "autark_pkg"
+path = "src/lib.rs"
+
+[[bin]]
+name = "autark-pkg"
+path = "src/bin/autark-pkg.rs"
+
+[dependencies]
+autark-core = { path = "../autark-core" }
+anyhow.workspace = true
+thiserror.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+toml.workspace = true
+ed25519-dalek.workspace = true
+base64.workspace = true
+sha2.workspace = true
+hex.workspace = true
+zstd.workspace = true
+tar.workspace = true
+ureq.workspace = true
+resolvo.workspace = true
+rand_core.workspace = true
+
+[dev-dependencies]
+tempfile = "3"

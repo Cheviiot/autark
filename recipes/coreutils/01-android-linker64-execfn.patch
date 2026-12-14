@@ -1,0 +1,18 @@
+--- a/src/common/validation.rs
++++ b/src/common/validation.rs
+@@ -126,6 +126,15 @@
+     let execfn_bytes = execfn.to_bytes();
+     let exec_path = Path::new(OsStr::from_bytes(execfn_bytes));
+     let argv0 = args.next().unwrap();
++    // Autark: when launched by bionic's linker64, AT_EXECFN names the linker
++    // and argv[0] is the real executable path set by the linker.
++    if exec_path
++        .file_name()
++        .and_then(|name| name.to_str())
++        .is_some_and(|name| name.starts_with("linker"))
++    {
++        return argv0.into();
++    }
+     let mut shebang_buf = [0u8; 2];
+     // When the names match, keep the kernel path: argv0 may lack the directory after PATH lookup.
+     if execfn_bytes.rsplit(|&b| b == b'/').next() == argv0.as_bytes().rsplit(|&b| b == b'/').next()

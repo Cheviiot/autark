@@ -1,0 +1,17 @@
+name = "ncurses"
+version = "6.5"
+revision = 1
+description = "Terminal UI library and terminfo database"
+license = "X11"
+homepage = "https://invisible-island.net/ncurses/"
+license_files = ["COPYING"]
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://ftp.gnu.org/gnu/ncurses/ncurses-6.5.tar.gz"
+sha256 = "136d91bc269a9a5785e5f9e980bc76ab57428f604ce3e5a5a90cebc767971cc6"
+
+[build]
+type = "script"
+script = "build.sh"
+post_script = "post.sh"

@@ -1,0 +1,17 @@
+{
+  "name": "starship",
+  "version": "1.28.0",
+  "revision": 1,
+  "description": "Minimal, fast and customizable shell prompt",
+  "license": "ISC",
+  "homepage": "https://starship.rs",
+  "recipe": "recipes/starship/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 11127233,
+  "download_size": 3413939,
+  "sha256": "d3d9bfcf28940731afc41cd08569cc54378649b781fc641a47af8dc4a9814253",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/starship-1.28.0-1-x86_64.tar.zst"
+}

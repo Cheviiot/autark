@@ -1,0 +1,15 @@
+name = "ripgrep"
+version = "16.0.0"
+revision = 1
+description = "Fast recursive grep written in Rust"
+license = "MIT"
+homepage = "https://github.com/BurntSushi/ripgrep"
+license_files = ["LICENSE-MIT", "LICENSE"]
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/ripgrep/ripgrep-16.0.0.crate"
+sha256 = "bc0622e53bb9c097500ebbd2db7f00e4ec332cd1a2432cad3f127ee21655f41b"
+
+[build]
+type = "cargo"

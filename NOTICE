@@ -1,0 +1,53 @@
+Autark
+Copyright 2026 Cheviiot
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes or links against the following third-party components.
+Each component remains under its own license; the package archives built from
+recipes/ carry their upstream license files under share/doc/<package>/.
+
+Rust and mobile UI
+------------------
+- gpui-mobile (https://github.com/itsbalamurali/gpui-mobile), pinned revision,
+  dual/triple-licensed GPL-3.0-or-later OR AGPL-3.0-or-later OR Apache-2.0.
+  Autark uses it under the Apache-2.0 option.
+- gpui-pre (crates.io), Apache-2.0.
+- alacritty_terminal (crates.io), Apache-2.0.
+- wgpu / Vulkan rendering stack (via gpui), MIT OR Apache-2.0.
+- russh and russh-sftp, Apache-2.0 OR MIT.
+- resolvo, MIT.
+- ed25519-dalek, BSD-3-Clause.
+- ureq, MIT OR Apache-2.0.
+- Additional Rust crates are listed in Cargo.lock with their respective
+  licenses; they are used under MIT/Apache-2.0/BSD/ISC-compatible terms.
+
+Bundled packages (built from recipes/)
+--------------------------------------
+- bash 5.2.37 — GPL-3.0-or-later
+- ncurses 6.5 — X11
+- uutils coreutils 0.13.0 — MIT
+- ripgrep 16.0.0 — MIT
+- fd-find 10.5.2 — MIT OR Apache-2.0
+- bat 0.27.0 — MIT OR Apache-2.0
+- eza 0.23.5 — MIT
+- zoxide 0.11.0 — MIT
+- starship 1.28.0 — ISC
+
+Fonts
+-----
+- JetBrains Mono Nerd Font — SIL Open Font License 1.1
+  (assets/fonts/OFL.txt). Nerd Fonts patching by Ryan L. McIntyre.
+
+Themes
+------
+- 24 palettes in themes/ are derived from Omarchy
+  (https://github.com/basecamp/omarchy), MIT License, Copyright David
+  Heinemeier Hansson (see themes/OMARCHY-LICENSE).
+- themes/autark-oled.toml is an original Autark theme, Apache-2.0.
+
+Android framework adapters
+--------------------------
+- Minimal Java adapters copied/adapted from gpui-mobile's input activity and
+  clipboard helpers (Apache-2.0 option).
+- AutarkActivity.java and AutarkStorage.java are original Autark code.

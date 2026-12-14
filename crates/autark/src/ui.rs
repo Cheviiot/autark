@@ -1,0 +1,159 @@
+//! Shared visual language for Autark: an independent, compact, monospace
+//! design system inspired by Omarchy (no Material Design / Material You).
+
+use autark_core::{Color, Theme};
+use gpui::{div, prelude::*, px, rgb, rgba, Div, FontWeight, Rgba, SharedString};
+
+#[derive(Clone, Copy, Debug)]
+pub struct Palette {
+    pub bg: u32,
+    pub surface: u32,
+    pub overlay: u32,
+    pub border: u32,
+    pub fg: u32,
+    pub muted: u32,
+    pub accent: u32,
+    pub selection: u32,
+    pub red: u32,
+    pub orange: u32,
+    pub yellow: u32,
+    pub green: u32,
+    pub cyan: u32,
+    pub blue: u32,
+    pub magenta: u32,
+}
+
+impl Palette {
+    pub fn from_theme(theme: &Theme) -> Self {
+        let ui = &theme.ui;
+        Self {
+            bg: ui.background.to_u32(),
+            surface: ui.surface.to_u32(),
+            overlay: ui.overlay.to_u32(),
+            border: ui.border.to_u32(),
+            fg: ui.foreground.to_u32(),
+            muted: ui.muted.to_u32(),
+            accent: ui.accent.to_u32(),
+            selection: ui.selection.to_u32(),
+            red: ui.red.to_u32(),
+            orange: ui.orange.to_u32(),
+            yellow: ui.yellow.to_u32(),
+            green: ui.green.to_u32(),
+            cyan: ui.cyan.to_u32(),
+            blue: ui.blue.to_u32(),
+            magenta: ui.magenta.to_u32(),
+        }
+    }
+}
+
+pub fn c(v: u32) -> Rgba {
+    rgb(v)
+}
+
+pub fn alpha(v: u32, a: f32) -> Rgba {
+    let a = (a.clamp(0.0, 1.0) * 255.0).round() as u32;
+    rgba(((v & 0x00ff_ffff) << 8) | a)
+}
+
+pub fn color_rgba(color: Color) -> Rgba {
+    rgb(color.to_u32())
+}
+
+pub fn color_alpha(color: Color, a: f32) -> Rgba {
+    rgba(color.with_alpha(a))
+}
+
+/// Base surface style for tool panels and cards.
+pub fn panel(div: Div, p: &Palette) -> Div {
+    div.bg(c(p.bg)).text_color(c(p.fg))
+}
+
+pub fn card(div: Div, p: &Palette) -> Div {
+    div.bg(c(p.surface))
+        .border_1()
+        .border_color(c(p.border))
+        .rounded(px(2.0))
+}
+
+pub fn soft_button(div: Div, p: &Palette, active: bool) -> Div {
+    let base = div
+        .px(px(8.0))
+        .py(px(4.0))
+        .rounded(px(2.0))
+        .border_1()
+        .text_size(px(11.5))
+        .cursor_pointer();
+    if active {
+        base.bg(c(p.accent)).border_color(c(p.accent)).text_color(c(p.bg))
+    } else {
+        base.bg(c(p.surface))
+            .border_color(c(p.border))
+            .text_color(c(p.fg))
+            .hover(|s| s.bg(c(p.overlay)).border_color(c(p.accent)))
+    }
+}
+
+pub fn accent_button(div: Div, p: &Palette) -> Div {
+    div.px(px(10.0))
+        .py(px(5.0))
+        .rounded(px(2.0))
+        .bg(c(p.accent))
+        .text_color(c(p.bg))
+        .text_size(px(11.5))
+        .font_weight(FontWeight::BOLD)
+        .cursor_pointer()
+        .hover(|s| s.opacity(0.9))
+}
+
+pub fn danger_button(div: Div, p: &Palette) -> Div {
+    div.px(px(10.0))
+        .py(px(5.0))
+        .rounded(px(2.0))
+        .bg(c(p.red))
+        .text_color(c(p.bg))
+        .text_size(px(11.5))
+        .font_weight(FontWeight::BOLD)
+        .cursor_pointer()
+}
+
+pub fn section_label(text: impl Into<String>, p: &Palette) -> Div {
+    div()
+        .text_size(px(10.0))
+        .font_weight(FontWeight::BOLD)
+        .text_color(c(p.muted))
+        .child(text.into())
+}
+
+pub fn divider(p: &Palette) -> Div {
+    div().h(px(1.0)).w_full().bg(c(p.border))
+}
+
+/// Render a single-line text input box with a cursor marker at the end.
+pub fn input_box(text: &str, placeholder: &str, focused: bool, p: &Palette, secure: bool, width_full: bool) -> Div {
+    let shown = if secure { "•".repeat(text.chars().count()) } else { text.to_string() };
+    let display = if shown.is_empty() && !focused {
+        placeholder.to_string()
+    } else {
+        shown
+    };
+    let body = div()
+        .px(px(8.0))
+        .py(px(5.0))
+        .rounded(px(2.0))
+        .border_1()
+        .border_color(if focused { c(p.accent) } else { c(p.border) })
+        .bg(c(p.bg))
+        .text_size(px(12.0))
+        .text_color(if text.is_empty() && !focused { c(p.muted) } else { c(p.fg) })
+        .overflow_hidden()
+        .child(format!("{display}{}", if focused { "▏" } else { "" }));
+    if width_full {
+        body.w_full()
+    } else {
+        body
+    }
+}
+
+pub fn font_family(name: &str) -> SharedString {
+    SharedString::from(name.to_string())
+}

@@ -1,0 +1,2 @@
+# Autark login shell
+[ -f "$HOME/.bashrc" ] && . "$HOME/.bashrc"

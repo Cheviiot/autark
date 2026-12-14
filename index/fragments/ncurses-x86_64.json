@@ -1,0 +1,17 @@
+{
+  "name": "ncurses",
+  "version": "6.5",
+  "revision": 1,
+  "description": "Terminal UI library and terminfo database",
+  "license": "X11",
+  "homepage": "https://invisible-island.net/ncurses/",
+  "recipe": "recipes/ncurses/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 5041921,
+  "download_size": 553026,
+  "sha256": "cd4eb6e07b116bb3ccca503c526a8ad48261290dd3ddf12b6109f670e4692d3a",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/ncurses-6.5-1-x86_64.tar.zst"
+}

@@ -1,0 +1,26 @@
+name = "coreutils"
+version = "0.13.0"
+revision = 1
+description = "Modern Rust implementation of the GNU coreutils"
+license = "MIT"
+homepage = "https://github.com/uutils/coreutils"
+license_files = ["LICENSE"]
+arch = ["aarch64", "x86_64"]
+patches = ["01-android-linker64-execfn.patch"]
+provides = ["utils"]
+
+[[sources]]
+url = "https://static.crates.io/crates/coreutils/coreutils-0.13.0.crate"
+sha256 = "0c36f1cd46a6a46d40ccfa4fdcabd0beb3097c5abc1c4357d4bbb5a92bb6224e"
+
+[build]
+type = "cargo"
+no_default_features = true
+features = [
+  "feat_os_unix_android",
+  "chgrp", "chmod", "chown", "groups", "id", "install", "logname",
+  "mkfifo", "stat", "stty", "df", "du", "env", "hostname", "kill",
+  "nice", "nohup", "nproc", "more", "sync", "timeout", "uptime",
+  "whoami",
+]
+post_script = "post.sh"

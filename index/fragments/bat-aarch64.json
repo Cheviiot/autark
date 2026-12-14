@@ -1,0 +1,17 @@
+{
+  "name": "bat",
+  "version": "0.27.0",
+  "revision": 1,
+  "description": "Cat clone with syntax highlighting and Git integration",
+  "license": "MIT OR Apache-2.0",
+  "homepage": "https://github.com/sharkdp/bat",
+  "recipe": "recipes/bat/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 5249890,
+  "download_size": 2525748,
+  "sha256": "99e2cd95f1c51a501297983d754de18abdcb04ba1d208d95b641e80e9c7eb587",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/bat-0.27.0-1-aarch64.tar.zst"
+}

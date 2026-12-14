@@ -1,0 +1,15 @@
+name = "autark"
+version = "0.1.0"
+revision = 1
+description = "Autark CLI, package manager and environment tools"
+license = "Apache-2.0"
+homepage = "https://github.com/Cheviiot/autark"
+license_files = ["LICENSE"]
+arch = ["aarch64", "x86_64"]
+
+[build]
+type = "workspace-cargo"
+crate = "autark-cli"
+bin = "autark"
+install_name = "autark"
+post_script = "post.sh"

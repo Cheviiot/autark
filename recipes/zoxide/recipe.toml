@@ -1,0 +1,15 @@
+name = "zoxide"
+version = "0.11.0"
+revision = 1
+description = "Smarter cd command for the shell"
+license = "MIT"
+homepage = "https://github.com/ajeetdsouza/zoxide"
+license_files = ["LICENSE", "LICENSE"]
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/zoxide/zoxide-0.11.0.crate"
+sha256 = "2cfecabbd11d88f5292750790afdc9ad21ac69ac6305cb2160d6b7f7d9a54b94"
+
+[build]
+type = "cargo"

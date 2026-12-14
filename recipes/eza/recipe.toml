@@ -1,0 +1,16 @@
+name = "eza"
+version = "0.23.5"
+revision = 1
+description = "Modern replacement for ls"
+license = "MIT"
+homepage = "https://github.com/eza-community/eza"
+license_files = ["LICENCE", "LICENSE"]
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/eza/eza-0.23.5.crate"
+sha256 = "334199a8059861f81a2d3d888a45f44fa55f82dade2412e752144a404d7ae9af"
+
+[build]
+type = "cargo"
+no_default_features = true

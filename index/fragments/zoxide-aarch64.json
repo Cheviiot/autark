@@ -1,0 +1,17 @@
+{
+  "name": "zoxide",
+  "version": "0.11.0",
+  "revision": 1,
+  "description": "Smarter cd command for the shell",
+  "license": "MIT",
+  "homepage": "https://github.com/ajeetdsouza/zoxide",
+  "recipe": "recipes/zoxide/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 986736,
+  "download_size": 428833,
+  "sha256": "84dd440f2f1e5608cf44f695b0a11c18c8cac9e8d48dd961e2ffafcd971b6dae",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/zoxide-0.11.0-1-aarch64.tar.zst"
+}

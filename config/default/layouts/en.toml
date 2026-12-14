@@ -1,0 +1,12 @@
+# Autark default English QWERTY layout.
+# Each token is a single character, a pair "normal shifted" (e.g. "1!"), or a
+# named key: esc, tab, enter, bksp, del, ins, home, end, pgup, pgdn, up, down,
+# left, right, f1..f12, ctrl, alt, shift, super, fn, sym, abc, lang, sys, hide,
+# space.  Add your own layouts as ~/.config/autark/layouts/<name>.toml.
+name = "en"
+title = "EN"
+rows = [
+    ["q", "w", "e", "r", "t", "y", "u", "i", "o", "p"],
+    ["a", "s", "d", "f", "g", "h", "j", "k", "l"],
+    ["z", "x", "c", "v", "b", "n", "m"],
+]

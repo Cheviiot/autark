@@ -1,0 +1,21 @@
+[package]
+name = "autark-ssh"
+description = "SSH connections, profiles, keys, tunnels and SFTP for Autark"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+autark-core = { path = "../autark-core" }
+russh = "0.66"
+russh-sftp = "4.0"
+tokio = { version = "1", features = ["rt", "rt-multi-thread", "macros", "io-util", "net", "time", "sync", "fs", "io-std"] }
+serde.workspace = true
+serde_json.workspace = true
+toml.workspace = true
+thiserror.workspace = true
+rand_core = "0.10"
+getrandom = "0.4"
+libc.workspace = true
+futures = "0.3"

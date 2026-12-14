@@ -1,0 +1,38 @@
+[package]
+name = "autark"
+description = "Autark — native Rust Unix environment for Android"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lib]
+name = "autark"
+crate-type = ["cdylib", "staticlib", "rlib"]
+
+[dependencies]
+autark-core = { path = "../autark-core" }
+autark-runtime = { path = "../autark-runtime" }
+autark-pkg = { path = "../autark-pkg" }
+autark-ssh = { path = "../autark-ssh" }
+gpui-mobile = { git = "https://github.com/itsbalamurali/gpui-mobile.git", rev = "391d8b5bf9803020cf6eba09c5d0758d21fd17f5", default-features = false, features = ["vibration", "clipboard"] }
+gpui = { package = "gpui-pre", version = "=0.3.12", default-features = false }
+alacritty_terminal = "0.26"
+log = "0.4"
+futures = "0.3"
+anyhow = "1"
+serde.workspace = true
+serde_json.workspace = true
+toml.workspace = true
+libc.workspace = true
+ed25519-dalek.workspace = true
+tokio = { version = "1", features = ["rt", "rt-multi-thread", "sync", "time"] }
+zip = { version = "2", default-features = false, features = ["deflate"] }
+zstd.workspace = true
+tar.workspace = true
+
+[target.'cfg(target_os = "android")'.dependencies]
+android_logger = "0.15"
+android-activity = { version = "0.6.1", features = ["native-activity"] }
+jni = "0.22"
+ndk = { version = "0.9", features = ["nativewindow"] }

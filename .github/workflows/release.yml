@@ -1,0 +1,209 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+env:
+  CARGO_TERM_COLOR: always
+  NDK_VERSION: 29.0.14206865
+  BUILD_TOOLS_VERSION: 36.1.0
+  PACKAGE_BASE_URL: https://github.com/Cheviiot/autark/releases/download/packages-v1
+
+jobs:
+  packages:
+    name: Build packages (${{ matrix.arch }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [aarch64, x86_64]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,x86_64-linux-android
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v3
+      - name: Install build tools and Android SDK packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential autoconf automake bison flex patch zstd pkg-config
+          sdkmanager --install "platforms;android-36" "build-tools;${BUILD_TOOLS_VERSION}" "ndk;${NDK_VERSION}"
+      - uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: packages-${{ matrix.arch }}
+      - name: Fetch pinned gpui-mobile
+        run: python3 tools/fetch_deps.py
+      - name: Build packages
+        env:
+          AUTARK_PACKAGE_BASE_URL: ${{ env.PACKAGE_BASE_URL }}
+          CARGO_BUILD_JOBS: 4
+        run: |
+          set -euo pipefail
+          nice -n 10 python3 tools/package_build.py --arch "${{ matrix.arch }}" \
+            --packages ncurses,bash,coreutils,ripgrep,fd-find,bat,eza,zoxide,starship,autark
+      - name: Upload package artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: packages-${{ matrix.arch }}
+          path: dist/packages/*-${{ matrix.arch }}.tar.zst
+          if-no-files-found: error
+          retention-days: 7
+
+  apk:
+    name: Build APK (${{ matrix.arch }})
+    runs-on: ubuntu-latest
+    needs: packages
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: aarch64
+            abi: arm64-v8a
+          - arch: x86_64
+            abi: x86_64
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,x86_64-linux-android
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v3
+      - name: Install Android SDK packages
+        run: sdkmanager --install "platforms;android-36" "build-tools;${BUILD_TOOLS_VERSION}" "ndk;${NDK_VERSION}"
+      - uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: apk-${{ matrix.arch }}
+      - name: Fetch pinned gpui-mobile
+        run: python3 tools/fetch_deps.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: packages-${{ matrix.arch }}
+          path: dist/packages
+      - name: Prepare release signing key
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          set -euo pipefail
+          if [ -z "$KEYSTORE_B64" ]; then
+            echo "ANDROID_KEYSTORE_BASE64 secret is required for release builds" >&2
+            exit 1
+          fi
+          mkdir -p "$RUNNER_TEMP/signing"
+          printf '%s' "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/signing/release.keystore"
+          chmod 600 "$RUNNER_TEMP/signing/release.keystore"
+      - name: Build native libraries and exec shim
+        env:
+          CARGO_BUILD_JOBS: 4
+        run: |
+          set -euo pipefail
+          nice -n 10 python3 tools/build_android.py --profile release \
+            --abis "${{ matrix.abi }}" --skip-apk
+      - name: Build bootstrap archive
+        run: python3 tools/build_bootstrap.py --arch "${{ matrix.arch }}"
+      - name: Build and sign APK
+        env:
+          AUTARK_KEYSTORE: ${{ runner.temp }}/signing/release.keystore
+          AUTARK_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          AUTARK_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          AUTARK_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          python3 tools/build_android.py --profile release \
+            --abis "${{ matrix.abi }}" --skip-rust
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk-${{ matrix.abi }}
+          path: dist/autark-release-${{ matrix.abi }}.apk
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    name: Publish release and package archive
+    runs-on: ubuntu-latest
+    needs: [packages, apk]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Download APKs
+        uses: actions/download-artifact@v4
+        with:
+          pattern: apk-*
+          path: dist/release
+          merge-multiple: true
+      - name: Download packages (aarch64)
+        uses: actions/download-artifact@v4
+        with:
+          name: packages-aarch64
+          path: dist/packages
+      - name: Download packages (x86_64)
+        uses: actions/download-artifact@v4
+        with:
+          name: packages-x86_64
+          path: dist/packages
+      - name: Verify signed index and package assets
+        run: |
+          set -euo pipefail
+          cargo build --release -p autark-pkg --bin autark-pkg
+          target/release/autark-pkg verify-index --input index/stable.json
+          python3 - <<'PY'
+          import hashlib, json, pathlib, sys
+          root = pathlib.Path('.')
+          index = json.loads((root / 'index/stable.json').read_text())['payload']
+          missing = []
+          for pkg in index['packages']:
+              name = pkg['url'].rsplit('/', 1)[-1]
+              path = root / 'dist/packages' / name
+              if not path.is_file():
+                  missing.append(f'missing archive {name}')
+                  continue
+              digest = hashlib.sha256(path.read_bytes()).hexdigest()
+              if digest != pkg['sha256']:
+                  missing.append(f'sha256 mismatch for {name}')
+          if missing:
+              print('\n'.join(missing), file=sys.stderr)
+              sys.exit(1)
+          print(f"verified {len(index['packages'])} package archives against the signed index")
+          PY
+      - name: Publish packages-v1 release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if ! gh release view packages-v1 >/dev/null 2>&1; then
+            gh release create packages-v1 \
+              --title "Autark package archive" \
+              --notes "Signed package archives for the Autark repository. Index: https://raw.githubusercontent.com/Cheviiot/autark/main/index/stable.json"
+          fi
+          gh release upload packages-v1 dist/packages/*.tar.zst --clobber
+      - name: Publish Autark release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          VERSION="${GITHUB_REF_NAME#v}"
+          mkdir -p dist/assets
+          cp dist/release/autark-release-arm64-v8a.apk "dist/assets/autark-${VERSION}-arm64-v8a.apk"
+          cp dist/release/autark-release-x86_64.apk "dist/assets/autark-${VERSION}-x86_64.apk"
+          cp index/stable.json "dist/assets/autark-index-stable.json"
+          gh release create "$GITHUB_REF_NAME" dist/assets/* \
+            --title "Autark ${GITHUB_REF_NAME}" \
+            --generate-notes \
+            --verify-tag

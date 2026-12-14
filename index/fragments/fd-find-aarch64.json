@@ -1,0 +1,17 @@
+{
+  "name": "fd-find",
+  "version": "10.5.2",
+  "revision": 1,
+  "description": "Simple and fast find alternative",
+  "license": "MIT OR Apache-2.0",
+  "homepage": "https://github.com/sharkdp/fd",
+  "recipe": "recipes/fd-find/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 2911708,
+  "download_size": 1049718,
+  "sha256": "c1c7383206fefd464744bfb3f512325258837c3c36f496cb995cd47dfaa23522",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/fd-find-10.5.2-1-aarch64.tar.zst"
+}

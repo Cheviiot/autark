@@ -1,0 +1,19 @@
+{
+  "name": "bash",
+  "version": "5.2.37",
+  "revision": 1,
+  "description": "GNU Bourne-Again SHell",
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://www.gnu.org/software/bash/",
+  "recipe": "recipes/bash/recipe.toml",
+  "arch": "aarch64",
+  "deps": [
+    "ncurses>=6.5"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 1369524,
+  "download_size": 518637,
+  "sha256": "0809798eaa4709415e7fa1b6facb07634374ad4604d00c30f0c75ad4a6a58a99",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/bash-5.2.37-1-aarch64.tar.zst"
+}

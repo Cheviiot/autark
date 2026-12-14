@@ -1,0 +1,19 @@
+{
+  "name": "coreutils",
+  "version": "0.13.0",
+  "revision": 1,
+  "description": "Modern Rust implementation of the GNU coreutils",
+  "license": "MIT",
+  "homepage": "https://github.com/uutils/coreutils",
+  "recipe": "recipes/coreutils/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [
+    "utils"
+  ],
+  "size": 13396787,
+  "download_size": 4306621,
+  "sha256": "c926f9481f90cc1698fbdb45d647d00d74bae94469b8bd2d1462c0c1948a973b",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/coreutils-0.13.0-1-x86_64.tar.zst"
+}

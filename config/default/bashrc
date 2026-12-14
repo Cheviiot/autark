@@ -1,0 +1,44 @@
+# Autark shell — quiet, compact, Rust-first.
+[[ $- != *i* ]] && return
+
+# History
+HISTSIZE=10000
+HISTFILESIZE=20000
+HISTCONTROL=ignoreboth:erasedups
+shopt -s histappend checkwinsize autocd 2>/dev/null || true
+
+# Theme exported to terminal programs (updated by the Themes tool).
+[ -f "$HOME/.config/autark/theme.env" ] && . "$HOME/.config/autark/theme.env"
+
+# Omarchy-style modern Unix aliases, using Rust tools when installed.
+if command -v eza >/dev/null 2>&1; then
+  alias ls='eza --group-directories-first --icons=auto'
+  alias ll='eza -la --group-directories-first --icons=auto --git'
+  alias la='eza -a --group-directories-first --icons=auto'
+  alias lt='eza --tree --level=2 --icons=auto'
+else
+  alias ls='ls --color=auto'
+  alias ll='ls -la'
+  alias la='ls -a'
+fi
+command -v bat >/dev/null 2>&1 && alias batp='bat --paging=always' && alias cat='bat --paging=never --style=plain'
+command -v rg >/dev/null 2>&1 && alias grep='rg'
+command -v fd >/dev/null 2>&1 && alias find='fd'
+command -v zoxide >/dev/null 2>&1 && eval "$(zoxide init bash)" && alias cd='z'
+
+alias ..='cd ..'
+alias ...='cd ../..'
+alias ....='cd ../../..'
+alias c='clear'
+alias reload='source ~/.bashrc'
+alias paths='echo "$PATH" | tr ":" "\n"'
+
+mkcd() { mkdir -p -- "$1" && cd -- "$1"; }
+take() { mkdir -p -- "$1" && cd -- "$1"; }
+
+# Theme-aware prompt via Starship (its ANSI colours follow the Autark palette).
+if [ -n "$BASH_VERSION" ] && command -v starship >/dev/null 2>&1; then
+  eval "$(starship init bash)"
+else
+  PS1='\[\e[38;5;75m\]\u@autark\[\e[0m\] \[\e[38;5;141m\]\w\[\e[0m\] ❯ '
+fi

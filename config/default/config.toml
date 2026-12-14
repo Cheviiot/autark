@@ -1,0 +1,41 @@
+# Autark configuration — ~/.config/autark/config.toml
+# Every setting is also editable in the Settings tool.
+
+[general]
+theme = "autark-oled"
+shell = "bash"
+font_family = "JetBrainsMono Nerd Font"
+font_size = 12.5
+term = "xterm-256color"
+confirm_close = false
+
+[terminal]
+padding = 8.0
+scrollback = 10000
+cursor_blink = true
+copy_on_select = false
+show_tab_strip = true
+
+[keyboard]
+enabled = true
+height = 260.0
+landscape_height = 196.0
+opacity = 1.0
+haptics = true
+haptic_ms = 10
+repeat_delay_ms = 380
+repeat_interval_ms = 45
+layout = "en"
+languages = ["en", "ru"]
+allow_system_keyboard = true
+quick_commands = ["clear", "ls -la", "pkg upgrade"]
+
+[files]
+show_hidden = false
+confirm_delete = true
+sftp_keepalive_secs = 30
+
+[packages]
+index_url = "https://raw.githubusercontent.com/Cheviiot/autark/main/index/stable.json"
+auto_refresh_index = true
+check_updates = true

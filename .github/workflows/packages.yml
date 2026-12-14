@@ -1,0 +1,113 @@
+name: Packages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  CARGO_TERM_COLOR: always
+  NDK_VERSION: 29.0.14206865
+  BUILD_TOOLS_VERSION: 36.1.0
+  PACKAGE_BASE_URL: https://github.com/Cheviiot/autark/releases/download/packages-v1
+
+jobs:
+  packages:
+    name: Build packages (${{ matrix.arch }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [aarch64, x86_64]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,x86_64-linux-android
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v3
+      - name: Install build tools and Android SDK packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential autoconf automake bison flex patch zstd pkg-config
+          sdkmanager --install "platforms;android-36" "build-tools;${BUILD_TOOLS_VERSION}" "ndk;${NDK_VERSION}"
+      - uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: packages-${{ matrix.arch }}
+      - name: Fetch pinned gpui-mobile
+        run: python3 tools/fetch_deps.py
+      - name: Build packages
+        env:
+          AUTARK_PACKAGE_BASE_URL: ${{ env.PACKAGE_BASE_URL }}
+          CARGO_BUILD_JOBS: 4
+        run: |
+          set -euo pipefail
+          nice -n 10 python3 tools/package_build.py --arch "${{ matrix.arch }}" \
+            --packages ncurses,bash,coreutils,ripgrep,fd-find,bat,eza,zoxide,starship,autark
+      - name: Upload package artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: packages-${{ matrix.arch }}
+          path: dist/packages/*-${{ matrix.arch }}.tar.zst
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    name: Sign index and publish packages-v1
+    runs-on: ubuntu-latest
+    needs: packages
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Download packages (aarch64)
+        uses: actions/download-artifact@v4
+        with:
+          name: packages-aarch64
+          path: dist/packages
+      - name: Download packages (x86_64)
+        uses: actions/download-artifact@v4
+        with:
+          name: packages-x86_64
+          path: dist/packages
+      - name: Build signer
+        run: cargo build --release -p autark-pkg --bin autark-pkg
+      - name: Sign index
+        env:
+          INDEX_KEY_B64: ${{ secrets.AUTARK_INDEX_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "$INDEX_KEY_B64" ]; then
+            echo "AUTARK_INDEX_KEY secret is required to sign the index" >&2
+            exit 1
+          fi
+          mkdir -p "$RUNNER_TEMP/signing"
+          printf '%s\n' "$INDEX_KEY_B64" > "$RUNNER_TEMP/signing/index.key.b64"
+          python3 tools/update_index.py \
+            --key-file "$RUNNER_TEMP/signing/index.key.b64" \
+            --key-id autark-2026 \
+            --package-base "$PACKAGE_BASE_URL" \
+            --out index/stable.json \
+            --payload-out "$RUNNER_TEMP/payload.json"
+          target/release/autark-pkg verify-index --input index/stable.json
+      - name: Publish packages-v1 release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if ! gh release view packages-v1 >/dev/null 2>&1; then
+            gh release create packages-v1 \
+              --title "Autark package archive" \
+              --notes "Signed package archives for the Autark repository. Index: https://raw.githubusercontent.com/Cheviiot/autark/main/index/stable.json"
+          fi
+          gh release upload packages-v1 dist/packages/*.tar.zst index/stable.json --clobber
+      - name: Upload signed index artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: signed-index
+          path: index/stable.json
+          retention-days: 14

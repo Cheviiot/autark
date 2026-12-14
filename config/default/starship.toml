@@ -1,0 +1,44 @@
+# Starship prompt styled for Autark. Colours are ANSI names so they follow the
+# active terminal theme (Tokyo Night by default).
+add_newline = false
+command_timeout = 200
+format = "[$directory$git_branch$git_status]($style)$character"
+
+[character]
+error_symbol = "[✗](bold cyan)"
+success_symbol = "[❯](bold cyan)"
+
+[directory]
+truncation_length = 2
+truncation_symbol = "…/"
+repo_root_style = "bold cyan"
+repo_root_format = "[$repo_root]($repo_root_style)[$path]($style)[$read_only]($read_only_style) "
+style = "bold cyan"
+
+[git_branch]
+format = "[$branch]($style) "
+style = "italic cyan"
+
+[git_status]
+format = '[$all_status]($style)'
+style = "cyan"
+ahead = "⇡${count} "
+diverged = "⇕⇡${ahead_count}⇣${behind_count} "
+behind = "⇣${count} "
+conflicted = " "
+up_to_date = ""
+untracked = "? "
+modified = " "
+deleted = " "
+renamed = " "
+staged = ""
+
+[cmd_duration]
+format = "[$duration]($style) "
+style = "bold yellow"
+min_time = 500
+
+[status]
+disabled = false
+style = "bold cyan"
+format = "[$status]($style) "

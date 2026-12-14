@@ -1,0 +1,17 @@
+[package]
+name = "autark-cli"
+description = "The `autark` Unix environment and package manager CLI"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "autark"
+path = "src/main.rs"
+
+[dependencies]
+autark-core = { path = "../autark-core" }
+autark-pkg = { path = "../autark-pkg" }
+autark-ssh = { path = "../autark-ssh" }
+tokio = { version = "1", features = ["rt", "rt-multi-thread", "macros", "signal", "sync", "time"] }

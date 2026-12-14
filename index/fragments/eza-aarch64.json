@@ -1,0 +1,17 @@
+{
+  "name": "eza",
+  "version": "0.23.5",
+  "revision": 1,
+  "description": "Modern replacement for ls",
+  "license": "MIT",
+  "homepage": "https://github.com/eza-community/eza",
+  "recipe": "recipes/eza/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1498911,
+  "download_size": 637104,
+  "sha256": "b50e370134c3aa6d17f4f42c97800c509d7f81e8c97906ac9f7ee272cc05fa3b",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/eza-0.23.5-1-aarch64.tar.zst"
+}

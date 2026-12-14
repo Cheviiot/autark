@@ -1,0 +1,17 @@
+{
+  "name": "autark",
+  "version": "0.1.0",
+  "revision": 1,
+  "description": "Autark CLI, package manager and environment tools",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/Cheviiot/autark",
+  "recipe": "recipes/autark/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 8069726,
+  "download_size": 2628823,
+  "sha256": "116e9fe449dc76cf97e1cf474dd09f76cf753bfa6bbfe4ce4a278b9a2bff2591",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/autark-0.1.0-1-x86_64.tar.zst"
+}

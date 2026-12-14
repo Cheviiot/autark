@@ -1,0 +1,17 @@
+{
+  "name": "ripgrep",
+  "version": "16.0.0",
+  "revision": 1,
+  "description": "Fast recursive grep written in Rust",
+  "license": "MIT",
+  "homepage": "https://github.com/BurntSushi/ripgrep",
+  "recipe": "recipes/ripgrep/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 32788632,
+  "download_size": 5506106,
+  "sha256": "bf06c01cf05c892968a92b299c0b4f8be0fe7360063da4d825cecef57819ab0d",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/ripgrep-16.0.0-1-aarch64.tar.zst"
+}

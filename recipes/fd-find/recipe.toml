@@ -1,0 +1,16 @@
+name = "fd-find"
+version = "10.5.2"
+revision = 1
+description = "Simple and fast find alternative"
+license = "MIT OR Apache-2.0"
+homepage = "https://github.com/sharkdp/fd"
+license_files = ["LICENSE-APACHE", "LICENSE"]
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/fd-find/fd-find-10.5.2.crate"
+sha256 = "f7e6acb754467c87dddb589ea068a0b07249da8b99231fec1c329419c9cfc72e"
+
+[build]
+type = "cargo"
+no_default_features = true

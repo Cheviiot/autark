@@ -1,0 +1,51 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/autark-core",
+    "crates/autark-runtime",
+    "crates/autark-exec",
+    "crates/autark-pkg",
+    "crates/autark-ssh",
+    "crates/autark-cli",
+    "crates/autark",
+]
+default-members = [
+    "crates/autark-core",
+    "crates/autark-runtime",
+    "crates/autark-pkg",
+    "crates/autark-ssh",
+    "crates/autark-cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "Apache-2.0"
+authors = ["Cheviiot"]
+repository = "https://github.com/Cheviiot/autark"
+homepage = "https://github.com/Cheviiot/autark"
+
+[workspace.dependencies]
+anyhow = "1"
+thiserror = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.9"
+libc = "0.2"
+ed25519-dalek = { version = "2", features = ["rand_core"] }
+base64 = "0.22"
+sha2 = "0.10"
+hex = "0.4"
+zstd = "0.13"
+tar = "0.4"
+ureq = { version = "2", default-features = false, features = ["tls"] }
+rand_core = { version = "0.6", features = ["getrandom"] }
+resolvo = "0.13"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
+panic = "abort"
