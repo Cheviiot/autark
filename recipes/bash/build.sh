@@ -53,6 +53,13 @@ export CPPFLAGS="-I$AUTARK_SYSROOT/include -I$AUTARK_SYSROOT/include/ncursesw"
 # support/man2html is a host build helper; its makefile copies target LIBS
 # into LIBS_FOR_BUILD, which breaks cross builds against an ARM sysroot.
 sed -i 's|^LIBS_FOR_BUILD = .*|LIBS_FOR_BUILD = -ldl|' support/Makefile
+# Host helper programs (mkbuiltins, mksignames, man2html) use old K&R-style
+# function declarations that newer host GCCs reject in C23 mode.
+for mf in Makefile builtins/Makefile support/Makefile; do
+  if [ -f "$mf" ]; then
+    sed -i 's|^CFLAGS_FOR_BUILD = |CFLAGS_FOR_BUILD = -std=gnu17 |' "$mf"
+  fi
+done
 
 make -j"$JOBS" SHOBJ_LDFLAGS="-shared -Wl,-soname,libbash.so.0"
 
