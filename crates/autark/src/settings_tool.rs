@@ -4,7 +4,7 @@ use gpui::{AnyElement, Context, FontWeight, Window, div, prelude::*, px};
 
 use crate::app::{AutarkApp, ConfirmAction, InputTarget, PromptAction, Tool, palette_for};
 use crate::platform;
-use crate::ui::{Palette, alpha, c, input_box};
+use crate::ui::{ClickOnRelease as _, Palette, alpha, c, input_box};
 
 fn row(label: &str, p: &Palette, right: AnyElement) -> AnyElement {
     div()
@@ -81,10 +81,7 @@ pub fn render_settings(
                 .w(px(40.0))
                 .flex_shrink_0()
                 .child("←")
-                .on_mouse_down(
-                    gpui::MouseButton::Left,
-                    cx.listener(|app, _ev, _window, cx| app.open_tool(Tool::Terminal, cx)),
-                ),
+                .on_click(cx.listener(|app, _ev, _window, cx| app.open_tool(Tool::Terminal, cx))),
         )
         .child(
             div()
@@ -97,13 +94,10 @@ pub fn render_settings(
             crate::ui::soft_button(div(), &p, false)
                 .flex_shrink_0()
                 .child("сохранить")
-                .on_mouse_down(
-                    gpui::MouseButton::Left,
-                    cx.listener(|app, _ev, _window, cx| {
-                        app.save_config();
-                        app.show_toast("настройки сохранены", false, cx);
-                    }),
-                ),
+                .on_click(cx.listener(|app, _ev, _window, cx| {
+                    app.save_config();
+                    app.show_toast("настройки сохранены", false, cx);
+                })),
         )
         .child(crate::menu_view::menu_button(&p, cx));
 
@@ -122,10 +116,7 @@ pub fn render_settings(
                 "Тема",
                 &p,
                 text_btn(&theme_name, true, &p)
-                    .on_mouse_down(
-                        gpui::MouseButton::Left,
-                        cx.listener(|app, _ev, _window, cx| app.open_tool(Tool::Themes, cx)),
-                    )
+                    .on_click(cx.listener(|app, _ev, _window, cx| app.open_tool(Tool::Themes, cx)))
                     .into_any_element(),
             ),
             row(
@@ -136,30 +127,24 @@ pub fn render_settings(
                     .flex_row()
                     .items_center()
                     .gap(px(4.0))
-                    .child(text_btn("−", false, &p).on_mouse_down(
-                        gpui::MouseButton::Left,
-                        cx.listener(|app, _ev, _window, cx| {
-                            app.config.general.font_size =
-                                (app.config.general.font_size - 0.5).max(8.0);
-                            app.save_config();
-                            cx.notify();
-                        }),
-                    ))
+                    .child(text_btn("−", false, &p).on_click(cx.listener(|app, _ev, _window, cx| {
+                        app.config.general.font_size =
+                            (app.config.general.font_size - 0.5).max(8.0);
+                        app.save_config();
+                        cx.notify();
+                    })))
                     .child(
                         div()
                             .w(px(40.0))
                             .text_size(px(11.5))
                             .child(format!("{font_size:.1}")),
                     )
-                    .child(text_btn("+", false, &p).on_mouse_down(
-                        gpui::MouseButton::Left,
-                        cx.listener(|app, _ev, _window, cx| {
-                            app.config.general.font_size =
-                                (app.config.general.font_size + 0.5).min(28.0);
-                            app.save_config();
-                            cx.notify();
-                        }),
-                    ))
+                    .child(text_btn("+", false, &p).on_click(cx.listener(|app, _ev, _window, cx| {
+                        app.config.general.font_size =
+                            (app.config.general.font_size + 0.5).min(28.0);
+                        app.save_config();
+                        cx.notify();
+                    })))
                     .into_any_element(),
             ),
             row(
@@ -170,30 +155,24 @@ pub fn render_settings(
                     .flex_row()
                     .items_center()
                     .gap(px(4.0))
-                    .child(text_btn("−", false, &p).on_mouse_down(
-                        gpui::MouseButton::Left,
-                        cx.listener(|app, _ev, _window, cx| {
-                            app.config.terminal.padding =
-                                (app.config.terminal.padding - 1.0).max(0.0);
-                            app.save_config();
-                            cx.notify();
-                        }),
-                    ))
+                    .child(text_btn("−", false, &p).on_click(cx.listener(|app, _ev, _window, cx| {
+                        app.config.terminal.padding =
+                            (app.config.terminal.padding - 1.0).max(0.0);
+                        app.save_config();
+                        cx.notify();
+                    })))
                     .child(
                         div()
                             .w(px(40.0))
                             .text_size(px(11.5))
                             .child(format!("{padding:.0}")),
                     )
-                    .child(text_btn("+", false, &p).on_mouse_down(
-                        gpui::MouseButton::Left,
-                        cx.listener(|app, _ev, _window, cx| {
-                            app.config.terminal.padding =
-                                (app.config.terminal.padding + 1.0).min(32.0);
-                            app.save_config();
-                            cx.notify();
-                        }),
-                    ))
+                    .child(text_btn("+", false, &p).on_click(cx.listener(|app, _ev, _window, cx| {
+                        app.config.terminal.padding =
+                            (app.config.terminal.padding + 1.0).min(32.0);
+                        app.save_config();
+                        cx.notify();
+                    })))
                     .into_any_element(),
             ),
             row(
@@ -204,30 +183,24 @@ pub fn render_settings(
                     .flex_row()
                     .items_center()
                     .gap(px(4.0))
-                    .child(text_btn("−", false, &p).on_mouse_down(
-                        gpui::MouseButton::Left,
-                        cx.listener(|app, _ev, _window, cx| {
-                            app.config.terminal.scrollback =
-                                app.config.terminal.scrollback.saturating_sub(1000).max(100);
-                            app.save_config();
-                            cx.notify();
-                        }),
-                    ))
+                    .child(text_btn("−", false, &p).on_click(cx.listener(|app, _ev, _window, cx| {
+                        app.config.terminal.scrollback =
+                            app.config.terminal.scrollback.saturating_sub(1000).max(100);
+                        app.save_config();
+                        cx.notify();
+                    })))
                     .child(
                         div()
                             .w(px(56.0))
                             .text_size(px(11.5))
                             .child(format!("{scrollback}")),
                     )
-                    .child(text_btn("+", false, &p).on_mouse_down(
-                        gpui::MouseButton::Left,
-                        cx.listener(|app, _ev, _window, cx| {
-                            app.config.terminal.scrollback =
-                                (app.config.terminal.scrollback + 1000).min(200_000);
-                            app.save_config();
-                            cx.notify();
-                        }),
-                    ))
+                    .child(text_btn("+", false, &p).on_click(cx.listener(|app, _ev, _window, cx| {
+                        app.config.terminal.scrollback =
+                            (app.config.terminal.scrollback + 1000).min(200_000);
+                        app.save_config();
+                        cx.notify();
+                    })))
                     .into_any_element(),
             ),
             row(
@@ -242,14 +215,11 @@ pub fn render_settings(
                     app.config.terminal.show_tab_strip,
                     &p,
                 )
-                .on_mouse_down(
-                    gpui::MouseButton::Left,
-                    cx.listener(|app, _ev, _window, cx| {
-                        app.config.terminal.show_tab_strip = !app.config.terminal.show_tab_strip;
-                        app.save_config();
-                        cx.notify();
-                    }),
-                )
+                .on_click(cx.listener(|app, _ev, _window, cx| {
+                    app.config.terminal.show_tab_strip = !app.config.terminal.show_tab_strip;
+                    app.save_config();
+                    cx.notify();
+                }))
                 .into_any_element(),
             ),
             row(
@@ -264,14 +234,11 @@ pub fn render_settings(
                     app.config.terminal.copy_on_select,
                     &p,
                 )
-                .on_mouse_down(
-                    gpui::MouseButton::Left,
-                    cx.listener(|app, _ev, _window, cx| {
-                        app.config.terminal.copy_on_select = !app.config.terminal.copy_on_select;
-                        app.save_config();
-                        cx.notify();
-                    }),
-                )
+                .on_click(cx.listener(|app, _ev, _window, cx| {
+                    app.config.terminal.copy_on_select = !app.config.terminal.copy_on_select;
+                    app.save_config();
+                    cx.notify();
+                }))
                 .into_any_element(),
             ),
         ],
@@ -291,14 +258,11 @@ pub fn render_settings(
         let active = app.current_layout_name() == *lang;
         lang_buttons.push(
             text_btn(&name, active, &p)
-                .on_mouse_down(
-                    gpui::MouseButton::Left,
-                    cx.listener(move |app, _ev, _window, cx| {
-                        app.ui_state.keyboard_layout = Some(lang_code.clone());
-                        let _ = app.ui_state.save(&app.paths);
-                        cx.notify();
-                    }),
-                )
+                .on_click(cx.listener(move |app, _ev, _window, cx| {
+                    app.ui_state.keyboard_layout = Some(lang_code.clone());
+                    let _ = app.ui_state.save(&app.paths);
+                    cx.notify();
+                }))
                 .into_any_element(),
         );
     }
@@ -315,25 +279,19 @@ pub fn render_settings(
                 app.keyboard.visible,
                 &p,
             )
-            .on_mouse_down(
-                gpui::MouseButton::Left,
-                cx.listener(|app, _ev, _window, cx| app.toggle_keyboard(cx)),
-            )
+            .on_click(cx.listener(|app, _ev, _window, cx| app.toggle_keyboard(cx)))
             .into_any_element(),
         ),
         row(
             "Включать при запуске",
             &p,
             text_btn(if kb.enabled { "вкл" } else { "выкл" }, kb.enabled, &p)
-                .on_mouse_down(
-                    gpui::MouseButton::Left,
-                    cx.listener(|app, _ev, _window, cx| {
-                        app.config.keyboard.enabled = !app.config.keyboard.enabled;
-                        app.save_config();
-                        app.keyboard.visible = app.config.keyboard.enabled;
-                        cx.notify();
-                    }),
-                )
+                .on_click(cx.listener(|app, _ev, _window, cx| {
+                    app.config.keyboard.enabled = !app.config.keyboard.enabled;
+                    app.save_config();
+                    app.keyboard.visible = app.config.keyboard.enabled;
+                    cx.notify();
+                }))
                 .into_any_element(),
         ),
         row(
@@ -344,28 +302,22 @@ pub fn render_settings(
                 .flex_row()
                 .items_center()
                 .gap(px(4.0))
-                .child(text_btn("−", false, &p).on_mouse_down(
-                    gpui::MouseButton::Left,
-                    cx.listener(|app, _ev, _window, cx| {
-                        app.config.keyboard.height = (app.config.keyboard.height - 10.0).max(140.0);
-                        app.save_config();
-                        cx.notify();
-                    }),
-                ))
+                .child(text_btn("−", false, &p).on_click(cx.listener(|app, _ev, _window, cx| {
+                    app.config.keyboard.height = (app.config.keyboard.height - 10.0).max(140.0);
+                    app.save_config();
+                    cx.notify();
+                })))
                 .child(
                     div()
                         .w(px(40.0))
                         .text_size(px(11.5))
                         .child(format!("{:.0}", kb.height)),
                 )
-                .child(text_btn("+", false, &p).on_mouse_down(
-                    gpui::MouseButton::Left,
-                    cx.listener(|app, _ev, _window, cx| {
-                        app.config.keyboard.height = (app.config.keyboard.height + 10.0).min(480.0);
-                        app.save_config();
-                        cx.notify();
-                    }),
-                ))
+                .child(text_btn("+", false, &p).on_click(cx.listener(|app, _ev, _window, cx| {
+                    app.config.keyboard.height = (app.config.keyboard.height + 10.0).min(480.0);
+                    app.save_config();
+                    cx.notify();
+                })))
                 .into_any_element(),
         ),
         row(
@@ -376,30 +328,24 @@ pub fn render_settings(
                 .flex_row()
                 .items_center()
                 .gap(px(4.0))
-                .child(text_btn("−", false, &p).on_mouse_down(
-                    gpui::MouseButton::Left,
-                    cx.listener(|app, _ev, _window, cx| {
-                        app.config.keyboard.landscape_height =
-                            (app.config.keyboard.landscape_height - 8.0).max(120.0);
-                        app.save_config();
-                        cx.notify();
-                    }),
-                ))
+                .child(text_btn("−", false, &p).on_click(cx.listener(|app, _ev, _window, cx| {
+                    app.config.keyboard.landscape_height =
+                        (app.config.keyboard.landscape_height - 8.0).max(120.0);
+                    app.save_config();
+                    cx.notify();
+                })))
                 .child(
                     div()
                         .w(px(40.0))
                         .text_size(px(11.5))
                         .child(format!("{:.0}", kb.landscape_height)),
                 )
-                .child(text_btn("+", false, &p).on_mouse_down(
-                    gpui::MouseButton::Left,
-                    cx.listener(|app, _ev, _window, cx| {
-                        app.config.keyboard.landscape_height =
-                            (app.config.keyboard.landscape_height + 8.0).min(380.0);
-                        app.save_config();
-                        cx.notify();
-                    }),
-                ))
+                .child(text_btn("+", false, &p).on_click(cx.listener(|app, _ev, _window, cx| {
+                    app.config.keyboard.landscape_height =
+                        (app.config.keyboard.landscape_height + 8.0).min(380.0);
+                    app.save_config();
+                    cx.notify();
+                })))
                 .into_any_element(),
         ),
         row(
@@ -410,44 +356,35 @@ pub fn render_settings(
                 .flex_row()
                 .items_center()
                 .gap(px(4.0))
-                .child(text_btn("−", false, &p).on_mouse_down(
-                    gpui::MouseButton::Left,
-                    cx.listener(|app, _ev, _window, cx| {
-                        app.config.keyboard.opacity =
-                            (app.config.keyboard.opacity - 0.05).max(0.35);
-                        app.save_config();
-                        cx.notify();
-                    }),
-                ))
+                .child(text_btn("−", false, &p).on_click(cx.listener(|app, _ev, _window, cx| {
+                    app.config.keyboard.opacity =
+                        (app.config.keyboard.opacity - 0.05).max(0.35);
+                    app.save_config();
+                    cx.notify();
+                })))
                 .child(
                     div()
                         .w(px(40.0))
                         .text_size(px(11.5))
                         .child(format!("{:.2}", kb.opacity)),
                 )
-                .child(text_btn("+", false, &p).on_mouse_down(
-                    gpui::MouseButton::Left,
-                    cx.listener(|app, _ev, _window, cx| {
-                        app.config.keyboard.opacity = (app.config.keyboard.opacity + 0.05).min(1.0);
-                        app.save_config();
-                        cx.notify();
-                    }),
-                ))
+                .child(text_btn("+", false, &p).on_click(cx.listener(|app, _ev, _window, cx| {
+                    app.config.keyboard.opacity = (app.config.keyboard.opacity + 0.05).min(1.0);
+                    app.save_config();
+                    cx.notify();
+                })))
                 .into_any_element(),
         ),
         row(
             "Вибрация",
             &p,
             text_btn(if kb.haptics { "вкл" } else { "выкл" }, kb.haptics, &p)
-                .on_mouse_down(
-                    gpui::MouseButton::Left,
-                    cx.listener(|app, _ev, _window, cx| {
-                        app.config.keyboard.haptics = !app.config.keyboard.haptics;
-                        app.save_config();
-                        platform::haptic(app.config.keyboard.haptics, 15);
-                        cx.notify();
-                    }),
-                )
+                .on_click(cx.listener(|app, _ev, _window, cx| {
+                    app.config.keyboard.haptics = !app.config.keyboard.haptics;
+                    app.save_config();
+                    platform::haptic(app.config.keyboard.haptics, 15);
+                    cx.notify();
+                }))
                 .into_any_element(),
         ),
         row(
@@ -462,15 +399,12 @@ pub fn render_settings(
                 kb.allow_system_keyboard,
                 &p,
             )
-            .on_mouse_down(
-                gpui::MouseButton::Left,
-                cx.listener(|app, _ev, _window, cx| {
-                    app.config.keyboard.allow_system_keyboard =
-                        !app.config.keyboard.allow_system_keyboard;
-                    app.save_config();
-                    cx.notify();
-                }),
-            )
+            .on_click(cx.listener(|app, _ev, _window, cx| {
+                app.config.keyboard.allow_system_keyboard =
+                    !app.config.keyboard.allow_system_keyboard;
+                app.save_config();
+                cx.notify();
+            }))
             .into_any_element(),
         ),
         row(
@@ -516,13 +450,10 @@ pub fn render_settings(
             false,
             true,
         ))
-        .on_mouse_down(
-            gpui::MouseButton::Left,
-            cx.listener(move |app, _ev, _window, cx| {
-                let url = app.config.packages.index_url.clone();
-                app.focus_input(InputTarget::SettingsIndexUrl, url, false, cx);
-            }),
-        )
+        .on_click(cx.listener(move |app, _ev, _window, cx| {
+            let url = app.config.packages.index_url.clone();
+            app.focus_input(InputTarget::SettingsIndexUrl, url, false, cx);
+        }))
         .into_any_element();
     content.push(section(
         "ПАКЕТЫ",
@@ -541,15 +472,12 @@ pub fn render_settings(
                     app.config.packages.auto_refresh_index,
                     &p,
                 )
-                .on_mouse_down(
-                    gpui::MouseButton::Left,
-                    cx.listener(|app, _ev, _window, cx| {
-                        app.config.packages.auto_refresh_index =
-                            !app.config.packages.auto_refresh_index;
-                        app.save_config();
-                        cx.notify();
-                    }),
-                )
+                .on_click(cx.listener(|app, _ev, _window, cx| {
+                    app.config.packages.auto_refresh_index =
+                        !app.config.packages.auto_refresh_index;
+                    app.save_config();
+                    cx.notify();
+                }))
                 .into_any_element(),
             ),
             row(
@@ -559,23 +487,17 @@ pub fn render_settings(
                     .flex()
                     .flex_row()
                     .gap(px(4.0))
-                    .child(text_btn("починить", false, &p).on_mouse_down(
-                        gpui::MouseButton::Left,
-                        cx.listener(|app, _ev, _window, cx| {
-                            let mgr = app.pkg_manager.clone();
-                            match mgr.recover() {
-                                Ok(true) => {
-                                    app.show_toast("прерванная транзакция откатена", false, cx)
-                                }
-                                Ok(false) => app.show_toast("прерванных транзакций нет", false, cx),
-                                Err(e) => app.show_toast(format!("ошибка починки: {e}"), true, cx),
+                    .child(text_btn("починить", false, &p).on_click(cx.listener(|app, _ev, _window, cx| {
+                        let mgr = app.pkg_manager.clone();
+                        match mgr.recover() {
+                            Ok(true) => {
+                                app.show_toast("прерванная транзакция откатена", false, cx)
                             }
-                        }),
-                    ))
-                    .child(text_btn("открыть пакеты", true, &p).on_mouse_down(
-                        gpui::MouseButton::Left,
-                        cx.listener(|app, _ev, _window, cx| app.open_tool(Tool::Packages, cx)),
-                    ))
+                            Ok(false) => app.show_toast("прерванных транзакций нет", false, cx),
+                            Err(e) => app.show_toast(format!("ошибка починки: {e}"), true, cx),
+                        }
+                    })))
+                    .child(text_btn("открыть пакеты", true, &p).on_click(cx.listener(|app, _ev, _window, cx| app.open_tool(Tool::Packages, cx))))
                     .into_any_element(),
             ),
         ],
@@ -594,15 +516,12 @@ pub fn render_settings(
             &p,
         );
         if installed {
-            b = b.on_mouse_down(
-                gpui::MouseButton::Left,
-                cx.listener(move |app, _ev, _window, cx| {
-                    app.config.general.shell = shell_name.clone();
-                    app.save_config();
-                    app.show_toast(format!("оболочка: {}", shell_name), false, cx);
-                    cx.notify();
-                }),
-            );
+            b = b.on_click(cx.listener(move |app, _ev, _window, cx| {
+                app.config.general.shell = shell_name.clone();
+                app.save_config();
+                app.show_toast(format!("оболочка: {}", shell_name), false, cx);
+                cx.notify();
+            }));
         }
         shell_buttons.push(b.into_any_element());
     }
@@ -624,10 +543,10 @@ pub fn render_settings(
                     .flex_row()
                     .flex_wrap()
                     .gap(px(4.0))
-                    .child(text_btn("сброс настроек", false, &p).on_mouse_down(gpui::MouseButton::Left, cx.listener(|app, _ev, _window, cx| {
+                    .child(text_btn("сброс настроек", false, &p).on_click(cx.listener(|app, _ev, _window, cx| {
                         app.open_confirm("Сбросить настройки?", "Все значения вернутся к умолчаниям. Темы и пакеты сохранятся.", "Сбросить", ConfirmAction::ResetConfig, cx);
                     })))
-                    .child(text_btn("сброс интерфейса", false, &p).on_mouse_down(gpui::MouseButton::Left, cx.listener(|app, _ev, _window, cx| {
+                    .child(text_btn("сброс интерфейса", false, &p).on_click(cx.listener(|app, _ev, _window, cx| {
                         app.open_confirm("Сбросить интерфейс?", "Положение виджета, раскладка и рабочие столы вернутся к умолчаниям.", "Сбросить", ConfirmAction::ResetState, cx);
                     })))
                     .into_any_element(),
@@ -721,37 +640,31 @@ pub fn render_settings(
                     .flex()
                     .flex_row()
                     .gap(px(4.0))
-                    .child(text_btn("копировать", false, &p).on_mouse_down(
-                        gpui::MouseButton::Left,
-                        cx.listener(move |app, _ev, _window, cx| {
-                            let text = format!(
-                                "Autark {} · {} · {} · префикс={} · дом={} · тема={} · индекс={}",
-                                autark_core::VERSION,
-                                app.boot_info.arch,
-                                platform::device_description(),
-                                app.paths.prefix.display(),
-                                app.paths.home.display(),
-                                app.theme.slug,
-                                index_settings
-                            );
-                            platform::set_clipboard(&text);
-                            app.show_toast("диагностика скопирована", false, cx);
-                        }),
-                    ))
-                    .child(text_btn("поделиться", false, &p).on_mouse_down(
-                        gpui::MouseButton::Left,
-                        cx.listener(|app, _ev, _window, cx| {
-                            let text = format!(
-                                "Autark {} на {} ({}). Тема: {}",
-                                autark_core::VERSION,
-                                platform::device_description(),
-                                app.boot_info.arch,
-                                app.theme.name
-                            );
-                            platform::share_text(&text);
-                            app.show_toast("отправлено", false, cx);
-                        }),
-                    ))
+                    .child(text_btn("копировать", false, &p).on_click(cx.listener(move |app, _ev, _window, cx| {
+                        let text = format!(
+                            "Autark {} · {} · {} · префикс={} · дом={} · тема={} · индекс={}",
+                            autark_core::VERSION,
+                            app.boot_info.arch,
+                            platform::device_description(),
+                            app.paths.prefix.display(),
+                            app.paths.home.display(),
+                            app.theme.slug,
+                            index_settings
+                        );
+                        platform::set_clipboard(&text);
+                        app.show_toast("диагностика скопирована", false, cx);
+                    })))
+                    .child(text_btn("поделиться", false, &p).on_click(cx.listener(|app, _ev, _window, cx| {
+                        let text = format!(
+                            "Autark {} на {} ({}). Тема: {}",
+                            autark_core::VERSION,
+                            platform::device_description(),
+                            app.boot_info.arch,
+                            app.theme.name
+                        );
+                        platform::share_text(&text);
+                        app.show_toast("отправлено", false, cx);
+                    })))
                     .into_any_element(),
             ),
             row(

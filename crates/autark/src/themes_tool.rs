@@ -3,7 +3,7 @@
 use gpui::{AnyElement, Context, FontWeight, MouseButton, div, prelude::*, px, rgb};
 
 use crate::app::{AutarkApp, Tool, palette_for};
-use crate::ui::{Palette, alpha, c};
+use crate::ui::{ClickOnRelease as _, Palette, alpha, c};
 
 pub fn render_themes(
     app: &mut AutarkApp,
@@ -35,10 +35,7 @@ pub fn render_themes(
         .child(
             crate::ui::soft_button(div(), &p, false)
                 .child("← терминал")
-                .on_mouse_down(
-                    gpui::MouseButton::Left,
-                    cx.listener(|app, _ev, _window, cx| app.open_tool(Tool::Terminal, cx)),
-                ),
+                .on_click(cx.listener(|app, _ev, _window, cx| app.open_tool(Tool::Terminal, cx))),
         )
         .child(
             div()
@@ -50,21 +47,18 @@ pub fn render_themes(
         .child(
             crate::ui::soft_button(div(), &p, false)
                 .child("обновить")
-                .on_mouse_down(
-                    gpui::MouseButton::Left,
-                    cx.listener(|app, _ev, _window, cx| {
-                        let (registry, errors) =
-                            autark_core::ThemeRegistry::load(&app.paths.themes_dir());
-                        app.themes = registry;
-                        let msg = if errors.is_empty() {
-                            format!("доступно тем: {}", app.themes.len())
-                        } else {
-                            format!("не удалось прочитать файлов тем: {}", errors.len())
-                        };
-                        app.show_toast(msg, !errors.is_empty(), cx);
-                        cx.notify();
-                    }),
-                ),
+                .on_click(cx.listener(|app, _ev, _window, cx| {
+                    let (registry, errors) =
+                        autark_core::ThemeRegistry::load(&app.paths.themes_dir());
+                    app.themes = registry;
+                    let msg = if errors.is_empty() {
+                        format!("доступно тем: {}", app.themes.len())
+                    } else {
+                        format!("не удалось прочитать файлов тем: {}", errors.len())
+                    };
+                    app.show_toast(msg, !errors.is_empty(), cx);
+                    cx.notify();
+                })),
         )
         .child(crate::menu_view::menu_button(&p, cx));
 
@@ -232,12 +226,9 @@ pub fn render_themes(
                                 }),
                         ),
                 )
-                .on_mouse_down(
-                    gpui::MouseButton::Left,
-                    cx.listener(move |app, _ev, _window, cx| {
-                        app.set_theme(&slug, cx);
-                    }),
-                );
+                .on_click(cx.listener(move |app, _ev, _window, cx| {
+                    app.set_theme(&slug, cx);
+                }));
             card.into_any_element()
         }));
 

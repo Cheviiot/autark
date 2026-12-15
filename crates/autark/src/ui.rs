@@ -2,7 +2,32 @@
 //! design system inspired by Omarchy (no Material Design / Material You).
 
 use autark_core::{Color, Theme};
-use gpui::{Div, FontWeight, Rgba, SharedString, Window, div, prelude::*, px, rgb, rgba};
+use gpui::{
+    ClickEvent, Div, FontWeight, Rgba, SharedString, Window, div, prelude::*, px, rgb, rgba,
+};
+
+/// Attach a release-based click to a plain Div.
+///
+/// GPUI exposes fluent click handlers on stateful elements, while most of
+/// Autark's compact controls are intentionally stateless. Registering through
+/// Interactivity keeps those controls lightweight and lets GPUI distinguish
+/// taps from touch-scroll gestures.
+pub trait ClickOnRelease {
+    fn on_click(
+        self,
+        listener: impl Fn(&ClickEvent, &mut Window, &mut gpui::App) + 'static,
+    ) -> Self;
+}
+
+impl ClickOnRelease for Div {
+    fn on_click(
+        mut self,
+        listener: impl Fn(&ClickEvent, &mut Window, &mut gpui::App) + 'static,
+    ) -> Self {
+        self.interactivity().on_click(listener);
+        self
+    }
+}
 
 #[derive(Clone, Copy, Debug)]
 pub struct Palette {

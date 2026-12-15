@@ -6,7 +6,7 @@ use gpui::{
 };
 
 use crate::app::{AutarkApp, Tool, palette_for};
-use crate::ui::{Palette, alpha, c};
+use crate::ui::{ClickOnRelease as _, Palette, alpha, c};
 
 /// Compact header button that opens the unified Autark menu from tool pages.
 pub fn menu_button(p: &Palette, cx: &mut Context<AutarkApp>) -> AnyElement {
@@ -202,12 +202,9 @@ fn menu_row(
         )
         .child(div().flex_1().text_size(px(12.5)).child(label))
         .child(div().text_size(px(10.0)).text_color(c(p.muted)).child(hint))
-        .on_mouse_down(
-            gpui::MouseButton::Left,
-            cx.listener(move |app, _ev, _window, cx| {
-                app.menu_action(action.clone(), cx);
-            }),
-        )
+        .on_click(cx.listener(move |app, _ev, _window, cx| {
+            app.menu_action(action.clone(), cx);
+        }))
         .into_any_element()
 }
 
@@ -543,6 +540,16 @@ pub fn render_menu(
                 .gap(px(1.0))
                 .overflow_y_scroll()
                 .children(rows),
+        )
+        // Overlapping GPUI hitboxes all receive mouse events. Stop bubbling at
+        // the menu surface so an item tap cannot activate hidden content below.
+        .on_mouse_down(
+            MouseButton::Left,
+            cx.listener(|_, _ev: &MouseDownEvent, _window, cx| cx.stop_propagation()),
+        )
+        .on_mouse_up(
+            MouseButton::Left,
+            cx.listener(|_, _ev: &MouseUpEvent, _window, cx| cx.stop_propagation()),
         );
 
     // Full-screen overlay: translucent backdrop behind, panel above.  Taps on
@@ -556,7 +563,10 @@ pub fn render_menu(
         .bg(rgba(0x00000088))
         .on_mouse_down(
             MouseButton::Left,
-            cx.listener(|app, _ev: &MouseDownEvent, _window, cx| app.close_menu(cx)),
+            cx.listener(|app, _ev: &MouseDownEvent, _window, cx| {
+                app.close_menu(cx);
+                cx.stop_propagation();
+            }),
         );
     div()
         .absolute()

@@ -5,14 +5,14 @@ use std::path::{Path, PathBuf};
 use autark_core::{AutarkPaths, Config};
 use autark_ssh::{SshConfig, SshPaths};
 use futures::channel::mpsc::UnboundedSender;
-use gpui::{AnyElement, Context, FontWeight, MouseButton, div, prelude::*, px};
+use gpui::{AnyElement, Context, FontWeight, div, prelude::*, px};
 
 use crate::app::{
-    AppMessage, AutarkApp, ConfirmAction, InputTarget, PromptAction, Tool, palette_for,
+    AppMessage, AutarkApp, ConfirmAction, PromptAction, Tool, palette_for,
 };
 use crate::fsops;
 use crate::platform;
-use crate::ui::{Palette, alpha, c};
+use crate::ui::{ClickOnRelease as _, Palette, alpha, c};
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum FileLocation {
@@ -671,10 +671,7 @@ fn action_button(
     action: fn(&mut AutarkApp, &mut Context<AutarkApp>),
 ) -> AnyElement {
     toolbar_button(label, p)
-        .on_mouse_down(
-            MouseButton::Left,
-            cx.listener(move |app, _ev, _window, cx| action(app, cx)),
-        )
+        .on_click(cx.listener(move |app, _ev, _window, cx| action(app, cx)))
         .into_any_element()
 }
 
@@ -1402,25 +1399,22 @@ fn render_pane(
                     )),
             )
             .child(div().text_size(px(9.5)).text_color(c(p.muted)).child(size))
-            .on_mouse_down(
-                MouseButton::Left,
-                cx.listener(move |app, ev: &gpui::MouseDownEvent, _window, cx| {
-                    if ev.click_count >= 2 {
-                        app.files.active = pane_idx;
-                        let entry = app.files.panes[pane_idx].entries.get(idx).cloned();
-                        if let Some(entry) = entry {
-                            app.files.panes[pane_idx].selected = Some(idx);
-                            if entry.is_dir {
-                                open_entry(app, pane_idx, entry, cx);
-                            } else {
-                                cx.notify();
-                            }
+            .on_click(cx.listener(move |app, ev: &gpui::ClickEvent, _window, cx| {
+                if ev.click_count() >= 2 {
+                    app.files.active = pane_idx;
+                    let entry = app.files.panes[pane_idx].entries.get(idx).cloned();
+                    if let Some(entry) = entry {
+                        app.files.panes[pane_idx].selected = Some(idx);
+                        if entry.is_dir {
+                            open_entry(app, pane_idx, entry, cx);
+                        } else {
+                            cx.notify();
                         }
-                    } else {
-                        select_entry(app, pane_idx, idx, cx);
                     }
-                }),
-            );
+                } else {
+                    select_entry(app, pane_idx, idx, cx);
+                }
+            }));
         if is_sel {
             row = row
                 .bg(alpha(p.selection, 0.85))
@@ -1446,15 +1440,12 @@ fn render_pane(
         .overflow_hidden()
         .child(pane_header(app, pane_idx, p))
         .child(list)
-        .on_mouse_down(
-            MouseButton::Left,
-            cx.listener(move |app, _ev: &gpui::MouseDownEvent, _window, cx| {
-                if app.files.active != pane_idx {
-                    app.files.active = pane_idx;
-                    cx.notify();
-                }
-            }),
-        )
+        .on_click(cx.listener(move |app, _ev, _window, cx| {
+            if app.files.active != pane_idx {
+                app.files.active = pane_idx;
+                cx.notify();
+            }
+        }))
         .into_any_element()
 }
 
@@ -1479,10 +1470,7 @@ pub fn render_files(
         .child(
             crate::ui::soft_button(div(), &p, false)
                 .child("← терминал")
-                .on_mouse_down(
-                    MouseButton::Left,
-                    cx.listener(|app, _ev, _window, cx| app.open_tool(Tool::Terminal, cx)),
-                ),
+                .on_click(cx.listener(|app, _ev, _window, cx| app.open_tool(Tool::Terminal, cx))),
         )
         .child(
             div()
@@ -1515,10 +1503,7 @@ pub fn render_files(
             } else {
                 "скрытые"
             })
-            .on_mouse_down(
-                MouseButton::Left,
-                cx.listener(|app, _ev, _window, cx| app.files_toggle_hidden(cx)),
-            )
+            .on_click(cx.listener(|app, _ev, _window, cx| app.files_toggle_hidden(cx)))
             .into_any_element(),
         action_button(app, "обнов.", &p, cx, |a, cx| a.files_refresh(cx)),
     ];

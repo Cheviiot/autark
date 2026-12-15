@@ -7,10 +7,10 @@ use autark_pkg::{
     IndexPayload, InstalledDb, InstalledPackage, PackageMeta, PkgManager, Progress, VersionKey,
 };
 use futures::channel::mpsc::UnboundedSender;
-use gpui::{AnyElement, Context, FontWeight, MouseButton, div, prelude::*, px};
+use gpui::{AnyElement, Context, FontWeight, div, prelude::*, px};
 
 use crate::app::{AppMessage, AutarkApp, InputTarget, Tool, palette_for};
-use crate::ui::{Palette, alpha, c, input_box};
+use crate::ui::{ClickOnRelease as _, Palette, alpha, c, input_box};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum PackagesTab {
@@ -380,24 +380,18 @@ fn detail_panel(
         };
         let mut b = action_btn(label, true, p);
         if !busy {
-            b = b.on_mouse_down(
-                MouseButton::Left,
-                cx.listener(move |app, _ev, _window, cx| {
-                    app.pkg_install(spec_install.clone(), is_installed, cx);
-                }),
-            );
+            b = b.on_click(cx.listener(move |app, _ev, _window, cx| {
+                app.pkg_install(spec_install.clone(), is_installed, cx);
+            }));
         }
         buttons.push(b.into_any_element());
     }
     if is_installed {
         let mut b = action_btn("удалить", false, p);
         if !busy {
-            b = b.on_mouse_down(
-                MouseButton::Left,
-                cx.listener(move |app, _ev, _window, cx| {
-                    app.pkg_remove(spec_remove.clone(), cx);
-                }),
-            );
+            b = b.on_click(cx.listener(move |app, _ev, _window, cx| {
+                app.pkg_remove(spec_remove.clone(), cx);
+            }));
         }
         buttons.push(b.into_any_element());
     }
@@ -405,13 +399,10 @@ fn detail_panel(
         let url = home.clone();
         buttons.push(
             action_btn("сайт", false, p)
-                .on_mouse_down(
-                    MouseButton::Left,
-                    cx.listener(move |app, _ev, _window, cx| {
-                        crate::platform::open_url(&url);
-                        app.show_toast("открыто в браузере", false, cx);
-                    }),
-                )
+                .on_click(cx.listener(move |app, _ev, _window, cx| {
+                    crate::platform::open_url(&url);
+                    app.show_toast("открыто в браузере", false, cx);
+                }))
                 .into_any_element(),
         );
     }
@@ -548,10 +539,7 @@ pub fn render_packages(
         .child(
             crate::ui::soft_button(div(), &p, false)
                 .child("← терминал")
-                .on_mouse_down(
-                    MouseButton::Left,
-                    cx.listener(|app, _ev, _window, cx| app.open_tool(Tool::Terminal, cx)),
-                ),
+                .on_click(cx.listener(|app, _ev, _window, cx| app.open_tool(Tool::Terminal, cx))),
         )
         .child(
             div()
@@ -574,13 +562,10 @@ pub fn render_packages(
         .child(
             crate::ui::soft_button(div(), &p, tab == PackagesTab::Catalog)
                 .child(format!("Каталог ({})", latest.len()))
-                .on_mouse_down(
-                    MouseButton::Left,
-                    cx.listener(|app, _ev, _window, cx| {
-                        app.packages.tab = PackagesTab::Catalog;
-                        cx.notify();
-                    }),
-                ),
+                .on_click(cx.listener(|app, _ev, _window, cx| {
+                    app.packages.tab = PackagesTab::Catalog;
+                    cx.notify();
+                })),
         )
         .child(
             crate::ui::soft_button(div(), &p, tab == PackagesTab::Installed)
@@ -588,24 +573,18 @@ pub fn render_packages(
                     "Установлено ({})",
                     app.packages.installed.packages.len()
                 ))
-                .on_mouse_down(
-                    MouseButton::Left,
-                    cx.listener(|app, _ev, _window, cx| {
-                        app.packages.tab = PackagesTab::Installed;
-                        cx.notify();
-                    }),
-                ),
+                .on_click(cx.listener(|app, _ev, _window, cx| {
+                    app.packages.tab = PackagesTab::Installed;
+                    cx.notify();
+                })),
         )
         .child(
             crate::ui::soft_button(div(), &p, tab == PackagesTab::Updates)
                 .child(format!("Обновления ({})", upgradable.len()))
-                .on_mouse_down(
-                    MouseButton::Left,
-                    cx.listener(|app, _ev, _window, cx| {
-                        app.packages.tab = PackagesTab::Updates;
-                        cx.notify();
-                    }),
-                ),
+                .on_click(cx.listener(|app, _ev, _window, cx| {
+                    app.packages.tab = PackagesTab::Updates;
+                    cx.notify();
+                })),
         );
 
     let actions_row = div()
@@ -621,35 +600,26 @@ pub fn render_packages(
         .child(
             crate::ui::soft_button(div(), &p, false)
                 .child("обновить")
-                .on_mouse_down(
-                    MouseButton::Left,
-                    cx.listener(|app, _ev, _window, cx| {
-                        let mgr = app.pkg_manager.clone();
-                        let tx = app.bg_sender();
-                        app.packages.refresh_index(cx, &mgr, tx);
-                        let tx2 = app.bg_sender();
-                        app.packages.refresh_installed(cx, &app.paths, tx2);
-                        app.show_toast("обновление индекса пакетов…", false, cx);
-                    }),
-                ),
+                .on_click(cx.listener(|app, _ev, _window, cx| {
+                    let mgr = app.pkg_manager.clone();
+                    let tx = app.bg_sender();
+                    app.packages.refresh_index(cx, &mgr, tx);
+                    let tx2 = app.bg_sender();
+                    app.packages.refresh_installed(cx, &app.paths, tx2);
+                    app.show_toast("обновление индекса пакетов…", false, cx);
+                })),
         )
         .child(
             crate::ui::soft_button(div(), &p, false)
                 .child("обновить всё")
-                .on_mouse_down(
-                    MouseButton::Left,
-                    cx.listener(|app, _ev, _window, cx| {
-                        app.pkg_upgrade_all(cx);
-                    }),
-                ),
+                .on_click(cx.listener(|app, _ev, _window, cx| {
+                    app.pkg_upgrade_all(cx);
+                })),
         )
         .child(
             crate::ui::soft_button(div(), &p, false)
                 .child("починить")
-                .on_mouse_down(
-                    MouseButton::Left,
-                    cx.listener(|app, _ev, _window, cx| app.pkg_repair(cx)),
-                ),
+                .on_click(cx.listener(|app, _ev, _window, cx| app.pkg_repair(cx))),
         );
 
     // Search bar for catalog/installed/updates.
@@ -676,33 +646,27 @@ pub fn render_packages(
                     false,
                     true,
                 ))
-                .on_mouse_down(
-                    MouseButton::Left,
-                    cx.listener(|app, _ev, _window, cx| {
-                        let text = app.packages.search.clone();
-                        app.focus_input(InputTarget::PackagesSearch, text, false, cx);
-                    }),
-                ),
+                .on_click(cx.listener(|app, _ev, _window, cx| {
+                    let text = app.packages.search.clone();
+                    app.focus_input(InputTarget::PackagesSearch, text, false, cx);
+                })),
         )
         .when(!app.packages.search.is_empty(), |d| {
             d.child(
                 crate::ui::soft_button(div(), &p, false)
                     .child("очистить")
-                    .on_mouse_down(
-                        MouseButton::Left,
-                        cx.listener(|app, _ev, _window, cx| {
-                            app.packages.search.clear();
-                            if matches!(
-                                app.input.as_ref().map(|i| &i.target),
-                                Some(InputTarget::PackagesSearch)
-                            ) {
-                                if let Some(input) = app.input.as_mut() {
-                                    input.field.clear();
-                                }
+                    .on_click(cx.listener(|app, _ev, _window, cx| {
+                        app.packages.search.clear();
+                        if matches!(
+                            app.input.as_ref().map(|i| &i.target),
+                            Some(InputTarget::PackagesSearch)
+                        ) {
+                            if let Some(input) = app.input.as_mut() {
+                                input.field.clear();
                             }
-                            cx.notify();
-                        }),
-                    ),
+                        }
+                        cx.notify();
+                    })),
             )
         });
 
@@ -844,13 +808,10 @@ pub fn render_packages(
                             }),
                     );
                 }
-                let mut row = row.on_mouse_down(
-                    MouseButton::Left,
-                    cx.listener(move |app, _ev, _window, cx| {
-                        app.packages.selected = Some(name_click.clone());
-                        cx.notify();
-                    }),
-                );
+                let mut row = row.on_click(cx.listener(move |app, _ev, _window, cx| {
+                    app.packages.selected = Some(name_click.clone());
+                    cx.notify();
+                }));
                 if selected {
                     row = row.bg(alpha(p.selection, 0.8));
                 } else {
@@ -939,13 +900,10 @@ pub fn render_packages(
                             .child(inst.description.clone()),
                     );
                 }
-                let mut row = row.on_mouse_down(
-                    MouseButton::Left,
-                    cx.listener(move |app, _ev, _window, cx| {
-                        app.packages.selected = Some(name_click.clone());
-                        cx.notify();
-                    }),
-                );
+                let mut row = row.on_click(cx.listener(move |app, _ev, _window, cx| {
+                    app.packages.selected = Some(name_click.clone());
+                    cx.notify();
+                }));
                 if selected {
                     row = row.bg(alpha(p.selection, 0.8));
                 } else {
@@ -1029,20 +987,14 @@ pub fn render_packages(
                         .child(
                             crate::ui::accent_button(div(), &p)
                                 .child("обновить")
-                                .on_mouse_down(
-                                    MouseButton::Left,
-                                    cx.listener(move |app, _ev, _window, cx| {
-                                        app.pkg_install(spec.clone(), true, cx);
-                                    }),
-                                ),
+                                .on_click(cx.listener(move |app, _ev, _window, cx| {
+                                    app.pkg_install(spec.clone(), true, cx);
+                                })),
                         )
-                        .on_mouse_down(
-                            MouseButton::Left,
-                            cx.listener(move |app, _ev, _window, cx| {
-                                app.packages.selected = Some(name_click.clone());
-                                cx.notify();
-                            }),
-                        )
+                        .on_click(cx.listener(move |app, _ev, _window, cx| {
+                            app.packages.selected = Some(name_click.clone());
+                            cx.notify();
+                        }))
                         .into_any_element(),
                 );
             }
