@@ -13,7 +13,7 @@ use autark_core::config::write_atomic;
 use autark_core::paths::AutarkPaths;
 
 /// Increment when the bootstrap archive layout or default dotfiles change.
-pub const BOOTSTRAP_VERSION: u32 = 2;
+pub const BOOTSTRAP_VERSION: u32 = 1;
 
 pub const DEFAULT_CONFIG: &str = include_str!("../../../config/default/config.toml");
 pub const DEFAULT_BASHRC: &str = include_str!("../../../config/default/bashrc");
@@ -63,8 +63,13 @@ where
     let mut extracted_bootstrap = false;
     let mut warnings = Vec::new();
 
+    let asset_name = bootstrap_asset_name(arch);
+    let mut marker_text = fs::read_to_string(&marker).unwrap_or_default();
+    let fresh_marker = format!(
+        "bootstrap v{BOOTSTRAP_VERSION} extracted for {arch} at {}\n",
+        autark_core::VERSION
+    );
     if !marker.exists() {
-        let asset_name = bootstrap_asset_name(arch);
         let bytes = read_asset(&asset_name).ok_or_else(|| {
             format!(
                 "bootstrap asset {asset_name} is missing from the APK; \
@@ -73,13 +78,25 @@ where
         })?;
         autark_pkg::archive::extract_bytes(&bytes, &paths.prefix)
             .map_err(|e| format!("не удалось распаковать {asset_name}: {e}"))?;
-        let note = format!(
-            "bootstrap v{BOOTSTRAP_VERSION} extracted for {arch} at {}\n",
-            autark_core::VERSION
-        );
-        write_atomic(&marker, note.as_bytes()).map_err(|e| format!("не удалось записать маркер bootstrap: {e}"))?;
+        write_atomic(&marker, fresh_marker.as_bytes()).map_err(|e| format!("не удалось записать маркер bootstrap: {e}"))?;
         extracted_bootstrap = true;
+    } else if !marker_text.contains(&format!(" at {}", autark_core::VERSION)) {
+        // App update: refresh only the Autark CLI, pkg link and exec shim from
+        // the embedded bootstrap without touching the installed package
+        // database, user files or configuration.
+        match read_asset(&asset_name) {
+            Some(bytes) => match refresh_runtime_from_bootstrap(&bytes, paths) {
+                Ok(()) => {
+                    write_atomic(&marker, fresh_marker.as_bytes())
+                        .map_err(|e| format!("не удалось обновить маркер bootstrap: {e}"))?;
+                    marker_text = fresh_marker.clone();
+                }
+                Err(err) => warnings.push(format!("не удалось обновить CLI Autark из bootstrap: {err}")),
+            },
+            None => warnings.push(format!("bootstrap asset {asset_name} отсутствует; CLI обновлён не будет")),
+        }
     }
+    let _ = &marker_text;
 
     // Ensure the package manager CLI links exist even if an older bootstrap
     // archive is in use.
@@ -132,6 +149,61 @@ where
     }
 
     Ok(BootInfo { arch: arch.to_string(), extracted_bootstrap, created_defaults, warnings })
+}
+
+/// Extract only the Autark CLI, `pkg` symlink and exec shim from an embedded
+/// bootstrap archive, preserving user packages and `installed.json`.
+fn refresh_runtime_from_bootstrap(bytes: &[u8], paths: &AutarkPaths) -> Result<(), String> {
+    use std::io::Read;
+
+    let tar_bytes = zstd::stream::decode_all(std::io::Cursor::new(bytes))
+        .map_err(|e| format!("zstd: {e}"))?;
+    let mut archive = tar::Archive::new(std::io::Cursor::new(tar_bytes));
+    let entries = archive.entries().map_err(|e| format!("tar: {e}"))?;
+    let mut updated = false;
+    for entry in entries {
+        let mut entry = entry.map_err(|e| format!("tar: {e}"))?;
+        let path = entry.path().map_err(|e| format!("tar path: {e}"))?.into_owned();
+        let rel = path.to_string_lossy().replace('\\', "/");
+        if !matches!(rel.as_str(), "bin/autark" | "bin/pkg" | "lib/libautark-exec.so") {
+            continue;
+        }
+        let dest = paths.prefix.join(&path);
+        if let Some(parent) = dest.parent() {
+            fs::create_dir_all(parent).map_err(|e| format!("{}: {e}", parent.display()))?;
+        }
+        let kind = entry.header().entry_type();
+        if kind.is_symlink() {
+            let target = entry
+                .link_name()
+                .map_err(|e| format!("tar link: {e}"))?
+                .map(|p| p.into_owned())
+                .unwrap_or_else(|| Path::new("autark").to_path_buf());
+            let _ = fs::remove_file(&dest);
+            #[cfg(unix)]
+            std::os::unix::fs::symlink(&target, &dest)
+                .map_err(|e| format!("{}: {e}", dest.display()))?;
+        } else if kind.is_file() {
+            let mut data = Vec::new();
+            entry
+                .read_to_end(&mut data)
+                .map_err(|e| format!("tar read {}: {e}", rel))?;
+            write_atomic(&dest, &data).map_err(|e| format!("{}: {e}", dest.display()))?;
+            #[cfg(unix)]
+            {
+                use std::os::unix::fs::PermissionsExt;
+                let mode = entry.header().mode().unwrap_or(0o755);
+                let _ = fs::set_permissions(&dest, fs::Permissions::from_mode(mode));
+            }
+        } else {
+            continue;
+        }
+        updated = true;
+    }
+    if !updated {
+        return Err("в bootstrap-архиве не найдены файлы CLI Autark".into());
+    }
+    Ok(())
 }
 
 fn write_default(path: &Path, content: &str) -> io::Result<()> {

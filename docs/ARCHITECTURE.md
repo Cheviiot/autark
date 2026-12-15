@@ -50,4 +50,4 @@ Android-часть намеренно минимальна:
 
 ## Первый запуск
 
-`bootstrap.rs` проверяет `$PREFIX/.autark-bootstrap-v2`. Если маркера нет, он читает `assets/bootstrap-<arch>.tar.zst` из APK (собирается `tools/build_bootstrap.py` из базовых пакетов), безопасно распаковывает его через `autark-pkg` и создаёт файлы по умолчанию в `~/.config/autark` и `$HOME`, а также начальную базу установленных пакетов `var/lib/autark/installed.json`. Шрифты загружаются из `$PREFIX/share/fonts` в Cosmic Text при старте.
+`bootstrap.rs` проверяет `$PREFIX/.autark-bootstrap-v1`. При обновлении APK существующий префикс не перераспаковывается целиком: из встроенного bootstrap обновляются только `bin/autark`, `bin/pkg` и `lib/libautark-exec.so`, а установленная база пакетов и пользовательские файлы сохраняются. Если маркера нет, он читает `assets/bootstrap-<arch>.tar.zst` из APK (собирается `tools/build_bootstrap.py` из базовых пакетов), безопасно распаковывает его через `autark-pkg` и создаёт файлы по умолчанию в `~/.config/autark` и `$HOME`, а также начальную базу установленных пакетов `var/lib/autark/installed.json`. Шрифты загружаются из `$PREFIX/share/fonts` в Cosmic Text при старте.
