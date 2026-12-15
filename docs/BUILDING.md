@@ -35,7 +35,7 @@ cargo test --workspace --exclude autark
 # 3. Пакеты (для каждой архитектуры; повторить с --arch x86_64)
 AUTARK_PACKAGE_BASE_URL=https://github.com/Cheviiot/autark/releases/download/packages-v1 \
   python3 tools/package_build.py --arch aarch64 \
-  --packages ncurses,bash,coreutils,tar,gzip,less,nano,htop,jq,ripgrep,fd-find,bat,eza,zoxide,starship,autark
+  --packages ncurses,bash,coreutils,busybox,tar,gzip,less,nano,htop,jq,ripgrep,fd-find,bat,eza,zoxide,starship,autark,opencode
 
 # 4. Нативные библиотеки для APK (libautark.so и шим exec)
 python3 tools/build_android.py --profile release --abis arm64-v8a --skip-apk
@@ -81,4 +81,5 @@ target/release/autark-pkg verify-index --input index/stable.json
 - `cargo test --workspace --exclude autark` запускает модульные тесты core, runtime, exec-шима, пакетного менеджера и SSH, а также `crates/autark-ssh/tests/live.rs`, который поднимает временный локальный `sshd` (если доступен) и проверяет exec, SFTP (загрузка/скачивание/список/переименование/удаление), TOFU `known_hosts` и проброс порта.
 - Для Android-крейта приложения — кросс-проверка:
   `cargo check --target aarch64-linux-android -p autark --lib` с переменными NDK clang, как в `tools/build_android.py`.
+- `python3 tools/crate_farm.py` автоматически отбирает популярные binary-крейты из crates.io и генерирует рецепты; `tools/farm_workspace.py` собирает их Cargo-workspace’ами с общим target-кэшем; `tools/publish_packages.py` загружает архивы из `index/stable.json` в `packages-v1`, сверяя SHA-256 с digest’ами GitHub.
 - Визуально проверяйте экраны на реальном устройстве или эмуляторе в портретной и альбомной ориентациях: безопасные зоны, вырез камеры, русские подписи и отсутствие обрезки кнопок.

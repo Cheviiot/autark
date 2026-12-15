@@ -1,0 +1,17 @@
+{
+  "name": "bishop-cli",
+  "version": "1.0.0",
+  "revision": 1,
+  "description": "CLI-утилита: CLI app for visualizing keys and hashes using OpenSSH's Drunken Bishop algorithm",
+  "license": "Apache-2.0/MIT",
+  "homepage": "https://github.com/AbsurdlySuspicious/bishop.rs",
+  "recipe": "recipes/bishop-cli/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 898550,
+  "download_size": 348074,
+  "sha256": "507261a8cba7619e1dde0c539d5efc62ff41c83812d4b3906f3382c719b6636b",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/bishop-cli-1.0.0-1-x86_64.tar.zst"
+}

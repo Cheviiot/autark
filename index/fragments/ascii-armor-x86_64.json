@@ -1,0 +1,17 @@
+{
+  "name": "ascii-armor",
+  "version": "0.9.0",
+  "revision": 1,
+  "description": "CLI-утилита: ASCII Armor: binary to text encoding library and command-line utility",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/UBIDECO/ascii-armor",
+  "recipe": "recipes/ascii-armor/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 408397,
+  "download_size": 188903,
+  "sha256": "4619c64f3f3a6ab0e1d6670c8db5aeee7d718144f9351b656301c36ecaa05837",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/ascii-armor-0.9.0-1-x86_64.tar.zst"
+}

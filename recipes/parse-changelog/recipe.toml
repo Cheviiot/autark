@@ -1,0 +1,15 @@
+name = "parse-changelog"
+version = "0.6.18"
+revision = 1
+description = "CLI-утилита: Simple changelog parser, written in Rust."
+license = "Apache-2.0 OR MIT"
+homepage = "https://github.com/taiki-e/parse-changelog"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/parse-changelog/parse-changelog-0.6.18.crate"
+sha256 = "dd2c8ae1f6c272f8b90393fd5bd9bb9c7ddc4b64a0c346327f692713d08ba1ed"
+
+[build]
+type = "cargo"
+locked = false

@@ -1,0 +1,17 @@
+{
+  "name": "mkpasswd",
+  "version": "0.3.0",
+  "revision": 1,
+  "description": "CLI-утилита: Library and command-line tool to generate passwords",
+  "license": "MIT",
+  "homepage": "https://github.com/Draphar/mkpasswd/",
+  "recipe": "recipes/mkpasswd/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 345560,
+  "download_size": 159353,
+  "sha256": "47636e16546ba4a7a31bc8488caaf244ff3a5568624897c79cde8e20a92002bf",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/mkpasswd-0.3.0-1-x86_64.tar.zst"
+}

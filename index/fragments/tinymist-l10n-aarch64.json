@@ -1,0 +1,17 @@
+{
+  "name": "tinymist-l10n",
+  "version": "0.15.0",
+  "revision": 1,
+  "description": "CLI-утилита: Localization support for tinymist and typst.",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/Myriad-Dreamin/tinymist",
+  "recipe": "recipes/tinymist-l10n/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1014049,
+  "download_size": 399294,
+  "sha256": "17730aa83ec547d7666c647aa1a3489fe5f257841cac399eee320def9bd2777d",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/tinymist-l10n-0.15.0-1-aarch64.tar.zst"
+}

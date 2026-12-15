@@ -1,0 +1,19 @@
+{
+  "name": "runsvdir",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Утилита runsvdir из состава BusyBox",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/runsvdir/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 69,
+  "download_size": 208,
+  "sha256": "3121ab26dd77658d30f66481305602639a6a27025658480f27198849be14a885",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/runsvdir-1.37.0-1-any.tar.zst"
+}

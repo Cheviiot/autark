@@ -1,0 +1,17 @@
+{
+  "name": "proximity-sort",
+  "version": "1.3.1",
+  "revision": 1,
+  "description": "CLI-утилита: Simple command-line utility for sorting inputs by proximity to a path argument",
+  "license": "MIT OR Apache-2.0",
+  "homepage": "https://github.com/jonhoo/proximity-sort.git",
+  "recipe": "recipes/proximity-sort/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 726134,
+  "download_size": 301802,
+  "sha256": "8ff1dec34511c64ed316dc11429a5c3ca4e3d07c49007f73f8fec72bc126da80",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/proximity-sort-1.3.1-1-aarch64.tar.zst"
+}

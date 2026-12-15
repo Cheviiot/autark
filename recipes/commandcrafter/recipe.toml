@@ -1,0 +1,15 @@
+name = "commandcrafter"
+version = "0.4.2"
+revision = 1
+description = "CLI-утилита: This crate is used to execute shell commands using rust convenience"
+license = "MIT"
+homepage = "https://github.com/div-styl/commandcrafter"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/commandcrafter/commandcrafter-0.4.2.crate"
+sha256 = "7eb2416ebf7c9f35e4a475a68994ef2d0b06038d807b5f083eaa83ffc34abfe6"
+
+[build]
+type = "cargo"
+locked = false

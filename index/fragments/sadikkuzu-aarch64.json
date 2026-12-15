@@ -1,0 +1,17 @@
+{
+  "name": "sadikkuzu",
+  "version": "0.3.0",
+  "revision": 1,
+  "description": "CLI-утилита: All about SADIK KUZU",
+  "license": "MIT",
+  "homepage": "https://github.com/sadikkuzu/sadikkuzu.rs",
+  "recipe": "recipes/sadikkuzu/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 694395,
+  "download_size": 289290,
+  "sha256": "c2f62366cfc128c56d609b88258b8e094421fdf60202a85de627c7b1a82efa22",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/sadikkuzu-0.3.0-1-aarch64.tar.zst"
+}

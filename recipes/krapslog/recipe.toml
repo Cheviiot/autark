@@ -1,0 +1,15 @@
+name = "krapslog"
+version = "0.6.1"
+revision = 1
+description = "CLI-утилита: Visualize log files using sparklines"
+license = "MIT"
+homepage = "https://github.com/acj/krapslog-rs"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/krapslog/krapslog-0.6.1.crate"
+sha256 = "84a608002caa489bd7658b4eaf8d1b2047dc03e9b4a44795b2491ea3e6f6cde2"
+
+[build]
+type = "cargo"
+locked = false

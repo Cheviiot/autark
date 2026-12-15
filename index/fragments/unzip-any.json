@@ -1,0 +1,19 @@
+{
+  "name": "unzip",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Распаковка ZIP-архивов",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/unzip/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 66,
+  "download_size": 206,
+  "sha256": "fd2854fda754dd5e6ca402d1b3dc378e8d4dee3a092bd863456eba5883a07178",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/unzip-1.37.0-1-any.tar.zst"
+}

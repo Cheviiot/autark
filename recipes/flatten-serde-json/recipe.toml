@@ -1,0 +1,15 @@
+name = "flatten-serde-json"
+version = "0.1.0"
+revision = 1
+description = "CLI-утилита: Flatten serde-json objects like elastic search"
+license = "WTFPL"
+homepage = "https://github.com/irevoire/flatten-serde-json"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/flatten-serde-json/flatten-serde-json-0.1.0.crate"
+sha256 = "6cdad763dbe1a3a9298e89667509ad36ece8a9ed22edd132ac8a45405863e5e9"
+
+[build]
+type = "cargo"
+locked = false

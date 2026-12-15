@@ -1,0 +1,15 @@
+name = "pgen"
+version = "2.0.0"
+revision = 1
+description = "CLI-утилита: Passphrase Generator"
+license = "ISC"
+homepage = "https://github.com/ctsrc/Pgen/crates/pgen"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/pgen/pgen-2.0.0.crate"
+sha256 = "02bf3565b3592c0a04f87d0bcc37f716184d815994493cbefe73be8effa6d2e3"
+
+[build]
+type = "cargo"
+locked = false

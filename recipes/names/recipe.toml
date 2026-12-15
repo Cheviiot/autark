@@ -1,0 +1,15 @@
+name = "names"
+version = "0.14.0"
+revision = 1
+description = "CLI-утилита: A random name generator with names suitable for use in container instances, project names, application instances, etc."
+license = "MIT"
+homepage = "https://github.com/fnichol/names"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/names/names-0.14.0.crate"
+sha256 = "7bddcd3bf5144b6392de80e04c347cd7fab2508f6df16a85fc496ecd5cec39bc"
+
+[build]
+type = "cargo"
+locked = false

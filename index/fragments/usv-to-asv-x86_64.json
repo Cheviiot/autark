@@ -1,0 +1,17 @@
+{
+  "name": "usv-to-asv",
+  "version": "1.5.2",
+  "revision": 1,
+  "description": "CLI-утилита: USV to ASV: Convert Unicode Separated Values (USV) to ASCII Separated Values (ASV) such as for data markup, including for spreadsheets, databases, te…",
+  "license": "MIT OR Apache-2.0 OR GPL-2.0 OR GPL-3.0",
+  "homepage": "https://github.com/sixarm/usv-to-asv-rust-crate/",
+  "recipe": "recipes/usv-to-asv/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 772485,
+  "download_size": 308232,
+  "sha256": "896f2592d54068945a781caec8e2c2ed2b37a103fcb1023ee202543d12149d9e",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/usv-to-asv-1.5.2-1-x86_64.tar.zst"
+}

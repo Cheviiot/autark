@@ -1,0 +1,19 @@
+{
+  "name": "pstree",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Дерево процессов",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/pstree/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 67,
+  "download_size": 205,
+  "sha256": "009951c8e29c26711bb95e5297af19f85db1ae7817abfc6fe4b530394bec194d",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/pstree-1.37.0-1-any.tar.zst"
+}

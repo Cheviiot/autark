@@ -1,0 +1,15 @@
+name = "clang-tidy-sarif"
+version = "0.8.0"
+revision = 1
+description = "CLI-утилита: Convert clang-tidy output to SARIF"
+license = "MIT"
+homepage = "https://psastras.github.io/sarif-rs/"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/clang-tidy-sarif/clang-tidy-sarif-0.8.0.crate"
+sha256 = "4a9fd2d1f9ba37e767283228fef33d53c136e81a570800f0531da1986e595079"
+
+[build]
+type = "cargo"
+locked = false

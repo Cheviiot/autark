@@ -1,0 +1,17 @@
+{
+  "name": "cargo-ensure-no-default-features",
+  "version": "1.1.1",
+  "revision": 1,
+  "description": "CLI-утилита: A cargo subcommand that ensures dependencies are declared with default-features = false",
+  "license": "MIT",
+  "homepage": "https://github.com/microsoft/ox-tools",
+  "recipe": "recipes/cargo-ensure-no-default-features/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 923599,
+  "download_size": 384491,
+  "sha256": "a18d46788435f1473e63cbf3a9150d23a98f76a8f1072278b597ac50fe03edc7",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/cargo-ensure-no-default-features-1.1.1-1-aarch64.tar.zst"
+}

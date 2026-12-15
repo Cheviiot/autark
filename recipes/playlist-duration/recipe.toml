@@ -1,0 +1,15 @@
+name = "playlist-duration"
+version = "0.1.9"
+revision = 1
+description = "CLI-утилита: Computes the total music time of a playlist."
+license = "WTFPL"
+homepage = "https://framagit.org/Bromind/playlist-duration"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/playlist-duration/playlist-duration-0.1.9.crate"
+sha256 = "06c46d4abf928ee506613241ba8329330c88e3986ba7ccad25aa3eba5dfae840"
+
+[build]
+type = "cargo"
+locked = false

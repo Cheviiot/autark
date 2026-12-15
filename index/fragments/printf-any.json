@@ -1,0 +1,19 @@
+{
+  "name": "printf",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Форматированный вывод",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/printf/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 67,
+  "download_size": 207,
+  "sha256": "334d749b1d467b1adb389ff70d51dac613155d483a67842fb05623e945f599fc",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/printf-1.37.0-1-any.tar.zst"
+}

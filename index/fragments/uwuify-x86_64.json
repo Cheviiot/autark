@@ -1,0 +1,17 @@
+{
+  "name": "uwuify",
+  "version": "0.2.2",
+  "revision": 1,
+  "description": "CLI-утилита: fastest text uwuifier in the west",
+  "license": "MIT",
+  "homepage": "https://github.com/Daniel-Liu-c0deb0t/uwu",
+  "recipe": "recipes/uwuify/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 766635,
+  "download_size": 335136,
+  "sha256": "999ebe8c554c44a71150194102383637e7b1c2ee4a5a34f1b729e9dca2ab2317",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/uwuify-0.2.2-1-x86_64.tar.zst"
+}

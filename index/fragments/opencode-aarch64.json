@@ -1,0 +1,17 @@
+{
+  "name": "opencode",
+  "version": "2.5.1",
+  "revision": 1,
+  "description": "AI-агент opencode для терминала (нативная ARM64-сборка для Android/Bionic)",
+  "license": "MIT",
+  "homepage": "https://github.com/bd-loser/opencode-bionic",
+  "recipe": "recipes/opencode/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 201592198,
+  "download_size": 77059978,
+  "sha256": "d089cb8584af9e830af1ccb9b6fe4306ccc8216e038b199092edac6c6fd8ad31",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/opencode-2.5.1-1-aarch64.tar.zst"
+}

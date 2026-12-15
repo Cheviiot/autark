@@ -1,0 +1,19 @@
+{
+  "name": "lspci",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Список устройств PCI",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/lspci/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 66,
+  "download_size": 205,
+  "sha256": "58d2e2c307a60be3cab8365484c28e246cdf5418e62b6ede92e74481634ca4e3",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/lspci-1.37.0-1-any.tar.zst"
+}

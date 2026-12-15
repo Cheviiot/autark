@@ -1,0 +1,17 @@
+{
+  "name": "cargo-ls-crates",
+  "version": "0.4.7",
+  "revision": 1,
+  "description": "CLI-утилита: A tool to easily list installed cargo packages an their descriptions!",
+  "license": "MIT",
+  "homepage": "https://github.com/bejker123/cargo-crates",
+  "recipe": "recipes/cargo-ls-crates/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1676714,
+  "download_size": 554525,
+  "sha256": "68f09882fae66cf4aaa67c8a450f599f75b13339ddee8dbf5f83f245d8c21905",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/cargo-ls-crates-0.4.7-1-aarch64.tar.zst"
+}

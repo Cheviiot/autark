@@ -1,0 +1,15 @@
+name = "rtcm-json"
+version = "0.10.0"
+revision = 1
+description = "CLI-утилита: JSON serialization/deserialization of RTCM v. 3"
+license = "MIT OR Apache-2.0"
+homepage = "https://github.com/martinhakansson/rtcm-json.git"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/rtcm-json/rtcm-json-0.10.0.crate"
+sha256 = "08cb7f87e102de3fe4e45d746135fab5ef0b4a56076152dc365600d69d33c577"
+
+[build]
+type = "cargo"
+locked = false

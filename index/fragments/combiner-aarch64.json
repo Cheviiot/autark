@@ -1,0 +1,17 @@
+{
+  "name": "combiner",
+  "version": "0.2.2",
+  "revision": 1,
+  "description": "CLI-утилита: Combiner is a Rust-based command-line tool that processes text files in a given directory, combining their contents into a single output file.",
+  "license": "MIT",
+  "homepage": "https://github.com/Jesalx/combiner",
+  "recipe": "recipes/combiner/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 9765780,
+  "download_size": 3037999,
+  "sha256": "14bbbfcdb2e92ae0fb4d262def58c0673c02ccf22ec5a705e1fb993c097f0605",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/combiner-0.2.2-1-aarch64.tar.zst"
+}

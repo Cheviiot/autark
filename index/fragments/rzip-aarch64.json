@@ -1,0 +1,17 @@
+{
+  "name": "rzip",
+  "version": "0.9.20",
+  "revision": 1,
+  "description": "CLI-утилита: Simple archiver",
+  "license": "MIT",
+  "homepage": "https://github.com/mass10/rzip/",
+  "recipe": "recipes/rzip/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 2433495,
+  "download_size": 844465,
+  "sha256": "01c318226313323a466566398ff120897fe08903a69f5de338993f4782d51d76",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/rzip-0.9.20-1-aarch64.tar.zst"
+}

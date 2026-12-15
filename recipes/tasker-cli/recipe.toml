@@ -1,0 +1,15 @@
+name = "tasker-cli"
+version = "2.2.1"
+revision = 1
+description = "CLI-утилита: A To-Do CLI application for managing your daily Tasks."
+license = "GPL-3.0-or-later"
+homepage = "https://github.com/DavoReds/tasker"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/tasker-cli/tasker-cli-2.2.1.crate"
+sha256 = "e2f45680b85070a7222900566a70634d6d0f616fd84a065c18647b25c15f2757"
+
+[build]
+type = "cargo"
+locked = false

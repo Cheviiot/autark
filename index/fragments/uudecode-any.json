@@ -1,0 +1,19 @@
+{
+  "name": "uudecode",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Декодирование uuencode",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/uudecode/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 69,
+  "download_size": 208,
+  "sha256": "0162797683f0842c79cd0dda16648b5510b62c2e6d3ede8819d417d293218b07",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/uudecode-1.37.0-1-any.tar.zst"
+}

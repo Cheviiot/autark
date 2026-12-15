@@ -1,0 +1,13 @@
+name = "unix2dos"
+version = "1.37.0"
+revision = 1
+description = "Преобразование LF в CRLF"
+license = "GPL-2.0-only"
+homepage = "https://busybox.net/"
+arch = ["any"]
+deps = ["busybox>=1.37.0"]
+
+[build]
+type = "busybox-applet"
+applet = "unix2dos"
+busybox = "busybox"

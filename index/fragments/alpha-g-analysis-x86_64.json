@@ -1,0 +1,17 @@
+{
+  "name": "alpha-g-analysis",
+  "version": "0.5.9",
+  "revision": 1,
+  "description": "CLI-утилита: Analysis binaries for the ALPHA-g experiment",
+  "license": "MIT",
+  "homepage": "https://github.com/ALPHA-g-Experiment/alpha-g",
+  "recipe": "recipes/alpha-g-analysis/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 13099551,
+  "download_size": 2285695,
+  "sha256": "b86e3cc4fe27d751fb5a0d0cb9fcf1d7e8b4fedb4ab42898dc34d6c3d0f016e7",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/alpha-g-analysis-0.5.9-1-x86_64.tar.zst"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "fstrim",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Утилита fstrim из состава BusyBox",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/fstrim/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 67,
+  "download_size": 207,
+  "sha256": "f876e8b406382ca83ae63c44312585013d3b4280a1aa37d7c5cf6b332c25affe",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/fstrim-1.37.0-1-any.tar.zst"
+}

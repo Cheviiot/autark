@@ -1,0 +1,17 @@
+{
+  "name": "cargo-wapm",
+  "version": "0.3.6",
+  "revision": 1,
+  "description": "CLI-утилита: Publish a Rust crate to the WebAssembly Package Manager.",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/Michael-F-Bryan/cargo-wapm",
+  "recipe": "recipes/cargo-wapm/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 2178131,
+  "download_size": 815151,
+  "sha256": "aee15e7a0d9dd6937a960ee0cc490f289c89a188c3d7d56a2c622ccf250d0a50",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/cargo-wapm-0.3.6-1-aarch64.tar.zst"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "tr",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Замена и удаление символов",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/tr/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 63,
+  "download_size": 199,
+  "sha256": "b1dd1831e126ab9f3909b14aba290d4696790ad5d3c374ee0d1e34e4d7fe7848",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/tr-1.37.0-1-any.tar.zst"
+}

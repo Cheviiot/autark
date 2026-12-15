@@ -1,0 +1,17 @@
+{
+  "name": "merge-junit",
+  "version": "0.2.1",
+  "revision": 1,
+  "description": "CLI-утилита: CLI utility to merge JUnit compliant XML documents into a single XML document.",
+  "license": "Unlicense",
+  "homepage": "https://github.com/tobni/merge-junit",
+  "recipe": "recipes/merge-junit/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 977770,
+  "download_size": 386452,
+  "sha256": "3c7b7335af51ea63478b6b36b7a7edaf633159fcce8c9a01c524cb69e8ce1afa",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/merge-junit-0.2.1-1-x86_64.tar.zst"
+}

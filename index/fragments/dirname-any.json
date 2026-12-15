@@ -1,0 +1,19 @@
+{
+  "name": "dirname",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Путь к каталогу",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/dirname/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 68,
+  "download_size": 205,
+  "sha256": "9d087f5e7f36b499970767dcf970f0a7e678c6581fad3f8cc1bebea3b6ca42ce",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/dirname-1.37.0-1-any.tar.zst"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "randselect",
+  "version": "0.3.1",
+  "revision": 1,
+  "description": "CLI-утилита: Tool for randomly selecting files from a directory.",
+  "license": "BlueOak-1.0.0",
+  "homepage": "https://github.com/lukehsiao/randselect",
+  "recipe": "recipes/randselect/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 2923511,
+  "download_size": 963356,
+  "sha256": "9f63ad088b40c9660c7d6e371968659a62262eb170842055917155650f3c0d7a",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/randselect-0.3.1-1-x86_64.tar.zst"
+}

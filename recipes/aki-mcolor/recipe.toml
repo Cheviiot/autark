@@ -1,0 +1,15 @@
+name = "aki-mcolor"
+version = "0.2.1"
+revision = 1
+description = "CLI-утилита: mark up text with color"
+license = "MIT OR Apache-2.0"
+homepage = "https://github.com/aki-akaguma/aki-mcolor"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/aki-mcolor/aki-mcolor-0.2.1.crate"
+sha256 = "81b60ab7a65e25136f624a009853af3f37371b89fbd77e5ef87e48d4fc85c864"
+
+[build]
+type = "cargo"
+locked = false

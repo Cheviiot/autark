@@ -1,0 +1,19 @@
+{
+  "name": "usleep",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Микрозадержка",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/usleep/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 67,
+  "download_size": 204,
+  "sha256": "c900aba23c90c7457fe80590931b48d51bf6ad0956c54c7b96df332eddb19396",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/usleep-1.37.0-1-any.tar.zst"
+}

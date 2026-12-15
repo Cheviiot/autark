@@ -1,0 +1,15 @@
+name = "cargo-consolidate"
+version = "0.1.0"
+revision = 1
+description = "CLI-утилита: Identify shared workspace dependencies and version mismatches"
+license = "MIT OR Apache-2.0"
+homepage = "https://github.com/r0x0d/cargo-consolidate"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/cargo-consolidate/cargo-consolidate-0.1.0.crate"
+sha256 = "c9f19b8b66b6c9a011f1110b332a5f398105dfadf05d61f4eba5ab2f34cd6688"
+
+[build]
+type = "cargo"
+locked = false

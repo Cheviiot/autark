@@ -1,0 +1,17 @@
+{
+  "name": "fixme-roulette",
+  "version": "0.2.1",
+  "revision": 1,
+  "description": "CLI-утилита: Spin the wheel, get a task!",
+  "license": "MIT",
+  "homepage": "https://github.com/Axel-Jacobsen/roulette",
+  "recipe": "recipes/fixme-roulette/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 2115398,
+  "download_size": 723352,
+  "sha256": "f7eaead9fc1f74dbc22ceb96da02011730ad266bc0de2408dfb00fccb6311a57",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/fixme-roulette-0.2.1-1-aarch64.tar.zst"
+}

@@ -1,0 +1,15 @@
+name = "git-state"
+version = "0.1.0"
+revision = 1
+description = "CLI-утилита: Probe git repository state"
+license = "MIT"
+homepage = "https://gitlab.com/timvisee/git-state"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/git-state/git-state-0.1.0.crate"
+sha256 = "a7f0f3132e2c1356595caf0f85961a7cf21cac3734d40e54fe83fcdb3dd2fcbc"
+
+[build]
+type = "cargo"
+locked = false

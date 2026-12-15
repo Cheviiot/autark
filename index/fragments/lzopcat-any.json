@@ -1,0 +1,19 @@
+{
+  "name": "lzopcat",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Вывод содержимого lzop",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/lzopcat/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 68,
+  "download_size": 206,
+  "sha256": "ec8b96432ec5802bfde41552a5a6095bc3e916cc596c5e39d6ad18f0e837edeb",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/lzopcat-1.37.0-1-any.tar.zst"
+}

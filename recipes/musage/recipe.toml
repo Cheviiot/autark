@@ -1,0 +1,15 @@
+name = "musage"
+version = "0.1.6"
+revision = 1
+description = "CLI-утилита: 🧵 A command line memory usage information tool."
+license = "MIT"
+homepage = "https://github.com/mihaigalos/musage"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/musage/musage-0.1.6.crate"
+sha256 = "8a287c8871ba3a08a15930f2633bb50a3183af0bd3e7551490ba4328227c8fef"
+
+[build]
+type = "cargo"
+locked = false

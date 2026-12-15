@@ -1,0 +1,15 @@
+name = "caretaker"
+version = "0.2.4"
+revision = 1
+description = "CLI-утилита: A simple, configurable filesystem watcher"
+license = "MIT"
+homepage = "https://github.com/grego/caretaker"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/caretaker/caretaker-0.2.4.crate"
+sha256 = "26135c6d806c1238f3d8918d9c89c9b4a73b4bd7aee861bb66374d8660104688"
+
+[build]
+type = "cargo"
+locked = false

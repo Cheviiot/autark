@@ -1,0 +1,15 @@
+name = "upnp-daemon"
+version = "0.7.2"
+revision = 1
+description = "CLI-утилита: A daemon for continuously opening ports via UPnP."
+license = "WTFPL"
+homepage = "https://github.com/FloGa/upnp-daemon"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/upnp-daemon/upnp-daemon-0.7.2.crate"
+sha256 = "90fd2ba3f2c8326b75550206d24f2e9240ceb83992b715ee77b50724d99165f2"
+
+[build]
+type = "cargo"
+locked = false

@@ -1,0 +1,17 @@
+{
+  "name": "run_shell",
+  "version": "0.1.13",
+  "revision": 1,
+  "description": "CLI-утилита: shell script written in rust",
+  "license": "MIT",
+  "homepage": "https://gitlab.com/andrew_ryan/run_shell",
+  "recipe": "recipes/run_shell/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 441102,
+  "download_size": 196779,
+  "sha256": "e51ad196275b3150697adcbafcc8a9df86d7a74e966513e91de4ea8dbc16049c",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/run_shell-0.1.13-1-aarch64.tar.zst"
+}

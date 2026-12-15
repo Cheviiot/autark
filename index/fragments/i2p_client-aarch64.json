@@ -1,0 +1,17 @@
+{
+  "name": "i2p_client",
+  "version": "0.2.9",
+  "revision": 1,
+  "description": "CLI-утилита: A SAMv3 I2P client for the local I2P router instance.",
+  "license": "LicenseRef-upstream",
+  "homepage": "https://resolvingarchitecture.io",
+  "recipe": "recipes/i2p_client/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 837490,
+  "download_size": 357975,
+  "sha256": "fe17bcccf214336d776d5f7edaaec131c1f532e59a165a44daa9a43100db75f6",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/i2p_client-0.2.9-1-aarch64.tar.zst"
+}

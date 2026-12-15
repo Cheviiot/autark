@@ -1,0 +1,17 @@
+{
+  "name": "uu_hashsum",
+  "version": "0.5.0",
+  "revision": 1,
+  "description": "CLI-утилита: hashsum ~ (uutils) display or check input digests",
+  "license": "MIT",
+  "homepage": "https://github.com/uutils/coreutils",
+  "recipe": "recipes/uu_hashsum/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 2306128,
+  "download_size": 1056415,
+  "sha256": "8a2fed4e69ed16fb8958600057a2f18782566ef14559e6eee2993db32c335ab4",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/uu_hashsum-0.5.0-1-aarch64.tar.zst"
+}

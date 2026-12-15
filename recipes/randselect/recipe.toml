@@ -1,0 +1,15 @@
+name = "randselect"
+version = "0.3.1"
+revision = 1
+description = "CLI-утилита: Tool for randomly selecting files from a directory."
+license = "BlueOak-1.0.0"
+homepage = "https://github.com/lukehsiao/randselect"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/randselect/randselect-0.3.1.crate"
+sha256 = "cf7579ef5214cc69273eca2716735f32ded387c6d2e7f12c1ae31ec30a52c21c"
+
+[build]
+type = "cargo"
+locked = false

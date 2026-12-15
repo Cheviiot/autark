@@ -1,0 +1,17 @@
+{
+  "name": "ansiopt",
+  "version": "0.4.0",
+  "revision": 1,
+  "description": "CLI-утилита: Shrinks text containing ANSI escape sequences without changing what a terminal shows",
+  "license": "MIT",
+  "homepage": "https://github.com/fdncred/ansiopt",
+  "recipe": "recipes/ansiopt/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 719577,
+  "download_size": 320018,
+  "sha256": "eacdd1a188c46c9fe71299b5bba60bdd587f9b02602c0d5df0c14d89425781a7",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/ansiopt-0.4.0-1-aarch64.tar.zst"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "sconectl",
+  "version": "6.0.0",
+  "revision": 1,
+  "description": "CLI-утилита: sconectl helps to transform cloud-native applications into cloud-confidential applications. It supports to transform native services into confidentia…",
+  "license": "MIT OR Apache-2.0",
+  "homepage": "https://sconedocs.github.io/",
+  "recipe": "recipes/sconectl/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 679244,
+  "download_size": 290361,
+  "sha256": "4b06a8c092f7ed2e629a3d27ff08a2a39c8298b91589e1062ef961680d51bd09",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/sconectl-6.0.0-1-x86_64.tar.zst"
+}

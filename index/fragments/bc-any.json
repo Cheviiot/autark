@@ -1,0 +1,19 @@
+{
+  "name": "bc",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Калькулятор произвольной точности",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/bc/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 63,
+  "download_size": 199,
+  "sha256": "afc0bfa174876134864193fd8717bd2ae37bfe2694d9b4e314a7c2d7c31ee2d9",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/bc-1.37.0-1-any.tar.zst"
+}

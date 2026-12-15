@@ -1,0 +1,19 @@
+{
+  "name": "bbconfig",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Встроенная конфигурация BusyBox",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/bbconfig/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 69,
+  "download_size": 211,
+  "sha256": "6e7d93223bf905d65d759838d30ac55384ad7ff19b8788ab9783e6db9d907fc6",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/bbconfig-1.37.0-1-any.tar.zst"
+}

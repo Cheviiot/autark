@@ -1,0 +1,15 @@
+name = "dupe-krill"
+version = "1.5.0"
+revision = 1
+description = "CLI-утилита: An incremental file deduplicator which minimizes amount of data read. Replaces duplicate files with identical content with hardlinks."
+license = "MIT"
+homepage = "https://github.com/kornelski/dupe-krill"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/dupe-krill/dupe-krill-1.5.0.crate"
+sha256 = "7f216de62ac0341bb01075b17a9a7a5a2c4f89181ebdc6d358781a28cec15c59"
+
+[build]
+type = "cargo"
+locked = false

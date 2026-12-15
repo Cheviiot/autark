@@ -1,0 +1,19 @@
+{
+  "name": "udhcpc6",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Клиент DHCPv6 (требуется root)",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/udhcpc6/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 68,
+  "download_size": 207,
+  "sha256": "c8b5947d66c76d8051c87b6871615286ef58e5214957344b95f6574bdf8b88aa",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/udhcpc6-1.37.0-1-any.tar.zst"
+}

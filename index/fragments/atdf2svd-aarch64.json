@@ -1,0 +1,17 @@
+{
+  "name": "atdf2svd",
+  "version": "0.6.0",
+  "revision": 1,
+  "description": "CLI-утилита: Tool to convert Atmel's ATDF files to SVD",
+  "license": "GPL-3.0-only",
+  "homepage": "https://github.com/Rahix/atdf2svd",
+  "recipe": "recipes/atdf2svd/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 2245390,
+  "download_size": 747096,
+  "sha256": "1582b0f38fe689a28e188baa902fa122d7136050b44a0ea7aa1724eb8f922930",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/atdf2svd-0.6.0-1-aarch64.tar.zst"
+}

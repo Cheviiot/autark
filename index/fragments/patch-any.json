@@ -1,0 +1,19 @@
+{
+  "name": "patch",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Применение исправлений к файлам",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/patch/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 66,
+  "download_size": 206,
+  "sha256": "b596b1222d947582d17554b200feb5e0d2ae752bcdf2f9e821e3ad1b6b1ac460",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/patch-1.37.0-1-any.tar.zst"
+}

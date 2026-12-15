@@ -1,0 +1,17 @@
+{
+  "name": "ticket2ride",
+  "version": "0.3.1",
+  "revision": 1,
+  "description": "CLI-утилита: A small program to compute the theoretically largest score in ticket to ride Europe",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/ktsiligkiris/ticket2ride",
+  "recipe": "recipes/ticket2ride/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 2448895,
+  "download_size": 815127,
+  "sha256": "5149fbcc60c681b9a35f852ad6a6bb5f90fd8dc7ba63f030c2e4ea8069fbff50",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/ticket2ride-0.3.1-1-aarch64.tar.zst"
+}

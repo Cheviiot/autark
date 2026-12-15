@@ -1,0 +1,17 @@
+{
+  "name": "crc64fast-nvme",
+  "version": "1.2.1",
+  "revision": 1,
+  "description": "CLI-утилита: SIMD accelerated CRC-64/NVME checksum calculation",
+  "license": "MIT OR Apache-2.0",
+  "homepage": "https://github.com/awesomized/crc64fast-nvme",
+  "recipe": "recipes/crc64fast-nvme/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 971738,
+  "download_size": 218144,
+  "sha256": "53905c3c904130b32d1cba85d144a02dd4bbb3c3ab7f1bc7f2abb6fb0583b2a6",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/crc64fast-nvme-1.2.1-1-x86_64.tar.zst"
+}

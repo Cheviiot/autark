@@ -1,0 +1,17 @@
+{
+  "name": "xvc-test-helper",
+  "version": "0.7.0",
+  "revision": 1,
+  "description": "CLI-утилита: Test helper command for Xvc",
+  "license": "GPL-3.0",
+  "homepage": "https://xvc.dev",
+  "recipe": "recipes/xvc-test-helper/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1155820,
+  "download_size": 433434,
+  "sha256": "e598401ae11e67f057480be675e7c4ea6f8355b475650840340bb4e8009a3fc0",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/xvc-test-helper-0.7.0-1-x86_64.tar.zst"
+}

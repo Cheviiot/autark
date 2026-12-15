@@ -1,0 +1,19 @@
+{
+  "name": "pgrep",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Поиск процессов по имени",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/pgrep/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 66,
+  "download_size": 206,
+  "sha256": "b6c483235119390a058711264aa7d8f42bfb79d1156ed5cfb98e7aef6cbc6a7d",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/pgrep-1.37.0-1-any.tar.zst"
+}

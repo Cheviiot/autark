@@ -1,0 +1,15 @@
+name = "wasm-runner"
+version = "0.3.1"
+revision = 1
+description = "CLI-утилита: A simple wrapper for WASM Runtimes to use with Cargo"
+license = "Apache-2.0"
+homepage = "https://github.com/almann/wasm-runner"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/wasm-runner/wasm-runner-0.3.1.crate"
+sha256 = "f6f8284edff5389ca7cdc669d80ac2c8e57c1e261705c93b46cc5ed1925178cf"
+
+[build]
+type = "cargo"
+locked = false

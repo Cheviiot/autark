@@ -1,0 +1,15 @@
+name = "kwr103"
+version = "0.2.0"
+revision = 1
+description = "CLI-утилита: Remote control Korad KWR103 programmable DC power supplies"
+license = "MIT OR Apache-2.0"
+homepage = "https://codeberg.org/weinshec/kwr103"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/kwr103/kwr103-0.2.0.crate"
+sha256 = "28c626360bcd3775312394f5fdcee45699a4ef0dabd2ff197a99b32dda04a341"
+
+[build]
+type = "cargo"
+locked = false

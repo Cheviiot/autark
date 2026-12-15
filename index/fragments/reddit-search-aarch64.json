@@ -1,0 +1,17 @@
+{
+  "name": "reddit-search",
+  "version": "0.11.0",
+  "revision": 1,
+  "description": "CLI-утилита: A search tool for the pushshift.io Reddit dumps.",
+  "license": "MIT",
+  "homepage": "https://github.com/lucaggett/reddit-search",
+  "recipe": "recipes/reddit-search/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1526364,
+  "download_size": 599238,
+  "sha256": "772fd357862692c7a4eb5b274673bae6bc3466235e98934ecfe318da640e5db8",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/reddit-search-0.11.0-1-aarch64.tar.zst"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "rdate",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Получение времени по сети",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/rdate/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 66,
+  "download_size": 206,
+  "sha256": "40bb08db9c33ac6fffeb87cc24d695d8090825ec9be2be846acbb8bd85013fe2",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/rdate-1.37.0-1-any.tar.zst"
+}

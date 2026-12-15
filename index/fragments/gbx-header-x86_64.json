@@ -1,0 +1,17 @@
+{
+  "name": "gbx-header",
+  "version": "0.6.0",
+  "revision": 1,
+  "description": "CLI-утилита: Partial parser for GBX files",
+  "license": "MIT",
+  "homepage": "https://github.com/mtib/gbx-header",
+  "recipe": "recipes/gbx-header/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 968414,
+  "download_size": 390572,
+  "sha256": "c8b21b28fa46a4516b810092b2dd2bae8395a5fbc00af08c79006377d5171166",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/gbx-header-0.6.0-1-x86_64.tar.zst"
+}

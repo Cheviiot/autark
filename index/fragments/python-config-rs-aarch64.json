@@ -1,0 +1,17 @@
+{
+  "name": "python-config-rs",
+  "version": "0.1.2",
+  "revision": 1,
+  "description": "CLI-утилита: Python distribution information via python3-config.  This crate provides a Rust interface to your system's Python distribution information. Our goal …",
+  "license": "MIT OR Apache-2.0",
+  "homepage": "https://github.com/mciantyre/python-config-rs",
+  "recipe": "recipes/python-config-rs/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 395020,
+  "download_size": 180182,
+  "sha256": "5e472b7234ce16fb42413149dfe918c83a987936f86da7ef3cd65f223664f5d9",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/python-config-rs-0.1.2-1-aarch64.tar.zst"
+}

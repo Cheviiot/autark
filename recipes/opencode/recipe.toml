@@ -1,0 +1,15 @@
+name = "opencode"
+version = "2.5.1"
+revision = 1
+description = "AI-агент opencode для терминала (нативная ARM64-сборка для Android/Bionic)"
+license = "MIT"
+homepage = "https://github.com/bd-loser/opencode-bionic"
+license_files = ["LICENSE"]
+arch = ["aarch64"]
+
+[[sources]]
+url = "https://github.com/bd-loser/opencode-bionic/releases/download/v2.5.1/opencode_2.5.1_aarch64.deb"
+sha256 = "b6df2ada4f97598799206508dfeb7b6daead250b4147da6f169c9149f2db49f0"
+
+[build]
+type = "script"

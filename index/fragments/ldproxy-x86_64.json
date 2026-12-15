@@ -1,0 +1,17 @@
+{
+  "name": "ldproxy",
+  "version": "0.3.5",
+  "revision": 1,
+  "description": "CLI-утилита: A linker proxy tool",
+  "license": "MIT OR Apache-2.0",
+  "homepage": "https://github.com/ivmarkov/embuild",
+  "recipe": "recipes/ldproxy/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 2181623,
+  "download_size": 719769,
+  "sha256": "6bac9aa18d009be9634d0e794146d5270f31d5727bca3ffe15b176f3c8618eb4",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/ldproxy-0.3.5-1-x86_64.tar.zst"
+}

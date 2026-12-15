@@ -1,0 +1,15 @@
+name = "mni2mz3"
+version = "1.0.0"
+revision = 1
+description = "CLI-утилита: Brain imaging surface mesh file format converter"
+license = "MIT"
+homepage = "https://github.com/FNNDSC/mni2mz3"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/mni2mz3/mni2mz3-1.0.0.crate"
+sha256 = "6c7fd066cc35089c9e5f92c5a6406a17299b38210228735dd1354ad39d731235"
+
+[build]
+type = "cargo"
+locked = false

@@ -1,0 +1,17 @@
+{
+  "name": "translocate",
+  "version": "0.8.0",
+  "revision": 1,
+  "description": "CLI-утилита: translocate is a high performance converter that takes CSV translation files and outputs corresponding JSON translation files.",
+  "license": "MIT",
+  "homepage": "https://code.orbitsolutions.dev/orb-it-solutions/translocate",
+  "recipe": "recipes/translocate/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 580968,
+  "download_size": 255522,
+  "sha256": "6c2cbdfe13678c5b76cdc2d03c529bb448dd5faaf60515199661d3a3ee428b43",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/translocate-0.8.0-1-x86_64.tar.zst"
+}

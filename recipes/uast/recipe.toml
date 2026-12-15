@@ -1,0 +1,15 @@
+name = "uast"
+version = "7.0.7"
+revision = 1
+description = "CLI-утилита: Unicode Aware Saṃskṛta Transliteration in Rust 🦀"
+license = "Apache-2.0"
+homepage = "https://uast.dev"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/uast/uast-7.0.7.crate"
+sha256 = "b4ec83d605c0e71ddc64de6f68a4db3b9887221a2f5e6baa7add709eac1d251d"
+
+[build]
+type = "cargo"
+locked = false

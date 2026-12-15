@@ -1,0 +1,19 @@
+{
+  "name": "whois",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Сведения о домене или IP",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/whois/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 66,
+  "download_size": 208,
+  "sha256": "c9a091b921300b30ab138a56c893fbad65544fe4d7284351fc4ab5d290fee28e",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/whois-1.37.0-1-any.tar.zst"
+}

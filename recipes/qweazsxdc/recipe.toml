@@ -1,0 +1,15 @@
+name = "qweazsxdc"
+version = "0.2.8"
+revision = 1
+description = "CLI-утилита: A simple, fast, and safe qweazsxdc"
+license = "MIT"
+homepage = "https://github.com/sadikkuzu/qweazsxdc"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/qweazsxdc/qweazsxdc-0.2.8.crate"
+sha256 = "801f42f508be951eafc8738d9821c77669a33077107bc921abb4bef84df604c3"
+
+[build]
+type = "cargo"
+locked = false

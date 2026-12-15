@@ -1,0 +1,19 @@
+{
+  "name": "dos2unix",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Преобразование CRLF в LF",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/dos2unix/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 69,
+  "download_size": 209,
+  "sha256": "7f1a23587320e7e4bf0985781e5552a8aa35c073ffb542d907cecf2fba0f447b",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/dos2unix-1.37.0-1-any.tar.zst"
+}

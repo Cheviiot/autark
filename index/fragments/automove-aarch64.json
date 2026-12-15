@@ -1,0 +1,17 @@
+{
+  "name": "automove",
+  "version": "1.2.0",
+  "revision": 1,
+  "description": "CLI-утилита: Moves files that match a certain pattern described in move.toml into a subdirectory.",
+  "license": "MIT",
+  "homepage": "https://github.com/Narfinger/automove",
+  "recipe": "recipes/automove/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1150983,
+  "download_size": 463693,
+  "sha256": "bf9a2b1b6e48a17cbb2539019e8bcf08fd4000c6a65a5598ec08355599f2eb18",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/automove-1.2.0-1-aarch64.tar.zst"
+}

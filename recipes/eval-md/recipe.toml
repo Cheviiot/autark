@@ -1,0 +1,15 @@
+name = "eval-md"
+version = "1.1.0"
+revision = 1
+description = "CLI-утилита: This is a tool to evaluate or export code from Markdown files"
+license = "LicenseRef-upstream"
+homepage = "https://github.com/yitsushi/eval-md"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/eval-md/eval-md-1.1.0.crate"
+sha256 = "1ce80ad0b4d9c2dae1278ed37b9add4c0b94dcb33e49095d227e3afd5ece687c"
+
+[build]
+type = "cargo"
+locked = false

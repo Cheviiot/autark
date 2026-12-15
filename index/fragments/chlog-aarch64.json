@@ -1,0 +1,17 @@
+{
+  "name": "chlog",
+  "version": "0.3.0",
+  "revision": 1,
+  "description": "CLI-утилита: Universal changelog generator using conventional commit+ with monorepo support.",
+  "license": "MIT",
+  "homepage": "https://github.com/ydcjeff/chlog",
+  "recipe": "recipes/chlog/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 401055,
+  "download_size": 186497,
+  "sha256": "a9809717e3d97982c04dcff6743f3f5882adf4c470ba224735323ba40e30881a",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/chlog-0.3.0-1-aarch64.tar.zst"
+}

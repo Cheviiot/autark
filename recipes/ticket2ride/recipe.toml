@@ -1,0 +1,15 @@
+name = "ticket2ride"
+version = "0.3.1"
+revision = 1
+description = "CLI-утилита: A small program to compute the theoretically largest score in ticket to ride Europe"
+license = "Apache-2.0"
+homepage = "https://github.com/ktsiligkiris/ticket2ride"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/ticket2ride/ticket2ride-0.3.1.crate"
+sha256 = "8f2912f292bbf3afe3323775be0beb1d192393731ead55fcc3a441fcce649e97"
+
+[build]
+type = "cargo"
+locked = false

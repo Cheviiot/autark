@@ -1,0 +1,17 @@
+{
+  "name": "sbat-tool",
+  "version": "1.0.0",
+  "revision": 1,
+  "description": "CLI-утилита: UEFI Secure Boot Advanced Targeting (SBAT) command-line tool",
+  "license": "MIT OR Apache-2.0",
+  "homepage": "https://github.com/google/sbat-rs",
+  "recipe": "recipes/sbat-tool/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1218192,
+  "download_size": 446160,
+  "sha256": "4a686c0ed7deeacece2b268fac001b800a049727796c6e796f4565225987fad2",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/sbat-tool-1.0.0-1-x86_64.tar.zst"
+}

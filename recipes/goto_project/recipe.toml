@@ -1,0 +1,15 @@
+name = "goto_project"
+version = "0.2.1"
+revision = 1
+description = "CLI-утилита: Easy and fast project switching in your shell!"
+license = "MIT"
+homepage = "https://github.com/sivakov512/goto-project-rs"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/goto_project/goto_project-0.2.1.crate"
+sha256 = "225fe6d1efe4eb0f3a4101d40e2ad9ef2594f5ba3f07602cedfb0001cdb4b399"
+
+[build]
+type = "cargo"
+locked = false

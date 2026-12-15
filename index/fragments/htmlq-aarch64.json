@@ -1,0 +1,17 @@
+{
+  "name": "htmlq",
+  "version": "0.4.0",
+  "revision": 1,
+  "description": "CLI-утилита: Like jq, but for HTML.",
+  "license": "MIT",
+  "homepage": "https://github.com/mgdm/htmlq",
+  "recipe": "recipes/htmlq/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1919272,
+  "download_size": 677897,
+  "sha256": "8ef17ea53b1353c788e7b04e9e5d9d2d7244cf3e32471075971bc35c9d853c25",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/htmlq-0.4.0-1-aarch64.tar.zst"
+}

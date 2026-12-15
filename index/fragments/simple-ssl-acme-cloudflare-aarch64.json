@@ -1,0 +1,17 @@
+{
+  "name": "simple-ssl-acme-cloudflare",
+  "version": "1.1.1",
+  "revision": 1,
+  "description": "CLI-утилита: Simple SSL with ACME and CloudFlare is a tool to simply apply SSL certificates by using OpenSSL and ACME via CloudFlare DNS.",
+  "license": "MIT",
+  "homepage": "https://magiclen.org/simple-ssl-acme-cloudflare",
+  "recipe": "recipes/simple-ssl-acme-cloudflare/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 814686,
+  "download_size": 332397,
+  "sha256": "d959a8c126bb5a0db8e886c7626690f03cc45c9682edc552229397ee2d443523",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/simple-ssl-acme-cloudflare-1.1.1-1-aarch64.tar.zst"
+}

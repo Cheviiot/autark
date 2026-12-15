@@ -1,0 +1,17 @@
+{
+  "name": "decoyssh",
+  "version": "1.1.0",
+  "revision": 1,
+  "description": "CLI-утилита: A compact and portable SSH tarpit server.",
+  "license": "ISC",
+  "homepage": "https://github.com/Aeron/decoyssh",
+  "recipe": "recipes/decoyssh/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1235512,
+  "download_size": 461160,
+  "sha256": "1f5308ed3c35013a705212ee5e3be3e3790b05a12db60b8e407a970030afc593",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/decoyssh-1.1.0-1-aarch64.tar.zst"
+}

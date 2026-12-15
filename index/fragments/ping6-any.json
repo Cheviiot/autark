@@ -1,0 +1,19 @@
+{
+  "name": "ping6",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Проверка доступности узла по IPv6",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/ping6/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 66,
+  "download_size": 207,
+  "sha256": "21665c926e81510c2fbff038b0a0a39ffe2619dccefad2fbdca3cc721a7848dc",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/ping6-1.37.0-1-any.tar.zst"
+}

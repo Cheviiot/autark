@@ -1,0 +1,17 @@
+{
+  "name": "names",
+  "version": "0.14.0",
+  "revision": 1,
+  "description": "CLI-утилита: A random name generator with names suitable for use in container instances, project names, application instances, etc.",
+  "license": "MIT",
+  "homepage": "https://github.com/fnichol/names",
+  "recipe": "recipes/names/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1104099,
+  "download_size": 384720,
+  "sha256": "deee9aa808214c35cf6af9eafda026a4d1a648cd80f3b0535f63863a2f575817",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/names-0.14.0-1-x86_64.tar.zst"
+}

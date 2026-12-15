@@ -1,0 +1,19 @@
+{
+  "name": "telnet",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Клиент Telnet",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/telnet/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 67,
+  "download_size": 207,
+  "sha256": "bfed756faa8162ecdeedaca2cf98d9f08f062931ddd3e80d2ff1933585725467",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/telnet-1.37.0-1-any.tar.zst"
+}

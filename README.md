@@ -18,7 +18,9 @@ Autark превращает Android-устройство в автономную
 ## Возможности
 
 - **Android 16 (API 36), ARM64 и x86_64**, выравнивание страниц 16 КБ, тема по умолчанию **Autark OLED** (чистый чёрный фон, квадратные элементы); ещё 24 темы из Omarchy мгновенно меняют палитру терминала, интерфейса и окружение оболочки.
-- **Настоящий Unix без root.** Встроенный bootstrap распаковывает в приватный префикс приложения `bash`, `ncurses`, `uutils coreutils`, `tar`, `gzip`, `less`, `nano`, `htop`, `jq`, `ripgrep`, `fd`, `bat`, `eza`, `zoxide`, `starship` и CLI `autark`. Бинарники запускаются через `/system/bin/linker64` с небольшим `LD_PRELOAD`-шимом (`libautark-exec.so`), который обеспечивает работу `execve`/`posix_spawn`, shebang и `env -S` из данных приложения.
+- **Настоящий Unix без root.** Встроенный bootstrap распаковывает в приватный префикс приложения `bash`, `ncurses`, `uutils coreutils`, `busybox`, `tar`, `gzip`, `less`, `nano`, `htop`, `jq`, `ripgrep`, `fd`, `bat`, `eza`, `zoxide`, `starship` и CLI `autark`. Бинарники запускаются через `/system/bin/linker64` с небольшим `LD_PRELOAD`-шимом (`libautark-exec.so`), который обеспечивает работу `execve`/`posix_spawn`, shebang и `env -S` из данных приложения.
+- **Большой каталог пакетов (500+ на каждой архитектуре).** Помимо базового набора доступны 238 пакетов-апплетов BusyBox (`sed`, `awk`, `find`, `vi`, `wget`, `nc`, `ping`, `diff`, `patch`, `xz`, `unzip` и др.) и сотни популярных консольных утилит из crates.io (`opencode`, `inferno`, `comrak`, `hyperfine`, `pastel`, `jql` и др.). Установка одной командой: `pkg install opencode` (ARM64) или `pkg install sed awk find`.
+- **opencode.** Нативная ARM64-сборка AI-агента [opencode](https://github.com/bd-loser/opencode-bionic) (Bionic, без proot/glibc) доступна как пакет `opencode` для `aarch64`: `pkg install opencode`, запуск — `opencode` или `opencode serve`.
 - **Собственный PTY и процессы.** `posix_openpt` + `fork` + `setsid` + `TIOCSCTTY` в `autark-runtime`; сессии, разделения, вкладки, рабочие столы, прокрутка, выделение и копирование/вставка — на Rust.
 - **Встроенная экранная клавиатура.** Английская и русская раскладки (TOML), слой символов, слой `доп.` с F1–F12, стрелками, навигацией, буфером обмена и быстрыми командами; модификаторы с фиксацией, автоповтор, вибрация, прозрачность и высота для портретной/альбомной ориентации; дополнительно системная клавиатура.
 - **Файлы.** Две независимые панели: локальное хранилище, деревья Android SAF и SFTP. Копирование/перенос между панелями, переименование/удаление/создание папок, архивы `.zip` и `.tar.zst`, показ скрытых файлов.
@@ -79,11 +81,11 @@ APK подписан и выровнен по страницам 16 КБ. При
 | `crates/autark-cli` | Команды `autark` и `pkg` |
 | `crates/autark` | Приложение GPUI Mobile: терминал, клавиатура, меню, Файлы, SSH, Пакеты, Настройки, Темы, JNI-мост, bootstrap |
 | `android/` | Минимальный Android-проект: манифест, ресурсы, Java-адаптеры (`AutarkActivity`, `AutarkStorage`) — без Gradle/AndroidX |
-| `recipes/` | Рецепты пакетов (TOML + `build.sh`/`post.sh`): bash, ncurses, coreutils, tar, gzip, less, nano, htop, jq, ripgrep, fd-find, bat, eza, zoxide, starship, autark |
+| `recipes/` | Рецепты 500+ пакетов: базовые (bash, ncurses, coreutils, busybox, tar, gzip, less, nano, htop, jq, ripgrep, fd-find, bat, eza, zoxide, starship, autark), `opencode`, 238 апплетов BusyBox и утилиты из crates.io |
 | `themes/` | 24 темы из Omarchy + `autark-oled.toml` |
 | `config/default/` | `config.toml`, `bashrc`, `starship.toml`, раскладки EN/RU |
 | `index/` | Фрагменты `fragments/*.json` и подписанный `stable.json` |
-| `tools/` | Python-инструменты сборки (APK, пакеты, bootstrap, подпись индекса, импорт тем, загрузка зависимостей) |
+| `tools/` | Python-инструменты сборки (APK, пакеты, bootstrap, подпись индекса, импорт тем, загрузка зависимостей, `crate_farm.py`/`farm_workspace.py` для массовой сборки утилит из crates.io, `publish_packages.py` для публикации архивов) |
 | `docs/` | Архитектура, формат пакетов и сборка |
 
 ## Сборка из исходников
@@ -94,7 +96,8 @@ APK подписан и выровнен по страницам 16 КБ. При
 python3 tools/fetch_deps.py                       # закреплённая копия gpui-mobile в external/
 cargo test --workspace --exclude autark           # тесты хоста
 python3 tools/package_build.py --arch aarch64 \
-  --packages ncurses,bash,coreutils,tar,gzip,less,nano,htop,jq,ripgrep,fd-find,bat,eza,zoxide,starship,autark
+  --packages ncurses,bash,coreutils,busybox,tar,gzip,less,nano,htop,jq,ripgrep,fd-find,bat,eza,zoxide,starship,autark,opencode
+python3 tools/package_build.py --arch any --packages sed,awk,find,vi,wget
 python3 tools/build_android.py --profile release --abis arm64-v8a --skip-apk
 python3 tools/build_bootstrap.py --arch aarch64
 python3 tools/build_android.py --profile release --abis arm64-v8a --skip-rust
@@ -115,6 +118,7 @@ GitHub Actions проверяет тесты хоста и кросс-сборк
 - Проверено на эмуляторе Android 16 (API 36) x86_64 с Vulkan llvmpipe: финальная сборка 0.2.0 — bootstrap из 16 пакетов, работа `tar`/`gzip` (включая запуск дочерних процессов через шим), `jq`, `less`, `nano`, `htop`, русский CLI `autark 0.2.0`, «Файлы», SFTP к локальному OpenSSH, «Пакеты» (обновление индекса с GitHub, установка/удаление), «Настройки», «Темы».
 - ARM64-сборка 0.2.0 с новыми пакетами собрана и проверена на подпись и выравнивание; её запуск на телефоне не проверялся — телефон забрали до финального теста.
 - Статические (не PIE) бинарники Android не поддерживаются: пакеты собираются как PIE и запускаются через `linker64`.
+- Пакет `opencode` доступен только для `aarch64` (upstream не собирает x86_64). Готовый бинарник opencode-bionic 2.5.1 слинкован с выравниванием сегментов 4 КБ; на устройствах с 16-КБ страницами памяти он может не запуститься (для пересборки нужен апстрим-пайплайн bun-termux).
 - SFTP в «Файлах» работает с профилями по ключу; профили с паролем запрашивают пароль в терминале при интерактивном SSH.
 - Непроверенное явно указано в примечаниях к релизу.
 

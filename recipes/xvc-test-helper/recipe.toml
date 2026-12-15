@@ -1,0 +1,15 @@
+name = "xvc-test-helper"
+version = "0.7.0"
+revision = 1
+description = "CLI-утилита: Test helper command for Xvc"
+license = "GPL-3.0"
+homepage = "https://xvc.dev"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/xvc-test-helper/xvc-test-helper-0.7.0.crate"
+sha256 = "e8106839127c9bcb5efb9b9bbd76e3c49e388a70172d730b95e9680554cf222c"
+
+[build]
+type = "cargo"
+locked = false

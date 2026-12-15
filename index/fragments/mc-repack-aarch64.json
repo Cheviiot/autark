@@ -1,0 +1,17 @@
+{
+  "name": "mc-repack",
+  "version": "0.27.1",
+  "revision": 1,
+  "description": "CLI-утилита: A command-line interface for repacking Minecraft mods and resource packs to optimize size and loading speed.",
+  "license": "MIT",
+  "homepage": "https://szeweq.xyz/mc-repack",
+  "recipe": "recipes/mc-repack/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 2844474,
+  "download_size": 1057469,
+  "sha256": "6a4b1bb60ce9568fd367fe6dd8ab0860e7610de968ef48ff2c08418f574cf4f3",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/mc-repack-0.27.1-1-aarch64.tar.zst"
+}

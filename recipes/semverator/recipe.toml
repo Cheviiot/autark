@@ -1,0 +1,15 @@
+name = "semverator"
+version = "0.11.0"
+revision = 1
+description = "CLI-утилита: A command line tool for working with semantic versioning (libpkgx implementation)"
+license = "Apache-2.0"
+homepage = "https://github.com/jhheider/semverator"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/semverator/semverator-0.11.0.crate"
+sha256 = "46a278a714d64e720c25a7307895427ab70446a76800704ca5cecb2f20a7b263"
+
+[build]
+type = "cargo"
+locked = false

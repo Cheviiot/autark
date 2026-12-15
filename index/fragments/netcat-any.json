@@ -1,0 +1,19 @@
+{
+  "name": "netcat",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Сетевые соединения (netcat)",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/netcat/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 67,
+  "download_size": 206,
+  "sha256": "3ddb189070c171910f33d0da1ab2637942217af4f05651b47f5b32198e5427f2",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/netcat-1.37.0-1-any.tar.zst"
+}

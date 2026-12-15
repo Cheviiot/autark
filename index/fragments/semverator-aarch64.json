@@ -1,0 +1,17 @@
+{
+  "name": "semverator",
+  "version": "0.11.0",
+  "revision": 1,
+  "description": "CLI-утилита: A command line tool for working with semantic versioning (libpkgx implementation)",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/jhheider/semverator",
+  "recipe": "recipes/semverator/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 2129186,
+  "download_size": 719687,
+  "sha256": "3c5ce5dc4e0061e863dd1db13475a883b6c85aeff21c62cd5fb0d823b4da076a",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/semverator-0.11.0-1-aarch64.tar.zst"
+}

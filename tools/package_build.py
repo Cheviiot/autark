@@ -43,6 +43,7 @@ DEFAULT_NDK_RELEASE = "https://github.com/Cheviiot/autark/releases/download/pack
 ARCHES = {
     "x86_64": {"triple": "x86_64-linux-android", "clang": "x86_64-linux-android35", "abi": "x86_64"},
     "aarch64": {"triple": "aarch64-linux-android", "clang": "aarch64-linux-android35", "abi": "aarch64"},
+    "any": {"triple": "any", "clang": "", "abi": "any"},
 }
 DEVICE_ARCH = {"x86_64": "x86_64", "aarch64": "aarch64"}
 
@@ -52,9 +53,24 @@ def log(msg: str) -> None:
 
 
 def run(cmd: list[str], env: dict[str, str], cwd: Path | None = None) -> None:
-    proc = subprocess.run([str(c) for c in cmd], env=env, cwd=cwd)
-    if proc.returncode != 0:
-        raise SystemExit(f"command failed ({proc.returncode}): {' '.join(map(str, cmd))}")
+    timeout = float(os.environ.get("AUTARK_BUILD_TIMEOUT", "0") or 0)
+    if timeout <= 0:
+        proc = subprocess.run([str(c) for c in cmd], env=env, cwd=cwd)
+        if proc.returncode != 0:
+            raise SystemExit(f"command failed ({proc.returncode}): {' '.join(map(str, cmd))}")
+        return
+    proc = subprocess.Popen([str(c) for c in cmd], env=env, cwd=cwd, start_new_session=True)
+    try:
+        rc = proc.wait(timeout=timeout)
+    except subprocess.TimeoutExpired:
+        try:
+            os.killpg(proc.pid, 9)
+        except OSError:
+            pass
+        proc.wait()
+        raise SystemExit(f"command timed out after {timeout:.0f}s: {' '.join(map(str, cmd))}")
+    if rc != 0:
+        raise SystemExit(f"command failed ({rc}): {' '.join(map(str, cmd))}")
 
 
 def locate_ndk() -> Path:
@@ -117,6 +133,30 @@ def extract_source(archive: Path, dest: Path) -> None:
     if dest.exists():
         shutil.rmtree(dest)
     dest.mkdir(parents=True)
+    with open(archive, "rb") as fh:
+        magic = fh.read(8)
+    if magic == b"!<arch>\n":
+        # Debian .deb packages are ar archives containing data.tar.*.
+        tmp = dest.parent / (dest.name + "-ar")
+        shutil.rmtree(tmp, ignore_errors=True)
+        tmp.mkdir(parents=True)
+        run(["ar", "x", str(archive)], os.environ.copy(), cwd=tmp)
+        data_members = sorted(tmp.glob("data.tar*"))
+        if not data_members:
+            raise SystemExit(f"deb archive without data.tar.*: {archive}")
+        with tarfile.open(data_members[0], "r:*") as tf:
+            for m in tf.getmembers():
+                name = m.name
+                while name.startswith("./"):
+                    name = name[2:]
+                if name in ("", "."):
+                    continue
+                m.name = name
+                if ".." in Path(m.name).parts or Path(m.name).is_absolute():
+                    continue
+                tf.extract(m, dest, filter="tar")
+        shutil.rmtree(tmp, ignore_errors=True)
+        return
     with tarfile.open(archive, "r:*") as tf:
         members = tf.getmembers()
         # Strip the single top-level directory if all members share it.
@@ -191,6 +231,7 @@ def recipe_base_env(arch: str, ndk: Path, stage: Path, srcdir: Path, build_root:
         "RUSTFLAGS": "-C link-arg=-Wl,-z,max-page-size=16384 -C link-arg=-Wl,-z,common-page-size=16384",
         "CARGO_TARGET_DIR": str(build_root.parent / f"cargo-target-{arch}"),
         "CARGO_BUILD_JOBS": str(jobs),
+        "CARGO_PROFILE_RELEASE_STRIP": "symbols",
         "TMPDIR": str(build_root / "tmp"),
     })
     (build_root / "tmp").mkdir(parents=True, exist_ok=True)
@@ -289,7 +330,19 @@ def build_one(name: str, arch: str, ndk: Path, build_root: Path, dist_dir: Path,
     if release_base and not release_base.startswith(("https://", "http://", "file://")):
         raise SystemExit("AUTARK_PACKAGE_BASE_URL must start with https:// or file://")
 
-    env = recipe_base_env(arch, ndk, stage, srcdir, pkg_build_root, jobs)
+    if arch == "any":
+        env = os.environ.copy()
+        env.update({
+            "AUTARK_ARCH": "any",
+            "AUTARK_PREFIX": DEVICE_PREFIX,
+            "PREFIX": DEVICE_PREFIX,
+            "STAGE": str(stage),
+            "SRCDIR": str(srcdir),
+            "WORKDIR": str(pkg_build_root),
+            "JOBS": str(jobs),
+        })
+    else:
+        env = recipe_base_env(arch, ndk, stage, srcdir, pkg_build_root, jobs)
     # Generic configure cache for autoconf cross builds.
     (pkg_build_root / "config.site").write_text(
         "ac_cv_func_malloc_0_nonnull=yes\n"
@@ -343,6 +396,13 @@ def build_one(name: str, arch: str, ndk: Path, build_root: Path, dist_dir: Path,
             raise SystemExit(f"built binary not found: {built}")
         (stage / "bin").mkdir(parents=True, exist_ok=True)
         shutil.copy2(built, stage / "bin" / build.get("install_name", bin_name))
+    elif btype == "busybox-applet":
+        applet = build["applet"]
+        target = build.get("busybox", "busybox")
+        if "/" in applet or applet in ("", ".", ".."):
+            raise SystemExit(f"invalid applet name {applet!r}")
+        (stage / "bin").mkdir(parents=True, exist_ok=True)
+        os.symlink(target, stage / "bin" / applet)
     elif btype == "script":
         script = ROOT / "recipes" / name / build.get("script", "build.sh")
         if not script.is_file():
@@ -376,15 +436,33 @@ def build_one(name: str, arch: str, ndk: Path, build_root: Path, dist_dir: Path,
                 break
             cur = cur.parent
 
+    # `cargo install` leaves registry metadata at the install root; it is not
+    # part of the package files and would conflict with other Rust packages.
+    for junk in (".crates.toml", ".crates2.json"):
+        (stage / junk).unlink(missing_ok=True)
+
     # License files.
     doc_dir = stage / "share/doc" / name
     copied_license = False
     for lf in recipe.get("license_files", []):
         src = srcdir / lf
+        if not src.is_file():
+            alt = ROOT / "recipes" / name / lf
+            if alt.is_file():
+                src = alt
         if src.is_file():
             doc_dir.mkdir(parents=True, exist_ok=True)
             shutil.copy2(src, doc_dir / Path(lf).name)
             copied_license = True
+    if not copied_license:
+        # Cargo crates usually ship LICENSE*/COPYING* files at their root; keep
+        # the upstream license texts in the package.
+        for pattern in ("LICENSE*", "LICENCE*", "COPYING*", "UNLICENSE*"):
+            for lic in sorted(srcdir.glob(pattern)):
+                if lic.is_file():
+                    doc_dir.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(lic, doc_dir / lic.name)
+                    copied_license = True
     if not copied_license:
         doc_dir.mkdir(parents=True, exist_ok=True)
         (doc_dir / "LICENSE").write_text(
@@ -438,7 +516,7 @@ def main() -> int:
     if args.all:
         names = sorted(p.parent.name for p in (ROOT / "recipes").glob("*/recipe.toml"))
         # Preferred dependency order for the base set.
-        order = ["ncurses", "bash", "coreutils", "tar", "gzip", "less", "nano", "htop", "jq", "autark", "ripgrep", "fd-find", "bat", "eza", "zoxide", "starship"]
+        order = ["ncurses", "bash", "coreutils", "busybox", "tar", "gzip", "less", "nano", "htop", "jq", "autark", "ripgrep", "fd-find", "bat", "eza", "zoxide", "starship"]
         names = [n for n in order if n in names] + [n for n in names if n not in order]
     elif args.packages:
         names = [n.strip() for n in args.packages.split(",") if n.strip()]
@@ -450,13 +528,14 @@ def main() -> int:
     build_root.mkdir(parents=True, exist_ok=True)
     for arch in arches:
         sysroot = build_root / f"sysroot-{arch}"
-        if sysroot.exists():
-            shutil.rmtree(sysroot)
-        refresh_sysroot(build_root, dist_dir, arch)
+        if arch != "any":
+            if sysroot.exists():
+                shutil.rmtree(sysroot)
+            refresh_sysroot(build_root, dist_dir, arch)
         for name in names:
             meta = build_one(name, arch, ndk, build_root, dist_dir, args.jobs, args.skip_existing)
             archive = dist_dir / f"{meta['name']}-{meta['version']}-{meta.get('revision', 1)}-{arch}.tar.zst"
-            if archive.exists():
+            if arch != "any" and archive.exists():
                 extract_archive_to(archive, sysroot)
     return 0
 

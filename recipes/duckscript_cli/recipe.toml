@@ -1,0 +1,15 @@
+name = "duckscript_cli"
+version = "0.11.1"
+revision = 1
+description = "CLI-утилита: The duckscript command line executable."
+license = "Apache-2.0"
+homepage = "http://github.com/sagiegurari/duckscript"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/duckscript_cli/duckscript_cli-0.11.1.crate"
+sha256 = "c81769085a2ed841424d1728299bd5d06b91771fa84fb868b89cc3110c99ad06"
+
+[build]
+type = "cargo"
+locked = false

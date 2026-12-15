@@ -1,0 +1,15 @@
+name = "i2p_client"
+version = "0.2.9"
+revision = 1
+description = "CLI-утилита: A SAMv3 I2P client for the local I2P router instance."
+license = "LicenseRef-upstream"
+homepage = "https://resolvingarchitecture.io"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/i2p_client/i2p_client-0.2.9.crate"
+sha256 = "49faf4d87afaea4ec0c7ac45440c3fa26e1529eedebe16d35e0a9a27461218e1"
+
+[build]
+type = "cargo"
+locked = false

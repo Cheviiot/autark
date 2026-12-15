@@ -1,0 +1,17 @@
+{
+  "name": "cargo-venv",
+  "version": "0.4.0",
+  "revision": 1,
+  "description": "CLI-утилита: Install programs via Cargo, isolated from your other projects.",
+  "license": "Apache-2.0",
+  "homepage": "https://codeberg.org/trem/cargo-venv",
+  "recipe": "recipes/cargo-venv/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 830638,
+  "download_size": 335334,
+  "sha256": "b00fbe886a4073a77ed8a91422a9fa55ce5b939358a8694a3381c239bf34d740",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/cargo-venv-0.4.0-1-aarch64.tar.zst"
+}

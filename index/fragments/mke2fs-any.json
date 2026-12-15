@@ -1,0 +1,19 @@
+{
+  "name": "mke2fs",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Утилита mke2fs из состава BusyBox",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/mke2fs/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 67,
+  "download_size": 207,
+  "sha256": "bde08533c2916a65dd94ec81eaae32c0e3bcb7fac2993d27afbcffe616fe078f",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/mke2fs-1.37.0-1-any.tar.zst"
+}

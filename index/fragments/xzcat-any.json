@@ -1,0 +1,19 @@
+{
+  "name": "xzcat",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Вывод содержимого xz",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/xzcat/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 66,
+  "download_size": 208,
+  "sha256": "0ff2d3d06bc9f3c62120d8945551af2cfe7e37db51209c811cca9d70c6cd3d82",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/xzcat-1.37.0-1-any.tar.zst"
+}

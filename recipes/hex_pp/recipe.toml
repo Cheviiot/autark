@@ -1,0 +1,15 @@
+name = "hex_pp"
+version = "0.1.2"
+revision = 1
+description = "CLI-утилита: Pretty hex dump of bytes slice in the common style."
+license = "MIT"
+homepage = "https://github.com/Ote-Leo/Asgard/tree/master/crates/hex_pp"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/hex_pp/hex_pp-0.1.2.crate"
+sha256 = "1b35a96c970900408416eec954c86143a4d586259bce8f2737a6a272b7d07388"
+
+[build]
+type = "cargo"
+locked = false

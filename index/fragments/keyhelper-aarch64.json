@@ -1,0 +1,17 @@
+{
+  "name": "keyhelper",
+  "version": "0.2.1",
+  "revision": 1,
+  "description": "CLI-утилита: unnecessary SSH-key manager mainly for my pleasure",
+  "license": "GPL-3.0+",
+  "homepage": "https://github.com/nrdrch/keyhelper",
+  "recipe": "recipes/keyhelper/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 336963,
+  "download_size": 156263,
+  "sha256": "ac8914e72389b552794e433487cc2fc04df054ac0803c4d8d0eae8619cef8907",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/keyhelper-0.2.1-1-aarch64.tar.zst"
+}

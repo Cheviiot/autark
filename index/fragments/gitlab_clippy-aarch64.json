@@ -1,0 +1,17 @@
+{
+  "name": "gitlab_clippy",
+  "version": "1.0.3",
+  "revision": 1,
+  "description": "CLI-утилита: Convert clippy warnings into GitLab Code Quality report",
+  "license": "MIT",
+  "homepage": "https://gitlab.com/dlalic/gitlab-clippy",
+  "recipe": "recipes/gitlab_clippy/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 950396,
+  "download_size": 399005,
+  "sha256": "d403df0b512db80d71573a3ec7affadfb361ec5d3adee85cb43576285e6c5192",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/gitlab_clippy-1.0.3-1-aarch64.tar.zst"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "date",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Дата и время",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/date/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 65,
+  "download_size": 204,
+  "sha256": "56bc20299d49a65c30e9c29710529fcb594c494d2aafbc8419f7352ff3b3065a",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/date-1.37.0-1-any.tar.zst"
+}

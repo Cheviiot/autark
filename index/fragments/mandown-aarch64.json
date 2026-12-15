@@ -1,0 +1,17 @@
+{
+  "name": "mandown",
+  "version": "1.1.1",
+  "revision": 1,
+  "description": "CLI-утилита: Markdown to groff (man page) converter",
+  "license": "Apache-2.0 OR MIT",
+  "homepage": "https://lib.rs/mandown",
+  "recipe": "recipes/mandown/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1040629,
+  "download_size": 388370,
+  "sha256": "da72f0ccd27280d3447f76f7ef889ca31f58ef497bc8ad5aef962929dbceedcc",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/mandown-1.1.1-1-aarch64.tar.zst"
+}

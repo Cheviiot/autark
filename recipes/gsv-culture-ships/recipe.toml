@@ -1,0 +1,15 @@
+name = "gsv-culture-ships"
+version = "0.6.0"
+revision = 1
+description = "CLI-утилита: Iain M. Banks's Culture ship names in a library."
+license = "ISC"
+homepage = "https://github.com/ceejbot/gsv-culture-ships"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/gsv-culture-ships/gsv-culture-ships-0.6.0.crate"
+sha256 = "f432d88d6dfd7fcc735739ed2d3a5c21971460abf60aa510db1dcf427985f32a"
+
+[build]
+type = "cargo"
+locked = false

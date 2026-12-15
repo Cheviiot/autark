@@ -1,0 +1,15 @@
+name = "cargo-toolchain"
+version = "0.1.0"
+revision = 1
+description = "CLI-утилита: Utility to get information on active rustup toolchains"
+license = "MIT OR Apache-2.0"
+homepage = "https://github.com/ian-fox/cargo-toolchain"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/cargo-toolchain/cargo-toolchain-0.1.0.crate"
+sha256 = "c297ef0c1eef089de47cc2bdb895ad1e91e7e712583a8b4a63a77fabae9ee0f5"
+
+[build]
+type = "cargo"
+locked = false

@@ -1,0 +1,17 @@
+{
+  "name": "ymlfxr",
+  "version": "0.3.2",
+  "revision": 1,
+  "description": "CLI-утилита: rust cli for formating yaml v1.2 that passes yamllint with default settings",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/xbcsmith/ymlfxr",
+  "recipe": "recipes/ymlfxr/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 889509,
+  "download_size": 377466,
+  "sha256": "2d566c6d4d95e399cba9ebbcfb62a1a475aea59f752ded87b66ebb770037ea10",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/ymlfxr-0.3.2-1-aarch64.tar.zst"
+}

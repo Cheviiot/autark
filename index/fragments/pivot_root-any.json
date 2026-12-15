@@ -1,0 +1,19 @@
+{
+  "name": "pivot_root",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Утилита pivot_root из состава BusyBox",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/pivot_root/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 71,
+  "download_size": 210,
+  "sha256": "47392b113adc5739ec77bc036249a327f6fd188b6f660a918a79a3248c01b819",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/pivot_root-1.37.0-1-any.tar.zst"
+}

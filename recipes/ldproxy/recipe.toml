@@ -1,0 +1,15 @@
+name = "ldproxy"
+version = "0.3.5"
+revision = 1
+description = "CLI-утилита: A linker proxy tool"
+license = "MIT OR Apache-2.0"
+homepage = "https://github.com/ivmarkov/embuild"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/ldproxy/ldproxy-0.3.5.crate"
+sha256 = "9fb1c9ee87804173b867d2c68414bface1326de804c7365a6d9710dff1fa2d5d"
+
+[build]
+type = "cargo"
+locked = false

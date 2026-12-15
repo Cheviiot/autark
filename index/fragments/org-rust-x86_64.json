@@ -1,0 +1,17 @@
+{
+  "name": "org-rust",
+  "version": "0.1.18",
+  "revision": 1,
+  "description": "CLI-утилита: CLI tool for converting Org-Mode documents to other formats",
+  "license": "MIT",
+  "homepage": "https://org-rust.pages.dev",
+  "recipe": "recipes/org-rust/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 3241709,
+  "download_size": 1056126,
+  "sha256": "9c77f175fd495b18aaa4ec54d6b39919ed8c3d6b5d24e86cdbf49bac26c0084a",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/org-rust-0.1.18-1-x86_64.tar.zst"
+}

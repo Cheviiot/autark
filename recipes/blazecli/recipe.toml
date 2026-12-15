@@ -1,0 +1,15 @@
+name = "blazecli"
+version = "0.1.14"
+revision = 1
+description = "CLI-утилита: A command line utility for the blazesym library."
+license = "BSD-3-Clause"
+homepage = "https://github.com/libbpf/blazesym"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/blazecli/blazecli-0.1.14.crate"
+sha256 = "ebdb4c581cd5a59f230f1cae20f7b83e82ec1d3321f7a43decd64ed5963afb14"
+
+[build]
+type = "cargo"
+locked = false

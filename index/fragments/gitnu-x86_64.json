@@ -1,0 +1,17 @@
+{
+  "name": "gitnu",
+  "version": "0.8.0",
+  "revision": 1,
+  "description": "CLI-утилита: gitnu indexes your git status so you can use numbers instead of filenames.",
+  "license": "MIT",
+  "homepage": "https://github.com/uint2/mono/tree/main/code/tools/gitnu/rust",
+  "recipe": "recipes/gitnu/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 426800,
+  "download_size": 192416,
+  "sha256": "95535faf051a1459dbfa695aeecd3fb3412b9ca205b3e837739475ba78b8844f",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/gitnu-0.8.0-1-x86_64.tar.zst"
+}

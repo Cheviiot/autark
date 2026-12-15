@@ -1,0 +1,15 @@
+name = "trigger"
+version = "1.1.2"
+revision = 1
+description = "CLI-утилита: Yet another GitHub/GitLab Webhook listener"
+license = "MIT"
+homepage = "https://github.com/RedL0tus/trigger"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/trigger/trigger-1.1.2.crate"
+sha256 = "be60a2ab00f74e1edb682e8dbf6785bcfc3062914ebeec4945c23ddd25fde1a6"
+
+[build]
+type = "cargo"
+locked = false

@@ -1,0 +1,17 @@
+{
+  "name": "cargo-version-util",
+  "version": "1.1.3",
+  "revision": 1,
+  "description": "CLI-утилита: A small CLI utility to manipulate Cargo.toml versions",
+  "license": "LicenseRef-upstream",
+  "homepage": "https://gitlab.com/secata-public/tools/cargo-version-utility.git",
+  "recipe": "recipes/cargo-version-util/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1304817,
+  "download_size": 518198,
+  "sha256": "bbad177592e8bf2f8d6f7317c74ff58fa5819d49deeff445cc5564688052fe25",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/cargo-version-util-1.1.3-1-aarch64.tar.zst"
+}

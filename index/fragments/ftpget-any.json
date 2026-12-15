@@ -1,0 +1,19 @@
+{
+  "name": "ftpget",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Загрузка файла по FTP",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/ftpget/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 67,
+  "download_size": 210,
+  "sha256": "b1dc571223ef9a130823e4355aa0860aa3d386f15d34fb2eea94e062873a2eeb",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/ftpget-1.37.0-1-any.tar.zst"
+}

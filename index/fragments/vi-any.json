@@ -1,0 +1,19 @@
+{
+  "name": "vi",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Текстовый редактор vi",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/vi/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 63,
+  "download_size": 200,
+  "sha256": "71d4953e2734962087ba3811123112b8e7f350b379267ccc544ea1ba5f89f1a6",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/vi-1.37.0-1-any.tar.zst"
+}

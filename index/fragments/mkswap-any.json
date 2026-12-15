@@ -1,0 +1,19 @@
+{
+  "name": "mkswap",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Утилита mkswap из состава BusyBox",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/mkswap/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 67,
+  "download_size": 207,
+  "sha256": "749ebf796189888d24f6c1ebfc44ccc90d6d2f725ad4bb72b058cb524f5e53f1",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/mkswap-1.37.0-1-any.tar.zst"
+}

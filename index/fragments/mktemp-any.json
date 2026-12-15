@@ -1,0 +1,19 @@
+{
+  "name": "mktemp",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Создание временных файлов и каталогов",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/mktemp/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 67,
+  "download_size": 206,
+  "sha256": "8d2966ccfb9faaca6b0ce6cdee07ab250e404368669772f288732ca7abfe20ae",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/mktemp-1.37.0-1-any.tar.zst"
+}

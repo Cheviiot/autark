@@ -1,0 +1,19 @@
+{
+  "name": "cksum",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Контрольная сумма CRC",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/cksum/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 66,
+  "download_size": 206,
+  "sha256": "b6126f3fa18cbfb922ad353b87e56cbe030787abcc2ca4f8abd5904001aaa2d5",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/cksum-1.37.0-1-any.tar.zst"
+}

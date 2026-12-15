@@ -1,0 +1,15 @@
+name = "rename-gru"
+version = "0.10.0"
+revision = 1
+description = "CLI-утилита: A CLI tool to batch rename files in the provided directory"
+license = "MIT"
+homepage = "https://github.com/G1ya777/GRU"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/rename-gru/rename-gru-0.10.0.crate"
+sha256 = "8383ee70c15ff3ca62475816415d0f4533278f538970addb8ab88f5d717e6c41"
+
+[build]
+type = "cargo"
+locked = false

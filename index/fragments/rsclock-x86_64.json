@@ -1,0 +1,17 @@
+{
+  "name": "rsclock",
+  "version": "0.1.12",
+  "revision": 1,
+  "description": "CLI-утилита: A simple terminal clock written in Rust.",
+  "license": "MIT",
+  "homepage": "https://github.com/valebes/rsClock",
+  "recipe": "recipes/rsclock/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 523504,
+  "download_size": 228163,
+  "sha256": "7b53ddfb87736b3b9136ccc85ef318a2dd63ed0d04ccb361d0865ed64604175a",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/rsclock-0.1.12-1-x86_64.tar.zst"
+}

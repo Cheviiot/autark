@@ -1,0 +1,15 @@
+name = "hyprland-workspaces"
+version = "3.0.0"
+revision = 1
+description = "CLI-утилита: A multi-monitor aware Hyprland workspace widget"
+license = "MIT"
+homepage = "https://github.com/FieldofClay/hyprland-workspaces"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/hyprland-workspaces/hyprland-workspaces-3.0.0.crate"
+sha256 = "59b0d380c90865fbe1ce540b15bacf8180660882d1dc499578294475ca4cdec0"
+
+[build]
+type = "cargo"
+locked = false

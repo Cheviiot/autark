@@ -1,0 +1,17 @@
+{
+  "name": "devloop",
+  "version": "0.2.2",
+  "revision": 1,
+  "description": "CLI-утилита: A tool to help with repetitive commands during development.",
+  "license": "Unlicense",
+  "homepage": "https://www.github.com/SuperCuber/devloop",
+  "recipe": "recipes/devloop/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1040000,
+  "download_size": 422429,
+  "sha256": "e30a07e9be28ae1cae749512cadcc540376fb59ca65fc686736d975e2dfda6ae",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/devloop-0.2.2-1-x86_64.tar.zst"
+}

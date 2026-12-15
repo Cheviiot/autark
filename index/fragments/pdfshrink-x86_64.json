@@ -1,0 +1,17 @@
+{
+  "name": "pdfshrink",
+  "version": "0.2.0",
+  "revision": 1,
+  "description": "CLI-утилита: Shrink PDF files using Ghostscript",
+  "license": "MIT",
+  "homepage": "https://github.com/FedericoStra/pdfshrink",
+  "recipe": "recipes/pdfshrink/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 974428,
+  "download_size": 399967,
+  "sha256": "54f6fd6b1d7e3c418c0e27239670d3820d9a444fd77723ddc8f4029948cde057",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/pdfshrink-0.2.0-1-x86_64.tar.zst"
+}

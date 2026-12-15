@@ -1,0 +1,17 @@
+{
+  "name": "cargo-bom",
+  "version": "0.7.1",
+  "revision": 1,
+  "description": "CLI-утилита: Bill of Materials for Rust Crates",
+  "license": "MIT",
+  "homepage": "https://github.com/sensorfu/cargo-bom#readme",
+  "recipe": "recipes/cargo-bom/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1529457,
+  "download_size": 560718,
+  "sha256": "ae87e18ab605a0c46b6ed7e2d5bd3ff490e830947f8b5e339b93fe41633be767",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/cargo-bom-0.7.1-1-x86_64.tar.zst"
+}

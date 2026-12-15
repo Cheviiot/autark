@@ -1,0 +1,17 @@
+{
+  "name": "ahref",
+  "version": "1.0.0",
+  "revision": 1,
+  "description": "CLI-утилита: A Rust CLI crawler that turns a website into a directed link graph",
+  "license": "MIT",
+  "homepage": "https://github.com/tenqz/ahref",
+  "recipe": "recipes/ahref/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 5903641,
+  "download_size": 2231266,
+  "sha256": "e73e982197c04a61f2e565b06b9fdcd9b7b435fdc76b6db875272906d42273fa",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/ahref-1.0.0-1-x86_64.tar.zst"
+}

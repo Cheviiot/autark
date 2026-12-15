@@ -1,0 +1,19 @@
+{
+  "name": "pwdx",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Рабочий каталог процесса",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/pwdx/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 65,
+  "download_size": 204,
+  "sha256": "a29e2f95368893c3bdfba884992c9674bb0952af8201d1e1933828f42ffebdbb",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/pwdx-1.37.0-1-any.tar.zst"
+}

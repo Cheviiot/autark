@@ -1,0 +1,15 @@
+name = "fixme-roulette"
+version = "0.2.1"
+revision = 1
+description = "CLI-утилита: Spin the wheel, get a task!"
+license = "MIT"
+homepage = "https://github.com/Axel-Jacobsen/roulette"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/fixme-roulette/fixme-roulette-0.2.1.crate"
+sha256 = "a8fdb4543d8e1106633202a26c10697b556ab64e652ea2102f346215816582eb"
+
+[build]
+type = "cargo"
+locked = false

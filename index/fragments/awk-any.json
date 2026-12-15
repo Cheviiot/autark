@@ -1,0 +1,19 @@
+{
+  "name": "awk",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Язык обработки текста и данных",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/awk/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 64,
+  "download_size": 201,
+  "sha256": "a3a0249a916a22d4942f6d1ee01ddabf7d5247a958fb43ebdbb64e4662d44378",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/awk-1.37.0-1-any.tar.zst"
+}

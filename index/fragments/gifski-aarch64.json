@@ -1,0 +1,17 @@
+{
+  "name": "gifski",
+  "version": "1.34.0",
+  "revision": 1,
+  "description": "CLI-утилита: pngquant-based GIF maker for nice-looking animGIFs",
+  "license": "AGPL-3.0-or-later",
+  "homepage": "https://gif.ski",
+  "recipe": "recipes/gifski/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1281102,
+  "download_size": 578559,
+  "sha256": "a0317f6570da7dc2d7ff991bab4d6ea3a8c4420d888dbf8c7ede2e0a155121f4",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/gifski-1.34.0-1-aarch64.tar.zst"
+}

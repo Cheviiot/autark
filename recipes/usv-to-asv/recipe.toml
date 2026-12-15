@@ -1,0 +1,15 @@
+name = "usv-to-asv"
+version = "1.5.2"
+revision = 1
+description = "CLI-утилита: USV to ASV: Convert Unicode Separated Values (USV) to ASCII Separated Values (ASV) such as for data markup, including for spreadsheets, databases, te…"
+license = "MIT OR Apache-2.0 OR GPL-2.0 OR GPL-3.0"
+homepage = "https://github.com/sixarm/usv-to-asv-rust-crate/"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/usv-to-asv/usv-to-asv-1.5.2.crate"
+sha256 = "023074835c51e7b7dc845440ce9859717b57c5775bb39fc8c46964697fa6909a"
+
+[build]
+type = "cargo"
+locked = false

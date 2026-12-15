@@ -1,0 +1,17 @@
+{
+  "name": "json_diff",
+  "version": "0.1.2",
+  "revision": 1,
+  "description": "CLI-утилита: A small diff tool utility for comparing jsons",
+  "license": "Unlicense",
+  "homepage": "https://github.com/ksceriath/json-diff",
+  "recipe": "recipes/json_diff/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 779650,
+  "download_size": 337252,
+  "sha256": "ab7ca886dab68f2f8d1a047cbb97a561020795dc5b413420a428924dfd3c4238",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/json_diff-0.1.2-1-aarch64.tar.zst"
+}

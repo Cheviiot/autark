@@ -1,0 +1,15 @@
+name = "elfx86exts"
+version = "0.6.2"
+revision = 1
+description = "CLI-утилита: Decode x86 binaries (ELF or MachO) and print out which instruction set extensions they use."
+license = "MIT"
+homepage = "https://github.com/pkgw/elfx86exts"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/elfx86exts/elfx86exts-0.6.2.crate"
+sha256 = "13b797299ddeee1083db1ee48e386886a10c2bc849dc5d9768e29b177acf1428"
+
+[build]
+type = "cargo"
+locked = false

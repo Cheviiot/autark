@@ -1,0 +1,19 @@
+{
+  "name": "pipe_progress",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Утилита pipe_progress из состава BusyBox",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/pipe_progress/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 74,
+  "download_size": 215,
+  "sha256": "c48625d79b3770a3b37e263475627817ed472063feee417bf29ca02d4ba03851",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/pipe_progress-1.37.0-1-any.tar.zst"
+}

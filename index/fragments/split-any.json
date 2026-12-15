@@ -1,0 +1,19 @@
+{
+  "name": "split",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Разделение файла на части",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/split/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 66,
+  "download_size": 205,
+  "sha256": "7a523e93753c5279de299f23bdab34d93accb093397b7cb96d115534d760d65f",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/split-1.37.0-1-any.tar.zst"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "i18n-report",
+  "version": "0.2.0",
+  "revision": 1,
+  "description": "CLI-утилита: Utility to generate an HTML report from a set of PO files.",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/google/mdbook-i18n-helpers",
+  "recipe": "recipes/i18n-report/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 3466097,
+  "download_size": 1145606,
+  "sha256": "1a9ccdd92ce09b99c13ec9d4bad34bc6db1acf2851d88ccec2dae02e6febe04e",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/i18n-report-0.2.0-1-aarch64.tar.zst"
+}

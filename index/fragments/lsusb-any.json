@@ -1,0 +1,19 @@
+{
+  "name": "lsusb",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Список устройств USB",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/lsusb/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 66,
+  "download_size": 205,
+  "sha256": "ade11a71e42d6529eb3ee907bdf61c291cc0adc79be3f217c6e8e3fa3ea49dff",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/lsusb-1.37.0-1-any.tar.zst"
+}

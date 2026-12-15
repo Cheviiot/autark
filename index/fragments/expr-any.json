@@ -1,0 +1,19 @@
+{
+  "name": "expr",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Вычисление выражений",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/expr/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 65,
+  "download_size": 204,
+  "sha256": "1b75425911e2ab4ba87b55f60aa636c03ccb91dcc73c573411cc62cf37081fd4",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/expr-1.37.0-1-any.tar.zst"
+}

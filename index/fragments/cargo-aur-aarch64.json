@@ -1,0 +1,17 @@
+{
+  "name": "cargo-aur",
+  "version": "1.7.1",
+  "revision": 1,
+  "description": "CLI-утилита: Prepare Rust projects to be released on the Arch Linux User Repository.",
+  "license": "MIT",
+  "homepage": "https://github.com/fosskers/cargo-aur",
+  "recipe": "recipes/cargo-aur/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 772918,
+  "download_size": 329500,
+  "sha256": "bd4367f2545e7b687480276a75113038398ced9140416539dacb6d19fe9121d2",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/cargo-aur-1.7.1-1-aarch64.tar.zst"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "rust-audit-info",
+  "version": "0.5.4",
+  "revision": 1,
+  "description": "CLI-утилита: Command-line tool to extract the dependency trees embedded in binaries by `cargo auditable`.",
+  "license": "MIT OR Apache-2.0",
+  "homepage": "https://github.com/rust-secure-code/cargo-auditable",
+  "recipe": "recipes/rust-audit-info/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 383930,
+  "download_size": 176180,
+  "sha256": "941fd3dc5370ce26f3fe1f4023fab167f354333157ae51d36844deb28327a729",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/rust-audit-info-0.5.4-1-aarch64.tar.zst"
+}

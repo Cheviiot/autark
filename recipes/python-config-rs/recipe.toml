@@ -1,0 +1,15 @@
+name = "python-config-rs"
+version = "0.1.2"
+revision = 1
+description = "CLI-утилита: Python distribution information via python3-config.  This crate provides a Rust interface to your system's Python distribution information. Our goal …"
+license = "MIT OR Apache-2.0"
+homepage = "https://github.com/mciantyre/python-config-rs"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/python-config-rs/python-config-rs-0.1.2.crate"
+sha256 = "24336969a51336e6d27256c81456d25f6b533952c60ef495b33e3288461b9484"
+
+[build]
+type = "cargo"
+locked = false

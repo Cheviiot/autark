@@ -1,0 +1,15 @@
+name = "bishop-cli"
+version = "1.0.0"
+revision = 1
+description = "CLI-утилита: CLI app for visualizing keys and hashes using OpenSSH's Drunken Bishop algorithm"
+license = "Apache-2.0/MIT"
+homepage = "https://github.com/AbsurdlySuspicious/bishop.rs"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/bishop-cli/bishop-cli-1.0.0.crate"
+sha256 = "839a78558b5295da13502c48239dfe533818141554f084f2daf7602d8ac136a6"
+
+[build]
+type = "cargo"
+locked = false

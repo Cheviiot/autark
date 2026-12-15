@@ -1,0 +1,17 @@
+{
+  "name": "hyprland-workspaces",
+  "version": "3.0.0",
+  "revision": 1,
+  "description": "CLI-утилита: A multi-monitor aware Hyprland workspace widget",
+  "license": "MIT",
+  "homepage": "https://github.com/FieldofClay/hyprland-workspaces",
+  "recipe": "recipes/hyprland-workspaces/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 2335668,
+  "download_size": 802636,
+  "sha256": "ba8a5ad296144dbcd29f322bba5bfff48f45e28310cd24a7060d1956b32a30b3",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/hyprland-workspaces-3.0.0-1-aarch64.tar.zst"
+}

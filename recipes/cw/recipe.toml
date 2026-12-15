@@ -1,0 +1,15 @@
+name = "cw"
+version = "0.7.0"
+revision = 1
+description = "CLI-утилита: Count Words, a fast wc clone"
+license = "MIT"
+homepage = "https://github.com/Freaky/cw"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/cw/cw-0.7.0.crate"
+sha256 = "99d772be083bf9328861cfcc1cc2b848ddc04bb6646ac20d0a05a4df5749f8e2"
+
+[build]
+type = "cargo"
+locked = false

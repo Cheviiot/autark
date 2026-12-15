@@ -1,0 +1,15 @@
+name = "doppler-swarm"
+version = "0.4.5"
+revision = 1
+description = "CLI-утилита: Watch for changes in Doppler and update your Docker Swarm services."
+license = "MIT"
+homepage = "https://github.com/whopio/doppler-swarm/"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/doppler-swarm/doppler-swarm-0.4.5.crate"
+sha256 = "284fc2938ddadb94bf386f640c890d9442c2faeb95dd2e97b4f6bf750140c98a"
+
+[build]
+type = "cargo"
+locked = false

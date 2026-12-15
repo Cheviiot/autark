@@ -1,0 +1,15 @@
+name = "crc64fast-nvme"
+version = "1.2.1"
+revision = 1
+description = "CLI-утилита: SIMD accelerated CRC-64/NVME checksum calculation"
+license = "MIT OR Apache-2.0"
+homepage = "https://github.com/awesomized/crc64fast-nvme"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/crc64fast-nvme/crc64fast-nvme-1.2.1.crate"
+sha256 = "38fe9239af6a04e140c7424d36d1615f37f1804700c17d5339af162add9022e0"
+
+[build]
+type = "cargo"
+locked = false

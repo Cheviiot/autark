@@ -1,0 +1,15 @@
+name = "hips"
+version = "0.4.2"
+revision = 1
+description = "CLI-утилита: Manage secrets alongside your code"
+license = "MIT"
+homepage = "https://github.com/mqnfred/hips"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/hips/hips-0.4.2.crate"
+sha256 = "9c82c5106ceb01a03e8408ac7a316cf487432d9e7908ced29f737c96df274166"
+
+[build]
+type = "cargo"
+locked = false

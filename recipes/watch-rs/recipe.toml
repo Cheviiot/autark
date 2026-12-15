@@ -1,0 +1,15 @@
+name = "watch-rs"
+version = "0.1.13"
+revision = 1
+description = "CLI-утилита: A Rust implementation of Linux's `watch`"
+license = "LicenseRef-upstream"
+homepage = "https://github.com/DrEsteban/watch-rust"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/watch-rs/watch-rs-0.1.13.crate"
+sha256 = "aef8beab86849bd911458563dc792dcde6f0d28497a5260aa9e68ba5c167339f"
+
+[build]
+type = "cargo"
+locked = false

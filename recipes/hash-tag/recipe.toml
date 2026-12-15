@@ -1,0 +1,15 @@
+name = "hash-tag"
+version = "0.1.16"
+revision = 1
+description = "CLI-утилита: Markdown to HTML parser."
+license = "MIT"
+homepage = "https://github.com/pr4j3sh/hash-tag"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/hash-tag/hash-tag-0.1.16.crate"
+sha256 = "215c04a8123ecf1afd95d05a5a09b9582edcb6fc2738471e4235007a919add6f"
+
+[build]
+type = "cargo"
+locked = false

@@ -1,0 +1,19 @@
+{
+  "name": "resize",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Размер терминала",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/resize/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 67,
+  "download_size": 208,
+  "sha256": "c2cb4b52aa4f19a62cd1a41c7c162db667003140cf9042b4698ad14e7630c0b1",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/resize-1.37.0-1-any.tar.zst"
+}

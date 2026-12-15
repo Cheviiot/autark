@@ -1,0 +1,17 @@
+{
+  "name": "rm-improved",
+  "version": "0.13.1",
+  "revision": 1,
+  "description": "CLI-утилита: rip: a safe and ergonomic alternative to rm",
+  "license": "GPL-3.0+",
+  "homepage": "https://github.com/nivekuil/rip",
+  "recipe": "recipes/rm-improved/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1016970,
+  "download_size": 416486,
+  "sha256": "93ccd4ca9617e2d88f5d1ad1b955ff9163c23e6042ed6bc1ff5d1ca74526e163",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/rm-improved-0.13.1-1-aarch64.tar.zst"
+}

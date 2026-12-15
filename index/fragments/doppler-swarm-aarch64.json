@@ -1,0 +1,17 @@
+{
+  "name": "doppler-swarm",
+  "version": "0.4.5",
+  "revision": 1,
+  "description": "CLI-утилита: Watch for changes in Doppler and update your Docker Swarm services.",
+  "license": "MIT",
+  "homepage": "https://github.com/whopio/doppler-swarm/",
+  "recipe": "recipes/doppler-swarm/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 5199879,
+  "download_size": 1850527,
+  "sha256": "fccaa9a90e82db8da30c56019b273944b032f682e14aa3d8e08e99e7f68facc2",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/doppler-swarm-0.4.5-1-aarch64.tar.zst"
+}

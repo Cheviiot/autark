@@ -1,0 +1,15 @@
+name = "counts"
+version = "1.0.7"
+revision = 1
+description = "CLI-утилита: A command line tool for ad hoc profiling."
+license = "Unlicense"
+homepage = "https://github.com/nnethercote/counts"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/counts/counts-1.0.7.crate"
+sha256 = "e07749e011909a599b81add45c460ca6da8d72d1fdb4847b5145025f8d9f47d8"
+
+[build]
+type = "cargo"
+locked = false

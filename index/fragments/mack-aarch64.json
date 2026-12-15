@@ -1,0 +1,17 @@
+{
+  "name": "mack",
+  "version": "1.5.0",
+  "revision": 1,
+  "description": "CLI-утилита: An opinionated, fast music organiser.",
+  "license": "MIT",
+  "homepage": "https://github.com/cdown/mack",
+  "recipe": "recipes/mack/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 2739333,
+  "download_size": 902363,
+  "sha256": "3b1a4ab050992ff2379bd9b3c1cd6f6bfcff45c6e270acfe49f30a6002e1b011",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/mack-1.5.0-1-aarch64.tar.zst"
+}

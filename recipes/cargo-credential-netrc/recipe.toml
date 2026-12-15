@@ -1,0 +1,15 @@
+name = "cargo-credential-netrc"
+version = "0.1.0"
+revision = 1
+description = "CLI-утилита: Cargo credential provider that parses your .netrc file to get credentials."
+license = "MIT OR Apache-2.0"
+homepage = "https://github.com/Nikita240/cargo-credential-netrc"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/cargo-credential-netrc/cargo-credential-netrc-0.1.0.crate"
+sha256 = "6938724f94b16b8c6aa4fc942f22afe03d9f130bd60b9c8fd5fa58a35e641e00"
+
+[build]
+type = "cargo"
+locked = false

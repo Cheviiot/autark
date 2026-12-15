@@ -1,0 +1,17 @@
+{
+  "name": "vkfetch-rs",
+  "version": "0.2.6",
+  "revision": 1,
+  "description": "CLI-утилита: vkfetch-rs is a fetch-program that displays basic information about your vulkan-compatible graphic card(s)!",
+  "license": "AGPL-3.0",
+  "homepage": "https://github.com/float3/vkfetch-rs",
+  "recipe": "recipes/vkfetch-rs/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 423037,
+  "download_size": 185350,
+  "sha256": "f9906270088e533c78b73e33a991aa01d38df20db6a10ad48e7f4532df4861f5",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/vkfetch-rs-0.2.6-1-x86_64.tar.zst"
+}

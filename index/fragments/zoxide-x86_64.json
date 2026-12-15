@@ -10,8 +10,8 @@
   "deps": [],
   "conflicts": [],
   "provides": [],
-  "size": 1134341,
-  "download_size": 455441,
-  "sha256": "f1a33d0261c0d9a90e7e2302e20fe7cbb30a4f8a83e07fecaba9c16ea07f726f",
+  "size": 1133733,
+  "download_size": 455386,
+  "sha256": "a5356b9a8cfcc8787a49f973681a7fd5e05abdd0b2ac063fea03bbdb0d279e6f",
   "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/zoxide-0.11.0-1-x86_64.tar.zst"
 }

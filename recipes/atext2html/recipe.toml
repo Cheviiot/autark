@@ -1,0 +1,15 @@
+name = "atext2html"
+version = "0.29.6"
+revision = 1
+description = "CLI-утилита: Convert a text with markup hyperlinks to HTML"
+license = "MIT/Apache-2.0"
+homepage = "https://gitlab.com/getreu/parse-hyperlinks"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/atext2html/atext2html-0.29.6.crate"
+sha256 = "4fa16a5f15b1151e016b860ee13fedbd94c6367b59d27b6b29f841e3f77525a2"
+
+[build]
+type = "cargo"
+locked = false

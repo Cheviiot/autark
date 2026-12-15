@@ -1,0 +1,15 @@
+name = "htmlq"
+version = "0.4.0"
+revision = 1
+description = "CLI-утилита: Like jq, but for HTML."
+license = "MIT"
+homepage = "https://github.com/mgdm/htmlq"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/htmlq/htmlq-0.4.0.crate"
+sha256 = "501631b1b9500a7c16e4bc76511630a8cd00bf208e05e93e0c51f6f267632224"
+
+[build]
+type = "cargo"
+locked = false

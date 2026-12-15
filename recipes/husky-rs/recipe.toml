@@ -1,0 +1,15 @@
+name = "husky-rs"
+version = "0.4.1"
+revision = 1
+description = "CLI-утилита: Git hooks manager for Rust projects - automatically install and manage Git hooks on build"
+license = "MIT OR Apache-2.0"
+homepage = "https://github.com/pplmx/husky-rs"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/husky-rs/husky-rs-0.4.1.crate"
+sha256 = "090571b154cbd5481c7dc51a4528fe94c75a292e0fd7719fe677526143d723ed"
+
+[build]
+type = "cargo"
+locked = false

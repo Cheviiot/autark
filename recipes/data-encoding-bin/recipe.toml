@@ -1,0 +1,15 @@
+name = "data-encoding-bin"
+version = "0.3.10"
+revision = 1
+description = "CLI-утилита: Swiss Army knife for data-encoding"
+license = "MIT"
+homepage = "https://github.com/ia0/data-encoding"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/data-encoding-bin/data-encoding-bin-0.3.10.crate"
+sha256 = "61db91c99e109637c3fd039dc8f3ee90e3257d36ed59ae3fca9096fa6220582a"
+
+[build]
+type = "cargo"
+locked = false

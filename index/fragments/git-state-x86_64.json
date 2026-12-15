@@ -1,0 +1,17 @@
+{
+  "name": "git-state",
+  "version": "0.1.0",
+  "revision": 1,
+  "description": "CLI-утилита: Probe git repository state",
+  "license": "MIT",
+  "homepage": "https://gitlab.com/timvisee/git-state",
+  "recipe": "recipes/git-state/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 340567,
+  "download_size": 156636,
+  "sha256": "6ac38b0f17f229b096e92659063024bc5b08b0f30f861ff60d27626330bbd1c8",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/git-state-0.1.0-1-x86_64.tar.zst"
+}

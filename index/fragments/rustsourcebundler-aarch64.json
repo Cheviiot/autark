@@ -1,0 +1,17 @@
+{
+  "name": "rustsourcebundler",
+  "version": "0.14.3",
+  "revision": 1,
+  "description": "CLI-утилита: Bundle the source code of a rust cargo crate in a single source file",
+  "license": "MIT",
+  "homepage": "https://github.com/lpenz/rust-sourcebundler",
+  "recipe": "recipes/rustsourcebundler/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 2993340,
+  "download_size": 1009716,
+  "sha256": "a4c78a4a30d9f8226993e673e36550b44816249386fb7d23da7c21626a77a6a3",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/rustsourcebundler-0.14.3-1-aarch64.tar.zst"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "gpterm",
+  "version": "0.1.11",
+  "revision": 1,
+  "description": "CLI-утилита: A tool to use chat-GPT from the comfort of your terminal",
+  "license": "MIT",
+  "homepage": "https://github.com/frikksol/gpterm",
+  "recipe": "recipes/gpterm/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 4718518,
+  "download_size": 1752232,
+  "sha256": "06cd0cc0519a9606e66a06ffc9605f8442055512fa38bfc8cc35440d337634f5",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/gpterm-0.1.11-1-x86_64.tar.zst"
+}

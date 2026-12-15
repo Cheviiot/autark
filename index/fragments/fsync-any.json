@@ -1,0 +1,19 @@
+{
+  "name": "fsync",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Синхронизация файла с диском",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/fsync/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 66,
+  "download_size": 206,
+  "sha256": "0426fbc1803298519ee3791c9fb2f527e0ebfd736e8408447799b784cf06eedd",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/fsync-1.37.0-1-any.tar.zst"
+}

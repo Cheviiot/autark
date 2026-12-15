@@ -1,0 +1,15 @@
+name = "ulid-cli"
+version = "0.1.12"
+revision = 1
+description = "CLI-утилита: A very simple CLI to generate and parse ULIDs"
+license = "WTFPL"
+homepage = "https://crates.io/crates/ulid-cli"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/ulid-cli/ulid-cli-0.1.12.crate"
+sha256 = "dbd9084245555c1f85996a2111e73a46236291a3c40252a20ea5bedfb286157f"
+
+[build]
+type = "cargo"
+locked = false

@@ -1,0 +1,17 @@
+{
+  "name": "patch-json",
+  "version": "0.1.1",
+  "revision": 1,
+  "description": "CLI-утилита: Tool for generating and applying RFC 6902 JSON patches",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/jcaesar/patch-json",
+  "recipe": "recipes/patch-json/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 549536,
+  "download_size": 235312,
+  "sha256": "103a8c22fb8dbc90f5cb6b7c9acd008d2fbf0dbb6a97d549d94554e2e3541174",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/patch-json-0.1.1-1-aarch64.tar.zst"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "crosstermine",
+  "version": "3.3.0",
+  "revision": 1,
+  "description": "CLI-утилита: mine for Rust with crossterm",
+  "license": "MIT",
+  "homepage": "https://crates.io/crates/crosstermine",
+  "recipe": "recipes/crosstermine/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 585798,
+  "download_size": 254510,
+  "sha256": "b5ad8a0a70411c067f5c2d212626eab9227362f9b3a8fa875052ff86e4b62b71",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/crosstermine-3.3.0-1-x86_64.tar.zst"
+}

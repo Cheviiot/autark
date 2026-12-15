@@ -1,0 +1,15 @@
+name = "hadolint-sarif"
+version = "0.8.0"
+revision = 1
+description = "CLI-утилита: Convert hadolint output to SARIF"
+license = "MIT"
+homepage = "https://psastras.github.io/sarif-rs/"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/hadolint-sarif/hadolint-sarif-0.8.0.crate"
+sha256 = "4fc4729dd0ba21e9ef1c960c582aeb272d2ba26e9ebb3e4473069bda4d3247f0"
+
+[build]
+type = "cargo"
+locked = false

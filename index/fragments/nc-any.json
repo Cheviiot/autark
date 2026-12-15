@@ -1,0 +1,19 @@
+{
+  "name": "nc",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Сетевые соединения (netcat)",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/nc/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 63,
+  "download_size": 198,
+  "sha256": "be61d0fa173f4a265d6d115bae26124af3f1eac73dabd8c2e26083f2b38f2de9",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/nc-1.37.0-1-any.tar.zst"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "cpio",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Работа с архивами cpio",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/cpio/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 65,
+  "download_size": 203,
+  "sha256": "4f11b532a79d8d98fecf1ec8ceb7b28e7c876635acdf7b3501262e77897d69da",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/cpio-1.37.0-1-any.tar.zst"
+}

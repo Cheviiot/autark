@@ -1,0 +1,15 @@
+name = "apimock"
+version = "6.4.0"
+revision = 1
+description = "CLI-утилита: HTTP(S) mock server. Drop JSON files into a folder and your API immediately exists."
+license = "Apache-2.0"
+homepage = "https://github.com/apimokka/apimock-rs"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/apimock/apimock-6.4.0.crate"
+sha256 = "43d3a7f8d3bd3331f679a0ff65d3624f7a14d2be33e6591fe68b01aab8f1714a"
+
+[build]
+type = "cargo"
+locked = false

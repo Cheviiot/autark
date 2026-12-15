@@ -1,0 +1,17 @@
+{
+  "name": "grex",
+  "version": "1.4.6",
+  "revision": 1,
+  "description": "CLI-утилита: grex generates regular expressions from user-provided test cases.",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/pemistahl/grex",
+  "recipe": "recipes/grex/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 2701645,
+  "download_size": 863981,
+  "sha256": "8006e754d3feb6916e1e4f6513b7ced0aee206ac71b2523b71707da8f6388242",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/grex-1.4.6-1-x86_64.tar.zst"
+}

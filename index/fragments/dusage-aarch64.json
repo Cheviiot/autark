@@ -1,0 +1,17 @@
+{
+  "name": "dusage",
+  "version": "0.4.1",
+  "revision": 1,
+  "description": "CLI-утилита: 💾 A command line disk usage information tool: disk usage (foreground), inodes (background).",
+  "license": "MIT",
+  "homepage": "https://github.com/mihaigalos/dusage",
+  "recipe": "recipes/dusage/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 834756,
+  "download_size": 343981,
+  "sha256": "46356a80e81d4fbfa21a4b4a9850614d9f69636a982abfdc446337eb64e40b06",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/dusage-0.4.1-1-aarch64.tar.zst"
+}

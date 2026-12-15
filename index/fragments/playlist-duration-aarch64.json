@@ -1,0 +1,17 @@
+{
+  "name": "playlist-duration",
+  "version": "0.1.9",
+  "revision": 1,
+  "description": "CLI-утилита: Computes the total music time of a playlist.",
+  "license": "WTFPL",
+  "homepage": "https://framagit.org/Bromind/playlist-duration",
+  "recipe": "recipes/playlist-duration/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1285123,
+  "download_size": 525804,
+  "sha256": "7208408310fed9d3d9912f281bbfae4d1a551e7d1322c2ad10696c1fb3819a9a",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/playlist-duration-0.1.9-1-aarch64.tar.zst"
+}

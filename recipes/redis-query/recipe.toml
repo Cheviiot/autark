@@ -1,0 +1,15 @@
+name = "redis-query"
+version = "0.1.10"
+revision = 1
+description = "CLI-утилита: A tool to search keys in multiple Redis' databases"
+license = "MIT OR Apache-2.0"
+homepage = "https://github.com/lucapinelli/redis-query"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/redis-query/redis-query-0.1.10.crate"
+sha256 = "f8f34133e6992fe6be7d8cb51d0fb6fff52a6337fa0f19acf6e68cb58292c75e"
+
+[build]
+type = "cargo"
+locked = false

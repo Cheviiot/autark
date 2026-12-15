@@ -1,0 +1,19 @@
+{
+  "name": "setsid",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Запуск в новой сессии",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/setsid/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 67,
+  "download_size": 207,
+  "sha256": "90e333d4cee17868b56166655db5eb50a32a134e8d01cbf05b947cb7200a9f94",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/setsid-1.37.0-1-any.tar.zst"
+}

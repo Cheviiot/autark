@@ -1,0 +1,19 @@
+{
+  "name": "yes",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Бесконечный вывод строки",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/yes/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 64,
+  "download_size": 196,
+  "sha256": "dc69e8a5e90591703bc63b8f8d92a3766066455c1f84ca748bbaf2339ca17df4",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/yes-1.37.0-1-any.tar.zst"
+}

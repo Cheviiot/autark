@@ -1,0 +1,19 @@
+{
+  "name": "reset",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Сброс терминала",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/reset/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 66,
+  "download_size": 205,
+  "sha256": "8e70ef3d32799806a638ec6b8d72946d7d0186346fcff982f50bf9be3d260b4c",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/reset-1.37.0-1-any.tar.zst"
+}

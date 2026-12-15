@@ -1,0 +1,17 @@
+{
+  "name": "worterbuch-cli",
+  "version": "1.6.0",
+  "revision": 1,
+  "description": "CLI-утилита: Command line clients for Wörterbuch.",
+  "license": "AGPL-3.0-or-later",
+  "homepage": "https://github.com/babymotte/worterbuch",
+  "recipe": "recipes/worterbuch-cli/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 60676261,
+  "download_size": 5887765,
+  "sha256": "5b56b809d749a0cf718f39157bea45e4bf1300b50a60b47a4fc1a77bb84f8480",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/worterbuch-cli-1.6.0-1-x86_64.tar.zst"
+}

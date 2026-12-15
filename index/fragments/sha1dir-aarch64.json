@@ -1,0 +1,17 @@
+{
+  "name": "sha1dir",
+  "version": "1.0.12",
+  "revision": 1,
+  "description": "CLI-утилита: Checksum of a directory tree",
+  "license": "MIT OR Apache-2.0",
+  "homepage": "https://github.com/dtolnay/sha1dir",
+  "recipe": "recipes/sha1dir/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 934682,
+  "download_size": 371191,
+  "sha256": "68c303ea76ed61373d10887a6b10981557439852c0a2e82a5a2f5e964ea9011f",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/sha1dir-1.0.12-1-aarch64.tar.zst"
+}

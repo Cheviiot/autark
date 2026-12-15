@@ -1,0 +1,17 @@
+{
+  "name": "pals",
+  "version": "0.1.2",
+  "revision": 1,
+  "description": "CLI-утилита: Processes' Arguments LiSt",
+  "license": "MIT/Apache-2.0",
+  "homepage": "https://github.com/oooutlk/pals",
+  "recipe": "recipes/pals/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 410598,
+  "download_size": 185795,
+  "sha256": "fe2eed97c44a5f624ddb83079dcf0b41eef4a885eef410547794e0a1b8dd70cf",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/pals-0.1.2-1-aarch64.tar.zst"
+}

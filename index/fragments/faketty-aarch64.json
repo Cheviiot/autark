@@ -1,0 +1,17 @@
+{
+  "name": "faketty",
+  "version": "1.0.21",
+  "revision": 1,
+  "description": "CLI-утилита: Wrapper to exec a command in a pty, even if redirecting the output",
+  "license": "MIT OR Apache-2.0",
+  "homepage": "https://github.com/dtolnay/faketty",
+  "recipe": "recipes/faketty/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 777786,
+  "download_size": 316720,
+  "sha256": "eca70eeedd747c82f503d66f2b375c9789830415bbf400e6cf73bbe1cc8485a3",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/faketty-1.0.21-1-aarch64.tar.zst"
+}

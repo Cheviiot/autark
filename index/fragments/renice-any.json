@@ -1,0 +1,19 @@
+{
+  "name": "renice",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Изменение приоритета процесса",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/renice/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 67,
+  "download_size": 206,
+  "sha256": "b16f412b56b30163072512dd68a58a2e3c6ba22805e421d88dc1f79065412085",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/renice-1.37.0-1-any.tar.zst"
+}

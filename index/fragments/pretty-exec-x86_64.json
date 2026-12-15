@@ -1,0 +1,17 @@
+{
+  "name": "pretty-exec",
+  "version": "0.5.0",
+  "revision": 1,
+  "description": "CLI-утилита: Print a command and then execute it",
+  "license": "MIT",
+  "homepage": "https://github.com/KSXGitHub/pretty-exec.git",
+  "recipe": "recipes/pretty-exec/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1903352,
+  "download_size": 468349,
+  "sha256": "c600d32b84bdafe2bf8a0f40e719966405483b91c59571dd3db9a0fe1f683c05",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/pretty-exec-0.5.0-1-x86_64.tar.zst"
+}

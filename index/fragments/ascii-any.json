@@ -1,0 +1,19 @@
+{
+  "name": "ascii",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Утилита ascii из состава BusyBox",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/ascii/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 66,
+  "download_size": 205,
+  "sha256": "bee7f97e816f07b153e39f8796f63ea0ed22d96341c03b16603002649efc9724",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/ascii-1.37.0-1-any.tar.zst"
+}

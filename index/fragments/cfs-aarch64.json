@@ -1,0 +1,17 @@
+{
+  "name": "cfs",
+  "version": "1.0.1",
+  "revision": 1,
+  "description": "CLI-утилита: local key-value store for shell scripts",
+  "license": "LicenseRef-upstream",
+  "homepage": "https://github.com/voidcoefficient/cfs",
+  "recipe": "recipes/cfs/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 444485,
+  "download_size": 203936,
+  "sha256": "ea70f40188ca911b4f53e4bdca618eba75aff5075e65831101e61315561f123b",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/cfs-1.0.1-1-aarch64.tar.zst"
+}

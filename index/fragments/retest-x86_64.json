@@ -1,0 +1,17 @@
+{
+  "name": "retest",
+  "version": "0.2.3",
+  "revision": 1,
+  "description": "CLI-утилита: Command-line regular expression tester",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/sagebind/retest",
+  "recipe": "recipes/retest/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 2174006,
+  "download_size": 712753,
+  "sha256": "29bb29affc129066afdb58f32e10e4bd6a8fc07de69a51092fde6a69e17def16",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/retest-0.2.3-1-x86_64.tar.zst"
+}

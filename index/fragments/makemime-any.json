@@ -1,0 +1,19 @@
+{
+  "name": "makemime",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Утилита makemime из состава BusyBox",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/makemime/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 69,
+  "download_size": 208,
+  "sha256": "1e55f2c5b326ac3d2850a37e47f587be120c7c6c913d6d392152adc59bf5d122",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/makemime-1.37.0-1-any.tar.zst"
+}

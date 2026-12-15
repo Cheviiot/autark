@@ -1,0 +1,17 @@
+{
+  "name": "autocshell",
+  "version": "0.5.3",
+  "revision": 1,
+  "description": "CLI-утилита: autocshell is a command line tool that helps you generate auto completion scripts for your tools and for your shell(s).",
+  "license": "GPL-2.0",
+  "homepage": "https://github.com/GeorgeLS/autocshell",
+  "recipe": "recipes/autocshell/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 830934,
+  "download_size": 346369,
+  "sha256": "2ad8418b2aa9d80646cb033f068c5a0093485fabe4b5593b9fb8d1f410a557a2",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/autocshell-0.5.3-1-x86_64.tar.zst"
+}

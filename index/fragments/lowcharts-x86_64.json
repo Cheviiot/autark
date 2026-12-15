@@ -1,0 +1,17 @@
+{
+  "name": "lowcharts",
+  "version": "0.5.8",
+  "revision": 1,
+  "description": "CLI-утилита: Tool to draw low-resolution graphs in terminal",
+  "license": "MIT",
+  "homepage": "https://github.com/juan-leon/lowcharts/",
+  "recipe": "recipes/lowcharts/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 2152857,
+  "download_size": 745918,
+  "sha256": "e6bc56addef05e3f8b3dafcfcd1164c322c60a3e352e0ea353e12aa58c78285a",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/lowcharts-0.5.8-1-x86_64.tar.zst"
+}

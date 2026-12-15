@@ -1,0 +1,15 @@
+name = "aki-resort"
+version = "0.2.1"
+revision = 1
+description = "CLI-утилита: sort lines of text. You can use regex to specify the KEY."
+license = "MIT OR Apache-2.0"
+homepage = "https://github.com/aki-akaguma/aki-resort"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/aki-resort/aki-resort-0.2.1.crate"
+sha256 = "5e0d66816f0dff424e2e10237062a35555118e52fa07fe0ad6791260a890d527"
+
+[build]
+type = "cargo"
+locked = false

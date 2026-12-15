@@ -1,0 +1,19 @@
+{
+  "name": "ipaddr",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Утилита ipaddr из состава BusyBox",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/ipaddr/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 67,
+  "download_size": 208,
+  "sha256": "53f564ce8925c0ae251f963255abbf40930f985fddf0b22746d357ab8b048d5d",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/ipaddr-1.37.0-1-any.tar.zst"
+}

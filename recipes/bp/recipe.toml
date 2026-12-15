@@ -1,0 +1,15 @@
+name = "bp"
+version = "0.1.5"
+revision = 1
+description = "CLI-утилита: cross-platform clipboard tool"
+license = "GPL-3.0-or-later"
+homepage = "https://github.com/printfn/bp"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/bp/bp-0.1.5.crate"
+sha256 = "061a3c26d3aede4221ba8ee019a7718380ff51329eb9ccbeec54544b0cac6e0a"
+
+[build]
+type = "cargo"
+locked = false

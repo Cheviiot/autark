@@ -1,0 +1,17 @@
+{
+  "name": "termbg",
+  "version": "0.6.2",
+  "revision": 1,
+  "description": "CLI-утилита: Terminal background color detection",
+  "license": "MIT OR Apache-2.0",
+  "homepage": "https://github.com/dalance/termbg",
+  "recipe": "recipes/termbg/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 868924,
+  "download_size": 293218,
+  "sha256": "e47879b7516f938cd4c99c15063092a0e8e587404f1435236690877331b93cee",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/termbg-0.6.2-1-aarch64.tar.zst"
+}

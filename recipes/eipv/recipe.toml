@@ -1,0 +1,15 @@
+name = "eipv"
+version = "0.4.0"
+revision = 1
+description = "CLI-утилита: Ethereum Improvement Proposal validator"
+license = "MIT OR Apache-2.0"
+homepage = "https://github.com/lightclient/eipv"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/eipv/eipv-0.4.0.crate"
+sha256 = "929c048c9f9f26f22f76b0370c49253280b1efb05be6c0a7c6dac8cac05ade13"
+
+[build]
+type = "cargo"
+locked = false

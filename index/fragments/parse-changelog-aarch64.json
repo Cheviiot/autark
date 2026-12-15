@@ -1,0 +1,17 @@
+{
+  "name": "parse-changelog",
+  "version": "0.6.18",
+  "revision": 1,
+  "description": "CLI-утилита: Simple changelog parser, written in Rust.",
+  "license": "Apache-2.0 OR MIT",
+  "homepage": "https://github.com/taiki-e/parse-changelog",
+  "recipe": "recipes/parse-changelog/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1491621,
+  "download_size": 541133,
+  "sha256": "2f59f96003356c383c035a90dfe8a8266966881f19e723953c0867e883956776",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/parse-changelog-0.6.18-1-aarch64.tar.zst"
+}

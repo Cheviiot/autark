@@ -1,0 +1,15 @@
+name = "cargo-generate-rpm"
+version = "0.21.1"
+revision = 1
+description = "CLI-утилита: Generate a binary RPM package (.rpm) from Cargo projects"
+license = "MIT"
+homepage = "https://github.com/cat-in-136/cargo-generate-rpm"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/cargo-generate-rpm/cargo-generate-rpm-0.21.1.crate"
+sha256 = "94d79151322105715a0daaf2440a42eb5fd8a7793f04e92571ed910c4bd3f632"
+
+[build]
+type = "cargo"
+locked = false

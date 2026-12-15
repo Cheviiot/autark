@@ -1,0 +1,17 @@
+{
+  "name": "redis-query",
+  "version": "0.1.10",
+  "revision": 1,
+  "description": "CLI-утилита: A tool to search keys in multiple Redis' databases",
+  "license": "MIT OR Apache-2.0",
+  "homepage": "https://github.com/lucapinelli/redis-query",
+  "recipe": "recipes/redis-query/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1418383,
+  "download_size": 558700,
+  "sha256": "6d2f0246e8c4664569eb886604d16d592709dc5f200e44ae7adbbeef9f23e180",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/redis-query-0.1.10-1-aarch64.tar.zst"
+}

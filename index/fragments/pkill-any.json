@@ -1,0 +1,19 @@
+{
+  "name": "pkill",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Завершение процессов по имени",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/pkill/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 66,
+  "download_size": 208,
+  "sha256": "dd4648c302926097c655580b8a773f45dc801680eb20c877801819f9e6b23aed",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/pkill-1.37.0-1-any.tar.zst"
+}

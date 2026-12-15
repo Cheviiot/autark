@@ -1,0 +1,17 @@
+{
+  "name": "kn",
+  "version": "0.3.3",
+  "revision": 1,
+  "description": "CLI-утилита: nvgt/fldrs/qckly",
+  "license": "MIT",
+  "homepage": "https://github.com/micouy/kn",
+  "recipe": "recipes/kn/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 388123,
+  "download_size": 176951,
+  "sha256": "981752079e57c875d7ca371fdbdae20adf915bbef22337317e8084bf0294f412",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/kn-0.3.3-1-x86_64.tar.zst"
+}

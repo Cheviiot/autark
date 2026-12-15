@@ -1,0 +1,15 @@
+name = "parallel-gnuplot"
+version = "0.2.2"
+revision = 1
+description = "CLI-утилита: Parallel calls to GNUPlot. Calls the same GNUPlot script once for each data file block."
+license = "MIT"
+homepage = "https://github.com/kirch7/parallel-gnuplot/blob/master/README.md"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/parallel-gnuplot/parallel-gnuplot-0.2.2.crate"
+sha256 = "cf87586ae2770731682b52ace0133286e156ccae3be39d1c20f4bac636b44d50"
+
+[build]
+type = "cargo"
+locked = false

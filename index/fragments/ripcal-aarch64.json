@@ -1,0 +1,17 @@
+{
+  "name": "ripcal",
+  "version": "0.7.1",
+  "revision": 1,
+  "description": "CLI-утилита: Convert IP address strings to/from integers",
+  "license": "GPL-2.0",
+  "homepage": "https://github.com/fractalb/ripcal",
+  "recipe": "recipes/ripcal/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 360028,
+  "download_size": 167044,
+  "sha256": "5ad6f2815b1e4b1857a2487da09bc7641ddee2a0b5d316e6c1e4faa131af6271",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/ripcal-0.7.1-1-aarch64.tar.zst"
+}

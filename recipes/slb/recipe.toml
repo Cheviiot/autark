@@ -1,0 +1,15 @@
+name = "slb"
+version = "0.3.1"
+revision = 1
+description = "CLI-утилита: Sharded load balancing text-streaming Unix tool"
+license = "Apache-2.0"
+homepage = "https://github.com/vlad17/slb"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/slb/slb-0.3.1.crate"
+sha256 = "85c83612af1fc28533f11717c69a231ec37c8c4eea757cf435c79d37f59c7c73"
+
+[build]
+type = "cargo"
+locked = false

@@ -1,0 +1,15 @@
+name = "ascii-hangman"
+version = "5.7.2"
+revision = 1
+description = "CLI-утилита: customizable Hangman game with ASCII-art rewarding for children (desktop version)"
+license = "MIT/Apache-2.0"
+homepage = "https://github.com/getreu/ascii-hangman"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/ascii-hangman/ascii-hangman-5.7.2.crate"
+sha256 = "ababd9989d418ff449bb1a569c295107a7300b856c218908858c2b8b7b1f9edb"
+
+[build]
+type = "cargo"
+locked = false

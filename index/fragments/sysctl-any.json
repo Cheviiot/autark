@@ -1,0 +1,19 @@
+{
+  "name": "sysctl",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Утилита sysctl из состава BusyBox",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/sysctl/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 67,
+  "download_size": 209,
+  "sha256": "503ab1f81225ea5ad3e205cd48b6087c3a4d70967ffedc8c0019a2a9916c3e76",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/sysctl-1.37.0-1-any.tar.zst"
+}

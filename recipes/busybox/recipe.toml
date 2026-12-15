@@ -1,0 +1,32 @@
+name = "busybox"
+version = "1.37.0"
+revision = 1
+description = "BusyBox: набор компактных Unix-утилит в одном бинарнике"
+license = "GPL-2.0-only"
+homepage = "https://busybox.net/"
+license_files = ["LICENSE"]
+arch = ["aarch64", "x86_64"]
+patches = [
+  "0000-use-clang.patch",
+  "0001-clang-fix.patch",
+  "0003-strchrnul-fix.patch",
+  "0004-no-change-identity.patch",
+  "0005-miscutils-crond.patch",
+  "0006-miscutils-crontab.patch",
+  "0007-networking-ftpd-no-chroot.patch",
+  "0008-networking-httpd-default-port.patch",
+  "0009-networking-tftp-no-chroot.patch",
+  "0010-util-linux-mount-no-addmntent.patch",
+  "0011-busybox-1.36.1-kernel-6.8.patch",
+  "0012-fix-segfault.patch",
+  "0013-fix-ipv6.patch",
+  "0014-fix-ipv6-2.patch",
+  "0015-selinux.patch"
+]
+
+[[sources]]
+url = "https://busybox.net/downloads/busybox-1.37.0.tar.bz2"
+sha256 = "3311dff32e746499f4df0d5df04d7eb396382d7e108bb9250e7b519b837043a4"
+
+[build]
+type = "script"

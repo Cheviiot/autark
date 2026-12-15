@@ -1,0 +1,15 @@
+name = "msgpack-cli"
+version = "0.2.2"
+revision = 1
+description = "CLI-утилита: A command line utility that converts between JSON and MessagePack"
+license = "Apache-2.0"
+homepage = "https://github.com/pluots/mpk"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/msgpack-cli/msgpack-cli-0.2.2.crate"
+sha256 = "d4b01bc24b566107f81f601c993081d871589fec16da8260624e585055b345fe"
+
+[build]
+type = "cargo"
+locked = false

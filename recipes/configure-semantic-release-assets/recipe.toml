@@ -1,0 +1,15 @@
+name = "configure-semantic-release-assets"
+version = "1.1.57"
+revision = 1
+description = "CLI-утилита: CLI to configure GitHub release assets in your semantic-release manifest"
+license = "MIT OR Apache-2.0"
+homepage = "https://github.com/EricCrosson/configure-semantic-release-assets"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/configure-semantic-release-assets/configure-semantic-release-assets-1.1.57.crate"
+sha256 = "3f11b9d67b903c4377e7f94a1e54fca34837965cff93b08e587972c9b36b55d5"
+
+[build]
+type = "cargo"
+locked = false

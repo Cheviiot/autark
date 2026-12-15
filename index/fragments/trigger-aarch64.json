@@ -1,0 +1,17 @@
+{
+  "name": "trigger",
+  "version": "1.1.2",
+  "revision": 1,
+  "description": "CLI-утилита: Yet another GitHub/GitLab Webhook listener",
+  "license": "MIT",
+  "homepage": "https://github.com/RedL0tus/trigger",
+  "recipe": "recipes/trigger/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 3419415,
+  "download_size": 1147450,
+  "sha256": "9d174c982be7d30b700f0269d54087495a6c8094babb71b3c5f3cf6a93b678ed",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/trigger-1.1.2-1-aarch64.tar.zst"
+}

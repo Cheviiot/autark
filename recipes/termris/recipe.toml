@@ -1,0 +1,15 @@
+name = "termris"
+version = "3.4.5"
+revision = 1
+description = "CLI-утилита: terminal tetris for Rust"
+license = "MIT"
+homepage = "https://crates.io/crates/termris"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/termris/termris-3.4.5.crate"
+sha256 = "bee909a23057eb18c51d46bb28bb2577e21469fd8b545c64de62c5259a933184"
+
+[build]
+type = "cargo"
+locked = false

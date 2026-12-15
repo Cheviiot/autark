@@ -1,0 +1,19 @@
+{
+  "name": "ip",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Настройка сети",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/ip/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 63,
+  "download_size": 199,
+  "sha256": "4be29fdc58ef14793f44bfc84590793b27ba22792b89c9a5892aa798680a3f75",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/ip-1.37.0-1-any.tar.zst"
+}

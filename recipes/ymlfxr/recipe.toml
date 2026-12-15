@@ -1,0 +1,15 @@
+name = "ymlfxr"
+version = "0.3.2"
+revision = 1
+description = "CLI-утилита: rust cli for formating yaml v1.2 that passes yamllint with default settings"
+license = "Apache-2.0"
+homepage = "https://github.com/xbcsmith/ymlfxr"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/ymlfxr/ymlfxr-0.3.2.crate"
+sha256 = "577fa7cf7b09a07f229f05f907fa340c86c499c6892a05f240018c1f6126fa57"
+
+[build]
+type = "cargo"
+locked = false

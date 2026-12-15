@@ -1,0 +1,19 @@
+{
+  "name": "tsort",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Топологическая сортировка",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/tsort/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 66,
+  "download_size": 207,
+  "sha256": "7d96a32faaaf38d2ec49108d7dfc6ac79137f0d619e96e9eb3271c876f6e9ac4",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/tsort-1.37.0-1-any.tar.zst"
+}

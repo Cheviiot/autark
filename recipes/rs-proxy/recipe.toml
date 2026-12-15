@@ -1,0 +1,15 @@
+name = "rs-proxy"
+version = "0.11.0"
+revision = 1
+description = "CLI-утилита: a simple, cross-platform, multi-client TCP proxy for Old-school RS2/JS5"
+license = "MIT"
+homepage = "https://github.com/Jire/rs-proxy"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/rs-proxy/rs-proxy-0.11.0.crate"
+sha256 = "6f609739f8bf9fb6cd96c2feed5a60e240fd04ad5c8d618a5ee414a45aa90b24"
+
+[build]
+type = "cargo"
+locked = false

@@ -1,0 +1,15 @@
+name = "configure-semantic-release-manifest"
+version = "1.0.67"
+revision = 1
+description = "CLI-утилита: CLI to configure your semantic-release manifest"
+license = "MIT OR Apache-2.0"
+homepage = "https://github.com/EricCrosson/configure-semantic-release-manifest"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/configure-semantic-release-manifest/configure-semantic-release-manifest-1.0.67.crate"
+sha256 = "6da089a1cb09d9c2c06eb6b095bbc85c82abb9e59f37a750a6d169f7d1e8ac70"
+
+[build]
+type = "cargo"
+locked = false

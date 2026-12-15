@@ -1,0 +1,15 @@
+name = "dotenv-linter"
+version = "4.0.0"
+revision = 1
+description = "CLI-утилита: Lightning-fast linter for .env files"
+license = "MIT"
+homepage = "https://dotenv-linter.github.io"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/dotenv-linter/dotenv-linter-4.0.0.crate"
+sha256 = "807a7b280827d3e0e24686186d510b675dbe1d72d26b62382e86078c670827ac"
+
+[build]
+type = "cargo"
+locked = false

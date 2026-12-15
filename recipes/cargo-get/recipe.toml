@@ -1,0 +1,15 @@
+name = "cargo-get"
+version = "1.4.0"
+revision = 1
+description = "CLI-утилита: Cargo plugin to easily query information from Cargo.toml files"
+license = "Apache-2.0/MIT"
+homepage = "https://github.com/nicolaiunrein/cargo-get"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/cargo-get/cargo-get-1.4.0.crate"
+sha256 = "a9db27a4321d49b9f9b0981a483f5f3c2f3c91b0522b9e900bd19badadb02fe5"
+
+[build]
+type = "cargo"
+locked = false

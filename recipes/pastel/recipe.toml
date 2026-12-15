@@ -1,0 +1,15 @@
+name = "pastel"
+version = "0.12.0"
+revision = 1
+description = "CLI-утилита: A command-line tool to generate, analyze, convert and manipulate colors"
+license = "MIT/Apache-2.0"
+homepage = "https://github.com/sharkdp/pastel"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/pastel/pastel-0.12.0.crate"
+sha256 = "60c08ad0192cd8ba04db7617ab5535089f5cef907b7d09214fb449d68d569b65"
+
+[build]
+type = "cargo"
+locked = false

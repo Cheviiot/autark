@@ -1,0 +1,17 @@
+{
+  "name": "cdwe",
+  "version": "0.3.0",
+  "revision": 1,
+  "description": "CLI-утилита: cd with env vars",
+  "license": "MIT",
+  "homepage": "https://github.com/synoet/cdwe",
+  "recipe": "recipes/cdwe/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1380196,
+  "download_size": 520948,
+  "sha256": "84dc5e72c21f3c1cb7929cb0037fd0d9cf1de313ed4f93e9f79e630d3b757333",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/cdwe-0.3.0-1-aarch64.tar.zst"
+}

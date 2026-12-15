@@ -1,0 +1,15 @@
+name = "buildy"
+version = "0.12.4"
+revision = 1
+description = "CLI-утилита: An ultra-fast parallel build system for local iteration"
+license = "MIT"
+homepage = "https://github.com/stovoy/buildy"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/buildy/buildy-0.12.4.crate"
+sha256 = "2398b15a4f5590f4a81a2adb0a4f8ae1605e2e7ff8c29adb2685acaa5f218c60"
+
+[build]
+type = "cargo"
+locked = false

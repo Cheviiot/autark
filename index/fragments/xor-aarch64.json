@@ -1,0 +1,17 @@
+{
+  "name": "xor",
+  "version": "1.4.5",
+  "revision": 1,
+  "description": "CLI-утилита: CLI app that implements basic XOR encryption/decryption",
+  "license": "MIT",
+  "homepage": "https://github.com/gavynriebau/xor",
+  "recipe": "recipes/xor/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1462116,
+  "download_size": 532826,
+  "sha256": "5fea4ba7165da9237d3e3628209ff8a212aaaf676d59c24af4515f51b19310ae",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/xor-1.4.5-1-aarch64.tar.zst"
+}

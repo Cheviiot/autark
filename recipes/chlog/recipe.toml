@@ -1,0 +1,15 @@
+name = "chlog"
+version = "0.3.0"
+revision = 1
+description = "CLI-утилита: Universal changelog generator using conventional commit+ with monorepo support."
+license = "MIT"
+homepage = "https://github.com/ydcjeff/chlog"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/chlog/chlog-0.3.0.crate"
+sha256 = "1493f36723c84bb9f7f3352b15cd3f10c896e9cff8fb82f95ca7aa0a656d63ed"
+
+[build]
+type = "cargo"
+locked = false

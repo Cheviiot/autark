@@ -1,0 +1,15 @@
+name = "git-flow-rs"
+version = "0.4.3"
+revision = 1
+description = "CLI-утилита: Extensible git flow written in rust."
+license = "MIT"
+homepage = "https://github.com/niuiic/git-flow.rs"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/git-flow-rs/git-flow-rs-0.4.3.crate"
+sha256 = "1282a8d4fef0eaedef256edaef74f229d1497c64ecf31e396d826bbd265ab475"
+
+[build]
+type = "cargo"
+locked = false

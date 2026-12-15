@@ -1,0 +1,17 @@
+{
+  "name": "git-flow-rs",
+  "version": "0.4.3",
+  "revision": 1,
+  "description": "CLI-утилита: Extensible git flow written in rust.",
+  "license": "MIT",
+  "homepage": "https://github.com/niuiic/git-flow.rs",
+  "recipe": "recipes/git-flow-rs/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 3526271,
+  "download_size": 1156424,
+  "sha256": "8cf7c88a9e891377a7f4a753fcbe3a16eed86005a3076c9dd304c6eac6d45e78",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/git-flow-rs-0.4.3-1-x86_64.tar.zst"
+}

@@ -1,0 +1,15 @@
+name = "gpterm"
+version = "0.1.11"
+revision = 1
+description = "CLI-утилита: A tool to use chat-GPT from the comfort of your terminal"
+license = "MIT"
+homepage = "https://github.com/frikksol/gpterm"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/gpterm/gpterm-0.1.11.crate"
+sha256 = "6aaea82a5e3bc1907a7d123a8211474f99b73c13b7ff6ba67905103881a5bcd5"
+
+[build]
+type = "cargo"
+locked = false

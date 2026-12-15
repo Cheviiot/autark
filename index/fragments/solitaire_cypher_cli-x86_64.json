@@ -1,0 +1,17 @@
+{
+  "name": "solitaire_cypher_cli",
+  "version": "0.1.9",
+  "revision": 1,
+  "description": "CLI-утилита: CLI for the playing card based cypher created by Bruce Schneier and featured in Neal Stephenson’s Cryptonomicon",
+  "license": "MIT OR Apache-2.0",
+  "homepage": "https://github.com/anotherstevest2/solitaire",
+  "recipe": "recipes/solitaire_cypher_cli/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 928736,
+  "download_size": 360380,
+  "sha256": "67e273762110ac3cf8fe690f24d1da6b5ea27dc5238f18c59ead937472dd49a6",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/solitaire_cypher_cli-0.1.9-1-x86_64.tar.zst"
+}

@@ -1,0 +1,15 @@
+name = "fileman_rs"
+version = "0.2.2"
+revision = 1
+description = "CLI-утилита: A high-performance file management system for working with large quantities of files written in Rust."
+license = "BSD-3-Clause"
+homepage = "https://github.com/samwyss/fileman_rs"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/fileman_rs/fileman_rs-0.2.2.crate"
+sha256 = "04991f5682da8212d3cbfc1444f34f8a222c134bb7005c633153251a3125435b"
+
+[build]
+type = "cargo"
+locked = false

@@ -1,0 +1,15 @@
+name = "solitaire_cypher_cli"
+version = "0.1.9"
+revision = 1
+description = "CLI-утилита: CLI for the playing card based cypher created by Bruce Schneier and featured in Neal Stephenson’s Cryptonomicon"
+license = "MIT OR Apache-2.0"
+homepage = "https://github.com/anotherstevest2/solitaire"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/solitaire_cypher_cli/solitaire_cypher_cli-0.1.9.crate"
+sha256 = "364b250ab0d7aad1261dfc1735d670dc42c8c22687b07c060b2d0fe91dd87e33"
+
+[build]
+type = "cargo"
+locked = false

@@ -1,0 +1,15 @@
+name = "urlencode"
+version = "1.0.1"
+revision = 1
+description = "CLI-утилита: A CLI utility for URL-encoding or -decoding strings"
+license = "MIT"
+homepage = "https://github.com/dead10ck/urlencode"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/urlencode/urlencode-1.0.1.crate"
+sha256 = "c992a8219ab268d5e605fae32ae2574e740def9cfe641066cbcfa78158c755af"
+
+[build]
+type = "cargo"
+locked = false

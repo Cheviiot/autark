@@ -1,0 +1,19 @@
+{
+  "name": "bunzip2",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Распаковка bzip2",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/bunzip2/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 68,
+  "download_size": 209,
+  "sha256": "692e42db7fbfbe4ec0a3b1fe25efd004cc3549ada7a5a6018d1e142c03ebf987",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/bunzip2-1.37.0-1-any.tar.zst"
+}

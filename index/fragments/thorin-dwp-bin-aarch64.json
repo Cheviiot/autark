@@ -1,0 +1,17 @@
+{
+  "name": "thorin-dwp-bin",
+  "version": "0.10.1",
+  "revision": 1,
+  "description": "CLI-утилита: Merge DWARF objects and packages into DWARF packages",
+  "license": "MIT OR Apache-2.0",
+  "homepage": "https://github.com/rust-lang/thorin",
+  "recipe": "recipes/thorin-dwp-bin/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 2705874,
+  "download_size": 941294,
+  "sha256": "1eca718e51d068754c73d9edc689ec3a884b7d75db9b7c2f2c83093b96fd4065",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/thorin-dwp-bin-0.10.1-1-aarch64.tar.zst"
+}

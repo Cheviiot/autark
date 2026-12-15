@@ -1,0 +1,15 @@
+name = "dofus-dmg-calculator"
+version = "1.1.7"
+revision = 1
+description = "CLI-утилита: A binary crate to estimate Dofus spells' output damage"
+license = "MIT OR Apache-2.0"
+homepage = "https://github.com/Patacode/dofus-dmg-calculator"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/dofus-dmg-calculator/dofus-dmg-calculator-1.1.7.crate"
+sha256 = "aeaaffd2716f9a8b05fc9e847237bc655e7577bbc50cb21fa084258807da7b06"
+
+[build]
+type = "cargo"
+locked = false

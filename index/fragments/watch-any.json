@@ -1,0 +1,19 @@
+{
+  "name": "watch",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Периодический запуск команды",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/watch/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 66,
+  "download_size": 206,
+  "sha256": "4fcef2c8c906cd74347c3eb46e5dc13ba1f8a1eb14e3e98959d7b3596366184f",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/watch-1.37.0-1-any.tar.zst"
+}

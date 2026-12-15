@@ -1,0 +1,17 @@
+{
+  "name": "qweazsxdc",
+  "version": "0.2.8",
+  "revision": 1,
+  "description": "CLI-утилита: A simple, fast, and safe qweazsxdc",
+  "license": "MIT",
+  "homepage": "https://github.com/sadikkuzu/qweazsxdc",
+  "recipe": "recipes/qweazsxdc/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 702875,
+  "download_size": 291730,
+  "sha256": "4bc48f4fa38b8f5d8ee362a809d76844bad526193f50c9731b0221357f9373b9",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/qweazsxdc-0.2.8-1-aarch64.tar.zst"
+}

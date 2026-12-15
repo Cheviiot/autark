@@ -1,0 +1,17 @@
+{
+  "name": "res2br",
+  "version": "2.0.3",
+  "revision": 1,
+  "description": "CLI-утилита: A tool to convert between resolutions and bitrates",
+  "license": "AGPL-3.0-or-later",
+  "homepage": "https://github.com/benraz123/res2br",
+  "recipe": "recipes/res2br/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 801505,
+  "download_size": 337907,
+  "sha256": "ba8d080325e98cce185c0be6199f560cf57c907defdfdd10586b3dad7f048e91",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/res2br-2.0.3-1-aarch64.tar.zst"
+}

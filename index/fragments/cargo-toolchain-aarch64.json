@@ -1,0 +1,17 @@
+{
+  "name": "cargo-toolchain",
+  "version": "0.1.0",
+  "revision": 1,
+  "description": "CLI-утилита: Utility to get information on active rustup toolchains",
+  "license": "MIT OR Apache-2.0",
+  "homepage": "https://github.com/ian-fox/cargo-toolchain",
+  "recipe": "recipes/cargo-toolchain/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 379321,
+  "download_size": 173087,
+  "sha256": "0853069065d94d0b904a3cc298a0576c237ae5a7667f76db7a11d17a50f72514",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/cargo-toolchain-0.1.0-1-aarch64.tar.zst"
+}

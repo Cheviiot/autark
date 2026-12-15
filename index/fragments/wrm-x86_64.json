@@ -1,0 +1,17 @@
+{
+  "name": "wrm",
+  "version": "0.3.0",
+  "revision": 1,
+  "description": "CLI-утилита: Remove files or directories.",
+  "license": "MIT OR Apache-2.0",
+  "homepage": "https://github.com/9yokuro/wrm.git",
+  "recipe": "recipes/wrm/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1243445,
+  "download_size": 483859,
+  "sha256": "16461705a8b5a0cb57a5bec98bf3f496368694c1e137087d74ece4832d3ad453",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/wrm-0.3.0-1-x86_64.tar.zst"
+}

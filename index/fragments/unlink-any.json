@@ -1,0 +1,19 @@
+{
+  "name": "unlink",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Удаление файла",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/unlink/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 67,
+  "download_size": 206,
+  "sha256": "3dce3af0a0b739e5b8421dbc98f010d10a0783ed4805e02164af743c878278f4",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/unlink-1.37.0-1-any.tar.zst"
+}

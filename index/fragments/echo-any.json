@@ -1,0 +1,19 @@
+{
+  "name": "echo",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Вывод строк текста",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/echo/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 65,
+  "download_size": 204,
+  "sha256": "2dba3c898a4eafe335b274d0de071b0bfb5b454d180220f9da0fbc982b541b4d",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/echo-1.37.0-1-any.tar.zst"
+}

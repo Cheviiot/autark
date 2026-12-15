@@ -1,0 +1,17 @@
+{
+  "name": "duckscript_cli",
+  "version": "0.11.1",
+  "revision": 1,
+  "description": "CLI-утилита: The duckscript command line executable.",
+  "license": "Apache-2.0",
+  "homepage": "http://github.com/sagiegurari/duckscript",
+  "recipe": "recipes/duckscript_cli/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 5715256,
+  "download_size": 2151871,
+  "sha256": "3b6a434f120e6d23b390c0989414007e61d25d3733a500991dc4458b0aa448c8",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/duckscript_cli-0.11.1-1-aarch64.tar.zst"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "tree",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Дерево каталогов",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/tree/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 65,
+  "download_size": 201,
+  "sha256": "3f5a2ad434d6ba9079a10ff62e8364822f8f225a057f291ca73cc38fde042ca1",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/tree-1.37.0-1-any.tar.zst"
+}

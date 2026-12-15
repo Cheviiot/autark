@@ -1,0 +1,19 @@
+{
+  "name": "script",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Запись терминальной сессии",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/script/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 67,
+  "download_size": 206,
+  "sha256": "04a4d56d342a523e30836d3c5eebc61a2347f6802cba32f27598037f264f92d6",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/script-1.37.0-1-any.tar.zst"
+}

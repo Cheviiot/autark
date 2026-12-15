@@ -1,0 +1,19 @@
+{
+  "name": "fgrep",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Поиск строк (фиксированные строки)",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/fgrep/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 66,
+  "download_size": 208,
+  "sha256": "49374cd02e05d131299eeaa3e269eb73af8576fca27f853c4ab4b37233d757e6",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/fgrep-1.37.0-1-any.tar.zst"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "whome",
+  "version": "0.6.2",
+  "revision": 1,
+  "description": "CLI-утилита: A command line program for detecting the current user's name and environment. A rust replacement for `whoami` and `hostname` with added features.",
+  "license": "Apache-2.0 OR BSL-1.0 OR MIT",
+  "homepage": "https://github.com/AldaronLau/whome/blob/v0/CHANGELOG.md",
+  "recipe": "recipes/whome/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 387313,
+  "download_size": 175508,
+  "sha256": "6e71119c79fefef9d5c360df9641005a849f3347c5ccc9f970b01b1309b8ed80",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/whome-0.6.2-1-x86_64.tar.zst"
+}

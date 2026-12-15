@@ -1,0 +1,17 @@
+{
+  "name": "configure-semantic-release-assets",
+  "version": "1.1.57",
+  "revision": 1,
+  "description": "CLI-утилита: CLI to configure GitHub release assets in your semantic-release manifest",
+  "license": "MIT OR Apache-2.0",
+  "homepage": "https://github.com/EricCrosson/configure-semantic-release-assets",
+  "recipe": "recipes/configure-semantic-release-assets/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 2101758,
+  "download_size": 783184,
+  "sha256": "0b12c2c4df52d3fdabef53b3f26c2d3d2614de4c2a688fd3a167b3609d5b4973",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/configure-semantic-release-assets-1.1.57-1-x86_64.tar.zst"
+}

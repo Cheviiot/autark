@@ -1,0 +1,17 @@
+{
+  "name": "rsign2",
+  "version": "0.7.0",
+  "revision": 1,
+  "description": "CLI-утилита: Minisign-compatible command-line tool for file signing, signature verification, and key generation in pure Rust, with post-quantum SLH-DSA and Ed2551…",
+  "license": "MIT",
+  "homepage": "https://github.com/jedisct1/rsign2",
+  "recipe": "recipes/rsign2/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1126581,
+  "download_size": 432310,
+  "sha256": "9be742f2edab2c12e05d76ac7a0f329ebb81b16a57bac3b93dde16e045963120",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/rsign2-0.7.0-1-x86_64.tar.zst"
+}

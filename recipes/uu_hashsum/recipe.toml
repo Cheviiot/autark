@@ -1,0 +1,15 @@
+name = "uu_hashsum"
+version = "0.5.0"
+revision = 1
+description = "CLI-утилита: hashsum ~ (uutils) display or check input digests"
+license = "MIT"
+homepage = "https://github.com/uutils/coreutils"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/uu_hashsum/uu_hashsum-0.5.0.crate"
+sha256 = "273b59eda6919fc298f5f4b99b3a5cb9fd0ce13ead80007ea9f5bc8e1fbb2d52"
+
+[build]
+type = "cargo"
+locked = false

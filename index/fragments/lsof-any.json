@@ -1,0 +1,19 @@
+{
+  "name": "lsof",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Открытые файлы процессов",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/lsof/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 65,
+  "download_size": 205,
+  "sha256": "d0614672fea6d1c08ed148c6923e5fdd03a6fa8d0ef61ff2bb39a07edd658f56",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/lsof-1.37.0-1-any.tar.zst"
+}

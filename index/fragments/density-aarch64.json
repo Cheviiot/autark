@@ -1,0 +1,17 @@
+{
+  "name": "density",
+  "version": "0.5.1",
+  "revision": 1,
+  "description": "CLI-утилита: Find the average size of files in a directory",
+  "license": "MIT",
+  "homepage": "https://github.com/Alexendoo/density",
+  "recipe": "recipes/density/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 383629,
+  "download_size": 174463,
+  "sha256": "027450689842a780e0abc62351af5d151c282330cdfe29cadc5136b5d7d5120f",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/density-0.5.1-1-aarch64.tar.zst"
+}

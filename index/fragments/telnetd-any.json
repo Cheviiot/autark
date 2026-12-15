@@ -1,0 +1,19 @@
+{
+  "name": "telnetd",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Утилита telnetd из состава BusyBox",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/telnetd/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 68,
+  "download_size": 205,
+  "sha256": "5f52327ee3e21cccf05203e86f6d4a51cc5627f90e50085a6fbb8a49a535ac11",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/telnetd-1.37.0-1-any.tar.zst"
+}

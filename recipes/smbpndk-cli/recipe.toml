@@ -1,0 +1,15 @@
+name = "smbpndk-cli"
+version = "0.4.0"
+revision = 1
+description = "CLI-утилита: Renamed to smbcloud-cli. The smbCloud command line interface for deploying apps by smbCloud. Enterprise power at startup velocity."
+license = "Apache-2.0"
+homepage = "https://smbcloud.xyz"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/smbpndk-cli/smbpndk-cli-0.4.0.crate"
+sha256 = "0ac949ffb0de18c6ba4cefc9dd867e87ab3a42dde3d746914f5e4c54ced134b0"
+
+[build]
+type = "cargo"
+locked = false

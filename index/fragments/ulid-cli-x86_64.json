@@ -1,0 +1,17 @@
+{
+  "name": "ulid-cli",
+  "version": "0.1.12",
+  "revision": 1,
+  "description": "CLI-утилита: A very simple CLI to generate and parse ULIDs",
+  "license": "WTFPL",
+  "homepage": "https://crates.io/crates/ulid-cli",
+  "recipe": "recipes/ulid-cli/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 894811,
+  "download_size": 354313,
+  "sha256": "b1b7cef05b97e845693ed7d3e969b4abcb462bb673e5dd38f63e519ecf5714da",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/ulid-cli-0.1.12-1-x86_64.tar.zst"
+}

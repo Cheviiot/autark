@@ -1,0 +1,15 @@
+name = "translocate"
+version = "0.8.0"
+revision = 1
+description = "CLI-утилита: translocate is a high performance converter that takes CSV translation files and outputs corresponding JSON translation files."
+license = "MIT"
+homepage = "https://code.orbitsolutions.dev/orb-it-solutions/translocate"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/translocate/translocate-0.8.0.crate"
+sha256 = "eb652e7059b7b79447c16993b328836c83b4925efd174c6e138f5cb0782aeb50"
+
+[build]
+type = "cargo"
+locked = false

@@ -1,0 +1,17 @@
+{
+  "name": "lcov2xml",
+  "version": "1.1.0",
+  "revision": 1,
+  "description": "CLI-утилита: convert LCOV info file to cobertura XML format",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/mike-kfed/lcov2cobertura",
+  "recipe": "recipes/lcov2xml/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 3887053,
+  "download_size": 1063980,
+  "sha256": "64db9d11f9971fd3ee8d22d288d10a6de09caa9c0457af28b8c9cfe84aefbafa",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/lcov2xml-1.1.0-1-x86_64.tar.zst"
+}

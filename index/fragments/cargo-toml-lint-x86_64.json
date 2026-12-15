@@ -1,0 +1,17 @@
+{
+  "name": "cargo-toml-lint",
+  "version": "0.1.1",
+  "revision": 1,
+  "description": "CLI-утилита: Linter for Cargo.toml",
+  "license": "Apache-2.0 OR MIT",
+  "homepage": "https://github.com/FuelLabs/cargo-toml-lint",
+  "recipe": "recipes/cargo-toml-lint/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1067527,
+  "download_size": 427486,
+  "sha256": "0fff3de35e3051662579e04d8cdf6aaa9ab2f818932a196749e3baa7e9156733",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/cargo-toml-lint-0.1.1-1-x86_64.tar.zst"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "rustdoc-md",
+  "version": "0.2.0",
+  "revision": 1,
+  "description": "CLI-утилита: Convert Rust documentation JSON into clean, organized Markdown files",
+  "license": "MIT OR Apache-2.0",
+  "homepage": "https://github.com/tqwewe/rustdoc-md",
+  "recipe": "recipes/rustdoc-md/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 5133814,
+  "download_size": 1916960,
+  "sha256": "e8adafee5fb9baf6373265e0098f6c49880a3621c05debb1172afc9c6ac8ccfa",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/rustdoc-md-0.2.0-1-aarch64.tar.zst"
+}

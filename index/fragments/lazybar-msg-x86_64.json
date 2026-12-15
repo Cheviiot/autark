@@ -1,0 +1,17 @@
+{
+  "name": "lazybar-msg",
+  "version": "0.7.0",
+  "revision": 1,
+  "description": "CLI-утилита: IPC for lazybar using UNIX sockets",
+  "license": "MIT",
+  "homepage": "https://github.com/Qelxiros/lazybar",
+  "recipe": "recipes/lazybar-msg/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1461016,
+  "download_size": 558158,
+  "sha256": "a778c2c54893edbf914fcced07cb578b598aa00e072bcfd7f90eaaf811fb9011",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/lazybar-msg-0.7.0-1-x86_64.tar.zst"
+}

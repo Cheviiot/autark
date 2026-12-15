@@ -1,0 +1,17 @@
+{
+  "name": "configure-semantic-release-manifest",
+  "version": "1.0.67",
+  "revision": 1,
+  "description": "CLI-утилита: CLI to configure your semantic-release manifest",
+  "license": "MIT OR Apache-2.0",
+  "homepage": "https://github.com/EricCrosson/configure-semantic-release-manifest",
+  "recipe": "recipes/configure-semantic-release-manifest/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1042174,
+  "download_size": 419860,
+  "sha256": "dbf78568442b491ac693cdc31aa638d70fcf49d754e408d5a141050082d77e34",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/configure-semantic-release-manifest-1.0.67-1-x86_64.tar.zst"
+}

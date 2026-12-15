@@ -1,0 +1,17 @@
+{
+  "name": "cargo-consolidate",
+  "version": "0.1.0",
+  "revision": 1,
+  "description": "CLI-утилита: Identify shared workspace dependencies and version mismatches",
+  "license": "MIT OR Apache-2.0",
+  "homepage": "https://github.com/r0x0d/cargo-consolidate",
+  "recipe": "recipes/cargo-consolidate/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1392944,
+  "download_size": 549806,
+  "sha256": "5bc2ba04e2b62b9e573fc2f87b70f3c71c384ee4120d95fd0b3301a997031f1b",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/cargo-consolidate-0.1.0-1-aarch64.tar.zst"
+}

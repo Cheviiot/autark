@@ -1,0 +1,15 @@
+name = "mmh"
+version = "0.1.21"
+revision = 1
+description = "CLI-утилита: my ssh tools"
+license = "MIT"
+homepage = "https://docs.rs/crate/mmh"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/mmh/mmh-0.1.21.crate"
+sha256 = "8d82e632affefe03748dbe620a3120ddcbcb4e600b8387f627c443a7255be7fe"
+
+[build]
+type = "cargo"
+locked = false

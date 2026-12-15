@@ -1,0 +1,19 @@
+{
+  "name": "linux32",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Утилита linux32 из состава BusyBox",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/linux32/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 68,
+  "download_size": 205,
+  "sha256": "89570df72579f847e067b1e4155d2e39aafb91a357aa5c937511866d01d20f2d",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/linux32-1.37.0-1-any.tar.zst"
+}

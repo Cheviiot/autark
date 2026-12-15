@@ -1,0 +1,17 @@
+{
+  "name": "commandcrafter",
+  "version": "0.4.2",
+  "revision": 1,
+  "description": "CLI-утилита: This crate is used to execute shell commands using rust convenience",
+  "license": "MIT",
+  "homepage": "https://github.com/div-styl/commandcrafter",
+  "recipe": "recipes/commandcrafter/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 353114,
+  "download_size": 164221,
+  "sha256": "d2bc472e57c9c63fb7e56b6cb97afaed0d4057dedaed784524181b889f4bf890",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/commandcrafter-0.4.2-1-aarch64.tar.zst"
+}

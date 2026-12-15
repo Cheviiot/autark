@@ -1,0 +1,17 @@
+{
+  "name": "rember",
+  "version": "0.1.8",
+  "revision": 1,
+  "description": "CLI-утилита: A WIP clone of Ember CLI in Rust",
+  "license": "MIT OR Apache-2.0",
+  "homepage": "https://github.com/kennethlarsen/rember-cli",
+  "recipe": "recipes/rember/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 2598073,
+  "download_size": 877717,
+  "sha256": "fbb6bd0698c60732e337a19460a82e54c0c871ea5185752fc15f1f1b5c83f9a9",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/rember-0.1.8-1-x86_64.tar.zst"
+}

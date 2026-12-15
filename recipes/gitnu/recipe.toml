@@ -1,0 +1,15 @@
+name = "gitnu"
+version = "0.8.0"
+revision = 1
+description = "CLI-утилита: gitnu indexes your git status so you can use numbers instead of filenames."
+license = "MIT"
+homepage = "https://github.com/uint2/mono/tree/main/code/tools/gitnu/rust"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/gitnu/gitnu-0.8.0.crate"
+sha256 = "bfadd81d9345e88278b44a1fcac8ce298fb071a3d6364ae06efb73b02d5cee35"
+
+[build]
+type = "cargo"
+locked = false

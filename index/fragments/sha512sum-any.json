@@ -1,0 +1,19 @@
+{
+  "name": "sha512sum",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Контрольная сумма SHA-512",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/sha512sum/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 70,
+  "download_size": 208,
+  "sha256": "5d2d9c8140f020ba24a1167f1ce590a0c8ecc85cb363617efd5081765aa6a0bc",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/sha512sum-1.37.0-1-any.tar.zst"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "data-encoding-bin",
+  "version": "0.3.10",
+  "revision": 1,
+  "description": "CLI-утилита: Swiss Army knife for data-encoding",
+  "license": "MIT",
+  "homepage": "https://github.com/ia0/data-encoding",
+  "recipe": "recipes/data-encoding-bin/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 531633,
+  "download_size": 221665,
+  "sha256": "1956403cf83597c99fd737f3c9dbc36d361b34c9a785ef5ccb0c671f29b23ddf",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/data-encoding-bin-0.3.10-1-x86_64.tar.zst"
+}

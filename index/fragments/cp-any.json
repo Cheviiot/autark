@@ -1,0 +1,19 @@
+{
+  "name": "cp",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Копирование файлов и каталогов",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/cp/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 63,
+  "download_size": 199,
+  "sha256": "21c495b3edb46b50802d2b7808c2e243363cd9bd7907ba564ef946bfbb619046",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/cp-1.37.0-1-any.tar.zst"
+}

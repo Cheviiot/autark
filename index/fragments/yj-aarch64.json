@@ -1,0 +1,17 @@
+{
+  "name": "yj",
+  "version": "1.2.4",
+  "revision": 1,
+  "description": "CLI-утилита: Command line tool that converts YAML to JSON",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/bruceadams/yj",
+  "recipe": "recipes/yj/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1314349,
+  "download_size": 522672,
+  "sha256": "45c36608ce1d54acf53f163baf439196c9a12aba7151175e563cb573117c2923",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/yj-1.2.4-1-aarch64.tar.zst"
+}

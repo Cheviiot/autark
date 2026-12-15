@@ -1,0 +1,15 @@
+name = "nust64"
+version = "0.4.1"
+revision = 1
+description = "CLI-утилита: Build tools for compiling a Rust project into an N64 ROM."
+license = "MIT"
+homepage = "https://github.com/rust-n64/nust64"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/nust64/nust64-0.4.1.crate"
+sha256 = "2c3a625f3bff9c51862221d1957de32e5eb15d6bf1793a8f8f51c0cd9c53ae6e"
+
+[build]
+type = "cargo"
+locked = false

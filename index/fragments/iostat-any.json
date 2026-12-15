@@ -1,0 +1,19 @@
+{
+  "name": "iostat",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Статистика ввода-вывода",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/iostat/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 67,
+  "download_size": 208,
+  "sha256": "d3919ac542ceb7a034f61792bb98f6f927410de3932a22113c7749297537ef56",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/iostat-1.37.0-1-any.tar.zst"
+}

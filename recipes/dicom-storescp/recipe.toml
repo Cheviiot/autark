@@ -1,0 +1,15 @@
+name = "dicom-storescp"
+version = "0.10.1"
+revision = 1
+description = "CLI-утилита: A server accepting DICOM C-STORE"
+license = "MIT OR Apache-2.0"
+homepage = "https://github.com/Enet4/dicom-rs"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/dicom-storescp/dicom-storescp-0.10.1.crate"
+sha256 = "618ead8fb1d429d5b23d234ed65fe579249ab4678f3406932373687b60742f16"
+
+[build]
+type = "cargo"
+locked = false

@@ -1,0 +1,19 @@
+{
+  "name": "udpsvd",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Утилита udpsvd из состава BusyBox",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/udpsvd/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 67,
+  "download_size": 207,
+  "sha256": "e5a4d0092af1e2794a037d532983620774e6d7e363e17baf533ef8c0d45c4131",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/udpsvd-1.37.0-1-any.tar.zst"
+}

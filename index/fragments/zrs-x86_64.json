@@ -1,0 +1,17 @@
+{
+  "name": "zrs",
+  "version": "0.1.9",
+  "revision": 1,
+  "description": "CLI-утилита: Jump to recently used directories",
+  "license": "MIT OR Apache-2.0",
+  "homepage": "https://github.com/FauxFaux/zrs",
+  "recipe": "recipes/zrs/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 2495075,
+  "download_size": 829743,
+  "sha256": "e5bf1d5412fb6bec6bc72ee1f0f8302c503dc9369e5d9b87689bd951587a3d7e",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/zrs-0.1.9-1-x86_64.tar.zst"
+}

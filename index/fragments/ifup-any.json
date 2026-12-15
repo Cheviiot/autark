@@ -1,0 +1,19 @@
+{
+  "name": "ifup",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Утилита ifup из состава BusyBox",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/ifup/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 65,
+  "download_size": 205,
+  "sha256": "e92f1adb975759dcda4bdefdadca4d8014dcd99d568653d16fd97692002fd2c5",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/ifup-1.37.0-1-any.tar.zst"
+}

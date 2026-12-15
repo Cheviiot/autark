@@ -1,0 +1,15 @@
+name = "dicom-scpproxy"
+version = "0.10.1"
+revision = 1
+description = "CLI-утилита: A proxy SCP server, for logging and diagnostics"
+license = "MIT OR Apache-2.0"
+homepage = "https://github.com/Enet4/dicom-rs"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/dicom-scpproxy/dicom-scpproxy-0.10.1.crate"
+sha256 = "a1095777d6c64a91f2a7108c5fede16330b89c5fc8758a7e04d3ccfb2bb88926"
+
+[build]
+type = "cargo"
+locked = false

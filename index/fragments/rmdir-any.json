@@ -1,0 +1,19 @@
+{
+  "name": "rmdir",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Удаление пустых каталогов",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/rmdir/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 66,
+  "download_size": 206,
+  "sha256": "b67e4022983c4810d5b46c019be6c2564087f329019513693e7d5bc308d23ac5",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/rmdir-1.37.0-1-any.tar.zst"
+}

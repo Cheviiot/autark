@@ -1,0 +1,15 @@
+name = "rsgen"
+version = "0.2.0"
+revision = 1
+description = "CLI-утилита: Generates random characters string(s)."
+license = "MIT"
+homepage = "https://github.com/sadaie/rsgen"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/rsgen/rsgen-0.2.0.crate"
+sha256 = "2e574d457dc539e42e91c8402111c7384e0d594eb111b663499e8d3efebbd18e"
+
+[build]
+type = "cargo"
+locked = false

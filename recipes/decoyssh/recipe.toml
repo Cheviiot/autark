@@ -1,0 +1,15 @@
+name = "decoyssh"
+version = "1.1.0"
+revision = 1
+description = "CLI-утилита: A compact and portable SSH tarpit server."
+license = "ISC"
+homepage = "https://github.com/Aeron/decoyssh"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/decoyssh/decoyssh-1.1.0.crate"
+sha256 = "3898dba6a82b349a65bbb400bf203d0c2b327383e6e70a7e83507903f4880523"
+
+[build]
+type = "cargo"
+locked = false

@@ -1,0 +1,17 @@
+{
+  "name": "cargo-llvm-cov",
+  "version": "0.9.4",
+  "revision": 1,
+  "description": "CLI-утилита: Cargo subcommand to easily use LLVM source-based code coverage (-C instrument-coverage).",
+  "license": "Apache-2.0 OR MIT",
+  "homepage": "https://github.com/taiki-e/cargo-llvm-cov",
+  "recipe": "recipes/cargo-llvm-cov/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 4337629,
+  "download_size": 1360276,
+  "sha256": "80b710c7b4e20d84ffcb29615fb78b3ad0fe859ca03abeae4003123debfaf79f",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/cargo-llvm-cov-0.9.4-1-aarch64.tar.zst"
+}

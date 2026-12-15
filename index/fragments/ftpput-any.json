@@ -1,0 +1,19 @@
+{
+  "name": "ftpput",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Отправка файла по FTP",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/ftpput/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 67,
+  "download_size": 207,
+  "sha256": "9ae60365e4586738a0012ff799da79717ea406c67f49d0ecb6cecff5923c96f7",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/ftpput-1.37.0-1-any.tar.zst"
+}

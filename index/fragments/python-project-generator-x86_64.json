@@ -1,0 +1,17 @@
+{
+  "name": "python-project-generator",
+  "version": "4.3.1",
+  "revision": 1,
+  "description": "CLI-утилита: Generates a Python project structure.",
+  "license": "MIT",
+  "homepage": "https://github.com/sanders41/python-project-generator",
+  "recipe": "recipes/python-project-generator/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1463789,
+  "download_size": 538532,
+  "sha256": "0450a4600d9f391bf57630986a6c0bafb8aa0d021a42275b80565dc4e48217bb",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/python-project-generator-4.3.1-1-x86_64.tar.zst"
+}

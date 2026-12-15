@@ -1,0 +1,15 @@
+name = "ghlink"
+version = "0.2.21"
+revision = 1
+description = "CLI-утилита: Create GitHub permanent links to specified file lines"
+license = "BSD-3-Clause"
+homepage = "https://github.com/matthewdargan/ghlink"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/ghlink/ghlink-0.2.21.crate"
+sha256 = "77c28bee49df6a1057ed95dbfa7929fa2b9958ceacf74a882e471790bba0a713"
+
+[build]
+type = "cargo"
+locked = false

@@ -1,0 +1,15 @@
+name = "rember"
+version = "0.1.8"
+revision = 1
+description = "CLI-утилита: A WIP clone of Ember CLI in Rust"
+license = "MIT OR Apache-2.0"
+homepage = "https://github.com/kennethlarsen/rember-cli"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/rember/rember-0.1.8.crate"
+sha256 = "f2fee4f71832d8a67ccf211e762892c1f6fe8c2fa82590d60e6a553c10566aea"
+
+[build]
+type = "cargo"
+locked = false

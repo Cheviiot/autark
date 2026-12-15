@@ -1,0 +1,15 @@
+name = "yexp"
+version = "0.2.2"
+revision = 1
+description = "CLI-утилита: yexp is a small tool for expand yaml files"
+license = "GPL-3.0"
+homepage = "https://github.com/fixcik/yexp"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/yexp/yexp-0.2.2.crate"
+sha256 = "a24b28cd5a12dc00391d7568393ed3c9e9c97d6b7fa5a2e3e59d5c0de1142bd1"
+
+[build]
+type = "cargo"
+locked = false

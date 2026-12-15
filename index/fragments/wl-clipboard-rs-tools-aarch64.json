@@ -1,0 +1,17 @@
+{
+  "name": "wl-clipboard-rs-tools",
+  "version": "0.9.5",
+  "revision": 1,
+  "description": "CLI-утилита: Terminal utilities for accessing the Wayland clipboard.",
+  "license": "MIT OR Apache-2.0",
+  "homepage": "https://github.com/YaLTeR/wl-clipboard-rs",
+  "recipe": "recipes/wl-clipboard-rs-tools/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 3787918,
+  "download_size": 748189,
+  "sha256": "9236683f579357767910e21e8f3fec1fca6f25091c66fba987246343f9cd2bee",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/wl-clipboard-rs-tools-0.9.5-1-aarch64.tar.zst"
+}

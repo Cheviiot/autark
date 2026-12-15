@@ -1,0 +1,17 @@
+{
+  "name": "caretaker",
+  "version": "0.2.4",
+  "revision": 1,
+  "description": "CLI-утилита: A simple, configurable filesystem watcher",
+  "license": "MIT",
+  "homepage": "https://github.com/grego/caretaker",
+  "recipe": "recipes/caretaker/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1316956,
+  "download_size": 508684,
+  "sha256": "d4c8e512b84b91a3190c5779c168083b987593a73a486bbbac98752edbc03f9f",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/caretaker-0.2.4-1-x86_64.tar.zst"
+}

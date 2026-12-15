@@ -1,0 +1,15 @@
+name = "redant"
+version = "0.1.11"
+revision = 1
+description = "CLI-утилита: This app generates a combination of a random color and a random creature (real and fictional)"
+license = "MIT"
+homepage = "https://github.com/hamzamohdzubair/redant.git"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/redant/redant-0.1.11.crate"
+sha256 = "59c179ea8a785f3f45f8723d6f4213ea07a332a57abb310f43a7f16582977725"
+
+[build]
+type = "cargo"
+locked = false

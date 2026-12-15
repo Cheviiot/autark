@@ -1,0 +1,15 @@
+name = "inferno"
+version = "0.12.8"
+revision = 1
+description = "CLI-утилита: Rust port of the FlameGraph performance profiling tool suite"
+license = "CDDL-1.0"
+homepage = "https://github.com/jonhoo/inferno.git"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/inferno/inferno-0.12.8.crate"
+sha256 = "0c460d4fa06223667240720ab69a8045133755ae6dfbe100cf481b95e3a014f1"
+
+[build]
+type = "cargo"
+locked = false

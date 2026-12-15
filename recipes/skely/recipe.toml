@@ -1,0 +1,15 @@
+name = "skely"
+version = "2.1.0"
+revision = 1
+description = "CLI-утилита: A simple command line tool for using and managing skeleton projects"
+license = "MIT"
+homepage = "https://github.com/pants721/skely"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/skely/skely-2.1.0.crate"
+sha256 = "1c18eb084ffec89f96171a881f233a7e3b471ed48d967f15c18bc1183477b54e"
+
+[build]
+type = "cargo"
+locked = false

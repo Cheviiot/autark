@@ -1,0 +1,15 @@
+name = "merge-junit"
+version = "0.2.1"
+revision = 1
+description = "CLI-утилита: CLI utility to merge JUnit compliant XML documents into a single XML document."
+license = "Unlicense"
+homepage = "https://github.com/tobni/merge-junit"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/merge-junit/merge-junit-0.2.1.crate"
+sha256 = "c1e49b5deb945cb5184b22bbb9f5f7a8249a30c31be4f9daa440a97c4a74abf8"
+
+[build]
+type = "cargo"
+locked = false

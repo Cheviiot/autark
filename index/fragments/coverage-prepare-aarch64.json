@@ -1,0 +1,17 @@
+{
+  "name": "coverage-prepare",
+  "version": "0.3.1",
+  "revision": 1,
+  "description": "CLI-утилита: Convert coverage data to HTML reports, LCOV files or terminal tables",
+  "license": "MIT",
+  "homepage": "https://github.com/samuelcolvin/coverage-prepare/",
+  "recipe": "recipes/coverage-prepare/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 903896,
+  "download_size": 375859,
+  "sha256": "2e67aed897d37c5bc859c3407271a2008fff167f09d48c3e87840057c8f83f1d",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/coverage-prepare-0.3.1-1-aarch64.tar.zst"
+}

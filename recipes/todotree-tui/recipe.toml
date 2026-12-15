@@ -1,0 +1,15 @@
+name = "todotree-tui"
+version = "0.12.4"
+revision = 1
+description = "CLI-утилита: Simple change **TODO** flags in directory and subdirectory."
+license = "GPL-3.0-only"
+homepage = "https://github.com/Narfinger/todotree-tui"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/todotree-tui/todotree-tui-0.12.4.crate"
+sha256 = "255d8d5acaeb392d51f255ab7cd320583ebb7036250216ddb13cde231ba23403"
+
+[build]
+type = "cargo"
+locked = false

@@ -1,0 +1,19 @@
+{
+  "name": "uniq",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Фильтрация повторяющихся строк",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/uniq/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 65,
+  "download_size": 205,
+  "sha256": "c88faa6eaeb1898c269b3215b7a33e24aa8f210b74a3daa4daee6fb1e90c7db3",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/uniq-1.37.0-1-any.tar.zst"
+}

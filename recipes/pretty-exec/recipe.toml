@@ -1,0 +1,15 @@
+name = "pretty-exec"
+version = "0.5.0"
+revision = 1
+description = "CLI-утилита: Print a command and then execute it"
+license = "MIT"
+homepage = "https://github.com/KSXGitHub/pretty-exec.git"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/pretty-exec/pretty-exec-0.5.0.crate"
+sha256 = "1e68733bdf6146cd2e3fb43aa02cb9b9c7ad1433db4f8dfa50571bf44c82cf3f"
+
+[build]
+type = "cargo"
+locked = false

@@ -1,0 +1,17 @@
+{
+  "name": "mmh",
+  "version": "0.1.21",
+  "revision": 1,
+  "description": "CLI-утилита: my ssh tools",
+  "license": "MIT",
+  "homepage": "https://docs.rs/crate/mmh",
+  "recipe": "recipes/mmh/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1665671,
+  "download_size": 630876,
+  "sha256": "f33e1776cef04bae1ec40b3b5c2d7dab0c0a326d2a94e56f6c9c3d650bdad3ea",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/mmh-0.1.21-1-aarch64.tar.zst"
+}

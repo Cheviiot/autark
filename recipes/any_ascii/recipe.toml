@@ -1,0 +1,15 @@
+name = "any_ascii"
+version = "0.3.3"
+revision = 1
+description = "CLI-утилита: Unicode to ASCII transliteration"
+license = "ISC"
+homepage = "https://anyascii.com"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/any_ascii/any_ascii-0.3.3.crate"
+sha256 = "90c6333e01ba7235575b6ab53e5af10f1c327927fd97c36462917e289557ea64"
+
+[build]
+type = "cargo"
+locked = false

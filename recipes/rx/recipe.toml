@@ -1,0 +1,13 @@
+name = "rx"
+version = "1.37.0"
+revision = 1
+description = "Утилита rx из состава BusyBox"
+license = "GPL-2.0-only"
+homepage = "https://busybox.net/"
+arch = ["any"]
+deps = ["busybox>=1.37.0"]
+
+[build]
+type = "busybox-applet"
+applet = "rx"
+busybox = "busybox"

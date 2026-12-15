@@ -1,0 +1,19 @@
+{
+  "name": "ed",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Построчный текстовый редактор ed",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/ed/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 63,
+  "download_size": 198,
+  "sha256": "5948cd50a45653bea26630a5476d3406753ba6962c3ae19e116225e963e87520",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/ed-1.37.0-1-any.tar.zst"
+}

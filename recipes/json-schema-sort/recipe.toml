@@ -1,0 +1,15 @@
+name = "json-schema-sort"
+version = "0.1.0"
+revision = 1
+description = "CLI-утилита: Deterministic, schema-aware sorting for JSON Schema files"
+license = "Apache-2.0 OR MIT"
+homepage = "https://github.com/kjanat/json-schema-sort-rs"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/json-schema-sort/json-schema-sort-0.1.0.crate"
+sha256 = "e0064742d7d654ade52f6a62cf9fed7a9bfe2434b96319d31ebbb60d54267f35"
+
+[build]
+type = "cargo"
+locked = false

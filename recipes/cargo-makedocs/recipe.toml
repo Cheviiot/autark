@@ -1,0 +1,15 @@
+name = "cargo-makedocs"
+version = "1.2.0"
+revision = 1
+description = "CLI-утилита: A cargo doc wrapper that only builds the documentation you care about"
+license = "MIT"
+homepage = "https://github.com/Bunogi/cargo-makedocs"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/cargo-makedocs/cargo-makedocs-1.2.0.crate"
+sha256 = "4990f49444900ba5f097e0048710c485547ef0bbe2a3b9dd47babc985dcf4477"
+
+[build]
+type = "cargo"
+locked = false

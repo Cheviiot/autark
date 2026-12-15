@@ -1,0 +1,19 @@
+{
+  "name": "link",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Утилита link из состава BusyBox",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/link/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 65,
+  "download_size": 204,
+  "sha256": "27357f5bdc4b53334bddeeebd631eece41828e9614330c3698c207cac80423f5",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/link-1.37.0-1-any.tar.zst"
+}

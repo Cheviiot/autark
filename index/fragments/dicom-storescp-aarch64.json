@@ -1,0 +1,17 @@
+{
+  "name": "dicom-storescp",
+  "version": "0.10.1",
+  "revision": 1,
+  "description": "CLI-утилита: A server accepting DICOM C-STORE",
+  "license": "MIT OR Apache-2.0",
+  "homepage": "https://github.com/Enet4/dicom-rs",
+  "recipe": "recipes/dicom-storescp/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 3378024,
+  "download_size": 1244730,
+  "sha256": "307a555f45818acd0aabdf52388fa9dc3f7fe2b3b79c90a15ee81d676f0faf5f",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/dicom-storescp-0.10.1-1-aarch64.tar.zst"
+}

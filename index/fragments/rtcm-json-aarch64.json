@@ -1,0 +1,17 @@
+{
+  "name": "rtcm-json",
+  "version": "0.10.0",
+  "revision": 1,
+  "description": "CLI-утилита: JSON serialization/deserialization of RTCM v. 3",
+  "license": "MIT OR Apache-2.0",
+  "homepage": "https://github.com/martinhakansson/rtcm-json.git",
+  "recipe": "recipes/rtcm-json/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 3675477,
+  "download_size": 804115,
+  "sha256": "63df56b1b2595b8387fe13fd5144f9c31db9b04d1d66562fbb720bf198cd2fed",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/rtcm-json-0.10.0-1-aarch64.tar.zst"
+}

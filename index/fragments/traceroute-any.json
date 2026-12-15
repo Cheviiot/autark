@@ -1,0 +1,19 @@
+{
+  "name": "traceroute",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Трассировка маршрута к узлу",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/traceroute/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 71,
+  "download_size": 209,
+  "sha256": "04953d45378b0c92ca55fda9c54d847b11e131ca48569d7e39a51d47a2e87221",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/traceroute-1.37.0-1-any.tar.zst"
+}

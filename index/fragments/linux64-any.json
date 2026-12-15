@@ -1,0 +1,19 @@
+{
+  "name": "linux64",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Утилита linux64 из состава BusyBox",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/linux64/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 68,
+  "download_size": 209,
+  "sha256": "c418d9a879c593db244e1de5e1aa2330a84698932b8f6b5cad0e2ab88ddca636",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/linux64-1.37.0-1-any.tar.zst"
+}

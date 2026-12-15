@@ -1,0 +1,19 @@
+{
+  "name": "reformime",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Утилита reformime из состава BusyBox",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/reformime/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 70,
+  "download_size": 209,
+  "sha256": "5629aad8c43637f4f646d62c969cb7366ae2b8e679847dc03e8e4af5dedd7dac",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/reformime-1.37.0-1-any.tar.zst"
+}

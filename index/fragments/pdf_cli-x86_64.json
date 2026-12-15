@@ -1,0 +1,17 @@
+{
+  "name": "pdf_cli",
+  "version": "1.0.1",
+  "revision": 1,
+  "description": "CLI-утилита: A pdf split,delete,merge cli",
+  "license": "MIT",
+  "homepage": "https://gitlab.com/andrew_ryan/pdf_cli",
+  "recipe": "recipes/pdf_cli/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1364644,
+  "download_size": 545595,
+  "sha256": "6060a8c54bfc4cebd08c9c814ebcf154d310b74a253271eb5faa63bff76fdec9",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/pdf_cli-1.0.1-1-x86_64.tar.zst"
+}

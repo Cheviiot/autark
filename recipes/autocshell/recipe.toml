@@ -1,0 +1,15 @@
+name = "autocshell"
+version = "0.5.3"
+revision = 1
+description = "CLI-утилита: autocshell is a command line tool that helps you generate auto completion scripts for your tools and for your shell(s)."
+license = "GPL-2.0"
+homepage = "https://github.com/GeorgeLS/autocshell"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/autocshell/autocshell-0.5.3.crate"
+sha256 = "3dd882ffab654627b6b86d408f4f54d9ab3aecb68a4ab402b6ccc22b8d5f2730"
+
+[build]
+type = "cargo"
+locked = false

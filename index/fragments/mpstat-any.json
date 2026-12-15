@@ -1,0 +1,19 @@
+{
+  "name": "mpstat",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Статистика процессора",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/mpstat/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 67,
+  "download_size": 208,
+  "sha256": "57a7ef7e95337c5ac6a511b337902df805c2443d46f04fc8cf328e4b9d3fe642",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/mpstat-1.37.0-1-any.tar.zst"
+}

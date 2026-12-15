@@ -12,8 +12,8 @@
   "provides": [
     "utils"
   ],
-  "size": 12507574,
-  "download_size": 4218771,
-  "sha256": "76ff51a9db09f5ec1ba5506997c8c5a5bdf7fc2b238965dac472aebe056bc127",
+  "size": 12506744,
+  "download_size": 4218150,
+  "sha256": "5800a72b4507cab4fc284e5033b23864e00efb5f07f44be26008d86cb6eec2d6",
   "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/coreutils-0.13.0-1-aarch64.tar.zst"
 }

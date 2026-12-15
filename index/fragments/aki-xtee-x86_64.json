@@ -1,0 +1,17 @@
+{
+  "name": "aki-xtee",
+  "version": "0.2.1",
+  "revision": 1,
+  "description": "CLI-утилита: copy standard input to each files and standard output.",
+  "license": "MIT OR Apache-2.0",
+  "homepage": "https://github.com/aki-akaguma/aki-xtee",
+  "recipe": "recipes/aki-xtee/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1184123,
+  "download_size": 487634,
+  "sha256": "2b768a7a33f8fee93372ae19b0da7b9851b4ccf9b6c2af5a195331a96ef290c1",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/aki-xtee-0.2.1-1-x86_64.tar.zst"
+}

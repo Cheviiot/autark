@@ -1,0 +1,17 @@
+{
+  "name": "repackage",
+  "version": "0.1.2",
+  "revision": 1,
+  "description": "CLI-утилита: An infernal tool to repackage a .crate file under another name",
+  "license": "MIT OR Apache-2.0",
+  "homepage": "https://github.com/jonhoo/repackage",
+  "recipe": "recipes/repackage/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1644257,
+  "download_size": 574456,
+  "sha256": "843205f942d05e1b1cab529b9e28e76be6fa966e241d214f32d168eb0725257f",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/repackage-0.1.2-1-x86_64.tar.zst"
+}

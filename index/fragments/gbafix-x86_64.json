@@ -1,0 +1,17 @@
+{
+  "name": "gbafix",
+  "version": "1.0.4",
+  "revision": 1,
+  "description": "CLI-утилита: Rust port of the C `gbafix` utility. For GBA rom patching.",
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/rust-console/gbafix",
+  "recipe": "recipes/gbafix/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 401263,
+  "download_size": 177011,
+  "sha256": "97af4b44f213ba52e81fe2aed0a722b2a75f73d15a4cba09283e75090a175450",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/gbafix-1.0.4-1-x86_64.tar.zst"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "top",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Монитор процессов",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/top/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 64,
+  "download_size": 200,
+  "sha256": "aecb49262be10521fb9befc84118de0b40f9a1d040694d6e419b56abbb9a9b22",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/top-1.37.0-1-any.tar.zst"
+}

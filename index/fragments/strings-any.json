@@ -1,0 +1,19 @@
+{
+  "name": "strings",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Поиск печатаемых строк в файлах",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/strings/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 68,
+  "download_size": 208,
+  "sha256": "45e2043c0e6d0218d29b036d357544ff21aef0a0474e5f209620e79a83a6d88e",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/strings-1.37.0-1-any.tar.zst"
+}

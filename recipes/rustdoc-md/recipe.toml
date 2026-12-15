@@ -1,0 +1,15 @@
+name = "rustdoc-md"
+version = "0.2.0"
+revision = 1
+description = "CLI-утилита: Convert Rust documentation JSON into clean, organized Markdown files"
+license = "MIT OR Apache-2.0"
+homepage = "https://github.com/tqwewe/rustdoc-md"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/rustdoc-md/rustdoc-md-0.2.0.crate"
+sha256 = "fe20b1caba0450e490d273ea8e054f573845b864fc58a9a4f9cc7f8788fa622c"
+
+[build]
+type = "cargo"
+locked = false

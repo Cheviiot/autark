@@ -1,0 +1,17 @@
+{
+  "name": "git-gone",
+  "version": "1.3.1",
+  "revision": 1,
+  "description": "CLI-утилита: Manage \"gone\" Git branches",
+  "license": "EUPL-1.2",
+  "homepage": "https://codeberg.org/swsnr/git-gone",
+  "recipe": "recipes/git-gone/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 3070963,
+  "download_size": 1159155,
+  "sha256": "f904e27b6ed3b505f1065f53b9b6fbe9d651111a872dd79bcfa3d36f48b3f425",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/git-gone-1.3.1-1-aarch64.tar.zst"
+}

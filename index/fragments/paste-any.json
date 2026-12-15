@@ -1,0 +1,19 @@
+{
+  "name": "paste",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Объединение строк файлов",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/paste/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 66,
+  "download_size": 205,
+  "sha256": "476f4c61fc619f173f3889f2bd9d7c9b93e4671e34626f7491083d6dbe72643a",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/paste-1.37.0-1-any.tar.zst"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "cargo-generate-rpm",
+  "version": "0.21.1",
+  "revision": 1,
+  "description": "CLI-утилита: Generate a binary RPM package (.rpm) from Cargo projects",
+  "license": "MIT",
+  "homepage": "https://github.com/cat-in-136/cargo-generate-rpm",
+  "recipe": "recipes/cargo-generate-rpm/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 6291388,
+  "download_size": 1996454,
+  "sha256": "94938ba3194738d026e04e4a4f23e724b9c2e057d50b9f5e63f7a14eafd3508e",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/cargo-generate-rpm-0.21.1-1-x86_64.tar.zst"
+}

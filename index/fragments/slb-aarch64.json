@@ -1,0 +1,17 @@
+{
+  "name": "slb",
+  "version": "0.3.1",
+  "revision": 1,
+  "description": "CLI-утилита: Sharded load balancing text-streaming Unix tool",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/vlad17/slb",
+  "recipe": "recipes/slb/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 841537,
+  "download_size": 354757,
+  "sha256": "868e925ee9548ba688deffbee57e48b5edd72458e81f131a8af7319c06027246",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/slb-0.3.1-1-aarch64.tar.zst"
+}

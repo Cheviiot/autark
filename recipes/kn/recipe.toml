@@ -1,0 +1,15 @@
+name = "kn"
+version = "0.3.3"
+revision = 1
+description = "CLI-утилита: nvgt/fldrs/qckly"
+license = "MIT"
+homepage = "https://github.com/micouy/kn"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/kn/kn-0.3.3.crate"
+sha256 = "0e1c72d6a7dd42a9ff5df0a6f5d38f18f280ff5109878928105e1c01c549b63c"
+
+[build]
+type = "cargo"
+locked = false

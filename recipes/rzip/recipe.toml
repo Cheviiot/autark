@@ -1,0 +1,15 @@
+name = "rzip"
+version = "0.9.20"
+revision = 1
+description = "CLI-утилита: Simple archiver"
+license = "MIT"
+homepage = "https://github.com/mass10/rzip/"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/rzip/rzip-0.9.20.crate"
+sha256 = "a85eda0377e9972ef38de29480076f7b059113c1bcb0eccac87520effeb817b0"
+
+[build]
+type = "cargo"
+locked = false

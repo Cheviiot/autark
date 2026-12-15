@@ -1,0 +1,15 @@
+name = "xorsum"
+version = "4.0.0"
+revision = 1
+description = "CLI-утилита: Get XOR hash/digest with this command-line tool"
+license = "LGPL-3.0-or-later"
+homepage = "https://github.com/Rudxain/xorsum"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/xorsum/xorsum-4.0.0.crate"
+sha256 = "322355e2ec85ef76fa0eacb2ad560bd61346a7452eba8f97369405fc9ef623f6"
+
+[build]
+type = "cargo"
+locked = false

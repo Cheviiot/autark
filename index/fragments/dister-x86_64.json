@@ -1,0 +1,17 @@
+{
+  "name": "dister",
+  "version": "0.1.9",
+  "revision": 1,
+  "description": "CLI-утилита: Builds and bundles your wasm web app",
+  "license": "MIT",
+  "homepage": "https://github.com/MoAlyousef/dister",
+  "recipe": "recipes/dister/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 957673,
+  "download_size": 392112,
+  "sha256": "9c36bb3c0466691017ca6bbba7edf208c46af2d632d1dfddbb9d70a046a8ddc0",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/dister-0.1.9-1-x86_64.tar.zst"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "chattr",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Атрибуты файлов",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/chattr/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 67,
+  "download_size": 206,
+  "sha256": "43325d85626f00b7ada9802f2525707c28162b832656cad658868e1acbc7fa0c",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/chattr-1.37.0-1-any.tar.zst"
+}

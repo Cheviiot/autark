@@ -1,0 +1,19 @@
+{
+  "name": "ping",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Проверка доступности узла",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/ping/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 65,
+  "download_size": 204,
+  "sha256": "63ef44fef2896f61b97d7b23a3d544a99e4d42bae112321004d7946d0c9d0b35",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/ping-1.37.0-1-any.tar.zst"
+}

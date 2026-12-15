@@ -1,0 +1,17 @@
+{
+  "name": "jsondiff",
+  "version": "0.1.0",
+  "revision": 1,
+  "description": "CLI-утилита: A tool for outputs semantic difference of json",
+  "license": "MIT",
+  "homepage": "https://github.com/mpppk/jsondiff",
+  "recipe": "recipes/jsondiff/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 920587,
+  "download_size": 382299,
+  "sha256": "197810371420de70843c114bb3cb09c30262fd84e9cf9eab9f7de6ebc5ea39fd",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/jsondiff-0.1.0-1-aarch64.tar.zst"
+}

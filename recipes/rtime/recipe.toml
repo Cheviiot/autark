@@ -1,0 +1,15 @@
+name = "rtime"
+version = "0.6.1"
+revision = 1
+description = "CLI-утилита: similar to linux time command but writting the elapsed time continuosly on screen"
+license = "GPL-3.0"
+homepage = "https://github.com/jleahred/rtime"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/rtime/rtime-0.6.1.crate"
+sha256 = "d8514e33d5186b9f255b90cf77ffee7fbdfb294b37e86d16a52b9911a412bf23"
+
+[build]
+type = "cargo"
+locked = false

@@ -1,0 +1,17 @@
+{
+  "name": "colorizer",
+  "version": "2.1.0",
+  "revision": 1,
+  "description": "CLI-утилита: Colorizer is a tool for highlighting words in your terminal",
+  "license": "MIT",
+  "homepage": "https://github.com/kulinsky/colorizer",
+  "recipe": "recipes/colorizer/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 2220815,
+  "download_size": 752524,
+  "sha256": "c7ff921897d7acdb554f4a0ed55eb806fbc668cf6f4916e3763e4fd907fa0518",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/colorizer-2.1.0-1-aarch64.tar.zst"
+}

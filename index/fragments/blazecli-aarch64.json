@@ -1,0 +1,17 @@
+{
+  "name": "blazecli",
+  "version": "0.1.14",
+  "revision": 1,
+  "description": "CLI-утилита: A command line utility for the blazesym library.",
+  "license": "BSD-3-Clause",
+  "homepage": "https://github.com/libbpf/blazesym",
+  "recipe": "recipes/blazecli/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 2402226,
+  "download_size": 919949,
+  "sha256": "4f46d9e759e0685be39bea07f3d99770de0f80bd10ddfbf65f1e1e34937ee8d3",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/blazecli-0.1.14-1-aarch64.tar.zst"
+}

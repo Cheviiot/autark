@@ -1,0 +1,17 @@
+{
+  "name": "slint-updater",
+  "version": "1.16.1",
+  "revision": 1,
+  "description": "CLI-утилита: Tool used to update .slint files from previous versions",
+  "license": "GPL-3.0-only OR LicenseRef-Slint-Royalty-free-2.0 OR LicenseRef-Slint-Software-3.0",
+  "homepage": "https://slint.dev",
+  "recipe": "recipes/slint-updater/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 4650440,
+  "download_size": 1452484,
+  "sha256": "d2f493cd98d3b7a4a227f7f1a3c657f4e65213f15f41296f4fd6d06060157cfe",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/slint-updater-1.16.1-1-x86_64.tar.zst"
+}

@@ -1,0 +1,15 @@
+name = "gifski"
+version = "1.34.0"
+revision = 1
+description = "CLI-утилита: pngquant-based GIF maker for nice-looking animGIFs"
+license = "AGPL-3.0-or-later"
+homepage = "https://gif.ski"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/gifski/gifski-1.34.0.crate"
+sha256 = "c246c795a61d4a2476fb1c8ab70bedfaa825c734882adc40e117fc837df81190"
+
+[build]
+type = "cargo"
+locked = false

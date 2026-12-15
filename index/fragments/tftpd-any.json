@@ -1,0 +1,19 @@
+{
+  "name": "tftpd",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Утилита tftpd из состава BusyBox",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/tftpd/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 66,
+  "download_size": 209,
+  "sha256": "3acaa0cd3d50c469d5a051a4ed4dcf554e87830ad03a408e927ece8c802b87a0",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/tftpd-1.37.0-1-any.tar.zst"
+}

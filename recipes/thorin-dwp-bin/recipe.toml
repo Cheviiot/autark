@@ -1,0 +1,15 @@
+name = "thorin-dwp-bin"
+version = "0.10.1"
+revision = 1
+description = "CLI-утилита: Merge DWARF objects and packages into DWARF packages"
+license = "MIT OR Apache-2.0"
+homepage = "https://github.com/rust-lang/thorin"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/thorin-dwp-bin/thorin-dwp-bin-0.10.1.crate"
+sha256 = "43ca18f53d6c875c10f7efbd08d49077183dc770022c7330ec12cc06ff06e871"
+
+[build]
+type = "cargo"
+locked = false

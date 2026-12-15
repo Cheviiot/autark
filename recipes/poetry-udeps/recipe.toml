@@ -1,0 +1,15 @@
+name = "poetry-udeps"
+version = "0.2.11"
+revision = 1
+description = "CLI-утилита: Renamed to pyproject-udeps. Find unused dependencies in pyproject.toml."
+license = "BlueOak-1.0.0"
+homepage = "https://github.com/lukehsiao/pyproject-udeps"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/poetry-udeps/poetry-udeps-0.2.11.crate"
+sha256 = "6eb520c5fa4ce0453e8033c39fbad44cd80018e6832e0786b63d93435484f00f"
+
+[build]
+type = "cargo"
+locked = false

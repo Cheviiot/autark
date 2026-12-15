@@ -1,0 +1,17 @@
+{
+  "name": "pug",
+  "version": "0.2.0",
+  "revision": 1,
+  "description": "CLI-утилита: pug.js port to Rust",
+  "license": "MIT",
+  "homepage": "https://github.com/bnoctis/pug-rs",
+  "recipe": "recipes/pug/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 473606,
+  "download_size": 201383,
+  "sha256": "fef7da862e8a3fb8453f41f48ec4cbf0d3987c1267b997f40b240ec61bbf8e88",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/pug-0.2.0-1-x86_64.tar.zst"
+}

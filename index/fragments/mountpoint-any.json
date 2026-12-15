@@ -1,0 +1,19 @@
+{
+  "name": "mountpoint",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Проверка точки монтирования",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/mountpoint/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 71,
+  "download_size": 209,
+  "sha256": "ae0e4c181f7fcbdf3f499d29a7b68dff3f0d79b38f92f9683734272635bf6d2d",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/mountpoint-1.37.0-1-any.tar.zst"
+}

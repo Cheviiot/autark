@@ -1,0 +1,19 @@
+{
+  "name": "shred",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Безвозвратное удаление файлов",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/shred/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 66,
+  "download_size": 205,
+  "sha256": "caea248d57ecb2346c8c27f08657a6da8caf16ab47d81b0d6f5535d5440374e7",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/shred-1.37.0-1-any.tar.zst"
+}

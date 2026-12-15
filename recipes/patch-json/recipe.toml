@@ -1,0 +1,15 @@
+name = "patch-json"
+version = "0.1.1"
+revision = 1
+description = "CLI-утилита: Tool for generating and applying RFC 6902 JSON patches"
+license = "Apache-2.0"
+homepage = "https://github.com/jcaesar/patch-json"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/patch-json/patch-json-0.1.1.crate"
+sha256 = "f9add4cc012e72ce350acf4ed7df1df1306bfdbba980f42671ea44620f57dd66"
+
+[build]
+type = "cargo"
+locked = false

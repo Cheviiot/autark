@@ -1,0 +1,17 @@
+{
+  "name": "cw",
+  "version": "0.7.0",
+  "revision": 1,
+  "description": "CLI-утилита: Count Words, a fast wc clone",
+  "license": "MIT",
+  "homepage": "https://github.com/Freaky/cw",
+  "recipe": "recipes/cw/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 904337,
+  "download_size": 374133,
+  "sha256": "fd9916178422d1ec675ae0b0a1cf8d1d87685e4f626b2fdf5407d88b93130c2c",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/cw-0.7.0-1-x86_64.tar.zst"
+}

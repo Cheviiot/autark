@@ -1,0 +1,17 @@
+{
+  "name": "bp",
+  "version": "0.1.5",
+  "revision": 1,
+  "description": "CLI-утилита: cross-platform clipboard tool",
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/printfn/bp",
+  "recipe": "recipes/bp/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 369709,
+  "download_size": 167489,
+  "sha256": "af0bf961a4853f1c5aa246353919dd095e041c7ed43375ff9a08d1df4ee80ff4",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/bp-0.1.5-1-aarch64.tar.zst"
+}

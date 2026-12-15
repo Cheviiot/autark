@@ -1,0 +1,15 @@
+name = "dusage"
+version = "0.4.1"
+revision = 1
+description = "CLI-утилита: 💾 A command line disk usage information tool: disk usage (foreground), inodes (background)."
+license = "MIT"
+homepage = "https://github.com/mihaigalos/dusage"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/dusage/dusage-0.4.1.crate"
+sha256 = "dc8723622c444a79dc535f9d33e6ed97457b954184c28aa358a363934646d5ad"
+
+[build]
+type = "cargo"
+locked = false

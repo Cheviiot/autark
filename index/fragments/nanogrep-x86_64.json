@@ -1,0 +1,17 @@
+{
+  "name": "nanogrep",
+  "version": "2.2.1",
+  "revision": 1,
+  "description": "CLI-утилита: Custom simplified implementation of minigrep with additional features",
+  "license": "MIT",
+  "homepage": "https://github.com/Uniminin/nanogrep",
+  "recipe": "recipes/nanogrep/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 388045,
+  "download_size": 177252,
+  "sha256": "4ef82539adf6eb3d32bc17f9e2a578b2fa9c82dff0ab21030f5e2cd816f4d7d0",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/nanogrep-2.2.1-1-x86_64.tar.zst"
+}

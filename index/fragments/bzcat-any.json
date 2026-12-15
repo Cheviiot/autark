@@ -1,0 +1,19 @@
+{
+  "name": "bzcat",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Вывод содержимого bzip2",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/bzcat/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 66,
+  "download_size": 207,
+  "sha256": "902934aa2c2ff762e81cc0737b113480c6a527b00cab2b795b10826af646e24a",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/bzcat-1.37.0-1-any.tar.zst"
+}

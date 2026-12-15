@@ -1,0 +1,19 @@
+{
+  "name": "tune2fs",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Утилита tune2fs из состава BusyBox",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/tune2fs/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 68,
+  "download_size": 205,
+  "sha256": "1262d174675ced625090e8239cb454885252d48385e8b47e9b83b0a908950f21",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/tune2fs-1.37.0-1-any.tar.zst"
+}

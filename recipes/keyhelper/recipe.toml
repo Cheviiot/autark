@@ -1,0 +1,15 @@
+name = "keyhelper"
+version = "0.2.1"
+revision = 1
+description = "CLI-утилита: unnecessary SSH-key manager mainly for my pleasure"
+license = "GPL-3.0+"
+homepage = "https://github.com/nrdrch/keyhelper"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/keyhelper/keyhelper-0.2.1.crate"
+sha256 = "0777670201d3ff2a021519cd091fbc0fc6f2402321ac0ac1ffe97be1b255b8d8"
+
+[build]
+type = "cargo"
+locked = false

@@ -1,0 +1,17 @@
+{
+  "name": "neols",
+  "version": "0.7.0",
+  "revision": 1,
+  "description": "CLI-утилита: A remake of `ls` for the 21st century",
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://codeberg.org/HackTheOxidation/neols",
+  "recipe": "recipes/neols/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 463746,
+  "download_size": 203640,
+  "sha256": "6ad83a903ee4ef31eb36a9aab4e65c7e068da1868c70b8985d868f6484fa5cf0",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/neols-0.7.0-1-x86_64.tar.zst"
+}

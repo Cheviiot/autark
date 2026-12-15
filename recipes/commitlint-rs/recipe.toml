@@ -1,0 +1,15 @@
+name = "commitlint-rs"
+version = "0.2.4"
+revision = 1
+description = "CLI-утилита: CLI tool to lint commits by Conventional Commits"
+license = "MIT OR Apache-2.0"
+homepage = "https://github.com/KeisukeYamashita/commitlint-rs"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/commitlint-rs/commitlint-rs-0.2.4.crate"
+sha256 = "62d84ddf18413f4b2f90b5c50667a6eb3598052e46bd49d9bb5dad6c6b3faddd"
+
+[build]
+type = "cargo"
+locked = false

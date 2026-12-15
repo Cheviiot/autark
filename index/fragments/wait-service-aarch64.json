@@ -1,0 +1,17 @@
+{
+  "name": "wait-service",
+  "version": "0.4.0",
+  "revision": 1,
+  "description": "CLI-утилита: Wait Service is a pure rust program to test and wait on the availability of multiple services.",
+  "license": "MIT",
+  "homepage": "https://magiclen.org/wait-service",
+  "recipe": "recipes/wait-service/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1440694,
+  "download_size": 548634,
+  "sha256": "80633093730ceb6bbdd652b5bbb3a8cb9ec809c85e074a60b64639680376cf9b",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/wait-service-0.4.0-1-aarch64.tar.zst"
+}

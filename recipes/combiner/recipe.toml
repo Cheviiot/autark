@@ -1,0 +1,15 @@
+name = "combiner"
+version = "0.2.2"
+revision = 1
+description = "CLI-утилита: Combiner is a Rust-based command-line tool that processes text files in a given directory, combining their contents into a single output file."
+license = "MIT"
+homepage = "https://github.com/Jesalx/combiner"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/combiner/combiner-0.2.2.crate"
+sha256 = "c4e02aa74bfa2da9f6eb0144edf55c3399d5e0ee47fde5bccdab4bfe1f0fbe56"
+
+[build]
+type = "cargo"
+locked = false

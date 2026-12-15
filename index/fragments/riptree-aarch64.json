@@ -1,0 +1,17 @@
+{
+  "name": "riptree",
+  "version": "0.3.8",
+  "revision": 1,
+  "description": "CLI-утилита: Displays and searches through directories",
+  "license": "MIT OR Apache-2.0",
+  "homepage": "https://www.ryanwebdev.io/",
+  "recipe": "recipes/riptree/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 379121,
+  "download_size": 171010,
+  "sha256": "5cab41b518f93918de6b926b4bd5c62484bf55e2c915a1ff46db277943e45f1a",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/riptree-0.3.8-1-aarch64.tar.zst"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "rename-gru",
+  "version": "0.10.0",
+  "revision": 1,
+  "description": "CLI-утилита: A CLI tool to batch rename files in the provided directory",
+  "license": "MIT",
+  "homepage": "https://github.com/G1ya777/GRU",
+  "recipe": "recipes/rename-gru/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1682248,
+  "download_size": 676036,
+  "sha256": "63074d2cc1ef218c38860e0fda8d702ee40484c74ab6a7d21b74dc401556799b",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/rename-gru-0.10.0-1-x86_64.tar.zst"
+}

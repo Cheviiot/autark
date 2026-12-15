@@ -1,0 +1,17 @@
+{
+  "name": "dotenv-linter",
+  "version": "4.0.0",
+  "revision": 1,
+  "description": "CLI-утилита: Lightning-fast linter for .env files",
+  "license": "MIT",
+  "homepage": "https://dotenv-linter.github.io",
+  "recipe": "recipes/dotenv-linter/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 4430510,
+  "download_size": 1707065,
+  "sha256": "ed1caaca6e3df9d58c9cdc09b7df5f99f4bcfff81e303703a6e86af434079fd7",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/dotenv-linter-4.0.0-1-aarch64.tar.zst"
+}

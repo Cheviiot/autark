@@ -1,0 +1,15 @@
+name = "ghaction_version_gen"
+version = "0.21.0"
+revision = 1
+description = "CLI-утилита: Generate various version options as github action outputs"
+license = "MIT"
+homepage = "https://github.com/lpenz/ghaction-version-gen"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/ghaction_version_gen/ghaction_version_gen-0.21.0.crate"
+sha256 = "bfa7fddbe483c71d9942ecf4bf4a11bfef46c05f0109b3d28f3d4ae6bef8adb5"
+
+[build]
+type = "cargo"
+locked = false

@@ -1,0 +1,19 @@
+{
+  "name": "fdisk",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Утилита fdisk из состава BusyBox",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/fdisk/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 66,
+  "download_size": 206,
+  "sha256": "826ab22a65a43820a8075ba97d18195ad2612f4c3de6829ddfe1bc8d8464cd18",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/fdisk-1.37.0-1-any.tar.zst"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "json_env",
+  "version": "1.3.0",
+  "revision": 1,
+  "description": "CLI-утилита: Loads an environment variables from  JSON files (`.env.json` per default) and starts a subprocess with them.",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/brodo/json_env",
+  "recipe": "recipes/json_env/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 2579076,
+  "download_size": 868679,
+  "sha256": "882d732a780e06ce3bbfe4b2d65846f9aa70d19166ffc4599ec7927846cced26",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/json_env-1.3.0-1-aarch64.tar.zst"
+}

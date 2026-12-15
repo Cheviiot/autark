@@ -1,0 +1,15 @@
+name = "cargo-ensure-no-default-features"
+version = "1.1.1"
+revision = 1
+description = "CLI-утилита: A cargo subcommand that ensures dependencies are declared with default-features = false"
+license = "MIT"
+homepage = "https://github.com/microsoft/ox-tools"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/cargo-ensure-no-default-features/cargo-ensure-no-default-features-1.1.1.crate"
+sha256 = "a53f651595ec4d48a42fc2da85a4ef68d55ac3ed3892a8b2aa82c72dcdf1d765"
+
+[build]
+type = "cargo"
+locked = false

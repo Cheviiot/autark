@@ -1,0 +1,19 @@
+{
+  "name": "truncate",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Изменение размера файла",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/truncate/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 69,
+  "download_size": 207,
+  "sha256": "c0a0864bf23a90ddb61a2acf5300353d5f81c7068f909c08ee5d8353fd1f9d75",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/truncate-1.37.0-1-any.tar.zst"
+}

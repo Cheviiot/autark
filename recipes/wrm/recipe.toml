@@ -1,0 +1,15 @@
+name = "wrm"
+version = "0.3.0"
+revision = 1
+description = "CLI-утилита: Remove files or directories."
+license = "MIT OR Apache-2.0"
+homepage = "https://github.com/9yokuro/wrm.git"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/wrm/wrm-0.3.0.crate"
+sha256 = "42164cbdf3b2859526d70f4731b4079bc3dd9b2caf5150eb0d668382dd3c999a"
+
+[build]
+type = "cargo"
+locked = false

@@ -1,0 +1,17 @@
+{
+  "name": "dataurl",
+  "version": "0.3.1",
+  "revision": 1,
+  "description": "CLI-утилита: CLI tool and Rust crate for parsing and generating data URLs",
+  "license": "CC0-1.0",
+  "homepage": "https://github.com/Y2Z/dataurl",
+  "recipe": "recipes/dataurl/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 692952,
+  "download_size": 355310,
+  "sha256": "b3298e7f6074ec75fe1b0a35f9cda3b2d7d329ccc937f7967a73c38e8a1b2529",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/dataurl-0.3.1-1-aarch64.tar.zst"
+}

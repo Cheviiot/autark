@@ -1,0 +1,15 @@
+name = "pug"
+version = "0.2.0"
+revision = 1
+description = "CLI-утилита: pug.js port to Rust"
+license = "MIT"
+homepage = "https://github.com/bnoctis/pug-rs"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/pug/pug-0.2.0.crate"
+sha256 = "2e764f662f585e3dc9d0848e8c64d7c6b948257fc3267de028ce4c06c5e4772e"
+
+[build]
+type = "cargo"
+locked = false

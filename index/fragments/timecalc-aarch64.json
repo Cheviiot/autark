@@ -1,0 +1,17 @@
+{
+  "name": "timecalc",
+  "version": "0.4.15",
+  "revision": 1,
+  "description": "CLI-утилита: Calculate the total duration of a given set of intervals and durations",
+  "license": "MIT",
+  "homepage": "https://github.com/granddave/timecalc-rs/",
+  "recipe": "recipes/timecalc/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 2114151,
+  "download_size": 706244,
+  "sha256": "fde07aba59ff330359183fbec58c1a89b12ebb03d5043feb4e378a096dd84702",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/timecalc-0.4.15-1-aarch64.tar.zst"
+}

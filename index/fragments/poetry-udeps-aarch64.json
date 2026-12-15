@@ -1,0 +1,17 @@
+{
+  "name": "poetry-udeps",
+  "version": "0.2.11",
+  "revision": 1,
+  "description": "CLI-утилита: Renamed to pyproject-udeps. Find unused dependencies in pyproject.toml.",
+  "license": "BlueOak-1.0.0",
+  "homepage": "https://github.com/lukehsiao/pyproject-udeps",
+  "recipe": "recipes/poetry-udeps/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 4797192,
+  "download_size": 1660916,
+  "sha256": "b100f1718ff9719ae511cb9d236d7a0775ad56f4dd253dae7ccb9831d8d960f0",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/poetry-udeps-0.2.11-1-aarch64.tar.zst"
+}

@@ -1,0 +1,15 @@
+name = "mf"
+version = "2.1.1"
+revision = 1
+description = "CLI-утилита: I modify files."
+license = "MIT"
+homepage = "https://github.com/clientcrash"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/mf/mf-2.1.1.crate"
+sha256 = "3e804ad6310acef99d7c7af0a561d21e479aa389f8afc70acf2b7a1c0e096647"
+
+[build]
+type = "cargo"
+locked = false

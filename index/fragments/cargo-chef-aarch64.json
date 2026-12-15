@@ -1,0 +1,17 @@
+{
+  "name": "cargo-chef",
+  "version": "0.1.78",
+  "revision": 1,
+  "description": "CLI-утилита: A cargo sub-command to build project dependencies for optimal Docker layer caching.",
+  "license": "Apache-2.0 OR MIT",
+  "homepage": "https://github.com/LukeMathWalker/cargo-chef",
+  "recipe": "recipes/cargo-chef/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 3670153,
+  "download_size": 1274225,
+  "sha256": "5d79da54df51e3110b36694d48809a76e57f96ee1057d656348885fab1a60276",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/cargo-chef-0.1.78-1-aarch64.tar.zst"
+}

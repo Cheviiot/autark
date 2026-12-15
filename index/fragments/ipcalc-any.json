@@ -1,0 +1,19 @@
+{
+  "name": "ipcalc",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Калькулятор IP-адресов",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/ipcalc/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 67,
+  "download_size": 207,
+  "sha256": "0c26390ac372fca52a4131251e17f1d222a5de451e55262f37c1ade2d4a03e5a",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/ipcalc-1.37.0-1-any.tar.zst"
+}

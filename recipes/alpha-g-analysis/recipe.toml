@@ -1,0 +1,15 @@
+name = "alpha-g-analysis"
+version = "0.5.9"
+revision = 1
+description = "CLI-утилита: Analysis binaries for the ALPHA-g experiment"
+license = "MIT"
+homepage = "https://github.com/ALPHA-g-Experiment/alpha-g"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/alpha-g-analysis/alpha-g-analysis-0.5.9.crate"
+sha256 = "032d4753b3d303c40c5925afafc2a490ecf822efc40c2351b2d59c46f94c6dee"
+
+[build]
+type = "cargo"
+locked = false

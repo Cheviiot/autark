@@ -1,0 +1,17 @@
+{
+  "name": "rtime",
+  "version": "0.6.1",
+  "revision": 1,
+  "description": "CLI-утилита: similar to linux time command but writting the elapsed time continuosly on screen",
+  "license": "GPL-3.0",
+  "homepage": "https://github.com/jleahred/rtime",
+  "recipe": "recipes/rtime/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 521635,
+  "download_size": 222247,
+  "sha256": "4a8457373393544d4b53dc85407c67af9d80339c8cb9635967bb2517b0c6a3ef",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/rtime-0.6.1-1-x86_64.tar.zst"
+}

@@ -1,0 +1,15 @@
+name = "aki-mline"
+version = "0.2.1"
+revision = 1
+description = "CLI-утилита: match line, regex text filter like a grep of linux command."
+license = "MIT OR Apache-2.0"
+homepage = "https://github.com/aki-akaguma/aki-mline"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/aki-mline/aki-mline-0.2.1.crate"
+sha256 = "22c9d72527789feb3bcba494dbb73623d633a05e5569b0bc2871f1c2ea24e8f9"
+
+[build]
+type = "cargo"
+locked = false

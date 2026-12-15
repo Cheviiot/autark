@@ -1,0 +1,19 @@
+{
+  "name": "realpath",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Абсолютный путь",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/realpath/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 69,
+  "download_size": 206,
+  "sha256": "90a44bf204bf99dda786a85f2495b6142e3190651e7f76279d41ab4ed0c0ece9",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/realpath-1.37.0-1-any.tar.zst"
+}

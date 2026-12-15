@@ -1,0 +1,17 @@
+{
+  "name": "eval-md",
+  "version": "1.1.0",
+  "revision": 1,
+  "description": "CLI-утилита: This is a tool to evaluate or export code from Markdown files",
+  "license": "LicenseRef-upstream",
+  "homepage": "https://github.com/yitsushi/eval-md",
+  "recipe": "recipes/eval-md/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 925999,
+  "download_size": 356424,
+  "sha256": "14962f02f99defd852343191fc89ff852949ebb1fdefd3421ac07c3b7361c14b",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/eval-md-1.1.0-1-x86_64.tar.zst"
+}

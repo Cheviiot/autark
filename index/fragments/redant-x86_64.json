@@ -1,0 +1,17 @@
+{
+  "name": "redant",
+  "version": "0.1.11",
+  "revision": 1,
+  "description": "CLI-утилита: This app generates a combination of a random color and a random creature (real and fictional)",
+  "license": "MIT",
+  "homepage": "https://github.com/hamzamohdzubair/redant.git",
+  "recipe": "recipes/redant/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 852934,
+  "download_size": 338168,
+  "sha256": "a3be5c8bdd6130e886eddf66cebd6c212f08724973ee38833e0ea16d5b1973c0",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/redant-0.1.11-1-x86_64.tar.zst"
+}

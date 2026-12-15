@@ -1,0 +1,19 @@
+{
+  "name": "ar",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Работа с архивами ar",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/ar/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 63,
+  "download_size": 198,
+  "sha256": "3e3825a297c316a29837be40d3b811c647f094ad7c060d24c829bedba5ddb4e8",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/ar-1.37.0-1-any.tar.zst"
+}

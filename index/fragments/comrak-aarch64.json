@@ -1,0 +1,17 @@
+{
+  "name": "comrak",
+  "version": "1.4.0",
+  "revision": 1,
+  "description": "CLI-утилита: A 100% CommonMark-compatible GitHub Flavored Markdown parser and formatter",
+  "license": "BSD-2-Clause",
+  "homepage": "https://github.com/kivikakk/comrak",
+  "recipe": "recipes/comrak/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 3862751,
+  "download_size": 1335030,
+  "sha256": "e36b9428fdbf7015e8dcb22b4e48f0e72be8b4a679fc02643168ae9eb75d5175",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/comrak-1.4.0-1-aarch64.tar.zst"
+}

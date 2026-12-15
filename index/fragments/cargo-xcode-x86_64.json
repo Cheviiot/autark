@@ -1,0 +1,17 @@
+{
+  "name": "cargo-xcode",
+  "version": "1.11.2",
+  "revision": 1,
+  "description": "CLI-утилита: Make Xcode project files from Cargo projects",
+  "license": "MIT",
+  "homepage": "https://gitlab.com/kornelski/cargo-xcode",
+  "recipe": "recipes/cargo-xcode/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 892897,
+  "download_size": 352864,
+  "sha256": "43fc0a3eabc4febb10ceb4bf352aec45d53e4a362ecff7e392867184d221358d",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/cargo-xcode-1.11.2-1-x86_64.tar.zst"
+}

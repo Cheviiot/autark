@@ -1,0 +1,17 @@
+{
+  "name": "husky-rs",
+  "version": "0.4.1",
+  "revision": 1,
+  "description": "CLI-утилита: Git hooks manager for Rust projects - automatically install and manage Git hooks on build",
+  "license": "MIT OR Apache-2.0",
+  "homepage": "https://github.com/pplmx/husky-rs",
+  "recipe": "recipes/husky-rs/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 345594,
+  "download_size": 162823,
+  "sha256": "8bbbda04a62bda80625c7f0b563d1cd81765341f42f25f8ddb1a9df79f939412",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/husky-rs-0.4.1-1-aarch64.tar.zst"
+}

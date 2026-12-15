@@ -1,0 +1,15 @@
+name = "happiness_cli"
+version = "0.1.31"
+revision = 1
+description = "CLI-утилита: Tool to easily track your perceived happiness"
+license = "MIT OR Apache-2.0"
+homepage = "https://bitbucket.org/UnorganizedRobot/happiness_cli/src/master/"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/happiness_cli/happiness_cli-0.1.31.crate"
+sha256 = "e783d95c68497d6b7b02ace0a3879c2441e85e7d7b2ab7999821fe3242c2585b"
+
+[build]
+type = "cargo"
+locked = false

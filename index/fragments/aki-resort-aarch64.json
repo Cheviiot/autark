@@ -1,0 +1,17 @@
+{
+  "name": "aki-resort",
+  "version": "0.2.1",
+  "revision": 1,
+  "description": "CLI-утилита: sort lines of text. You can use regex to specify the KEY.",
+  "license": "MIT OR Apache-2.0",
+  "homepage": "https://github.com/aki-akaguma/aki-resort",
+  "recipe": "recipes/aki-resort/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1987067,
+  "download_size": 646311,
+  "sha256": "80d7a54eb26419b1b0dda6911ab1728895b6a9fe6124ff42025747f0e1d4c0fe",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/aki-resort-0.2.1-1-aarch64.tar.zst"
+}

@@ -1,0 +1,15 @@
+name = "cargo-bom"
+version = "0.7.1"
+revision = 1
+description = "CLI-утилита: Bill of Materials for Rust Crates"
+license = "MIT"
+homepage = "https://github.com/sensorfu/cargo-bom#readme"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/cargo-bom/cargo-bom-0.7.1.crate"
+sha256 = "7220f6e6bced66a5b778926f191bfc187e031727ff61370d8b50c40fe63039ff"
+
+[build]
+type = "cargo"
+locked = false

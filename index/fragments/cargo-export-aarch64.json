@@ -1,0 +1,17 @@
+{
+  "name": "cargo-export",
+  "version": "0.3.0",
+  "revision": 1,
+  "description": "CLI-утилита: Utility to export compiler artifacts from cargo build process",
+  "license": "MIT",
+  "homepage": "https://github.com/bazhenov/cargo-export",
+  "recipe": "recipes/cargo-export/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 507991,
+  "download_size": 232368,
+  "sha256": "88a5ac599d42b89fba8a6b1503dbf7dcfbd0465b8cd10142408b01c79c68091a",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/cargo-export-0.3.0-1-aarch64.tar.zst"
+}

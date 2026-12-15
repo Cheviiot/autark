@@ -1,0 +1,15 @@
+name = "mack"
+version = "1.5.0"
+revision = 1
+description = "CLI-утилита: An opinionated, fast music organiser."
+license = "MIT"
+homepage = "https://github.com/cdown/mack"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/mack/mack-1.5.0.crate"
+sha256 = "5cd71ef8df1ef330be69199e002820195ea1a463bd64f8c22087007981b18c2f"
+
+[build]
+type = "cargo"
+locked = false

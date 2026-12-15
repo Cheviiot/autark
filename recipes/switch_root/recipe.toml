@@ -1,0 +1,13 @@
+name = "switch_root"
+version = "1.37.0"
+revision = 1
+description = "Утилита switch_root из состава BusyBox"
+license = "GPL-2.0-only"
+homepage = "https://busybox.net/"
+arch = ["any"]
+deps = ["busybox>=1.37.0"]
+
+[build]
+type = "busybox-applet"
+applet = "switch_root"
+busybox = "busybox"

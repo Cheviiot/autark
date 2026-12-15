@@ -1,0 +1,17 @@
+{
+  "name": "flip-link",
+  "version": "0.1.12",
+  "revision": 1,
+  "description": "CLI-утилита: Flips the memory layout of embedded programs to protect against stack overflows",
+  "license": "MIT OR Apache-2.0",
+  "homepage": "https://github.com/knurling-rs/flip-link",
+  "recipe": "recipes/flip-link/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 722008,
+  "download_size": 296577,
+  "sha256": "b7feb162312c15ddc499f03660d95caffd7e14f147ddd34b9d174b3c05f41929",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/flip-link-0.1.12-1-x86_64.tar.zst"
+}

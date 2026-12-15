@@ -1,0 +1,15 @@
+name = "flip-link"
+version = "0.1.12"
+revision = 1
+description = "CLI-утилита: Flips the memory layout of embedded programs to protect against stack overflows"
+license = "MIT OR Apache-2.0"
+homepage = "https://github.com/knurling-rs/flip-link"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/flip-link/flip-link-0.1.12.crate"
+sha256 = "cbd587c035948dcf7ffee86d331e3c9a4ec977f3daac841ade6bc54304e7ed05"
+
+[build]
+type = "cargo"
+locked = false

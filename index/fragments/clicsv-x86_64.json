@@ -1,0 +1,17 @@
+{
+  "name": "clicsv",
+  "version": "1.1.0",
+  "revision": 1,
+  "description": "CLI-утилита: CommandLine Spreadsheet Editor",
+  "license": "MIT",
+  "homepage": "https://github.com/sudo-shaka/clicsv",
+  "recipe": "recipes/clicsv/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 493547,
+  "download_size": 224572,
+  "sha256": "f5510933481e5444f4e55958c99a4d5c8dbe754c5712aafb28844927af523e57",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/clicsv-1.1.0-1-x86_64.tar.zst"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "free",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Сведения о памяти",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/free/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 65,
+  "download_size": 206,
+  "sha256": "1ed094aab11aca93710775a06abee76ae993aad2ba23c3486cd88e9b5dfa8fc4",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/free-1.37.0-1-any.tar.zst"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "arping",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Утилита arping из состава BusyBox",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/arping/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 67,
+  "download_size": 206,
+  "sha256": "da414faa254528f8c0b91458de42342c4f1b24dfc661647bc080f5c671f92f43",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/arping-1.37.0-1-any.tar.zst"
+}

@@ -1,0 +1,15 @@
+name = "json_diff"
+version = "0.1.2"
+revision = 1
+description = "CLI-утилита: A small diff tool utility for comparing jsons"
+license = "Unlicense"
+homepage = "https://github.com/ksceriath/json-diff"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/json_diff/json_diff-0.1.2.crate"
+sha256 = "01762fdec00460cba8786f077ec705a93653b5eccad7688e66f3225ceff35098"
+
+[build]
+type = "cargo"
+locked = false

@@ -1,0 +1,15 @@
+name = "livid-cli"
+version = "0.1.8"
+revision = 1
+description = "CLI-утилита: Builds and bundles your wasm web app"
+license = "MIT"
+homepage = "https://github.com/MoAlyousef/livid-rs"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/livid-cli/livid-cli-0.1.8.crate"
+sha256 = "65154a50e6dd807027dacec741c76ad1ddd77466c4ca256b7005b4297b37a928"
+
+[build]
+type = "cargo"
+locked = false

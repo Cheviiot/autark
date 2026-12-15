@@ -1,0 +1,17 @@
+{
+  "name": "toml2json",
+  "version": "1.4.0",
+  "revision": 1,
+  "description": "CLI-утилита: Convert TOML to JSON",
+  "license": "MIT",
+  "homepage": "https://github.com/woodruffw/toml2json",
+  "recipe": "recipes/toml2json/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1096485,
+  "download_size": 425237,
+  "sha256": "a74ec0032dd3b65cf1b2c3f0e7ad22e64eae825bca3d6663e64a7808c3dc7ab6",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/toml2json-1.4.0-1-x86_64.tar.zst"
+}

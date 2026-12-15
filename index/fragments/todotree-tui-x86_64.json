@@ -1,0 +1,17 @@
+{
+  "name": "todotree-tui",
+  "version": "0.12.4",
+  "revision": 1,
+  "description": "CLI-утилита: Simple change **TODO** flags in directory and subdirectory.",
+  "license": "GPL-3.0-only",
+  "homepage": "https://github.com/Narfinger/todotree-tui",
+  "recipe": "recipes/todotree-tui/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 3228745,
+  "download_size": 1081341,
+  "sha256": "c6f9a0713f651098184642631aa0408bae2103c6734df1603977d8a4544e1f5f",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/todotree-tui-0.12.4-1-x86_64.tar.zst"
+}

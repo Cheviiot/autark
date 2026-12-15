@@ -1,0 +1,17 @@
+{
+  "name": "apimock",
+  "version": "6.4.0",
+  "revision": 1,
+  "description": "CLI-утилита: HTTP(S) mock server. Drop JSON files into a folder and your API immediately exists.",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/apimokka/apimock-rs",
+  "recipe": "recipes/apimock/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 9308646,
+  "download_size": 2964017,
+  "sha256": "e04bb985b2cc4be6ed14a93ff7f8b4006202a7439befbe211bbc2acd164f485e",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/apimock-6.4.0-1-aarch64.tar.zst"
+}

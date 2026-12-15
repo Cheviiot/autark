@@ -1,0 +1,17 @@
+{
+  "name": "hadolint-sarif",
+  "version": "0.8.0",
+  "revision": 1,
+  "description": "CLI-утилита: Convert hadolint output to SARIF",
+  "license": "MIT",
+  "homepage": "https://psastras.github.io/sarif-rs/",
+  "recipe": "recipes/hadolint-sarif/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1115595,
+  "download_size": 424933,
+  "sha256": "698121275b08c716302b4d8e5ca3dd972efe61e1faa0f4d11efd8feda2e70753",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/hadolint-sarif-0.8.0-1-aarch64.tar.zst"
+}

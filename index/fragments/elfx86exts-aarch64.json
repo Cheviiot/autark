@@ -1,0 +1,17 @@
+{
+  "name": "elfx86exts",
+  "version": "0.6.2",
+  "revision": 1,
+  "description": "CLI-утилита: Decode x86 binaries (ELF or MachO) and print out which instruction set extensions they use.",
+  "license": "MIT",
+  "homepage": "https://github.com/pkgw/elfx86exts",
+  "recipe": "recipes/elfx86exts/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 7023254,
+  "download_size": 1049375,
+  "sha256": "abee4b724b141925b53b876a0c588464c3eb7773d5c44aa574d61d5e8abe8c2c",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/elfx86exts-0.6.2-1-aarch64.tar.zst"
+}

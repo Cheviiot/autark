@@ -1,0 +1,19 @@
+{
+  "name": "sha256sum",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Контрольная сумма SHA-256",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/sha256sum/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 70,
+  "download_size": 208,
+  "sha256": "07c204f7316dedc4c4c85d16c7395aabd03179994952f23b95e29c3e8df20c10",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/sha256sum-1.37.0-1-any.tar.zst"
+}

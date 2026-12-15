@@ -1,0 +1,19 @@
+{
+  "name": "umount",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Утилита umount из состава BusyBox",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/umount/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 67,
+  "download_size": 206,
+  "sha256": "65d2837a5772c54fe9c62679f43670c10d87228c98eb1c89ee7e57a52cc9c2f9",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/umount-1.37.0-1-any.tar.zst"
+}

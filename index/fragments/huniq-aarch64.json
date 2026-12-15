@@ -1,0 +1,17 @@
+{
+  "name": "huniq",
+  "version": "2.7.0",
+  "revision": 1,
+  "description": "CLI-утилита: Filter out duplicates on the command line. Replacement for `sort | uniq` optimized for speed (10x faster).",
+  "license": "BSD-3-Clause",
+  "homepage": "https://github.com/koraa/huniq",
+  "recipe": "recipes/huniq/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 612598,
+  "download_size": 287647,
+  "sha256": "380e9eb4c0e96f54e545ef18c7fd2766b99540cf8cb7bd949a2a9f506ae999ea",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/huniq-2.7.0-1-aarch64.tar.zst"
+}

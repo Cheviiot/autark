@@ -1,0 +1,17 @@
+{
+  "name": "tictacterminal",
+  "version": "2.0.5",
+  "revision": 1,
+  "description": "CLI-утилита: Tic Tac Toe, Terminal",
+  "license": "MIT",
+  "homepage": "https://github.com/ericwburden/tictactoe",
+  "recipe": "recipes/tictacterminal/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 476804,
+  "download_size": 210856,
+  "sha256": "bd200d7f00a030da463ff1708c648eb365d0604189ea823498587a39322795b0",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/tictacterminal-2.0.5-1-x86_64.tar.zst"
+}

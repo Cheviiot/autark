@@ -1,0 +1,15 @@
+name = "notebook_rs"
+version = "0.5.3"
+revision = 1
+description = "CLI-утилита: CLI utility for plaintext notetaking."
+license = "MIT"
+homepage = "https://github.com/dbxnr/notebook_rs"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/notebook_rs/notebook_rs-0.5.3.crate"
+sha256 = "1c521a5dde02f4027b42eb37cfbfc988f499e61f9c6a1957f0fba5c8e9d4cadf"
+
+[build]
+type = "cargo"
+locked = false

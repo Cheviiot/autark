@@ -1,0 +1,15 @@
+name = "dister"
+version = "0.1.9"
+revision = 1
+description = "CLI-утилита: Builds and bundles your wasm web app"
+license = "MIT"
+homepage = "https://github.com/MoAlyousef/dister"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/dister/dister-0.1.9.crate"
+sha256 = "2c83c8d2f0617e81ffd98a838fa57b61f34890017e29b0c6293b9ad33202d62e"
+
+[build]
+type = "cargo"
+locked = false

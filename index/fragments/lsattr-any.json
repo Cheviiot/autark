@@ -1,0 +1,19 @@
+{
+  "name": "lsattr",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Атрибуты файлов",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/lsattr/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 67,
+  "download_size": 209,
+  "sha256": "65df3253ff9aa0d995b50db64cb674ea5cfa3ea35e1930e1db903577183e5efb",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/lsattr-1.37.0-1-any.tar.zst"
+}

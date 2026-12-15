@@ -1,0 +1,19 @@
+{
+  "name": "cat",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Вывод содержимого файлов",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/cat/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 64,
+  "download_size": 201,
+  "sha256": "ed813994e98d6de541c376f36ae78ee5cb904e523cfc7340747f7fbc457959ad",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/cat-1.37.0-1-any.tar.zst"
+}

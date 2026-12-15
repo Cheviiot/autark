@@ -1,0 +1,15 @@
+name = "cargo-wapm"
+version = "0.3.6"
+revision = 1
+description = "CLI-утилита: Publish a Rust crate to the WebAssembly Package Manager."
+license = "Apache-2.0"
+homepage = "https://github.com/Michael-F-Bryan/cargo-wapm"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/cargo-wapm/cargo-wapm-0.3.6.crate"
+sha256 = "f2896a7b9048d657d5afe3df149fbf38a7560233ea8c6b7d69f04f1a5d72c1e9"
+
+[build]
+type = "cargo"
+locked = false

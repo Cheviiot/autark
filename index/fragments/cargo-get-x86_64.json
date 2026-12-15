@@ -1,0 +1,17 @@
+{
+  "name": "cargo-get",
+  "version": "1.4.0",
+  "revision": 1,
+  "description": "CLI-утилита: Cargo plugin to easily query information from Cargo.toml files",
+  "license": "Apache-2.0/MIT",
+  "homepage": "https://github.com/nicolaiunrein/cargo-get",
+  "recipe": "recipes/cargo-get/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 2106368,
+  "download_size": 704219,
+  "sha256": "b0da9b55c1bcfdddcd17a1bb74bfd5a083b0c7d6989dc647869c5854ab7dc4f4",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/cargo-get-1.4.0-1-x86_64.tar.zst"
+}

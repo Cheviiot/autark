@@ -1,0 +1,15 @@
+name = "sconectl"
+version = "6.0.0"
+revision = 1
+description = "CLI-утилита: sconectl helps to transform cloud-native applications into cloud-confidential applications. It supports to transform native services into confidentia…"
+license = "MIT OR Apache-2.0"
+homepage = "https://sconedocs.github.io/"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/sconectl/sconectl-6.0.0.crate"
+sha256 = "c251a457ef43652a443e6d136da99024479d1b0daef91fde46b342d844902b7b"
+
+[build]
+type = "cargo"
+locked = false

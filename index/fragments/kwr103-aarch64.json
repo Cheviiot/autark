@@ -1,0 +1,17 @@
+{
+  "name": "kwr103",
+  "version": "0.2.0",
+  "revision": 1,
+  "description": "CLI-утилита: Remote control Korad KWR103 programmable DC power supplies",
+  "license": "MIT OR Apache-2.0",
+  "homepage": "https://codeberg.org/weinshec/kwr103",
+  "recipe": "recipes/kwr103/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 899201,
+  "download_size": 367216,
+  "sha256": "edd3a46767d5cc2f17717daf698cd5b6571fd49c4cac6621ec6130a1af03f676",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/kwr103-0.2.0-1-aarch64.tar.zst"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "counts",
+  "version": "1.0.7",
+  "revision": 1,
+  "description": "CLI-утилита: A command line tool for ad hoc profiling.",
+  "license": "Unlicense",
+  "homepage": "https://github.com/nnethercote/counts",
+  "recipe": "recipes/counts/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 522506,
+  "download_size": 239171,
+  "sha256": "268bf7b58f27f988d333348806958e1684dc3aab3316d5545cd5df0b43954749",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/counts-1.0.7-1-aarch64.tar.zst"
+}

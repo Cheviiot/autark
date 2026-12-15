@@ -1,0 +1,17 @@
+{
+  "name": "smbpndk-cli",
+  "version": "0.4.0",
+  "revision": 1,
+  "description": "CLI-утилита: Renamed to smbcloud-cli. The smbCloud command line interface for deploying apps by smbCloud. Enterprise power at startup velocity.",
+  "license": "Apache-2.0",
+  "homepage": "https://smbcloud.xyz",
+  "recipe": "recipes/smbpndk-cli/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 312384,
+  "download_size": 147495,
+  "sha256": "ce27820573d747410d0de25b8a21398c88ed910929db64b440b6d6eb1c1edf55",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/smbpndk-cli-0.4.0-1-aarch64.tar.zst"
+}

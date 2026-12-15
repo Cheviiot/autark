@@ -1,0 +1,15 @@
+name = "makegen"
+version = "0.2.6"
+revision = 1
+description = "CLI-утилита: makegen is a command line tool that automatically generates a Makefile. Please note that it only works for C/C++ projects and is more a of quick solu…"
+license = "GPL-2.0"
+homepage = "https://github.com/GeorgeLS/Makefile-Generator-V2"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/makegen/makegen-0.2.6.crate"
+sha256 = "cc7894b9702c372baef556ce720a8168a00ede3f3b2c76b6ea66d01185a77b09"
+
+[build]
+type = "cargo"
+locked = false

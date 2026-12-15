@@ -1,0 +1,19 @@
+{
+  "name": "readlink",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Чтение символических ссылок",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/readlink/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 69,
+  "download_size": 211,
+  "sha256": "ddf1fab008d8ac8517660430262a1b77800f532899a4a36715dec15f3b279ff3",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/readlink-1.37.0-1-any.tar.zst"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "xwin",
+  "version": "0.10.0",
+  "revision": 1,
+  "description": "CLI-утилита: Allows downloading and repacking the MSVC CRT and Windows SDK for cross compilation",
+  "license": "Apache-2.0 OR MIT",
+  "homepage": "https://github.com/Jake-Shadle/xwin",
+  "recipe": "recipes/xwin/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 10016289,
+  "download_size": 2898455,
+  "sha256": "448b2888e6c37462baa24676108cd58efbad9aed894b52213fced17cd99f4f9f",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/xwin-0.10.0-1-x86_64.tar.zst"
+}

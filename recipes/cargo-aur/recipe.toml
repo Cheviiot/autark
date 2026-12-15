@@ -1,0 +1,15 @@
+name = "cargo-aur"
+version = "1.7.1"
+revision = 1
+description = "CLI-утилита: Prepare Rust projects to be released on the Arch Linux User Repository."
+license = "MIT"
+homepage = "https://github.com/fosskers/cargo-aur"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/cargo-aur/cargo-aur-1.7.1.crate"
+sha256 = "a475dd0482fb5b2782f7edf1728430fa5c2dabc9298771b60e7e7ae708eab31c"
+
+[build]
+type = "cargo"
+locked = false

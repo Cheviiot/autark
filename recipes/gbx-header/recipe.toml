@@ -1,0 +1,15 @@
+name = "gbx-header"
+version = "0.6.0"
+revision = 1
+description = "CLI-утилита: Partial parser for GBX files"
+license = "MIT"
+homepage = "https://github.com/mtib/gbx-header"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/gbx-header/gbx-header-0.6.0.crate"
+sha256 = "5d5d6f931fac6948aea162e32cab2c59538a7954cda72db79da96def649a4953"
+
+[build]
+type = "cargo"
+locked = false

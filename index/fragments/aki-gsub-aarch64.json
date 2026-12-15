@@ -1,0 +1,17 @@
+{
+  "name": "aki-gsub",
+  "version": "0.2.1",
+  "revision": 1,
+  "description": "CLI-утилита: substitude text command, replace via regex.",
+  "license": "MIT OR Apache-2.0",
+  "homepage": "https://github.com/aki-akaguma/aki-gsub",
+  "recipe": "recipes/aki-gsub/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1699219,
+  "download_size": 557563,
+  "sha256": "383706065d4d5f92a3bd6431671c8f89c80c5f242c9bd00a740c3e3fece6dca8",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/aki-gsub-0.2.1-1-aarch64.tar.zst"
+}

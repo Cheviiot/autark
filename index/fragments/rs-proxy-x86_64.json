@@ -1,0 +1,17 @@
+{
+  "name": "rs-proxy",
+  "version": "0.11.0",
+  "revision": 1,
+  "description": "CLI-утилита: a simple, cross-platform, multi-client TCP proxy for Old-school RS2/JS5",
+  "license": "MIT",
+  "homepage": "https://github.com/Jire/rs-proxy",
+  "recipe": "recipes/rs-proxy/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 948579,
+  "download_size": 377132,
+  "sha256": "6a257c5064fee70613abb2fd3c4b22916c29c94be0114521061fb15f860d7deb",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/rs-proxy-0.11.0-1-x86_64.tar.zst"
+}

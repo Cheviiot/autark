@@ -1,0 +1,15 @@
+name = "automove"
+version = "1.2.0"
+revision = 1
+description = "CLI-утилита: Moves files that match a certain pattern described in move.toml into a subdirectory."
+license = "MIT"
+homepage = "https://github.com/Narfinger/automove"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/automove/automove-1.2.0.crate"
+sha256 = "31b39dfb7675c368158d60f491f65c9b4b7a816911788193e94841744950bffe"
+
+[build]
+type = "cargo"
+locked = false

@@ -1,0 +1,19 @@
+{
+  "name": "cut",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Выбор полей и колонок",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/cut/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 64,
+  "download_size": 201,
+  "sha256": "6466352f6d57609a63893027af749da374b037c54b24ac0fecabf1d0a047655d",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/cut-1.37.0-1-any.tar.zst"
+}

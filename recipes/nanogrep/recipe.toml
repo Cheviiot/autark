@@ -1,0 +1,15 @@
+name = "nanogrep"
+version = "2.2.1"
+revision = 1
+description = "CLI-утилита: Custom simplified implementation of minigrep with additional features"
+license = "MIT"
+homepage = "https://github.com/Uniminin/nanogrep"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/nanogrep/nanogrep-2.2.1.crate"
+sha256 = "d439ae880e866f4c5ce297b643f0387ba1080772aeedec1ad8b7f578898eac73"
+
+[build]
+type = "cargo"
+locked = false

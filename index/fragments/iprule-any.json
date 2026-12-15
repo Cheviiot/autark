@@ -1,0 +1,19 @@
+{
+  "name": "iprule",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Утилита iprule из состава BusyBox",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/iprule/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 67,
+  "download_size": 205,
+  "sha256": "f17bfc7882240f4842f60efe9cd1e1f581779c4703ec0ded3f64bc8174c70b83",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/iprule-1.37.0-1-any.tar.zst"
+}

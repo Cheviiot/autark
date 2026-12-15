@@ -1,0 +1,15 @@
+name = "cdwe"
+version = "0.3.0"
+revision = 1
+description = "CLI-утилита: cd with env vars"
+license = "MIT"
+homepage = "https://github.com/synoet/cdwe"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/cdwe/cdwe-0.3.0.crate"
+sha256 = "373d31d587f6eeec19b75e8362c1365dda58b4f1996db4acbdf5e284dabd832e"
+
+[build]
+type = "cargo"
+locked = false

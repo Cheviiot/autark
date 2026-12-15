@@ -1,0 +1,15 @@
+name = "aki-xtee"
+version = "0.2.1"
+revision = 1
+description = "CLI-утилита: copy standard input to each files and standard output."
+license = "MIT OR Apache-2.0"
+homepage = "https://github.com/aki-akaguma/aki-xtee"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/aki-xtee/aki-xtee-0.2.1.crate"
+sha256 = "1a8113b9eab1769ea69ac5a2ad264fe28f43d0909950f01c6d7584415e15398d"
+
+[build]
+type = "cargo"
+locked = false

@@ -1,0 +1,15 @@
+name = "simple-ssl-acme-cloudflare"
+version = "1.1.1"
+revision = 1
+description = "CLI-утилита: Simple SSL with ACME and CloudFlare is a tool to simply apply SSL certificates by using OpenSSL and ACME via CloudFlare DNS."
+license = "MIT"
+homepage = "https://magiclen.org/simple-ssl-acme-cloudflare"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/simple-ssl-acme-cloudflare/simple-ssl-acme-cloudflare-1.1.1.crate"
+sha256 = "e90ff9a41ab098943dbeb39089d8664292ef350776d9a5c4c36838ae7fcec58c"
+
+[build]
+type = "cargo"
+locked = false

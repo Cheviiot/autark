@@ -1,0 +1,17 @@
+{
+  "name": "kondo",
+  "version": "0.9.0",
+  "revision": 1,
+  "description": "CLI-утилита: kondo is a filesystem cleaning tool that recursively searches directories for known project structures and determines how much space you could save b…",
+  "license": "MIT",
+  "homepage": "https://github.com/tbillington/kondo",
+  "recipe": "recipes/kondo/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 3186139,
+  "download_size": 1043600,
+  "sha256": "0d228f0f672fde8554388c88b8e9611ac7b8d4595850b9543d570fdc4751487a",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/kondo-0.9.0-1-x86_64.tar.zst"
+}

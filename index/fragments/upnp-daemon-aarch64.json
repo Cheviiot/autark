@@ -1,0 +1,17 @@
+{
+  "name": "upnp-daemon",
+  "version": "0.7.2",
+  "revision": 1,
+  "description": "CLI-утилита: A daemon for continuously opening ports via UPnP.",
+  "license": "WTFPL",
+  "homepage": "https://github.com/FloGa/upnp-daemon",
+  "recipe": "recipes/upnp-daemon/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 3113403,
+  "download_size": 1051033,
+  "sha256": "dcf3eaa1c65044b6a416f554d72a6adb608583942da60289aff7f3e014a679e5",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/upnp-daemon-0.7.2-1-aarch64.tar.zst"
+}

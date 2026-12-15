@@ -1,0 +1,19 @@
+{
+  "name": "tail",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Последние строки файла",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/tail/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 65,
+  "download_size": 206,
+  "sha256": "ef87f178c601bd90914243dd5e060e2688ce2e8b6d150ea829acbd7e13d287d6",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/tail-1.37.0-1-any.tar.zst"
+}

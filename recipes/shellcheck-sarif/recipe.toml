@@ -1,0 +1,15 @@
+name = "shellcheck-sarif"
+version = "0.8.0"
+revision = 1
+description = "CLI-утилита: Convert shellcheck output to SARIF"
+license = "MIT"
+homepage = "https://psastras.github.io/sarif-rs/"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/shellcheck-sarif/shellcheck-sarif-0.8.0.crate"
+sha256 = "3eee74bd651e1a7708d5f1f7a7902974e2933a274995ddc4f78498eb67c70fd3"
+
+[build]
+type = "cargo"
+locked = false

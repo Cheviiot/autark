@@ -10,8 +10,8 @@
   "deps": [],
   "conflicts": [],
   "provides": [],
-  "size": 1752860,
-  "download_size": 671061,
-  "sha256": "40feb75b0d65998fc9d67a8f62d78821245de314b269a90e5369e81d48786b37",
+  "size": 1752271,
+  "download_size": 670777,
+  "sha256": "14ef849e3774afeb938db87b1a3eb93e54a18cd49171dc93504f3c6193d773d7",
   "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/eza-0.23.5-1-x86_64.tar.zst"
 }

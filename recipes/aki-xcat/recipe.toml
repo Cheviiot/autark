@@ -1,0 +1,15 @@
+name = "aki-xcat"
+version = "0.2.2"
+revision = 1
+description = "CLI-утилита: concatenate files that are plain, gzip, xz and zstd."
+license = "MIT OR Apache-2.0"
+homepage = "https://github.com/aki-akaguma/aki-xcat"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/aki-xcat/aki-xcat-0.2.2.crate"
+sha256 = "0a1979ee60ea548876a1de8af8a1c18f3a629247641704eb2ff9225bfca0e516"
+
+[build]
+type = "cargo"
+locked = false

@@ -1,0 +1,19 @@
+{
+  "name": "vconfig",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Утилита vconfig из состава BusyBox",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/vconfig/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 68,
+  "download_size": 207,
+  "sha256": "59f666e9063080c6032da68f1e567eb7878ea269814dc86ca2f93bd6b3fcdfaf",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/vconfig-1.37.0-1-any.tar.zst"
+}

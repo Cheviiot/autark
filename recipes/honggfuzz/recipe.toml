@@ -1,0 +1,15 @@
+name = "honggfuzz"
+version = "0.5.63"
+revision = 1
+description = "CLI-утилита: Fuzz your Rust code with Google-developed Honggfuzz !"
+license = "MIT/Apache-2.0/Unlicense/WTFPL"
+homepage = "https://github.com/rust-fuzz/honggfuzz-rs/blob/master/README.md"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/honggfuzz/honggfuzz-0.5.63.crate"
+sha256 = "1ac5316deb24258182ef142eb4563e61e629b2749cf1b99dd6ba4988d1c0d2bb"
+
+[build]
+type = "cargo"
+locked = false

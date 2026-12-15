@@ -1,0 +1,15 @@
+name = "grex"
+version = "1.4.6"
+revision = 1
+description = "CLI-утилита: grex generates regular expressions from user-provided test cases."
+license = "Apache-2.0"
+homepage = "https://github.com/pemistahl/grex"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/grex/grex-1.4.6.crate"
+sha256 = "4ada730ccbcaf2eaaf9d254661960b0211e042e031e307ba8fd39821307f46dd"
+
+[build]
+type = "cargo"
+locked = false

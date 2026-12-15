@@ -1,0 +1,15 @@
+name = "slint-updater"
+version = "1.16.1"
+revision = 1
+description = "CLI-утилита: Tool used to update .slint files from previous versions"
+license = "GPL-3.0-only OR LicenseRef-Slint-Royalty-free-2.0 OR LicenseRef-Slint-Software-3.0"
+homepage = "https://slint.dev"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/slint-updater/slint-updater-1.16.1.crate"
+sha256 = "3320632c3f82a0e4fd62d341d08819130085c22e5cad9d4a5349992efe453516"
+
+[build]
+type = "cargo"
+locked = false

@@ -1,0 +1,17 @@
+{
+  "name": "rsgen",
+  "version": "0.2.0",
+  "revision": 1,
+  "description": "CLI-утилита: Generates random characters string(s).",
+  "license": "MIT",
+  "homepage": "https://github.com/sadaie/rsgen",
+  "recipe": "recipes/rsgen/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 819601,
+  "download_size": 344154,
+  "sha256": "c43e1e8ddf1350d4b6e016bdaffaf730ad132b403bf5947440d3b3cabd16c71e",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/rsgen-0.2.0-1-x86_64.tar.zst"
+}

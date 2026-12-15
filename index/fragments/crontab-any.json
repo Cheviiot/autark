@@ -1,0 +1,19 @@
+{
+  "name": "crontab",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Управление заданиями cron",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/crontab/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 68,
+  "download_size": 204,
+  "sha256": "f8581efae1c7f2d78163f616bca120f62fd48d71311cd6ef4835234bcb9e9e78",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/crontab-1.37.0-1-any.tar.zst"
+}

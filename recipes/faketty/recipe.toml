@@ -1,0 +1,15 @@
+name = "faketty"
+version = "1.0.21"
+revision = 1
+description = "CLI-утилита: Wrapper to exec a command in a pty, even if redirecting the output"
+license = "MIT OR Apache-2.0"
+homepage = "https://github.com/dtolnay/faketty"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/faketty/faketty-1.0.21.crate"
+sha256 = "66f9bcc24fbfb012d64e77e7197c42e1f45ea03810ca72630e24a5479736bf5f"
+
+[build]
+type = "cargo"
+locked = false

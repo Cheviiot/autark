@@ -1,0 +1,15 @@
+name = "fzyr"
+version = "0.1.2"
+revision = 1
+description = "CLI-утилита: A fuzzy(er) finder 🔎"
+license = "LicenseRef-upstream"
+homepage = "https://github.com/yonni12/fzyr"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/fzyr/fzyr-0.1.2.crate"
+sha256 = "5f0d1c9db3ddaa88a020ad2685aa5352dbdb5f6630a9957e5abc9232cf826712"
+
+[build]
+type = "cargo"
+locked = false

@@ -1,0 +1,15 @@
+name = "tinymist-l10n"
+version = "0.15.0"
+revision = 1
+description = "CLI-утилита: Localization support for tinymist and typst."
+license = "Apache-2.0"
+homepage = "https://github.com/Myriad-Dreamin/tinymist"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/tinymist-l10n/tinymist-l10n-0.15.0.crate"
+sha256 = "cd579cc169be8bf795652662db861e9d5770e822e5973ae30b965879886b0160"
+
+[build]
+type = "cargo"
+locked = false

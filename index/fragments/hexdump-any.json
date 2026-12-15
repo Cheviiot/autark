@@ -1,0 +1,19 @@
+{
+  "name": "hexdump",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Шестнадцатеричный дамп",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/hexdump/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 68,
+  "download_size": 206,
+  "sha256": "95d40e62866390bd25078312334a0f67725f6408ab8841743064c81e7931eed8",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/hexdump-1.37.0-1-any.tar.zst"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "lsscsi",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Список устройств SCSI",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/lsscsi/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 67,
+  "download_size": 205,
+  "sha256": "ebbf241517de0f48005c5e28646dd95558952badde76549381c467a5689c7336",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/lsscsi-1.37.0-1-any.tar.zst"
+}

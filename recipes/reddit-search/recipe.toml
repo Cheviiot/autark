@@ -1,0 +1,15 @@
+name = "reddit-search"
+version = "0.11.0"
+revision = 1
+description = "CLI-утилита: A search tool for the pushshift.io Reddit dumps."
+license = "MIT"
+homepage = "https://github.com/lucaggett/reddit-search"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/reddit-search/reddit-search-0.11.0.crate"
+sha256 = "e5e42efeaf7fa4ac47aeb9b3e94a2b2efb278c7af9885d2beede88ebe8c7b086"
+
+[build]
+type = "cargo"
+locked = false

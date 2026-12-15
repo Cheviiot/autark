@@ -1,0 +1,15 @@
+name = "ansiopt"
+version = "0.4.0"
+revision = 1
+description = "CLI-утилита: Shrinks text containing ANSI escape sequences without changing what a terminal shows"
+license = "MIT"
+homepage = "https://github.com/fdncred/ansiopt"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/ansiopt/ansiopt-0.4.0.crate"
+sha256 = "5035af3f4e13856c6373940c4c58b4d362ca80359963dfc1daec3b6e9cf0f588"
+
+[build]
+type = "cargo"
+locked = false

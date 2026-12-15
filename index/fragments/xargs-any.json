@@ -1,0 +1,19 @@
+{
+  "name": "xargs",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Сборка команд из стандартного ввода",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/xargs/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 66,
+  "download_size": 206,
+  "sha256": "05ce43d5e403c12d5aebc19a159dedcf2e49b63bb951149de209c28643598ad1",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/xargs-1.37.0-1-any.tar.zst"
+}

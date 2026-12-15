@@ -1,0 +1,17 @@
+{
+  "name": "image-sorter",
+  "version": "0.5.1",
+  "revision": 1,
+  "description": "CLI-утилита: A terminal user interface for sorting images",
+  "license": "MIT",
+  "homepage": "https://github.com/jgalat/image-sorter",
+  "recipe": "recipes/image-sorter/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1196860,
+  "download_size": 471367,
+  "sha256": "d72a77b4c3f822dda26fc365f78d7b6b124c330ab4129afa2677ce8ced42f5ab",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/image-sorter-0.5.1-1-aarch64.tar.zst"
+}

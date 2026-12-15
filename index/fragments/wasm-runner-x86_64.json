@@ -1,0 +1,17 @@
+{
+  "name": "wasm-runner",
+  "version": "0.3.1",
+  "revision": 1,
+  "description": "CLI-утилита: A simple wrapper for WASM Runtimes to use with Cargo",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/almann/wasm-runner",
+  "recipe": "recipes/wasm-runner/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 495126,
+  "download_size": 222338,
+  "sha256": "58e53ca3cd8251e5611c3e8a083583112950056bba58785862a26d54826e63ad",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/wasm-runner-0.3.1-1-x86_64.tar.zst"
+}

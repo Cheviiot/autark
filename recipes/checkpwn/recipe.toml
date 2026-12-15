@@ -1,0 +1,15 @@
+name = "checkpwn"
+version = "0.6.4"
+revision = 1
+description = "CLI-утилита: Check Have I Been Pwned and see if it's time for you to change passwords."
+license = "MIT"
+homepage = "https://github.com/brycx/checkpwn"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/checkpwn/checkpwn-0.6.4.crate"
+sha256 = "3cd332d710423463b159cc5e3e0af42d4d498e0d36eda3bae9e8c3c18fb11d44"
+
+[build]
+type = "cargo"
+locked = false

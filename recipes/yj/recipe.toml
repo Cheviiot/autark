@@ -1,0 +1,15 @@
+name = "yj"
+version = "1.2.4"
+revision = 1
+description = "CLI-утилита: Command line tool that converts YAML to JSON"
+license = "Apache-2.0"
+homepage = "https://github.com/bruceadams/yj"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/yj/yj-1.2.4.crate"
+sha256 = "98ea5978118ec5b179a78d4a0f680ee59ffb17290759e385f00eb0c3aaf98544"
+
+[build]
+type = "cargo"
+locked = false

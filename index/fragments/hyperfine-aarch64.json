@@ -1,0 +1,17 @@
+{
+  "name": "hyperfine",
+  "version": "2.0.0",
+  "revision": 1,
+  "description": "CLI-утилита: A command-line benchmarking tool",
+  "license": "MIT OR Apache-2.0",
+  "homepage": "https://github.com/sharkdp/hyperfine",
+  "recipe": "recipes/hyperfine/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1172758,
+  "download_size": 513060,
+  "sha256": "4a1d24b6cea0216b3ca0ed60fc2f065ddb29b1cd4199b3dca2bc7d5dec56abbd",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/hyperfine-2.0.0-1-aarch64.tar.zst"
+}

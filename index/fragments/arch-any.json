@@ -1,0 +1,19 @@
+{
+  "name": "arch",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Архитектура процессора",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/arch/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 65,
+  "download_size": 204,
+  "sha256": "5522f4befc3a940d51222210f9227002e93a6672ba0dd072ef891ba141904bb0",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/arch-1.37.0-1-any.tar.zst"
+}

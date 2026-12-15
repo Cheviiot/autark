@@ -1,0 +1,19 @@
+{
+  "name": "cal",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Календарь",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/cal/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 64,
+  "download_size": 199,
+  "sha256": "c50c03bb84a426ec5e603f2bcc7628bb640408be8c4040f975cf809c10d00147",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/cal-1.37.0-1-any.tar.zst"
+}

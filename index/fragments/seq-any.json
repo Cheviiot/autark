@@ -1,0 +1,19 @@
+{
+  "name": "seq",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Последовательности чисел",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/seq/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 64,
+  "download_size": 198,
+  "sha256": "acc6307cd591b6d6e91c4403a49452c4d00a2af67b6216f9bb7b05174d75aef5",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/seq-1.37.0-1-any.tar.zst"
+}

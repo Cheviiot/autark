@@ -1,0 +1,13 @@
+name = "cat"
+version = "1.37.0"
+revision = 1
+description = "Вывод содержимого файлов"
+license = "GPL-2.0-only"
+homepage = "https://busybox.net/"
+arch = ["any"]
+deps = ["busybox>=1.37.0"]
+
+[build]
+type = "busybox-applet"
+applet = "cat"
+busybox = "busybox"

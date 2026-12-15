@@ -1,0 +1,15 @@
+name = "cargo-venv"
+version = "0.4.0"
+revision = 1
+description = "CLI-утилита: Install programs via Cargo, isolated from your other projects."
+license = "Apache-2.0"
+homepage = "https://codeberg.org/trem/cargo-venv"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/cargo-venv/cargo-venv-0.4.0.crate"
+sha256 = "38c2deae9c2b8b7629934d0a41c1b411209be5a49c637e62bfcc4660e1a2e193"
+
+[build]
+type = "cargo"
+locked = false

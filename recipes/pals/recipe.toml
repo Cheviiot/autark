@@ -1,0 +1,15 @@
+name = "pals"
+version = "0.1.2"
+revision = 1
+description = "CLI-утилита: Processes' Arguments LiSt"
+license = "MIT/Apache-2.0"
+homepage = "https://github.com/oooutlk/pals"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/pals/pals-0.1.2.crate"
+sha256 = "f8ae908b04f9c1ea173c4851b9f88f2a53c48319254cdb0942a0aaae94f6c804"
+
+[build]
+type = "cargo"
+locked = false

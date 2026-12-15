@@ -1,0 +1,15 @@
+name = "sbat-tool"
+version = "1.0.0"
+revision = 1
+description = "CLI-утилита: UEFI Secure Boot Advanced Targeting (SBAT) command-line tool"
+license = "MIT OR Apache-2.0"
+homepage = "https://github.com/google/sbat-rs"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/sbat-tool/sbat-tool-1.0.0.crate"
+sha256 = "3ad68137af7d97adf224cc2d3c7f725fde2e5f433fa062c213fe44d366e04dd3"
+
+[build]
+type = "cargo"
+locked = false

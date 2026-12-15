@@ -1,0 +1,17 @@
+{
+  "name": "temp-conv",
+  "version": "0.5.5",
+  "revision": 1,
+  "description": "CLI-утилита: A simple cli-based unit converter for temperatures",
+  "license": "MIT",
+  "homepage": "https://github.com/baumbus/temp-conv",
+  "recipe": "recipes/temp-conv/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1175926,
+  "download_size": 460507,
+  "sha256": "ae02f5087a8a21c93eadf1fcefee94c2b853a9cb4861826d4ce5a152173f8656",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/temp-conv-0.5.5-1-x86_64.tar.zst"
+}

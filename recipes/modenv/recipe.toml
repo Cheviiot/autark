@@ -1,0 +1,15 @@
+name = "modenv"
+version = "0.10.4"
+revision = 1
+description = "CLI-утилита: CLI to easily manage .env files and keep them consistent."
+license = "MIT"
+homepage = "https://github.com/kurtbuilds/modenv"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/modenv/modenv-0.10.4.crate"
+sha256 = "f05e3de392b4062ae1a9630e782edfdd861f68dd0f9569a40b6d4350997a4b7a"
+
+[build]
+type = "cargo"
+locked = false

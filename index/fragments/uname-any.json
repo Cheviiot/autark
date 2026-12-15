@@ -1,0 +1,19 @@
+{
+  "name": "uname",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Сведения о системе",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/uname/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 66,
+  "download_size": 206,
+  "sha256": "c0579b6cb2a001a750410fdb9f508ede658298e9a5df8baaaf97a0785f14d0fc",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/uname-1.37.0-1-any.tar.zst"
+}

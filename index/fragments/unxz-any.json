@@ -1,0 +1,19 @@
+{
+  "name": "unxz",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Распаковка xz",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/unxz/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 65,
+  "download_size": 203,
+  "sha256": "2d6891424f08bad06c840a42c8ef8e99534dd9cb78d12ab1e4d0f49612a9c91e",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/unxz-1.37.0-1-any.tar.zst"
+}

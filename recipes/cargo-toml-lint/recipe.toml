@@ -1,0 +1,15 @@
+name = "cargo-toml-lint"
+version = "0.1.1"
+revision = 1
+description = "CLI-утилита: Linter for Cargo.toml"
+license = "Apache-2.0 OR MIT"
+homepage = "https://github.com/FuelLabs/cargo-toml-lint"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/cargo-toml-lint/cargo-toml-lint-0.1.1.crate"
+sha256 = "25a182b3351aa4b74f8ce165c137f9bdea02e1cf50b9a07101a1f8855eaef25e"
+
+[build]
+type = "cargo"
+locked = false

@@ -1,0 +1,17 @@
+{
+  "name": "nust64",
+  "version": "0.4.1",
+  "revision": 1,
+  "description": "CLI-утилита: Build tools for compiling a Rust project into an N64 ROM.",
+  "license": "MIT",
+  "homepage": "https://github.com/rust-n64/nust64",
+  "recipe": "recipes/nust64/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 657984,
+  "download_size": 273663,
+  "sha256": "421ad1eb8c15ffdd124ae222e1d89a149a2715ccc7df3f801b2905595171365e",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/nust64-0.4.1-1-x86_64.tar.zst"
+}

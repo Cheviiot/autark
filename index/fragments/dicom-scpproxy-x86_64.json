@@ -1,0 +1,17 @@
+{
+  "name": "dicom-scpproxy",
+  "version": "0.10.1",
+  "revision": 1,
+  "description": "CLI-утилита: A proxy SCP server, for logging and diagnostics",
+  "license": "MIT OR Apache-2.0",
+  "homepage": "https://github.com/Enet4/dicom-rs",
+  "recipe": "recipes/dicom-scpproxy/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1311696,
+  "download_size": 495086,
+  "sha256": "f6537a9b7ff503bd0d1bd7bab438eb9831bbf7b896c557d135383b4144789621",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/dicom-scpproxy-0.10.1-1-x86_64.tar.zst"
+}

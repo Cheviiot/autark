@@ -1,0 +1,19 @@
+{
+  "name": "clear",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Очистка экрана терминала",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/clear/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 66,
+  "download_size": 206,
+  "sha256": "dbaf7edbcecf33c4ede737fc67177f3733106b2371deefa412954696a0016183",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/clear-1.37.0-1-any.tar.zst"
+}

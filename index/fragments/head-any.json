@@ -1,0 +1,19 @@
+{
+  "name": "head",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Первые строки файла",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/head/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 65,
+  "download_size": 205,
+  "sha256": "fa908bcf2481cf9563398cc02312db57e9adfc829eb1ec24044182a3cf7b8555",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/head-1.37.0-1-any.tar.zst"
+}

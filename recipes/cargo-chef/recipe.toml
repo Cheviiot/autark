@@ -1,0 +1,15 @@
+name = "cargo-chef"
+version = "0.1.78"
+revision = 1
+description = "CLI-утилита: A cargo sub-command to build project dependencies for optimal Docker layer caching."
+license = "Apache-2.0 OR MIT"
+homepage = "https://github.com/LukeMathWalker/cargo-chef"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/cargo-chef/cargo-chef-0.1.78.crate"
+sha256 = "ada7988681f22918824509059546e0f7bc937eef4f857e30e23d871fa2ef76fc"
+
+[build]
+type = "cargo"
+locked = false

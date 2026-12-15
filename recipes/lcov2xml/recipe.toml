@@ -1,0 +1,15 @@
+name = "lcov2xml"
+version = "1.1.0"
+revision = 1
+description = "CLI-утилита: convert LCOV info file to cobertura XML format"
+license = "Apache-2.0"
+homepage = "https://github.com/mike-kfed/lcov2cobertura"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/lcov2xml/lcov2xml-1.1.0.crate"
+sha256 = "1cd191ed44507d6718ecf677c5eaf48ebe35b6b80c74564413b886ea0bed37ac"
+
+[build]
+type = "cargo"
+locked = false

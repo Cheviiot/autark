@@ -1,0 +1,17 @@
+{
+  "name": "pgen",
+  "version": "2.0.0",
+  "revision": 1,
+  "description": "CLI-утилита: Passphrase Generator",
+  "license": "ISC",
+  "homepage": "https://github.com/ctsrc/Pgen/crates/pgen",
+  "recipe": "recipes/pgen/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1043911,
+  "download_size": 382032,
+  "sha256": "8928401f8eb3d323ba252490046f62386cc54be23805329fa7cd9e68b66c6029",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/pgen-2.0.0-1-aarch64.tar.zst"
+}

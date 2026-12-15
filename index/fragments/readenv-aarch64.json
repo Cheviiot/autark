@@ -1,0 +1,17 @@
+{
+  "name": "readenv",
+  "version": "0.3.0",
+  "revision": 1,
+  "description": "CLI-утилита: Simple program that reads .env file and use it to run given command",
+  "license": "MIT",
+  "homepage": "https://github.com/askoretskiy/readenv/",
+  "recipe": "recipes/readenv/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 363840,
+  "download_size": 168957,
+  "sha256": "154d5c5b80893bbf8576d41415ffff65e8cf733cdae0592206a6189797f62924",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/readenv-0.3.0-1-aarch64.tar.zst"
+}

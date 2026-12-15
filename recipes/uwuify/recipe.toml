@@ -1,0 +1,15 @@
+name = "uwuify"
+version = "0.2.2"
+revision = 1
+description = "CLI-утилита: fastest text uwuifier in the west"
+license = "MIT"
+homepage = "https://github.com/Daniel-Liu-c0deb0t/uwu"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/uwuify/uwuify-0.2.2.crate"
+sha256 = "3db6840b7adcfd2e866c79157cc890ecdbbc1f739607134039ae64eaa6c07e24"
+
+[build]
+type = "cargo"
+locked = false

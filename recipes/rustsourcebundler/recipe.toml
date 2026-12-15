@@ -1,0 +1,15 @@
+name = "rustsourcebundler"
+version = "0.14.3"
+revision = 1
+description = "CLI-утилита: Bundle the source code of a rust cargo crate in a single source file"
+license = "MIT"
+homepage = "https://github.com/lpenz/rust-sourcebundler"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/rustsourcebundler/rustsourcebundler-0.14.3.crate"
+sha256 = "0d7412be5be6872964c72bd3d696bc583eadead4979d2a1855667e4c22290fe0"
+
+[build]
+type = "cargo"
+locked = false

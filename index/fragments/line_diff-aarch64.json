@@ -1,0 +1,17 @@
+{
+  "name": "line_diff",
+  "version": "0.13.2",
+  "revision": 1,
+  "description": "CLI-утилита: A tool to compare single lines by tokenizing them into chunks",
+  "license": "MIT OR Apache-2.0",
+  "homepage": "https://github.com/niederb/line_diff",
+  "recipe": "recipes/line_diff/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 985050,
+  "download_size": 403743,
+  "sha256": "7c552c3fb3d41ddfb56d0bd60a816485acb398bb4b6c86e74f2dde2bb26e64f6",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/line_diff-0.13.2-1-aarch64.tar.zst"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "happiness_cli",
+  "version": "0.1.31",
+  "revision": 1,
+  "description": "CLI-утилита: Tool to easily track your perceived happiness",
+  "license": "MIT OR Apache-2.0",
+  "homepage": "https://bitbucket.org/UnorganizedRobot/happiness_cli/src/master/",
+  "recipe": "recipes/happiness_cli/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 876158,
+  "download_size": 367054,
+  "sha256": "e04500aa18f8c9498e401303c6ae022989d43f334a9e2c7715b91738a7cd4b8e",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/happiness_cli-0.1.31-1-x86_64.tar.zst"
+}

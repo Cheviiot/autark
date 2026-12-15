@@ -1,0 +1,19 @@
+{
+  "name": "killall",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Завершение процессов по имени",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/killall/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 68,
+  "download_size": 206,
+  "sha256": "25044454fd008f7ae8c1aaaf34458f92a5319fd15914e99dbf1a25f196c8a148",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/killall-1.37.0-1-any.tar.zst"
+}

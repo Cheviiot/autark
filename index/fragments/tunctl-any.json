@@ -1,0 +1,19 @@
+{
+  "name": "tunctl",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Утилита tunctl из состава BusyBox",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/tunctl/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 67,
+  "download_size": 209,
+  "sha256": "61ee9c04427ee6501f5d52d9768dbd477a4bd1d643283d3cca62fb6c264dc9c1",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/tunctl-1.37.0-1-any.tar.zst"
+}

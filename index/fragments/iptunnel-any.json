@@ -1,0 +1,19 @@
+{
+  "name": "iptunnel",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Утилита iptunnel из состава BusyBox",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/iptunnel/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 69,
+  "download_size": 207,
+  "sha256": "1d19b1605c6876f8386e964f8229270e4a67a7594605782f5c8ec89c3ee59b25",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/iptunnel-1.37.0-1-any.tar.zst"
+}

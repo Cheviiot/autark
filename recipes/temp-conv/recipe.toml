@@ -1,0 +1,15 @@
+name = "temp-conv"
+version = "0.5.5"
+revision = 1
+description = "CLI-утилита: A simple cli-based unit converter for temperatures"
+license = "MIT"
+homepage = "https://github.com/baumbus/temp-conv"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/temp-conv/temp-conv-0.5.5.crate"
+sha256 = "0c6306c7a09e8f21eb826a841db8c45c8e407569aa7c69ec53520da4d86280ac"
+
+[build]
+type = "cargo"
+locked = false

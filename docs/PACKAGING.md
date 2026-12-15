@@ -22,7 +22,13 @@
 
 Рецепты — TOML-файлы с источниками (URL + SHA-256), зависимостями, архитектурами, типом сборки (`script`, `cargo`, `workspace-cargo`), патчами и пост-скриптом. `package_build.py` скачивает и проверяет источники в кэш agent-work, кросс-компилирует NDK clang, раскладывает файлы во временное дерево, копирует `license_files` в `share/doc/<name>/` и создаёт архив. Общий sysroot `sysroot-<arch>` обновляется из уже собранных фрагментов.
 
-В репозитории 16 пакетов: `ncurses`, `bash`, `coreutils`, `tar`, `gzip`, `less`, `nano`, `htop`, `jq`, `autark`, `ripgrep`, `fd-find`, `bat`, `eza`, `zoxide`, `starship`. Все 16 входят в bootstrap-архив.
+В репозитории более 500 пакетов. Базовый набор входит в bootstrap-архив (17 пакетов): `ncurses`, `bash`, `coreutils`, `busybox`, `tar`, `gzip`, `less`, `nano`, `htop`, `jq`, `ripgrep`, `fd-find`, `bat`, `eza`, `zoxide`, `starship`, `autark`. Дополнительно доступны:
+
+- `opencode` 2.5.1 — нативная ARM64-сборка AI-агента из `bd-loser/opencode-bionic` (только `aarch64`; бинарник self-contained, упакован из `.deb` апстрима).
+- 238 пакетов-апплетов BusyBox (`sed`, `awk`, `find`, `vi`, `wget`, `nc`, `ping`, `diff`, `patch`, `xz`, `unzip` и др.) с архитектурой `any`: каждый содержит символическую ссылку `bin/<applet> -> busybox` и зависит от `busybox>=1.37.0`.
+- Более 250 консольных утилит из crates.io, отобранных `tools/crate_farm.py` (популярные binary-крейты разных категорий); лицензии и исходники указаны в рецептах и фрагментах. Массовая сборка выполняется через Cargo-workspace (`tools/farm_workspace.py`) с общим target-кэшем для каждой архитектуры.
+
+Типы сборки в `tools/package_build.py`: `script`, `cargo`, `workspace-cargo` и `busybox-applet`. Для архитектуры `any` архив не привязан к ABI и используется на обеих платформах.
 
 URL индекса: `https://raw.githubusercontent.com/Cheviiot/autark/main/index/stable.json`.
 
@@ -71,7 +77,17 @@ python3 tools/update_index.py \
 ```sh
 # одна архитектура
 python3 tools/package_build.py --arch aarch64 \
-  --packages ncurses,bash,coreutils,tar,gzip,less,nano,htop,jq,ripgrep,fd-find,bat,eza,zoxide,starship,autark
+  --packages ncurses,bash,coreutils,busybox,tar,gzip,less,nano,htop,jq,ripgrep,fd-find,bat,eza,zoxide,starship,autark,opencode
+
+# архитектурно-независимые апплеты BusyBox
+python3 tools/package_build.py --arch any --packages sed,awk,find,vi,wget
+
+# массовая сборка утилит из crates.io
+python3 tools/crate_farm.py --prepare-only --pool 120 --min-downloads 100
+python3 tools/farm_workspace.py --names-file names.txt --arches aarch64,x86_64 --chunk 24 --jobs 5 --out farm.jsonl
+
+# публикация всех архивов из индекса в GitHub Release
+python3 tools/publish_packages.py --release packages-v1
 
 # URL для релиза
 AUTARK_PACKAGE_BASE_URL=https://github.com/Cheviiot/autark/releases/download/packages-v1 \

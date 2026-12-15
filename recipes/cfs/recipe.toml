@@ -1,0 +1,15 @@
+name = "cfs"
+version = "1.0.1"
+revision = 1
+description = "CLI-утилита: local key-value store for shell scripts"
+license = "LicenseRef-upstream"
+homepage = "https://github.com/voidcoefficient/cfs"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/cfs/cfs-1.0.1.crate"
+sha256 = "4ef8dfa3b925f6f0629908d65607bf77c64f7d5c7dc9d3e8234b3e953ca73341"
+
+[build]
+type = "cargo"
+locked = false

@@ -1,0 +1,19 @@
+{
+  "name": "arp",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Утилита arp из состава BusyBox",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/arp/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 64,
+  "download_size": 200,
+  "sha256": "7b2fe2dcdeeec026a9be94df509a99126e5485dc13b0114d72fe86d8b24e782d",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/arp-1.37.0-1-any.tar.zst"
+}

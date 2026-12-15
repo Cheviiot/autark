@@ -1,0 +1,17 @@
+{
+  "name": "clang-tidy-sarif",
+  "version": "0.8.0",
+  "revision": 1,
+  "description": "CLI-утилита: Convert clang-tidy output to SARIF",
+  "license": "MIT",
+  "homepage": "https://psastras.github.io/sarif-rs/",
+  "recipe": "recipes/clang-tidy-sarif/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 2476779,
+  "download_size": 820098,
+  "sha256": "797de05c31db9b4b04712ae051cfa9e33f94091d168bb13831e758bde1a62534",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/clang-tidy-sarif-0.8.0-1-aarch64.tar.zst"
+}

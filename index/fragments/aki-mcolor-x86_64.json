@@ -1,0 +1,17 @@
+{
+  "name": "aki-mcolor",
+  "version": "0.2.1",
+  "revision": 1,
+  "description": "CLI-утилита: mark up text with color",
+  "license": "MIT OR Apache-2.0",
+  "homepage": "https://github.com/aki-akaguma/aki-mcolor",
+  "recipe": "recipes/aki-mcolor/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1925435,
+  "download_size": 621597,
+  "sha256": "7a07475aa9fb8a164c733c7848d6ef4e19347f3c4a2f68096c445a2691b7aab7",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/aki-mcolor-0.2.1-1-x86_64.tar.zst"
+}

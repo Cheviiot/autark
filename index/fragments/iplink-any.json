@@ -1,0 +1,19 @@
+{
+  "name": "iplink",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Утилита iplink из состава BusyBox",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/iplink/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 67,
+  "download_size": 207,
+  "sha256": "5c2deb2c902caab1e289aa8ff2ed153006cb268eebd5a1e1e2bf3fead2dc39a7",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/iplink-1.37.0-1-any.tar.zst"
+}

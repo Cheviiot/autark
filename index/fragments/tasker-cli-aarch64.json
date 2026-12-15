@@ -1,0 +1,17 @@
+{
+  "name": "tasker-cli",
+  "version": "2.2.1",
+  "revision": 1,
+  "description": "CLI-утилита: A To-Do CLI application for managing your daily Tasks.",
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/DavoReds/tasker",
+  "recipe": "recipes/tasker-cli/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1884155,
+  "download_size": 695916,
+  "sha256": "eddbbf07a6889fa2c517e6c393cbd89d60f249bbb328f53cbddcf1015dc290a2",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/tasker-cli-2.2.1-1-aarch64.tar.zst"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "eipv",
+  "version": "0.4.0",
+  "revision": 1,
+  "description": "CLI-утилита: Ethereum Improvement Proposal validator",
+  "license": "MIT OR Apache-2.0",
+  "homepage": "https://github.com/lightclient/eipv",
+  "recipe": "recipes/eipv/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 2333038,
+  "download_size": 806004,
+  "sha256": "c7afe49e44473debe6a0a0cb1bdfbb7ddcae8adba5e0ad7ac1848ebd7be18c69",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/eipv-0.4.0-1-aarch64.tar.zst"
+}

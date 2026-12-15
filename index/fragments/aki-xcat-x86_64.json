@@ -1,0 +1,17 @@
+{
+  "name": "aki-xcat",
+  "version": "0.2.2",
+  "revision": 1,
+  "description": "CLI-утилита: concatenate files that are plain, gzip, xz and zstd.",
+  "license": "MIT OR Apache-2.0",
+  "homepage": "https://github.com/aki-akaguma/aki-xcat",
+  "recipe": "recipes/aki-xcat/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1014491,
+  "download_size": 419493,
+  "sha256": "4408fde2b9cb88760bab27a7e9132c198702ea6f7120e5c263680ad43b8cee12",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/aki-xcat-0.2.2-1-x86_64.tar.zst"
+}

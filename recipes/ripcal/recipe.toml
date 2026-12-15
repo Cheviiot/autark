@@ -1,0 +1,15 @@
+name = "ripcal"
+version = "0.7.1"
+revision = 1
+description = "CLI-утилита: Convert IP address strings to/from integers"
+license = "GPL-2.0"
+homepage = "https://github.com/fractalb/ripcal"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/ripcal/ripcal-0.7.1.crate"
+sha256 = "35e1067f237d3aae5932dd7677dc980034abe6a60d5a2aaa63a9b7683d5fcb2b"
+
+[build]
+type = "cargo"
+locked = false

@@ -1,0 +1,17 @@
+{
+  "name": "tzf-rs",
+  "version": "2.3.1",
+  "revision": 1,
+  "description": "CLI-утилита: Fast convert longitude,latitude to timezone name.",
+  "license": "MIT",
+  "homepage": "https://github.com/ringsaturn/tzf-rs",
+  "recipe": "recipes/tzf-rs/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 4907211,
+  "download_size": 2509863,
+  "sha256": "94ccd961f46cf80f95a852d5bdbd5df4872b5aded300bcecd6dd2412e055f5e3",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/tzf-rs-2.3.1-1-aarch64.tar.zst"
+}

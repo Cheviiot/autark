@@ -1,0 +1,15 @@
+name = "tictacterminal"
+version = "2.0.5"
+revision = 1
+description = "CLI-утилита: Tic Tac Toe, Terminal"
+license = "MIT"
+homepage = "https://github.com/ericwburden/tictactoe"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/tictacterminal/tictacterminal-2.0.5.crate"
+sha256 = "6a74dbfda288f0ee4a5a33e97283248abbb5ca298ecbec0ae1bf36b6f596b305"
+
+[build]
+type = "cargo"
+locked = false

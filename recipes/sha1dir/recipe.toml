@@ -1,0 +1,15 @@
+name = "sha1dir"
+version = "1.0.12"
+revision = 1
+description = "CLI-утилита: Checksum of a directory tree"
+license = "MIT OR Apache-2.0"
+homepage = "https://github.com/dtolnay/sha1dir"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/sha1dir/sha1dir-1.0.12.crate"
+sha256 = "22f079caf45e7673857ce9fd606e2edb6e75fd250a6e93c2e5b628355b91eb97"
+
+[build]
+type = "cargo"
+locked = false

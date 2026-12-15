@@ -1,0 +1,19 @@
+{
+  "name": "nsenter",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Утилита nsenter из состава BusyBox",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/nsenter/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 68,
+  "download_size": 205,
+  "sha256": "08d69b72316bb8dea2f34ae21a17f811911e4aa4e7a7cd54aea4cf905cd1ca71",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/nsenter-1.37.0-1-any.tar.zst"
+}

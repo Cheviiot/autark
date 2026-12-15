@@ -1,0 +1,15 @@
+name = "zrs"
+version = "0.1.9"
+revision = 1
+description = "CLI-утилита: Jump to recently used directories"
+license = "MIT OR Apache-2.0"
+homepage = "https://github.com/FauxFaux/zrs"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/zrs/zrs-0.1.9.crate"
+sha256 = "6d52dd8e11fb8a8b6406f7ea90b1ee76184d97724e74ad9571334366ec842637"
+
+[build]
+type = "cargo"
+locked = false

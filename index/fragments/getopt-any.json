@@ -1,0 +1,19 @@
+{
+  "name": "getopt",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Разбор параметров командной строки",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/getopt/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 67,
+  "download_size": 207,
+  "sha256": "a67a42a4b6d5f80219fe9ac88501592d416c4e7a994112b17fe19708c57bbbff",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/getopt-1.37.0-1-any.tar.zst"
+}

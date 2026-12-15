@@ -1,0 +1,19 @@
+{
+  "name": "sum",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Контрольные суммы файлов",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/sum/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 64,
+  "download_size": 198,
+  "sha256": "448acafc859c04312850903c01da285556f720c1133fc3bb96aaa4024305ed2a",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/sum-1.37.0-1-any.tar.zst"
+}

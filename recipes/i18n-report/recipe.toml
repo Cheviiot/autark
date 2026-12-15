@@ -1,0 +1,15 @@
+name = "i18n-report"
+version = "0.2.0"
+revision = 1
+description = "CLI-утилита: Utility to generate an HTML report from a set of PO files."
+license = "Apache-2.0"
+homepage = "https://github.com/google/mdbook-i18n-helpers"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/i18n-report/i18n-report-0.2.0.crate"
+sha256 = "0f75173edb6102d3b4666c3b5067a87957224f251211c87b294c18c198c94893"
+
+[build]
+type = "cargo"
+locked = false

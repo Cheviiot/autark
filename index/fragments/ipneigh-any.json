@@ -1,0 +1,19 @@
+{
+  "name": "ipneigh",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Утилита ipneigh из состава BusyBox",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/ipneigh/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 68,
+  "download_size": 207,
+  "sha256": "d60fb2dd2b6275fe4d91619340ef2943c0d4b59fa3b5fbf755bc6f7ee0af13a3",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/ipneigh-1.37.0-1-any.tar.zst"
+}

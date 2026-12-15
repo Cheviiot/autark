@@ -1,0 +1,17 @@
+{
+  "name": "watch-rs",
+  "version": "0.1.13",
+  "revision": 1,
+  "description": "CLI-утилита: A Rust implementation of Linux's `watch`",
+  "license": "LicenseRef-upstream",
+  "homepage": "https://github.com/DrEsteban/watch-rust",
+  "recipe": "recipes/watch-rs/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1026267,
+  "download_size": 394057,
+  "sha256": "28044293914bc99ab9a30b18f871fc8556a21091a619ff225ab4910e724d8260",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/watch-rs-0.1.13-1-x86_64.tar.zst"
+}

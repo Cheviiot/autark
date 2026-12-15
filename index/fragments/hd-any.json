@@ -1,0 +1,19 @@
+{
+  "name": "hd",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Шестнадцатеричный дамп",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/hd/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 63,
+  "download_size": 200,
+  "sha256": "d322a8260ba1d5a84c898bc4b68260d41d857fec4b497f221eeb7647c20c29b3",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/hd-1.37.0-1-any.tar.zst"
+}

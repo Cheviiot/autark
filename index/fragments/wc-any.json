@@ -1,0 +1,19 @@
+{
+  "name": "wc",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Подсчёт строк, слов и байт",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/wc/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 63,
+  "download_size": 204,
+  "sha256": "2d9064a8d8e392bfe1d7e052005ac4839164fb05ef995ac47aab1977e6da79e5",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/wc-1.37.0-1-any.tar.zst"
+}

@@ -1,0 +1,15 @@
+name = "comrak"
+version = "1.4.0"
+revision = 1
+description = "CLI-утилита: A 100% CommonMark-compatible GitHub Flavored Markdown parser and formatter"
+license = "BSD-2-Clause"
+homepage = "https://github.com/kivikakk/comrak"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/comrak/comrak-1.4.0.crate"
+sha256 = "dc179d5a9febc067dc026c37f750662d63cafa8f35ebe6ff797acb44d38e195f"
+
+[build]
+type = "cargo"
+locked = false

@@ -1,0 +1,19 @@
+{
+  "name": "grep",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Поиск строк по шаблону",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/grep/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 65,
+  "download_size": 204,
+  "sha256": "610293e027a1d500c50c8dbe6158a0e2ebfc934458ceb4ce18531d9ca5809a9d",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/grep-1.37.0-1-any.tar.zst"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "takaiyuk-grrs",
+  "version": "0.1.10",
+  "revision": 1,
+  "description": "CLI-утилита: A tool to search files",
+  "license": "MIT OR Apache-2.0",
+  "homepage": "https://github.com/takaiyuk/grrs",
+  "recipe": "recipes/takaiyuk-grrs/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 844030,
+  "download_size": 331151,
+  "sha256": "ee50385bf5d68385dd82ccc110bae6363a8454adb019ce8fbc7e40b520898c0b",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/takaiyuk-grrs-0.1.10-1-x86_64.tar.zst"
+}

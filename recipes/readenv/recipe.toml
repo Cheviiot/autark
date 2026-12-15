@@ -1,0 +1,15 @@
+name = "readenv"
+version = "0.3.0"
+revision = 1
+description = "CLI-утилита: Simple program that reads .env file and use it to run given command"
+license = "MIT"
+homepage = "https://github.com/askoretskiy/readenv/"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/readenv/readenv-0.3.0.crate"
+sha256 = "b491fbfa5b28faf47528b2eae7b9436f768e912ecc5b70bd15df698b2bd61f28"
+
+[build]
+type = "cargo"
+locked = false

@@ -1,0 +1,17 @@
+{
+  "name": "terminal3d",
+  "version": "0.1.0",
+  "revision": 1,
+  "description": "CLI-утилита: View 3d models in your terminal",
+  "license": "MIT",
+  "homepage": "https://github.com/liam-ilan/terminal3d",
+  "recipe": "recipes/terminal3d/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 545203,
+  "download_size": 252018,
+  "sha256": "8214e2891fe514139241836bd3c2709f4fd87c174c0475c7e28598df510445bb",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/terminal3d-0.1.0-1-x86_64.tar.zst"
+}

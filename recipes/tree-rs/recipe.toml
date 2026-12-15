@@ -1,0 +1,15 @@
+name = "tree-rs"
+version = "0.6.5"
+revision = 1
+description = "CLI-утилита: tree-rs is a cross platform reimplementation of the linux *tree* command. It supports colored output and specifying the number of directory levels it…"
+license = "MIT"
+homepage = "https://github.com/sighol/tree-rs"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/tree-rs/tree-rs-0.6.5.crate"
+sha256 = "b5af170875daf93ec475ebf8742e074559e8afc885207ffe72b611d4135ab9b7"
+
+[build]
+type = "cargo"
+locked = false

@@ -1,0 +1,17 @@
+{
+  "name": "melody_cli",
+  "version": "0.20.0",
+  "revision": 1,
+  "description": "CLI-утилита: A CLI wrapping the Melody language compiler",
+  "license": "MIT OR Apache-2.0",
+  "homepage": "https://github.com/yoav-lavi/melody",
+  "recipe": "recipes/melody_cli/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1691526,
+  "download_size": 560178,
+  "sha256": "ae2b3b1afbdfcd38fce5a05655c88f474a46a5451944c124f280d8af795718fc",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/melody_cli-0.20.0-1-aarch64.tar.zst"
+}

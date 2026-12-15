@@ -1,0 +1,19 @@
+{
+  "name": "false",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Команда, всегда возвращающая ошибку",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/false/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 66,
+  "download_size": 205,
+  "sha256": "5c1b0909be7521d5873326a31a379d3e6da77714f498332b7ae64571c73dd747",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/false-1.37.0-1-any.tar.zst"
+}

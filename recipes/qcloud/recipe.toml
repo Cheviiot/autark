@@ -1,0 +1,15 @@
+name = "qcloud"
+version = "0.1.15"
+revision = 1
+description = "CLI-утилита: A CLI to operate Tencent cloud object storage"
+license = "MIT"
+homepage = "https://github.com/bujnlc8/qcloud"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/qcloud/qcloud-0.1.15.crate"
+sha256 = "d7a6e9857ac23a1abbf9607797dede7c95e179b958d1dc679216ac45d66744be"
+
+[build]
+type = "cargo"
+locked = false

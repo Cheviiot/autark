@@ -1,0 +1,17 @@
+{
+  "name": "dofus-dmg-calculator",
+  "version": "1.1.7",
+  "revision": 1,
+  "description": "CLI-утилита: A binary crate to estimate Dofus spells' output damage",
+  "license": "MIT OR Apache-2.0",
+  "homepage": "https://github.com/Patacode/dofus-dmg-calculator",
+  "recipe": "recipes/dofus-dmg-calculator/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 738752,
+  "download_size": 302844,
+  "sha256": "1ea5bc3cc8d1b120bcc87b1e7bdd1a41b0b0c64630313dd6b404630bed64869d",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/dofus-dmg-calculator-1.1.7-1-aarch64.tar.zst"
+}

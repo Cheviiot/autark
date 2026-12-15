@@ -1,0 +1,19 @@
+{
+  "name": "egrep",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Поиск строк (расширенные регулярные выражения)",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/egrep/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 66,
+  "download_size": 205,
+  "sha256": "3ccbadb5f73613d721a0d7099f16708d69cd0d5a8b482f478a3cd778dab99525",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/egrep-1.37.0-1-any.tar.zst"
+}

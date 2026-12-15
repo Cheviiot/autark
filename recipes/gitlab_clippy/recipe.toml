@@ -1,0 +1,15 @@
+name = "gitlab_clippy"
+version = "1.0.3"
+revision = 1
+description = "CLI-утилита: Convert clippy warnings into GitLab Code Quality report"
+license = "MIT"
+homepage = "https://gitlab.com/dlalic/gitlab-clippy"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/gitlab_clippy/gitlab_clippy-1.0.3.crate"
+sha256 = "dcc02c9a6bac2b5f32e6b3e5302f394c7d1ae0bc2d1bd4262c3d56359d208aab"
+
+[build]
+type = "cargo"
+locked = false

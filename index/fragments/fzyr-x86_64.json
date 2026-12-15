@@ -1,0 +1,17 @@
+{
+  "name": "fzyr",
+  "version": "0.1.2",
+  "revision": 1,
+  "description": "CLI-утилита: A fuzzy(er) finder 🔎",
+  "license": "LicenseRef-upstream",
+  "homepage": "https://github.com/yonni12/fzyr",
+  "recipe": "recipes/fzyr/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1015419,
+  "download_size": 420622,
+  "sha256": "fc61493b606148131497f3791b1c04932e5a5895f461c4c72ab65fc10a51918e",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/fzyr-0.1.2-1-x86_64.tar.zst"
+}

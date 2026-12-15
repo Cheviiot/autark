@@ -1,0 +1,19 @@
+{
+  "name": "xz",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Сжатие файлов xz",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/xz/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 63,
+  "download_size": 204,
+  "sha256": "9070b22867898a6b3a62ee69506e0f903ebf0769ac0f305f3a0065113c922b0f",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/xz-1.37.0-1-any.tar.zst"
+}

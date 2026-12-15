@@ -1,0 +1,19 @@
+{
+  "name": "ifconfig",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Сетевые интерфейсы",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/ifconfig/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 69,
+  "download_size": 209,
+  "sha256": "cc0c46675db128cd81c3397bea0941f4d08e9d1a502dce943166d71b6a1290f2",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/ifconfig-1.37.0-1-any.tar.zst"
+}

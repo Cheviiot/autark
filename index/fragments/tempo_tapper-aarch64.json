@@ -1,0 +1,17 @@
+{
+  "name": "tempo_tapper",
+  "version": "0.5.5",
+  "revision": 1,
+  "description": "CLI-утилита: terminal tempo tapper (archive)",
+  "license": "MIT OR Apache-2.0",
+  "homepage": "https://gitlab.com/nissaofthesea/tempo",
+  "recipe": "recipes/tempo_tapper/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 368160,
+  "download_size": 171406,
+  "sha256": "b4ac1ba9a18c90831fa1ed390584d0fb85c7fb84055f5dceb2412e555ef1ef20",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/tempo_tapper-0.5.5-1-aarch64.tar.zst"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "pastel",
+  "version": "0.12.0",
+  "revision": 1,
+  "description": "CLI-утилита: A command-line tool to generate, analyze, convert and manipulate colors",
+  "license": "MIT/Apache-2.0",
+  "homepage": "https://github.com/sharkdp/pastel",
+  "recipe": "recipes/pastel/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1188956,
+  "download_size": 475579,
+  "sha256": "c3a1438bee2e02393a52e69e4adaca8de0f33a9ba017530f6edeee7151189461",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/pastel-0.12.0-1-x86_64.tar.zst"
+}

@@ -1,0 +1,15 @@
+name = "xor"
+version = "1.4.5"
+revision = 1
+description = "CLI-утилита: CLI app that implements basic XOR encryption/decryption"
+license = "MIT"
+homepage = "https://github.com/gavynriebau/xor"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/xor/xor-1.4.5.crate"
+sha256 = "0cf42aab5f531e6148e1d9981a5c011118d513670a63c6ac70d0545f1dd62442"
+
+[build]
+type = "cargo"
+locked = false

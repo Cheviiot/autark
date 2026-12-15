@@ -1,0 +1,19 @@
+{
+  "name": "rfkill",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Утилита rfkill из состава BusyBox",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/rfkill/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 67,
+  "download_size": 209,
+  "sha256": "33dae14a9594f6c9e482d67edcb8f620b4ecc7565a4b592b4762466f0c43d9f3",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/rfkill-1.37.0-1-any.tar.zst"
+}

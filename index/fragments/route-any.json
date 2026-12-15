@@ -1,0 +1,19 @@
+{
+  "name": "route",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Таблица маршрутизации",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/route/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 66,
+  "download_size": 205,
+  "sha256": "7878ce93f5ba70afeb49bbcbd93062e3d65c4d95d7c92cfc8d0db5354c864d7f",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/route-1.37.0-1-any.tar.zst"
+}

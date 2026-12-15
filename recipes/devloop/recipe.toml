@@ -1,0 +1,15 @@
+name = "devloop"
+version = "0.2.2"
+revision = 1
+description = "CLI-утилита: A tool to help with repetitive commands during development."
+license = "Unlicense"
+homepage = "https://www.github.com/SuperCuber/devloop"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/devloop/devloop-0.2.2.crate"
+sha256 = "74b94670956d8330a60535fed4c80b961f3576b8f0afcda07de56d91f171a9d3"
+
+[build]
+type = "cargo"
+locked = false

@@ -1,0 +1,15 @@
+name = "xwin"
+version = "0.10.0"
+revision = 1
+description = "CLI-утилита: Allows downloading and repacking the MSVC CRT and Windows SDK for cross compilation"
+license = "Apache-2.0 OR MIT"
+homepage = "https://github.com/Jake-Shadle/xwin"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/xwin/xwin-0.10.0.crate"
+sha256 = "e3ae2ef8d627ac8d97b3aeb67e4b711520154edca5cc80fbec551415c7b671ef"
+
+[build]
+type = "cargo"
+locked = false

@@ -1,0 +1,17 @@
+{
+  "name": "temp-converter",
+  "version": "3.1.4",
+  "revision": 1,
+  "description": "CLI-утилита: Simple terminal temperature unit converter between Celsius, Fahrenheit and Kelvin.",
+  "license": "Unlicense",
+  "homepage": "https://github.com/DavoReds/temp-converter",
+  "recipe": "recipes/temp-converter/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 891568,
+  "download_size": 358611,
+  "sha256": "8933a6a7ed1e8b960f2c65d304507615cb8b840ef5108b9185ac36b6173877f0",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/temp-converter-3.1.4-1-x86_64.tar.zst"
+}

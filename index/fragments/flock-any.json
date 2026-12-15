@@ -1,0 +1,19 @@
+{
+  "name": "flock",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Блокировка файлов",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/flock/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 66,
+  "download_size": 206,
+  "sha256": "1995706e8dda80b474027c6d2baf7887adb995a8f474202abda5a3a0df5b0a66",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/flock-1.37.0-1-any.tar.zst"
+}

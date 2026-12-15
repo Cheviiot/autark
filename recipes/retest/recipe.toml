@@ -1,0 +1,15 @@
+name = "retest"
+version = "0.2.3"
+revision = 1
+description = "CLI-утилита: Command-line regular expression tester"
+license = "Apache-2.0"
+homepage = "https://github.com/sagebind/retest"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/retest/retest-0.2.3.crate"
+sha256 = "41117224304439b88a910368d806c530ed3132469d015d1dd16c2d01c5eaffeb"
+
+[build]
+type = "cargo"
+locked = false

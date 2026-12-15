@@ -1,0 +1,19 @@
+{
+  "name": "lzop",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Сжатие файлов lzop",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/lzop/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 65,
+  "download_size": 205,
+  "sha256": "d049fba3895884598963ee933586cc3394da31b55b98df00989d733144d48c4d",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/lzop-1.37.0-1-any.tar.zst"
+}

@@ -1,0 +1,15 @@
+name = "lazybar-msg"
+version = "0.7.0"
+revision = 1
+description = "CLI-утилита: IPC for lazybar using UNIX sockets"
+license = "MIT"
+homepage = "https://github.com/Qelxiros/lazybar"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/lazybar-msg/lazybar-msg-0.7.0.crate"
+sha256 = "f1c66a78e3e88eaa73b8c150cbf3e2921236fa829b93bb04f32523e7dcddb55a"
+
+[build]
+type = "cargo"
+locked = false

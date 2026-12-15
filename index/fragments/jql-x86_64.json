@@ -1,0 +1,17 @@
+{
+  "name": "jql",
+  "version": "9.0.6",
+  "revision": 1,
+  "description": "CLI-утилита: jql - JSON Query Language - is a fast and simple command-line tool to manipulate JSON data.",
+  "license": "MIT OR Apache-2.0",
+  "homepage": "https://yamafaktory.github.io/jql/",
+  "recipe": "recipes/jql/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1587239,
+  "download_size": 596774,
+  "sha256": "c9385c0dbd6ad957a1aa4c8d3a0730fb37f3af7213b3ea32746b987a6a4fc4b9",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/jql-9.0.6-1-x86_64.tar.zst"
+}

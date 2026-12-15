@@ -1,0 +1,17 @@
+{
+  "name": "lines-cli",
+  "version": "0.3.17",
+  "revision": 1,
+  "description": "CLI-утилита: Counts lines of code, fast.",
+  "license": "MIT",
+  "homepage": "https://github.com/ryanfowler/lines",
+  "recipe": "recipes/lines-cli/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 3205110,
+  "download_size": 1046935,
+  "sha256": "1f2ad86ce17f5fa98643d9022998b6800b53949d73456cf00620e135a85596ec",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/lines-cli-0.3.17-1-x86_64.tar.zst"
+}

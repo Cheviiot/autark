@@ -1,0 +1,17 @@
+{
+  "name": "tree-rs",
+  "version": "0.6.5",
+  "revision": 1,
+  "description": "CLI-утилита: tree-rs is a cross platform reimplementation of the linux *tree* command. It supports colored output and specifying the number of directory levels it…",
+  "license": "MIT",
+  "homepage": "https://github.com/sighol/tree-rs",
+  "recipe": "recipes/tree-rs/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 2150318,
+  "download_size": 729980,
+  "sha256": "b841bcb3ecfd64c26e43655b4bbc4730f261b72b7944a03fdfa7be26c18e962a",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/tree-rs-0.6.5-1-aarch64.tar.zst"
+}

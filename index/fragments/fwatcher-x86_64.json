@@ -1,0 +1,17 @@
+{
+  "name": "fwatcher",
+  "version": "0.4.2",
+  "revision": 1,
+  "description": "CLI-утилита: Auto run command when some files changed.",
+  "license": "MIT",
+  "homepage": "https://github.com/FuGangqiang/fwatcher.rs",
+  "recipe": "recipes/fwatcher/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 652260,
+  "download_size": 272608,
+  "sha256": "8eff4a3a09c295c6c833af03e8b2ea3dd3b3086251b86aec5f516b707324bff4",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/fwatcher-0.4.2-1-x86_64.tar.zst"
+}

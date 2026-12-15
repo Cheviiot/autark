@@ -1,0 +1,17 @@
+{
+  "name": "text2checkstyle_cli",
+  "version": "1.1.1",
+  "revision": 1,
+  "description": "CLI-утилита: cli for text to checkstyle.",
+  "license": "MIT/Apache-2.0",
+  "homepage": "https://github.com/packsaddle/rust-text2checkstyle_cli/",
+  "recipe": "recipes/text2checkstyle_cli/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 721007,
+  "download_size": 313913,
+  "sha256": "1c77112ed179adb03ce1a17311b1d6f47991faceb4dc32ab34ec088766f4ee8d",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/text2checkstyle_cli-1.1.1-1-aarch64.tar.zst"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "ghlink",
+  "version": "0.2.21",
+  "revision": 1,
+  "description": "CLI-утилита: Create GitHub permanent links to specified file lines",
+  "license": "BSD-3-Clause",
+  "homepage": "https://github.com/matthewdargan/ghlink",
+  "recipe": "recipes/ghlink/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 4259957,
+  "download_size": 1447723,
+  "sha256": "005025537010b6fed1b39417469c4a06b3af5fcb68589c7f87a4c01b886dbeff",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/ghlink-0.2.21-1-aarch64.tar.zst"
+}

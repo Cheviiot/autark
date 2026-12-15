@@ -1,0 +1,17 @@
+{
+  "name": "o-o",
+  "version": "0.5.4",
+  "revision": 1,
+  "description": "CLI-утилита: Enables commands that assume the standard input and output to read and write to files specified in the command line.",
+  "license": "MIT/Apache-2.0",
+  "homepage": "https://github.com/tos-kamiya/o-o",
+  "recipe": "recipes/o-o/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 593465,
+  "download_size": 252771,
+  "sha256": "4f46199b3b5cd198984701680c100fc5a18781e1b6ddb7f4a582f2b3c7a408e6",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/o-o-0.5.4-1-x86_64.tar.zst"
+}

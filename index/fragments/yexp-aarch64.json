@@ -1,0 +1,17 @@
+{
+  "name": "yexp",
+  "version": "0.2.2",
+  "revision": 1,
+  "description": "CLI-утилита: yexp is a small tool for expand yaml files",
+  "license": "GPL-3.0",
+  "homepage": "https://github.com/fixcik/yexp",
+  "recipe": "recipes/yexp/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1214445,
+  "download_size": 473496,
+  "sha256": "f8d98320df2b63ac2995d039c04bfba73e49a284ad04cdc311aff62ddd561d5e",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/yexp-0.2.2-1-aarch64.tar.zst"
+}

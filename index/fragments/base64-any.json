@@ -1,0 +1,19 @@
+{
+  "name": "base64",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Кодирование и декодирование Base64",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/base64/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 67,
+  "download_size": 205,
+  "sha256": "791bc0588111916d515f9fb5616847c675c2185e056fd189f09784176d45dbd3",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/base64-1.37.0-1-any.tar.zst"
+}

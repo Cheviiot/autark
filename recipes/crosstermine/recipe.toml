@@ -1,0 +1,15 @@
+name = "crosstermine"
+version = "3.3.0"
+revision = 1
+description = "CLI-утилита: mine for Rust with crossterm"
+license = "MIT"
+homepage = "https://crates.io/crates/crosstermine"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/crosstermine/crosstermine-3.3.0.crate"
+sha256 = "862abfb7e765edea9efbb51cf48ffb9fdc01272f9f55afda1eec75519c3ffd51"
+
+[build]
+type = "cargo"
+locked = false

@@ -1,0 +1,19 @@
+{
+  "name": "mv",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Перемещение и переименование файлов",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/mv/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 63,
+  "download_size": 200,
+  "sha256": "b9173164335249b9e38285e0f58da5e56ed190847ea96bf56e3d673ab3c352fe",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/mv-1.37.0-1-any.tar.zst"
+}

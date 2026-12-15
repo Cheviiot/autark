@@ -1,0 +1,19 @@
+{
+  "name": "losetup",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Утилита losetup из состава BusyBox",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/losetup/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 68,
+  "download_size": 206,
+  "sha256": "74105da26986a2d708627ec570313dd2d343df4c2258a2259aeb802e21a72655",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/losetup-1.37.0-1-any.tar.zst"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "notebook_rs",
+  "version": "0.5.3",
+  "revision": 1,
+  "description": "CLI-утилита: CLI utility for plaintext notetaking.",
+  "license": "MIT",
+  "homepage": "https://github.com/dbxnr/notebook_rs",
+  "recipe": "recipes/notebook_rs/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 3459971,
+  "download_size": 1070470,
+  "sha256": "7c5ad8ac04ee8e91cd89d50a78d0ac68a501d1b87b02c12de0d5da9c3d2369b2",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/notebook_rs-0.5.3-1-x86_64.tar.zst"
+}

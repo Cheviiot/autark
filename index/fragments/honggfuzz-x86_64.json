@@ -1,0 +1,17 @@
+{
+  "name": "honggfuzz",
+  "version": "0.5.63",
+  "revision": 1,
+  "description": "CLI-утилита: Fuzz your Rust code with Google-developed Honggfuzz !",
+  "license": "MIT/Apache-2.0/Unlicense/WTFPL",
+  "homepage": "https://github.com/rust-fuzz/honggfuzz-rs/blob/master/README.md",
+  "recipe": "recipes/honggfuzz/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1115883,
+  "download_size": 269702,
+  "sha256": "aeb7ddcfa8d9c6c5eecb2dfc4209662533c86e0e8d301a36167b3febbca16cb6",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/honggfuzz-0.5.63-1-x86_64.tar.zst"
+}

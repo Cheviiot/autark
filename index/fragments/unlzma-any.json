@@ -1,0 +1,19 @@
+{
+  "name": "unlzma",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Распаковка lzma",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/unlzma/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 67,
+  "download_size": 207,
+  "sha256": "1b286f5661ecdcf6c670ab6ec8a1cd5e5d02ea2c705b629be5473b1491b4874b",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/unlzma-1.37.0-1-any.tar.zst"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "arrive",
+  "version": "0.4.2",
+  "revision": 1,
+  "description": "CLI-утилита: A simple CLI tool for interacting with Advent of Code",
+  "license": "MIT",
+  "homepage": "https://github.com/tranzystorekk/arrive",
+  "recipe": "recipes/arrive/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 2386723,
+  "download_size": 1036797,
+  "sha256": "2e7f8cd46726e46f61fc5e67202231f3ab6d9f07051172cdf7fbd921d60d39a3",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/arrive-0.4.2-1-aarch64.tar.zst"
+}

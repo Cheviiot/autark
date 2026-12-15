@@ -1,0 +1,15 @@
+name = "pdfshrink"
+version = "0.2.0"
+revision = 1
+description = "CLI-утилита: Shrink PDF files using Ghostscript"
+license = "MIT"
+homepage = "https://github.com/FedericoStra/pdfshrink"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/pdfshrink/pdfshrink-0.2.0.crate"
+sha256 = "679a8e360f1a9c562dca2109b4ae3b219b7988adb36d226154190cebe15d566f"
+
+[build]
+type = "cargo"
+locked = false

@@ -1,0 +1,17 @@
+{
+  "name": "diener",
+  "version": "0.4.6",
+  "revision": 1,
+  "description": "CLI-утилита: dependency diener is a tool for easily changing [Substrate](https://github.com/paritytech/substrate), [Polkadot](https://github.com/paritytech/polkad…",
+  "license": "Apache-2.0/MIT",
+  "homepage": "https://github.com/bkchr/diener",
+  "recipe": "recipes/diener/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 2958210,
+  "download_size": 1063917,
+  "sha256": "d67d51b04c2fa63e9c1caf238dfafcf9f8b2c3f8724147d84a4384be316233c8",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/diener-0.4.6-1-x86_64.tar.zst"
+}

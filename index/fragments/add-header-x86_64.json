@@ -1,0 +1,17 @@
+{
+  "name": "add-header",
+  "version": "0.6.2",
+  "revision": 1,
+  "description": "CLI-утилита: A cli to add headers to files",
+  "license": "MPL-2.0",
+  "homepage": "https://github.com/ameknite/add-header",
+  "recipe": "recipes/add-header/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1222454,
+  "download_size": 466836,
+  "sha256": "b9e036efdf44b8049929c904da0e5e91de959a1377bf4291f48521f100d57cbc",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/add-header-0.6.2-1-x86_64.tar.zst"
+}

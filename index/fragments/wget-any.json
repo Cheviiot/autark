@@ -1,0 +1,19 @@
+{
+  "name": "wget",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Загрузка файлов по HTTP/HTTPS",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/wget/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 65,
+  "download_size": 205,
+  "sha256": "c9c22060822f86f4a4a2dda33a26fec4fa18a01a1fb719ecf8b72fec8e751f41",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/wget-1.37.0-1-any.tar.zst"
+}

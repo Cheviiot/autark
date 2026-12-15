@@ -1,0 +1,19 @@
+{
+  "name": "md5sum",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Контрольная сумма MD5",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/md5sum/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 67,
+  "download_size": 207,
+  "sha256": "fae0f2664a46372248918fb09cffdb1c027cb2bb164c2d93abfc8d12b04e4571",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/md5sum-1.37.0-1-any.tar.zst"
+}

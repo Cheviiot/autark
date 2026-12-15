@@ -1,0 +1,15 @@
+name = "image-sorter"
+version = "0.5.1"
+revision = 1
+description = "CLI-утилита: A terminal user interface for sorting images"
+license = "MIT"
+homepage = "https://github.com/jgalat/image-sorter"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/image-sorter/image-sorter-0.5.1.crate"
+sha256 = "3eaedd3c69a1e507f9a4a5a19828d7ec8cf86f7669201f1c40e1c14715f2a9e3"
+
+[build]
+type = "cargo"
+locked = false

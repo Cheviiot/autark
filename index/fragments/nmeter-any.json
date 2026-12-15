@@ -1,0 +1,19 @@
+{
+  "name": "nmeter",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Утилита nmeter из состава BusyBox",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/nmeter/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 67,
+  "download_size": 206,
+  "sha256": "4e34ad06b9139860313057aa075287ff9edadc948fe034cc5fb8592681b30916",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/nmeter-1.37.0-1-any.tar.zst"
+}

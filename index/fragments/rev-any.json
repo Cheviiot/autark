@@ -1,0 +1,19 @@
+{
+  "name": "rev",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Обратный порядок символов",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/rev/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 64,
+  "download_size": 201,
+  "sha256": "33b93a61dcbd4ecc8f98b0eb58b730cef140c3c61632bafeb0a5497238f32389",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/rev-1.37.0-1-any.tar.zst"
+}

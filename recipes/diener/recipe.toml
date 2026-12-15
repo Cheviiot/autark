@@ -1,0 +1,15 @@
+name = "diener"
+version = "0.4.6"
+revision = 1
+description = "CLI-утилита: dependency diener is a tool for easily changing [Substrate](https://github.com/paritytech/substrate), [Polkadot](https://github.com/paritytech/polkad…"
+license = "Apache-2.0/MIT"
+homepage = "https://github.com/bkchr/diener"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/diener/diener-0.4.6.crate"
+sha256 = "dbd03c3f7e354e104c468b3be1444c4e9142428304e8e9c9285e2e12c3b6cd75"
+
+[build]
+type = "cargo"
+locked = false

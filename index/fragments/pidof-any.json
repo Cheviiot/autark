@@ -1,0 +1,19 @@
+{
+  "name": "pidof",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "PID процесса по имени",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/pidof/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 66,
+  "download_size": 209,
+  "sha256": "5179cae865eebfb477aeb9812f426ca8b8ec7cf4fa9ae87a693894e55525e65d",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/pidof-1.37.0-1-any.tar.zst"
+}

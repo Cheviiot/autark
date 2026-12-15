@@ -1,0 +1,17 @@
+{
+  "name": "checkpwn",
+  "version": "0.6.4",
+  "revision": 1,
+  "description": "CLI-утилита: Check Have I Been Pwned and see if it's time for you to change passwords.",
+  "license": "MIT",
+  "homepage": "https://github.com/brycx/checkpwn",
+  "recipe": "recipes/checkpwn/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 3863259,
+  "download_size": 1543503,
+  "sha256": "18fa0724be519c47e0d7a3ac96deb2110808332f9837f56154eff72fb7f87d6c",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/checkpwn-0.6.4-1-aarch64.tar.zst"
+}

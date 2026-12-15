@@ -1,0 +1,15 @@
+name = "takaiyuk-grrs"
+version = "0.1.10"
+revision = 1
+description = "CLI-утилита: A tool to search files"
+license = "MIT OR Apache-2.0"
+homepage = "https://github.com/takaiyuk/grrs"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/takaiyuk-grrs/takaiyuk-grrs-0.1.10.crate"
+sha256 = "284237b7dd399104f1380bf9ebed12bd4a0dd4b81b6d17e78f23177accb1e112"
+
+[build]
+type = "cargo"
+locked = false

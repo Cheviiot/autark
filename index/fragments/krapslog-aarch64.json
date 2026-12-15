@@ -1,0 +1,17 @@
+{
+  "name": "krapslog",
+  "version": "0.6.1",
+  "revision": 1,
+  "description": "CLI-утилита: Visualize log files using sparklines",
+  "license": "MIT",
+  "homepage": "https://github.com/acj/krapslog-rs",
+  "recipe": "recipes/krapslog/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 2349356,
+  "download_size": 804419,
+  "sha256": "eb6a4197d439aca1d4845715da4501b663ad270da3f8044b10144b6c849436a3",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/krapslog-0.6.1-1-aarch64.tar.zst"
+}

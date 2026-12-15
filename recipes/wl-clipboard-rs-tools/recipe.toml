@@ -1,0 +1,15 @@
+name = "wl-clipboard-rs-tools"
+version = "0.9.5"
+revision = 1
+description = "CLI-утилита: Terminal utilities for accessing the Wayland clipboard."
+license = "MIT OR Apache-2.0"
+homepage = "https://github.com/YaLTeR/wl-clipboard-rs"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/wl-clipboard-rs-tools/wl-clipboard-rs-tools-0.9.5.crate"
+sha256 = "b2c8753ead3b9018fcf01c2ecf4639474ffaf680cd01d64c3fab4b3865bef67d"
+
+[build]
+type = "cargo"
+locked = false

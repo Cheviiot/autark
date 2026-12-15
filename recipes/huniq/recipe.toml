@@ -1,0 +1,15 @@
+name = "huniq"
+version = "2.7.0"
+revision = 1
+description = "CLI-утилита: Filter out duplicates on the command line. Replacement for `sort | uniq` optimized for speed (10x faster)."
+license = "BSD-3-Clause"
+homepage = "https://github.com/koraa/huniq"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/huniq/huniq-2.7.0.crate"
+sha256 = "893e6f77c7f0fc03b40977fe80d09a05e80096b3858c51472c9f954b85a3938f"
+
+[build]
+type = "cargo"
+locked = false

@@ -1,0 +1,15 @@
+name = "wait-service"
+version = "0.4.0"
+revision = 1
+description = "CLI-утилита: Wait Service is a pure rust program to test and wait on the availability of multiple services."
+license = "MIT"
+homepage = "https://magiclen.org/wait-service"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/wait-service/wait-service-0.4.0.crate"
+sha256 = "1a2379fbacf922427c93a83f9d46ec0e705232bafedd9b98f36b10adb27f855a"
+
+[build]
+type = "cargo"
+locked = false

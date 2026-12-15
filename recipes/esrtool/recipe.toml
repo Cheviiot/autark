@@ -1,0 +1,15 @@
+name = "esrtool"
+version = "0.3.3"
+revision = 1
+description = "CLI-утилита: Port of the PS2 Homebrew ESRtool to Rust and modern platforms."
+license = "MIT"
+homepage = "https://github.com/ali-raheem/esrtool"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/esrtool/esrtool-0.3.3.crate"
+sha256 = "ec15c817fa255bf1ec3928616d16a122239c90d998e2df09ac3f393e73b1735b"
+
+[build]
+type = "cargo"
+locked = false

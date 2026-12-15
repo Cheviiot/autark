@@ -1,0 +1,19 @@
+{
+  "name": "crc32",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Контрольная сумма CRC32",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/crc32/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 66,
+  "download_size": 205,
+  "sha256": "72b574ff2d46b25aee938c422d7c5c099d87058a05a9c31babfc9c29ba8e983b",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/crc32-1.37.0-1-any.tar.zst"
+}

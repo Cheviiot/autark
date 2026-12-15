@@ -1,0 +1,17 @@
+{
+  "name": "dupe-krill",
+  "version": "1.5.0",
+  "revision": 1,
+  "description": "CLI-утилита: An incremental file deduplicator which minimizes amount of data read. Replaces duplicate files with identical content with hardlinks.",
+  "license": "MIT",
+  "homepage": "https://github.com/kornelski/dupe-krill",
+  "recipe": "recipes/dupe-krill/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 628780,
+  "download_size": 263905,
+  "sha256": "f18f84394b6c7cb19f0f890297f2f9d36d9e8b92cf04e6d8bf910039fb206c2f",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/dupe-krill-1.5.0-1-x86_64.tar.zst"
+}

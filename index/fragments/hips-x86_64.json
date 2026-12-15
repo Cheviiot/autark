@@ -1,0 +1,17 @@
+{
+  "name": "hips",
+  "version": "0.4.2",
+  "revision": 1,
+  "description": "CLI-утилита: Manage secrets alongside your code",
+  "license": "MIT",
+  "homepage": "https://github.com/mqnfred/hips",
+  "recipe": "recipes/hips/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1404533,
+  "download_size": 539215,
+  "sha256": "0e4fc58cb93a87e18fa25f10e7793b650079f1a96a3f13339c280b33436af4a0",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/hips-0.4.2-1-x86_64.tar.zst"
+}

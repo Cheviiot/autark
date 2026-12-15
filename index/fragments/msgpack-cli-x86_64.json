@@ -1,0 +1,17 @@
+{
+  "name": "msgpack-cli",
+  "version": "0.2.2",
+  "revision": 1,
+  "description": "CLI-утилита: A command line utility that converts between JSON and MessagePack",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/pluots/mpk",
+  "recipe": "recipes/msgpack-cli/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 971784,
+  "download_size": 379095,
+  "sha256": "0b5f26e35666aafcc47594ff4759ca6dbde2ce2e3e0aa59b988fa707578334d7",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/msgpack-cli-0.2.2-1-x86_64.tar.zst"
+}

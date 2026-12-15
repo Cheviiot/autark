@@ -1,0 +1,17 @@
+{
+  "name": "json-schema-sort",
+  "version": "0.1.0",
+  "revision": 1,
+  "description": "CLI-утилита: Deterministic, schema-aware sorting for JSON Schema files",
+  "license": "Apache-2.0 OR MIT",
+  "homepage": "https://github.com/kjanat/json-schema-sort-rs",
+  "recipe": "recipes/json-schema-sort/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 965795,
+  "download_size": 400904,
+  "sha256": "63aebba803aeaa0a25e3ff48ff53e6a689fd250ce52788c9251b873a324165ce",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/json-schema-sort-0.1.0-1-aarch64.tar.zst"
+}

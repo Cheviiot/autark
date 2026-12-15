@@ -1,0 +1,17 @@
+{
+  "name": "shellcheck-sarif",
+  "version": "0.8.0",
+  "revision": 1,
+  "description": "CLI-утилита: Convert shellcheck output to SARIF",
+  "license": "MIT",
+  "homepage": "https://psastras.github.io/sarif-rs/",
+  "recipe": "recipes/shellcheck-sarif/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1042859,
+  "download_size": 402401,
+  "sha256": "75718829f9d204f0e83027df1af8071e143c1598de705217e0e1f6bcbc47e9bf",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/shellcheck-sarif-0.8.0-1-aarch64.tar.zst"
+}

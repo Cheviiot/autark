@@ -1,0 +1,17 @@
+{
+  "name": "flatten-serde-json",
+  "version": "0.1.0",
+  "revision": 1,
+  "description": "CLI-утилита: Flatten serde-json objects like elastic search",
+  "license": "WTFPL",
+  "homepage": "https://github.com/irevoire/flatten-serde-json",
+  "recipe": "recipes/flatten-serde-json/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 411746,
+  "download_size": 196794,
+  "sha256": "6d8a658b04537d9133ec2ede43894a0424bce375c178c9950572f6ad7f5a4f27",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/flatten-serde-json-0.1.0-1-aarch64.tar.zst"
+}

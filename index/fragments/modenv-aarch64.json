@@ -1,0 +1,17 @@
+{
+  "name": "modenv",
+  "version": "0.10.4",
+  "revision": 1,
+  "description": "CLI-утилита: CLI to easily manage .env files and keep them consistent.",
+  "license": "MIT",
+  "homepage": "https://github.com/kurtbuilds/modenv",
+  "recipe": "recipes/modenv/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 915832,
+  "download_size": 362522,
+  "sha256": "491959a1a0733803d381e4233d58afd3a5c757486ebfd60fca188cceb5482edd",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/modenv-0.10.4-1-aarch64.tar.zst"
+}

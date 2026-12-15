@@ -1,0 +1,19 @@
+{
+  "name": "run-parts",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Запуск исполняемых файлов каталога",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/run-parts/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 70,
+  "download_size": 209,
+  "sha256": "721eb6f63617835ac5daea1124c4e17260aa567ab98fcceb060c26ebcfcef165",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/run-parts-1.37.0-1-any.tar.zst"
+}

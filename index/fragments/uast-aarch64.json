@@ -1,0 +1,17 @@
+{
+  "name": "uast",
+  "version": "7.0.7",
+  "revision": 1,
+  "description": "CLI-утилита: Unicode Aware Saṃskṛta Transliteration in Rust 🦀",
+  "license": "Apache-2.0",
+  "homepage": "https://uast.dev",
+  "recipe": "recipes/uast/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 355237,
+  "download_size": 163432,
+  "sha256": "a12694a60ae760d4498e1cde6e005751ea31474b6fa1d4ddc3f191c89595ea9b",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/uast-7.0.7-1-aarch64.tar.zst"
+}

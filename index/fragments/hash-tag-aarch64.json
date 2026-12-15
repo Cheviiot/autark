@@ -1,0 +1,17 @@
+{
+  "name": "hash-tag",
+  "version": "0.1.16",
+  "revision": 1,
+  "description": "CLI-утилита: Markdown to HTML parser.",
+  "license": "MIT",
+  "homepage": "https://github.com/pr4j3sh/hash-tag",
+  "recipe": "recipes/hash-tag/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 331144,
+  "download_size": 154885,
+  "sha256": "e5f5a8758942f5cd46bd84532c18f81fa96e31577336fe7a23ce79aafb185347",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/hash-tag-0.1.16-1-aarch64.tar.zst"
+}

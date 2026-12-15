@@ -1,0 +1,17 @@
+{
+  "name": "inferno",
+  "version": "0.12.8",
+  "revision": 1,
+  "description": "CLI-утилита: Rust port of the FlameGraph performance profiling tool suite",
+  "license": "CDDL-1.0",
+  "homepage": "https://github.com/jonhoo/inferno.git",
+  "recipe": "recipes/inferno/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 11718060,
+  "download_size": 1396979,
+  "sha256": "ee55a398d8d51cd1b29c36e0cc80a31864e5358cd7ef92acb811e7d530fb813c",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/inferno-0.12.8-1-x86_64.tar.zst"
+}

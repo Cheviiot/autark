@@ -1,0 +1,17 @@
+{
+  "name": "chksum-cli",
+  "version": "0.5.0",
+  "revision": 1,
+  "description": "CLI-утилита: A simple checksum calculator.",
+  "license": "MIT",
+  "homepage": "https://github.com/chksum-rs/cli",
+  "recipe": "recipes/chksum-cli/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1217526,
+  "download_size": 437524,
+  "sha256": "2648893514e09d3a7d9bf7d0bf2c47a305d8fc79332ca78aec87d7a16868e3a0",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/chksum-cli-0.5.0-1-aarch64.tar.zst"
+}

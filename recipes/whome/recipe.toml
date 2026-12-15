@@ -1,0 +1,15 @@
+name = "whome"
+version = "0.6.2"
+revision = 1
+description = "CLI-утилита: A command line program for detecting the current user's name and environment. A rust replacement for `whoami` and `hostname` with added features."
+license = "Apache-2.0 OR BSL-1.0 OR MIT"
+homepage = "https://github.com/AldaronLau/whome/blob/v0/CHANGELOG.md"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/whome/whome-0.6.2.crate"
+sha256 = "e4003d866b6ee8ea8d0ac7d6a9cd630ff0a0c336a84972bd1b5fde357923a561"
+
+[build]
+type = "cargo"
+locked = false

@@ -1,0 +1,15 @@
+name = "cargo-ls-crates"
+version = "0.4.7"
+revision = 1
+description = "CLI-утилита: A tool to easily list installed cargo packages an their descriptions!"
+license = "MIT"
+homepage = "https://github.com/bejker123/cargo-crates"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/cargo-ls-crates/cargo-ls-crates-0.4.7.crate"
+sha256 = "f963a337034ebf2cb8c992e995f5f63a4375bef1891a4db5878fec34294d1f77"
+
+[build]
+type = "cargo"
+locked = false

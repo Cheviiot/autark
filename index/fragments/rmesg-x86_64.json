@@ -1,0 +1,17 @@
+{
+  "name": "rmesg",
+  "version": "1.0.26",
+  "revision": 1,
+  "description": "CLI-утилита: This is a fully Rust-based implementation of the popular dmesg Linux utility, giving  programmatic access to the kernel log buffer.",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/archisgore/rmesg",
+  "recipe": "recipes/rmesg/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 2319126,
+  "download_size": 758560,
+  "sha256": "7adba8328fa4983f8d5dcc30af13a62f034aa923d6e817f1de96d47a06d392e4",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/rmesg-1.0.26-1-x86_64.tar.zst"
+}

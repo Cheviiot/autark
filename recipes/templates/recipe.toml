@@ -1,0 +1,15 @@
+name = "templates"
+version = "0.10.0"
+revision = 1
+description = "CLI-утилита: A CLI for managing secret keys and templates for code generation."
+license = "MIT"
+homepage = "https://github.com/mpiorowski/templates-cli"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/templates/templates-0.10.0.crate"
+sha256 = "e6ed02121d092adae0c91b0c907878709eb189512c70118a300ddc96f4a37af0"
+
+[build]
+type = "cargo"
+locked = false

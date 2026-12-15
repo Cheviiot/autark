@@ -1,0 +1,19 @@
+{
+  "name": "crond",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Планировщик задач cron",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/crond/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 66,
+  "download_size": 206,
+  "sha256": "1e2c214efe82d3b9992fc70648040095386f0327de4bd8d754de2677d6404463",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/crond-1.37.0-1-any.tar.zst"
+}

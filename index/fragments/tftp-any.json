@@ -1,0 +1,19 @@
+{
+  "name": "tftp",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Клиент TFTP",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/tftp/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 65,
+  "download_size": 205,
+  "sha256": "6ab8a8a8f8e951f574135ebab99aec5c01c865f4bb24d2b2b7d67d42ab573672",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/tftp-1.37.0-1-any.tar.zst"
+}

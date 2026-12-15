@@ -1,0 +1,17 @@
+{
+  "name": "esrtool",
+  "version": "0.3.3",
+  "revision": 1,
+  "description": "CLI-утилита: Port of the PS2 Homebrew ESRtool to Rust and modern platforms.",
+  "license": "MIT",
+  "homepage": "https://github.com/ali-raheem/esrtool",
+  "recipe": "recipes/esrtool/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 356035,
+  "download_size": 156821,
+  "sha256": "8b4eec4df1cccb15ddaf034eb848ebdb38dce7bb2c99fb867246300c7d9f8095",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/esrtool-0.3.3-1-aarch64.tar.zst"
+}

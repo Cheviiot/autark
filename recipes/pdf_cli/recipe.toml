@@ -1,0 +1,15 @@
+name = "pdf_cli"
+version = "1.0.1"
+revision = 1
+description = "CLI-утилита: A pdf split,delete,merge cli"
+license = "MIT"
+homepage = "https://gitlab.com/andrew_ryan/pdf_cli"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/pdf_cli/pdf_cli-1.0.1.crate"
+sha256 = "d3c598e5abececf5580ee83f813d029b3111e4307c39ccef8e083176439b40b6"
+
+[build]
+type = "cargo"
+locked = false

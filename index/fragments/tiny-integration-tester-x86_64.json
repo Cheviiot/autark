@@ -1,0 +1,17 @@
+{
+  "name": "tiny-integration-tester",
+  "version": "0.4.6",
+  "revision": 1,
+  "description": "CLI-утилита: This Rust program is used to perform simple integration tests on programs through a RUST dyn lib or a JSON configuration file.",
+  "license": "MIT/Apache-2.0",
+  "homepage": "https://gitlab.com/mordaklavache/tiny-integration-tester/",
+  "recipe": "recipes/tiny-integration-tester/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 2647733,
+  "download_size": 874977,
+  "sha256": "80a9a405541d1a93f854585417a670969f56e570d765c1199f10b11317e0727f",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/tiny-integration-tester-0.4.6-1-x86_64.tar.zst"
+}

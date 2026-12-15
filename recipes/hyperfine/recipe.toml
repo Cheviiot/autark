@@ -1,0 +1,15 @@
+name = "hyperfine"
+version = "2.0.0"
+revision = 1
+description = "CLI-утилита: A command-line benchmarking tool"
+license = "MIT OR Apache-2.0"
+homepage = "https://github.com/sharkdp/hyperfine"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/hyperfine/hyperfine-2.0.0.crate"
+sha256 = "aca5e6f74c882defe4f5faa41fd8be7ff4fb9ebaaf050b62a517490f8632b3c4"
+
+[build]
+type = "cargo"
+locked = false

@@ -1,0 +1,19 @@
+{
+  "name": "fold",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Перенос строк по ширине",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/fold/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 65,
+  "download_size": 204,
+  "sha256": "3378a144abcf8bb5f6e4d19c0c2f20f554fc94d6006fd4c2589be7183c3e337c",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/fold-1.37.0-1-any.tar.zst"
+}

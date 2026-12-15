@@ -1,0 +1,19 @@
+{
+  "name": "mknod",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Утилита mknod из состава BusyBox",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/mknod/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 66,
+  "download_size": 206,
+  "sha256": "7861bd2ecfc75368a574987cf0a65a856aff4a7b85eec88805c02022749afe6a",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/mknod-1.37.0-1-any.tar.zst"
+}

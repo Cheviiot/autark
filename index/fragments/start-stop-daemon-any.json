@@ -1,0 +1,19 @@
+{
+  "name": "start-stop-daemon",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Запуск и остановка фоновых служб",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/start-stop-daemon/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 78,
+  "download_size": 218,
+  "sha256": "aba314ce62edb58d8fb4dc743609f61a60e90f8532f29a49be492009c5d7b830",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/start-stop-daemon-1.37.0-1-any.tar.zst"
+}

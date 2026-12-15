@@ -1,0 +1,17 @@
+{
+  "name": "parallel-gnuplot",
+  "version": "0.2.2",
+  "revision": 1,
+  "description": "CLI-утилита: Parallel calls to GNUPlot. Calls the same GNUPlot script once for each data file block.",
+  "license": "MIT",
+  "homepage": "https://github.com/kirch7/parallel-gnuplot/blob/master/README.md",
+  "recipe": "recipes/parallel-gnuplot/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1150519,
+  "download_size": 455409,
+  "sha256": "767f038f41925f4d3448850bb4fba2dbbf65f068a04c55e4adcc5a9895c34308",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/parallel-gnuplot-0.2.2-1-x86_64.tar.zst"
+}

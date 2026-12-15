@@ -1,0 +1,15 @@
+name = "toml2json"
+version = "1.4.0"
+revision = 1
+description = "CLI-утилита: Convert TOML to JSON"
+license = "MIT"
+homepage = "https://github.com/woodruffw/toml2json"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/toml2json/toml2json-1.4.0.crate"
+sha256 = "98a71987bd789bb49ebee6336a2c5ca8954b4b8574798525efb5651e436cd186"
+
+[build]
+type = "cargo"
+locked = false

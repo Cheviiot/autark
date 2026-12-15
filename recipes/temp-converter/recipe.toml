@@ -1,0 +1,15 @@
+name = "temp-converter"
+version = "3.1.4"
+revision = 1
+description = "CLI-утилита: Simple terminal temperature unit converter between Celsius, Fahrenheit and Kelvin."
+license = "Unlicense"
+homepage = "https://github.com/DavoReds/temp-converter"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/temp-converter/temp-converter-3.1.4.crate"
+sha256 = "f59ac207ab786b8e65397581f8e3e8ce807721d6d7c45311d1e87d955cebd642"
+
+[build]
+type = "cargo"
+locked = false

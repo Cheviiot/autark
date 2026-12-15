@@ -1,0 +1,15 @@
+name = "org-rust"
+version = "0.1.18"
+revision = 1
+description = "CLI-утилита: CLI tool for converting Org-Mode documents to other formats"
+license = "MIT"
+homepage = "https://org-rust.pages.dev"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/org-rust/org-rust-0.1.18.crate"
+sha256 = "f6bb6c87be8b2ef950ed8a21cb5334d68bde846a43a356dd83db747640db6e17"
+
+[build]
+type = "cargo"
+locked = false

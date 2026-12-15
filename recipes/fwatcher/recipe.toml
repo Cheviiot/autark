@@ -1,0 +1,15 @@
+name = "fwatcher"
+version = "0.4.2"
+revision = 1
+description = "CLI-утилита: Auto run command when some files changed."
+license = "MIT"
+homepage = "https://github.com/FuGangqiang/fwatcher.rs"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/fwatcher/fwatcher-0.4.2.crate"
+sha256 = "69baa0b8dbef2253501b4ee75552f30285f66321271ea736eb1cc94cbf09c09a"
+
+[build]
+type = "cargo"
+locked = false

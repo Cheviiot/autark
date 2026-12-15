@@ -1,0 +1,17 @@
+{
+  "name": "clparse",
+  "version": "0.9.2",
+  "revision": 1,
+  "description": "CLI-утилита: A command line tool for parsing CHANGELOG.md files that use the Keep A Changelog format.",
+  "license": "MIT",
+  "homepage": "https://github.com/marcaddeo/clparse",
+  "recipe": "recipes/clparse/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1530677,
+  "download_size": 582816,
+  "sha256": "c789f9fa4d5f09822a046cc825d56c5f9b90421a74cebcf5263bdccafaa066fc",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/clparse-0.9.2-1-x86_64.tar.zst"
+}

@@ -1,0 +1,15 @@
+name = "lines-cli"
+version = "0.3.17"
+revision = 1
+description = "CLI-утилита: Counts lines of code, fast."
+license = "MIT"
+homepage = "https://github.com/ryanfowler/lines"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/lines-cli/lines-cli-0.3.17.crate"
+sha256 = "fc419288c3e4a864abc89430c950cc19d0300cfd5c55b55070890408917854a1"
+
+[build]
+type = "cargo"
+locked = false

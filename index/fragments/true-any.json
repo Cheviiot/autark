@@ -1,0 +1,19 @@
+{
+  "name": "true",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Команда, всегда возвращающая успех",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/true/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 65,
+  "download_size": 204,
+  "sha256": "caa7b4a9788a4d6697cb8fa413ce6bd5670a2d2a0237613e3a22900cc0565f4c",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/true-1.37.0-1-any.tar.zst"
+}

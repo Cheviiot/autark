@@ -1,0 +1,19 @@
+{
+  "name": "pmap",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Карта памяти процесса",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/pmap/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 65,
+  "download_size": 204,
+  "sha256": "1b901ab3889e762eba57f52cc6ae5fbdb237605fe573d36fad7c321aa40ac27a",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/pmap-1.37.0-1-any.tar.zst"
+}

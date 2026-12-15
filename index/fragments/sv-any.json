@@ -1,0 +1,19 @@
+{
+  "name": "sv",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Утилита sv из состава BusyBox",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/sv/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 63,
+  "download_size": 199,
+  "sha256": "06a623695893022f5f2f0ac0deb694df8b31e5c2377ae76bf8a6432598b75fd5",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/sv-1.37.0-1-any.tar.zst"
+}

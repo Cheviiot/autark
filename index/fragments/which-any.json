@@ -1,0 +1,19 @@
+{
+  "name": "which",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Путь к исполняемой программе",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/which/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 66,
+  "download_size": 205,
+  "sha256": "99c261152c958be96ed8fb4e8bba5368bef53112ec7b386e38b978014cf974a7",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/which-1.37.0-1-any.tar.zst"
+}

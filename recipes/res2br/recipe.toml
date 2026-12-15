@@ -1,0 +1,15 @@
+name = "res2br"
+version = "2.0.3"
+revision = 1
+description = "CLI-утилита: A tool to convert between resolutions and bitrates"
+license = "AGPL-3.0-or-later"
+homepage = "https://github.com/benraz123/res2br"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/res2br/res2br-2.0.3.crate"
+sha256 = "88ea7661c82446ad174f8f21744e2e48ed525973e5cfb4163cf0adc49da57ac6"
+
+[build]
+type = "cargo"
+locked = false

@@ -1,0 +1,15 @@
+name = "sadikkuzu"
+version = "0.3.0"
+revision = 1
+description = "CLI-утилита: All about SADIK KUZU"
+license = "MIT"
+homepage = "https://github.com/sadikkuzu/sadikkuzu.rs"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/sadikkuzu/sadikkuzu-0.3.0.crate"
+sha256 = "45d00ea36cf67935230bba959afa6fb5f6714859d873e4272f36025e425aa38c"
+
+[build]
+type = "cargo"
+locked = false

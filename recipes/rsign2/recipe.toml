@@ -1,0 +1,15 @@
+name = "rsign2"
+version = "0.7.0"
+revision = 1
+description = "CLI-утилита: Minisign-compatible command-line tool for file signing, signature verification, and key generation in pure Rust, with post-quantum SLH-DSA and Ed2551…"
+license = "MIT"
+homepage = "https://github.com/jedisct1/rsign2"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/rsign2/rsign2-0.7.0.crate"
+sha256 = "f9e4aca335dbb0c7610a40c93f38bf1d307c72b6705a433825282696cf6b8814"
+
+[build]
+type = "cargo"
+locked = false

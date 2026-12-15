@@ -1,0 +1,15 @@
+name = "cargo-xcode"
+version = "1.11.2"
+revision = 1
+description = "CLI-утилита: Make Xcode project files from Cargo projects"
+license = "MIT"
+homepage = "https://gitlab.com/kornelski/cargo-xcode"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/cargo-xcode/cargo-xcode-1.11.2.crate"
+sha256 = "c9bd481458aec4e216d1212c26682d0436e2e2a97980a7a9168097efaa70697c"
+
+[build]
+type = "cargo"
+locked = false

@@ -1,0 +1,19 @@
+{
+  "name": "hexedit",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Редактор двоичных файлов",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/hexedit/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 68,
+  "download_size": 205,
+  "sha256": "71ebec661af04e48f52b2f08c2017e4b5f01afcd2017b593865d03d5921d05a8",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/hexedit-1.37.0-1-any.tar.zst"
+}

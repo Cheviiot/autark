@@ -1,0 +1,19 @@
+{
+  "name": "mkdosfs",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Утилита mkdosfs из состава BusyBox",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/mkdosfs/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 68,
+  "download_size": 206,
+  "sha256": "d1106030de1dbf5ed087dfc88a2ceaad24497eda196ceae943aa1ab2626a7adc",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/mkdosfs-1.37.0-1-any.tar.zst"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "skely",
+  "version": "2.1.0",
+  "revision": 1,
+  "description": "CLI-утилита: A simple command line tool for using and managing skeleton projects",
+  "license": "MIT",
+  "homepage": "https://github.com/pants721/skely",
+  "recipe": "recipes/skely/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 976582,
+  "download_size": 387627,
+  "sha256": "9c2eb4a79b9e2effdab1419aa472b4a8d347555ead4ddfd1fdbf1e3338c578f6",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/skely-2.1.0-1-aarch64.tar.zst"
+}

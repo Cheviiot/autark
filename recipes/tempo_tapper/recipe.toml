@@ -1,0 +1,15 @@
+name = "tempo_tapper"
+version = "0.5.5"
+revision = 1
+description = "CLI-утилита: terminal tempo tapper (archive)"
+license = "MIT OR Apache-2.0"
+homepage = "https://gitlab.com/nissaofthesea/tempo"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/tempo_tapper/tempo_tapper-0.5.5.crate"
+sha256 = "3202c43a32e887071cbe249faf5cd198f69860b63d196dffde6b14b2ac1ad6ca"
+
+[build]
+type = "cargo"
+locked = false

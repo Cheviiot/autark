@@ -1,0 +1,15 @@
+name = "arrive"
+version = "0.4.2"
+revision = 1
+description = "CLI-утилита: A simple CLI tool for interacting with Advent of Code"
+license = "MIT"
+homepage = "https://github.com/tranzystorekk/arrive"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/arrive/arrive-0.4.2.crate"
+sha256 = "73c6fd741f8f8923b8166b55cc0ad5d8d6ae2f142bd73fdfa2cd7fff05239fdb"
+
+[build]
+type = "cargo"
+locked = false

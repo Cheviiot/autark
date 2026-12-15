@@ -1,0 +1,17 @@
+{
+  "name": "buildy",
+  "version": "0.12.4",
+  "revision": 1,
+  "description": "CLI-утилита: An ultra-fast parallel build system for local iteration",
+  "license": "MIT",
+  "homepage": "https://github.com/stovoy/buildy",
+  "recipe": "recipes/buildy/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1037343,
+  "download_size": 413665,
+  "sha256": "696490beaac338b931d4fc00fb581f8a8d222360ade2dc8d3ddd7bfb2af319fa",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/buildy-0.12.4-1-x86_64.tar.zst"
+}

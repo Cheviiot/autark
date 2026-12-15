@@ -1,0 +1,17 @@
+{
+  "name": "lcov-util",
+  "version": "0.2.2",
+  "revision": 1,
+  "description": "CLI-утилита: Utility commands to operate and analyze LCOV trace file at blazingly fast.",
+  "license": "MIT/Apache-2.0",
+  "homepage": "https://github.com/gifnksm/lcov/",
+  "recipe": "recipes/lcov-util/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 2983239,
+  "download_size": 800425,
+  "sha256": "fa44ae43627fc2d49db68cc2f14c03fe128dd7c11aed0a98f2b5275157bc476e",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/lcov-util-0.2.2-1-aarch64.tar.zst"
+}

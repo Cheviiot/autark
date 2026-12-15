@@ -1,0 +1,15 @@
+name = "rust-audit-info"
+version = "0.5.4"
+revision = 1
+description = "CLI-утилита: Command-line tool to extract the dependency trees embedded in binaries by `cargo auditable`."
+license = "MIT OR Apache-2.0"
+homepage = "https://github.com/rust-secure-code/cargo-auditable"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/rust-audit-info/rust-audit-info-0.5.4.crate"
+sha256 = "4691a1a98b31dc5c7b55a2968628c79ed035b1fad6b3b3849d872244e04bcf83"
+
+[build]
+type = "cargo"
+locked = false

@@ -1,0 +1,15 @@
+name = "python-project-generator"
+version = "4.3.1"
+revision = 1
+description = "CLI-утилита: Generates a Python project structure."
+license = "MIT"
+homepage = "https://github.com/sanders41/python-project-generator"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/python-project-generator/python-project-generator-4.3.1.crate"
+sha256 = "09a4a8331a1d08446486f57451e86cbe60602d9e8775d7ea9782c3b97b3bd910"
+
+[build]
+type = "cargo"
+locked = false

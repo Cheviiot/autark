@@ -1,0 +1,17 @@
+{
+  "name": "hex_pp",
+  "version": "0.1.2",
+  "revision": 1,
+  "description": "CLI-утилита: Pretty hex dump of bytes slice in the common style.",
+  "license": "MIT",
+  "homepage": "https://github.com/Ote-Leo/Asgard/tree/master/crates/hex_pp",
+  "recipe": "recipes/hex_pp/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 338724,
+  "download_size": 155925,
+  "sha256": "004623e555398acb650b52994fbfcba7955c42137af5883d9b1690860fe69a83",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/hex_pp-0.1.2-1-x86_64.tar.zst"
+}

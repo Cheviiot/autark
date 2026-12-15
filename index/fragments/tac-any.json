@@ -1,0 +1,19 @@
+{
+  "name": "tac",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Вывод строк в обратном порядке",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/tac/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 64,
+  "download_size": 201,
+  "sha256": "a28866ecf0b991ecf816ba8bdfb488572e60aabc4ce829c781d381d23de12c33",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/tac-1.37.0-1-any.tar.zst"
+}

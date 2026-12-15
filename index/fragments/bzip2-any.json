@@ -1,0 +1,19 @@
+{
+  "name": "bzip2",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Сжатие файлов bzip2",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/bzip2/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 66,
+  "download_size": 205,
+  "sha256": "36417a4c4bf5279386423276498743bdbe4ee3ea723208958ed1f6ec3d2ec081",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/bzip2-1.37.0-1-any.tar.zst"
+}

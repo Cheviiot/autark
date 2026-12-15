@@ -1,0 +1,17 @@
+{
+  "name": "urlencode",
+  "version": "1.0.1",
+  "revision": 1,
+  "description": "CLI-утилита: A CLI utility for URL-encoding or -decoding strings",
+  "license": "MIT",
+  "homepage": "https://github.com/dead10ck/urlencode",
+  "recipe": "recipes/urlencode/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 742041,
+  "download_size": 318382,
+  "sha256": "0deebb7156739ec1723c7b26f8f50b48090879e1ebfc9158c2c95aece888d930",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/urlencode-1.0.1-1-aarch64.tar.zst"
+}

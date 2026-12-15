@@ -1,0 +1,13 @@
+name = "udhcpc6"
+version = "1.37.0"
+revision = 1
+description = "Клиент DHCPv6 (требуется root)"
+license = "GPL-2.0-only"
+homepage = "https://busybox.net/"
+arch = ["any"]
+deps = ["busybox>=1.37.0"]
+
+[build]
+type = "busybox-applet"
+applet = "udhcpc6"
+busybox = "busybox"

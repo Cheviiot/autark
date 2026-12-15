@@ -1,0 +1,15 @@
+name = "rsclock"
+version = "0.1.12"
+revision = 1
+description = "CLI-утилита: A simple terminal clock written in Rust."
+license = "MIT"
+homepage = "https://github.com/valebes/rsClock"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/rsclock/rsclock-0.1.12.crate"
+sha256 = "fd0adb2a76402efa33b1937db757ec4bfcbc14b2d57c8e099bb8cacda35b05e6"
+
+[build]
+type = "cargo"
+locked = false

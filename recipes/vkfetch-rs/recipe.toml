@@ -1,0 +1,15 @@
+name = "vkfetch-rs"
+version = "0.2.6"
+revision = 1
+description = "CLI-утилита: vkfetch-rs is a fetch-program that displays basic information about your vulkan-compatible graphic card(s)!"
+license = "AGPL-3.0"
+homepage = "https://github.com/float3/vkfetch-rs"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/vkfetch-rs/vkfetch-rs-0.2.6.crate"
+sha256 = "bf36bd8c6aa17a8e0609cdf8e75fa4f61ea75c92d074ba3dbac69fbf632e4715"
+
+[build]
+type = "cargo"
+locked = false

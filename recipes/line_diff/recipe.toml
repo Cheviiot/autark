@@ -1,0 +1,15 @@
+name = "line_diff"
+version = "0.13.2"
+revision = 1
+description = "CLI-утилита: A tool to compare single lines by tokenizing them into chunks"
+license = "MIT OR Apache-2.0"
+homepage = "https://github.com/niederb/line_diff"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/line_diff/line_diff-0.13.2.crate"
+sha256 = "c7eef342b312b6592fd5007099a5ca7c38d20df2f025917322ccd0f6788ff858"
+
+[build]
+type = "cargo"
+locked = false

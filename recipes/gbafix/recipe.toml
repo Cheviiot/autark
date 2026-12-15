@@ -1,0 +1,15 @@
+name = "gbafix"
+version = "1.0.4"
+revision = 1
+description = "CLI-утилита: Rust port of the C `gbafix` utility. For GBA rom patching."
+license = "GPL-3.0-or-later"
+homepage = "https://github.com/rust-console/gbafix"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/gbafix/gbafix-1.0.4.crate"
+sha256 = "f7e47af9d5377b8b0def53d9916f6c28521f2e5b97c5fec137797417c26ab4b7"
+
+[build]
+type = "cargo"
+locked = false

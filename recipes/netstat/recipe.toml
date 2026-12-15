@@ -1,0 +1,13 @@
+name = "netstat"
+version = "1.37.0"
+revision = 1
+description = "Сетевые соединения и порты"
+license = "GPL-2.0-only"
+homepage = "https://busybox.net/"
+arch = ["any"]
+deps = ["busybox>=1.37.0"]
+
+[build]
+type = "busybox-applet"
+applet = "netstat"
+busybox = "busybox"

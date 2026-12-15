@@ -1,0 +1,15 @@
+name = "spacer"
+version = "0.5.0"
+revision = 1
+description = "CLI-утилита: A CLI utility for adding spacers when command output stops"
+license = "MIT"
+homepage = "https://github.com/samwho/spacer"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/spacer/spacer-0.5.0.crate"
+sha256 = "dc214541981a566a09007b6d4f50331ed1eb0505907a2564b5bd466ebdeb4753"
+
+[build]
+type = "cargo"
+locked = false

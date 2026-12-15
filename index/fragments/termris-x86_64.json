@@ -1,0 +1,17 @@
+{
+  "name": "termris",
+  "version": "3.4.5",
+  "revision": 1,
+  "description": "CLI-утилита: terminal tetris for Rust",
+  "license": "MIT",
+  "homepage": "https://crates.io/crates/termris",
+  "recipe": "recipes/termris/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 584246,
+  "download_size": 253755,
+  "sha256": "d1f42b9645c47692da84535ea3b9485cc14370288c7f8956791762081ca13a94",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/termris-3.4.5-1-x86_64.tar.zst"
+}

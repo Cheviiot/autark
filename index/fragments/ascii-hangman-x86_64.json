@@ -1,0 +1,17 @@
+{
+  "name": "ascii-hangman",
+  "version": "5.7.2",
+  "revision": 1,
+  "description": "CLI-утилита: customizable Hangman game with ASCII-art rewarding for children (desktop version)",
+  "license": "MIT/Apache-2.0",
+  "homepage": "https://github.com/getreu/ascii-hangman",
+  "recipe": "recipes/ascii-hangman/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 686809,
+  "download_size": 294599,
+  "sha256": "ff4bfc6d66960d608524d39b722d34eb829d3c9c3a2a1fbf0c5cd298e8b36637",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/ascii-hangman-5.7.2-1-x86_64.tar.zst"
+}

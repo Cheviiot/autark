@@ -1,0 +1,19 @@
+{
+  "name": "uuencode",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Кодирование uuencode",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/uuencode/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 69,
+  "download_size": 208,
+  "sha256": "59184642eefdb67bcb7b56e3492720b25d4f4a66c3d7700c69d868544521af55",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/uuencode-1.37.0-1-any.tar.zst"
+}

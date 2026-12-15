@@ -1,0 +1,15 @@
+name = "mc-repack"
+version = "0.27.1"
+revision = 1
+description = "CLI-утилита: A command-line interface for repacking Minecraft mods and resource packs to optimize size and loading speed."
+license = "MIT"
+homepage = "https://szeweq.xyz/mc-repack"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/mc-repack/mc-repack-0.27.1.crate"
+sha256 = "6ca8692aa17ce98e3de3c27b0e82e7b4cb0d88813c464b459da90f1c8138ad5c"
+
+[build]
+type = "cargo"
+locked = false

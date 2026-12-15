@@ -1,0 +1,17 @@
+{
+  "name": "mni2mz3",
+  "version": "1.0.0",
+  "revision": 1,
+  "description": "CLI-утилита: Brain imaging surface mesh file format converter",
+  "license": "MIT",
+  "homepage": "https://github.com/FNNDSC/mni2mz3",
+  "recipe": "recipes/mni2mz3/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 452512,
+  "download_size": 221913,
+  "sha256": "0e68ff4caea1c8be41dad2fc1b90c7327f6a235c1b476f2403b7b2e66e7f4fbb",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/mni2mz3-1.0.0-1-x86_64.tar.zst"
+}

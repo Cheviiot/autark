@@ -1,0 +1,19 @@
+{
+  "name": "blockdev",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Утилита blockdev из состава BusyBox",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/blockdev/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 69,
+  "download_size": 211,
+  "sha256": "4a09f6fca292901a213aecc01aec4bf11b7a68f2e80bc70bdbca4536f9b26972",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/blockdev-1.37.0-1-any.tar.zst"
+}

@@ -1,0 +1,15 @@
+name = "neols"
+version = "0.7.0"
+revision = 1
+description = "CLI-утилита: A remake of `ls` for the 21st century"
+license = "GPL-3.0-or-later"
+homepage = "https://codeberg.org/HackTheOxidation/neols"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/neols/neols-0.7.0.crate"
+sha256 = "0330fb5fbcab4c106c4831fe3df42ae0fa0669fa9cb92328d4bb9e854cca805d"
+
+[build]
+type = "cargo"
+locked = false

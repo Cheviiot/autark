@@ -1,0 +1,15 @@
+name = "density"
+version = "0.5.1"
+revision = 1
+description = "CLI-утилита: Find the average size of files in a directory"
+license = "MIT"
+homepage = "https://github.com/Alexendoo/density"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/density/density-0.5.1.crate"
+sha256 = "a981a90571673f93eefb32f59d229c553056c81d457a2c8e048d618889bb86e6"
+
+[build]
+type = "cargo"
+locked = false

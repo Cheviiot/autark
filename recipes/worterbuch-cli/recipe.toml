@@ -1,0 +1,15 @@
+name = "worterbuch-cli"
+version = "1.6.0"
+revision = 1
+description = "CLI-утилита: Command line clients for Wörterbuch."
+license = "AGPL-3.0-or-later"
+homepage = "https://github.com/babymotte/worterbuch"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/worterbuch-cli/worterbuch-cli-1.6.0.crate"
+sha256 = "0d71e4e6093ab6a6d392d3d1cdd535cfc817ce181c32c73a60efd8f1cceddc30"
+
+[build]
+type = "cargo"
+locked = false

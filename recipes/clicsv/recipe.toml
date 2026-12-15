@@ -1,0 +1,15 @@
+name = "clicsv"
+version = "1.1.0"
+revision = 1
+description = "CLI-утилита: CommandLine Spreadsheet Editor"
+license = "MIT"
+homepage = "https://github.com/sudo-shaka/clicsv"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/clicsv/clicsv-1.1.0.crate"
+sha256 = "550500e6f1b7e308f08bae2908b0549159b169f6d329276bd512a148e73adfdf"
+
+[build]
+type = "cargo"
+locked = false

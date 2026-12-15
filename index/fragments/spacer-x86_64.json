@@ -1,0 +1,17 @@
+{
+  "name": "spacer",
+  "version": "0.5.0",
+  "revision": 1,
+  "description": "CLI-утилита: A CLI utility for adding spacers when command output stops",
+  "license": "MIT",
+  "homepage": "https://github.com/samwho/spacer",
+  "recipe": "recipes/spacer/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 4136481,
+  "download_size": 1040600,
+  "sha256": "e9ec5995ce2a4725626bc65d16e98a221a2017234f58be07b83ff661075321ec",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/spacer-0.5.0-1-x86_64.tar.zst"
+}

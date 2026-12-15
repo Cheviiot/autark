@@ -1,0 +1,15 @@
+name = "lowcharts"
+version = "0.5.8"
+revision = 1
+description = "CLI-утилита: Tool to draw low-resolution graphs in terminal"
+license = "MIT"
+homepage = "https://github.com/juan-leon/lowcharts/"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/lowcharts/lowcharts-0.5.8.crate"
+sha256 = "ae7c4ad02d72bdeb0cdda85d297937727307f5369bfd87409f1bf2feeb6bc469"
+
+[build]
+type = "cargo"
+locked = false

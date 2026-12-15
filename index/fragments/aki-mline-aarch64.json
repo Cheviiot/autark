@@ -1,0 +1,17 @@
+{
+  "name": "aki-mline",
+  "version": "0.2.1",
+  "revision": 1,
+  "description": "CLI-утилита: match line, regex text filter like a grep of linux command.",
+  "license": "MIT OR Apache-2.0",
+  "homepage": "https://github.com/aki-akaguma/aki-mline",
+  "recipe": "recipes/aki-mline/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1734251,
+  "download_size": 563119,
+  "sha256": "2c6d9a4dbb67ca015cef3c293ee7083ef93bceaf8a16afab8921a27ac6ae3cbb",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/aki-mline-0.2.1-1-aarch64.tar.zst"
+}

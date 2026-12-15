@@ -1,0 +1,17 @@
+{
+  "name": "livid-cli",
+  "version": "0.1.8",
+  "revision": 1,
+  "description": "CLI-утилита: Builds and bundles your wasm web app",
+  "license": "MIT",
+  "homepage": "https://github.com/MoAlyousef/livid-rs",
+  "recipe": "recipes/livid-cli/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 956729,
+  "download_size": 391371,
+  "sha256": "187a20d0ffc2e6a1bbe0197b9f13d19154be589616b750480963d2d9bf8b4b28",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/livid-cli-0.1.8-1-x86_64.tar.zst"
+}

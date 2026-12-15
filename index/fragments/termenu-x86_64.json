@@ -1,0 +1,17 @@
+{
+  "name": "termenu",
+  "version": "2.3.3",
+  "revision": 1,
+  "description": "CLI-утилита: A fzf-like library for terminal applications",
+  "license": "MIT",
+  "homepage": "https://github.com/sshelll/termenu",
+  "recipe": "recipes/termenu/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1126814,
+  "download_size": 447264,
+  "sha256": "62d63d9d7dd6269432aeb97a6f07c99939119e5fc93f6111a10563ddec359474",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/termenu-2.3.3-1-x86_64.tar.zst"
+}

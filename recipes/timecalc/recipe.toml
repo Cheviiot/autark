@@ -1,0 +1,15 @@
+name = "timecalc"
+version = "0.4.15"
+revision = 1
+description = "CLI-утилита: Calculate the total duration of a given set of intervals and durations"
+license = "MIT"
+homepage = "https://github.com/granddave/timecalc-rs/"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/timecalc/timecalc-0.4.15.crate"
+sha256 = "ca4730cdfee8d39b6af8b4262c409a5f791a71535918833a0c25b10b9d77b9d1"
+
+[build]
+type = "cargo"
+locked = false

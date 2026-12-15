@@ -1,0 +1,15 @@
+name = "add-header"
+version = "0.6.2"
+revision = 1
+description = "CLI-утилита: A cli to add headers to files"
+license = "MPL-2.0"
+homepage = "https://github.com/ameknite/add-header"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/add-header/add-header-0.6.2.crate"
+sha256 = "1669dcd10d131af03f70924c6cdec9d3c71443ea2a65b6d09d44a5b28fb031c5"
+
+[build]
+type = "cargo"
+locked = false

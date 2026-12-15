@@ -1,0 +1,15 @@
+name = "termenu"
+version = "2.3.3"
+revision = 1
+description = "CLI-утилита: A fzf-like library for terminal applications"
+license = "MIT"
+homepage = "https://github.com/sshelll/termenu"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/termenu/termenu-2.3.3.crate"
+sha256 = "e66ecd0609d99622b1a4c16c159e2ecef02f5b0e5ef70e6769d128d5fa7c69a6"
+
+[build]
+type = "cargo"
+locked = false

@@ -1,0 +1,17 @@
+{
+  "name": "templates",
+  "version": "0.10.0",
+  "revision": 1,
+  "description": "CLI-утилита: A CLI for managing secret keys and templates for code generation.",
+  "license": "MIT",
+  "homepage": "https://github.com/mpiorowski/templates-cli",
+  "recipe": "recipes/templates/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1032603,
+  "download_size": 395500,
+  "sha256": "9b9f84f6e2d496ef1b4abf1b4d77fc1cd396aff4be30dff032d0cb5d819f48b5",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/templates-0.10.0-1-x86_64.tar.zst"
+}

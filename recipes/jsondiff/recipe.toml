@@ -1,0 +1,15 @@
+name = "jsondiff"
+version = "0.1.0"
+revision = 1
+description = "CLI-утилита: A tool for outputs semantic difference of json"
+license = "MIT"
+homepage = "https://github.com/mpppk/jsondiff"
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://static.crates.io/crates/jsondiff/jsondiff-0.1.0.crate"
+sha256 = "d767853c50b22c804e2491a7cf180cbeb889744a707496fc3f63c71162bd0363"
+
+[build]
+type = "cargo"
+locked = false

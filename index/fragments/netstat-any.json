@@ -1,0 +1,19 @@
+{
+  "name": "netstat",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Сетевые соединения и порты",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/netstat/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 68,
+  "download_size": 205,
+  "sha256": "3bd1fe1d94c383fdf19027303144b067fe051510a670ead93978c2d45a7f888b",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/netstat-1.37.0-1-any.tar.zst"
+}

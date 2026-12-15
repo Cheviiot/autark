@@ -1,0 +1,19 @@
+{
+  "name": "touch",
+  "version": "1.37.0",
+  "revision": 1,
+  "description": "Создание файлов и обновление времени",
+  "license": "GPL-2.0-only",
+  "homepage": "https://busybox.net/",
+  "recipe": "recipes/touch/recipe.toml",
+  "arch": "any",
+  "deps": [
+    "busybox>=1.37.0"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 66,
+  "download_size": 205,
+  "sha256": "14b454bd9baf10be3f3ab49d4e2f369b4d461093caedc95afd80b192e2d17bd7",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/touch-1.37.0-1-any.tar.zst"
+}

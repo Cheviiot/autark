@@ -1,0 +1,17 @@
+{
+  "name": "goto_project",
+  "version": "0.2.1",
+  "revision": 1,
+  "description": "CLI-утилита: Easy and fast project switching in your shell!",
+  "license": "MIT",
+  "homepage": "https://github.com/sivakov512/goto-project-rs",
+  "recipe": "recipes/goto_project/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1033759,
+  "download_size": 417543,
+  "sha256": "a15e1a527f7f0312fad9d437f5f95b8f7f74a58fbf5b41fd6b63d85201921a09",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/goto_project-0.2.1-1-x86_64.tar.zst"
+}

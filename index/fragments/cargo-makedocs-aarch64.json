@@ -1,0 +1,17 @@
+{
+  "name": "cargo-makedocs",
+  "version": "1.2.0",
+  "revision": 1,
+  "description": "CLI-утилита: A cargo doc wrapper that only builds the documentation you care about",
+  "license": "MIT",
+  "homepage": "https://github.com/Bunogi/cargo-makedocs",
+  "recipe": "recipes/cargo-makedocs/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 976835,
+  "download_size": 412586,
+  "sha256": "913a496872e32143d68d12fc9adcd6c841c3863b2ecc57a372a8df2d47c53237",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/cargo-makedocs-1.2.0-1-aarch64.tar.zst"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "xorsum",
+  "version": "4.0.0",
+  "revision": 1,
+  "description": "CLI-утилита: Get XOR hash/digest with this command-line tool",
+  "license": "LGPL-3.0-or-later",
+  "homepage": "https://github.com/Rudxain/xorsum",
+  "recipe": "recipes/xorsum/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 898171,
+  "download_size": 363091,
+  "sha256": "020229d5800c795e49a2cb0d2de7172932ba7e3c3f34a42361219541779c65f2",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/xorsum-4.0.0-1-x86_64.tar.zst"
+}

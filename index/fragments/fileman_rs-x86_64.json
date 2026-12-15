@@ -1,0 +1,17 @@
+{
+  "name": "fileman_rs",
+  "version": "0.2.2",
+  "revision": 1,
+  "description": "CLI-утилита: A high-performance file management system for working with large quantities of files written in Rust.",
+  "license": "BSD-3-Clause",
+  "homepage": "https://github.com/samwyss/fileman_rs",
+  "recipe": "recipes/fileman_rs/recipe.toml",
+  "arch": "x86_64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 417447,
+  "download_size": 187352,
+  "sha256": "04db36a8555b769046d166a144d5d0de742b286ff62f3a0b5087ce93635a14e4",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/fileman_rs-0.2.2-1-x86_64.tar.zst"
+}
