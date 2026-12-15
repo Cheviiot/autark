@@ -1,5 +1,5 @@
 name = "autark"
-version = "0.4.1"
+version = "0.4.2"
 revision = 1
 description = "CLI Autark, менеджер пакетов и инструменты среды"
 license = "Apache-2.0"

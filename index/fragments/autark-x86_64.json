@@ -1,6 +1,6 @@
 {
   "name": "autark",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "revision": 1,
   "description": "CLI Autark, менеджер пакетов и инструменты среды",
   "license": "Apache-2.0",
@@ -10,8 +10,8 @@
   "deps": [],
   "conflicts": [],
   "provides": [],
-  "size": 8943758,
-  "download_size": 2832850,
-  "sha256": "d5557d1cff3f8a942e553ee908ad086ab0c1ec432dc2c9f72675f67da937c3ab",
-  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/autark-0.4.1-1-x86_64.tar.zst"
+  "size": 8945150,
+  "download_size": 2834581,
+  "sha256": "6034fd4523d5953e3e6c5d342f1d9f503495362e007aeefcee4691eb0128e8b4",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/autark-0.4.2-1-x86_64.tar.zst"
 }

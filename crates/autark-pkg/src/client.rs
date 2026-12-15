@@ -649,7 +649,23 @@ impl PkgManager {
     }
 }
 
+const NETWORK_RETRIES: usize = 3;
+
+fn network_agent() -> ureq::Agent {
+    ureq::AgentBuilder::new()
+        .timeout_connect(std::time::Duration::from_secs(30))
+        .timeout_read(std::time::Duration::from_secs(300))
+        .user_agent(concat!("autark/", env!("CARGO_PKG_VERSION")))
+        .build()
+}
+
+fn network_retry_delay(attempt: usize) {
+    std::thread::sleep(std::time::Duration::from_secs(1 << attempt));
+}
+
 /// Read a URL (`https://` via ureq, `file://` from disk) with a size cap.
+/// Transient TLS/connection failures are retried because mobile networks and
+/// GitHub's release-asset CDN occasionally reset long downloads.
 pub fn fetch_url(url: &str, max_bytes: u64) -> Result<Vec<u8>, PkgError> {
     if let Some(path) = url.strip_prefix("file://") {
         let meta = fs::metadata(path).map_err(|e| PkgError::Network(format!("{path}: {e}")))?;
@@ -661,24 +677,36 @@ pub fn fetch_url(url: &str, max_bytes: u64) -> Result<Vec<u8>, PkgError> {
     if !url.starts_with("https://") && !url.starts_with("http://") {
         return Err(PkgError::Network(format!("неподдерживаемый URL {url}")));
     }
-    let agent = ureq::AgentBuilder::new()
-        .timeout_connect(std::time::Duration::from_secs(20))
-        .timeout_read(std::time::Duration::from_secs(60))
-        .user_agent(concat!("autark/", env!("CARGO_PKG_VERSION")))
-        .build();
-    let response = agent
-        .get(url)
-        .call()
-        .map_err(|e| PkgError::Network(format!("{url}: {e}")))?;
-    let mut reader = response.into_reader().take(max_bytes + 1);
-    let mut bytes = Vec::new();
-    reader
-        .read_to_end(&mut bytes)
-        .map_err(|e| PkgError::Network(format!("{url}: {e}")))?;
-    if bytes.len() as u64 > max_bytes {
-        return Err(PkgError::Network(format!("{url}: превышен лимит размера")));
+    let mut last: Option<PkgError> = None;
+    for attempt in 0..NETWORK_RETRIES {
+        let response = match network_agent().get(url).call() {
+            Ok(response) => response,
+            Err(err) => {
+                last = Some(PkgError::Network(format!("{url}: {err}")));
+                if attempt + 1 < NETWORK_RETRIES {
+                    network_retry_delay(attempt);
+                }
+                continue;
+            }
+        };
+        let mut reader = response.into_reader().take(max_bytes + 1);
+        let mut bytes = Vec::new();
+        match reader.read_to_end(&mut bytes) {
+            Ok(_) => {
+                if bytes.len() as u64 > max_bytes {
+                    return Err(PkgError::Network(format!("{url}: превышен лимит размера")));
+                }
+                return Ok(bytes);
+            }
+            Err(err) => {
+                last = Some(PkgError::Network(format!("{url}: {err}")));
+                if attempt + 1 < NETWORK_RETRIES {
+                    network_retry_delay(attempt);
+                }
+            }
+        }
     }
-    Ok(bytes)
+    Err(last.unwrap_or_else(|| PkgError::Network(format!("{url}: не удалось загрузить"))))
 }
 
 fn download_to_file(
@@ -688,11 +716,30 @@ fn download_to_file(
     package: &str,
     progress: &mut dyn FnMut(Progress),
 ) -> Result<u64, PkgError> {
-    let agent = ureq::AgentBuilder::new()
-        .timeout_connect(std::time::Duration::from_secs(20))
-        .timeout_read(std::time::Duration::from_secs(120))
-        .user_agent(concat!("autark/", env!("CARGO_PKG_VERSION")))
-        .build();
+    let mut last: Option<PkgError> = None;
+    for attempt in 0..NETWORK_RETRIES {
+        match download_to_file_once(url, dest, expected_total, package, progress) {
+            Ok(done) => return Ok(done),
+            Err(err) => {
+                let _ = fs::remove_file(dest);
+                last = Some(err);
+                if attempt + 1 < NETWORK_RETRIES {
+                    network_retry_delay(attempt);
+                }
+            }
+        }
+    }
+    Err(last.unwrap_or_else(|| PkgError::Network(format!("{url}: не удалось скачать архив"))))
+}
+
+fn download_to_file_once(
+    url: &str,
+    dest: &Path,
+    expected_total: u64,
+    package: &str,
+    progress: &mut dyn FnMut(Progress),
+) -> Result<u64, PkgError> {
+    let agent = network_agent();
     let response = agent
         .get(url)
         .call()
