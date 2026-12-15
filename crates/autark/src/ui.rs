@@ -123,6 +123,7 @@ pub fn soft_button(div: Div, p: &Palette, active: bool) -> Div {
         .justify_center()
         .rounded(px(2.0))
         .border_1()
+        .border_color(alpha(p.border, 0.0))
         .text_size(px(11.5))
         .cursor_pointer();
     if active {
@@ -131,7 +132,6 @@ pub fn soft_button(div: Div, p: &Palette, active: bool) -> Div {
             .text_color(c(p.bg))
     } else {
         base.bg(c(p.surface))
-            .border_color(c(p.border))
             .text_color(c(p.fg))
             .hover(|s| s.bg(c(p.overlay)).border_color(c(p.accent)))
     }

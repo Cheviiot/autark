@@ -588,6 +588,7 @@ fn toolbar_button(label: &str, p: &Palette) -> gpui::Div {
         .px(px(5.0))
         .py(px(2.0))
         .text_size(px(10.0))
+        .bg(c(p.bg))
         .child(label.to_string())
 }
 
@@ -637,8 +638,6 @@ fn pane_header(app: &AutarkApp, pane_idx: usize, p: &Palette) -> AnyElement {
         } else {
             c(p.surface)
         })
-        .border_b_1()
-        .border_color(if active { c(p.accent) } else { c(p.border) })
         .text_size(px(10.5))
         .text_color(if active { c(p.fg) } else { c(p.muted) })
         .child(
@@ -1025,7 +1024,7 @@ impl AutarkApp {
                 },
             ) => {
                 let Some(local) = entry.local else {
-                    self.show_toast("папки можно загрузить после архивации", false, cx);
+                    self.show_toast("Сначала создайте архив папки, затем скачайте его.", false, cx);
                     return;
                 };
                 let Some(profile) = self
@@ -1435,8 +1434,7 @@ fn render_pane(
         .flex()
         .flex_col()
         .bg(c(p.bg))
-        .border_1()
-        .border_color(if active { c(p.accent) } else { c(p.border) })
+        .when(active, |d| d.bg(alpha(p.selection, 0.18)))
         .overflow_hidden()
         .child(pane_header(app, pane_idx, p))
         .child(list)
@@ -1499,24 +1497,24 @@ pub fn render_files(
             .py(px(2.0))
             .text_size(px(10.0))
             .child(if app.config.files.show_hidden {
-                "скрытые ✓"
+                "скрытые файлы ✓"
             } else {
-                "скрытые"
+                "скрытые файлы"
             })
             .on_click(cx.listener(|app, _ev, _window, cx| app.files_toggle_hidden(cx)))
             .into_any_element(),
-        action_button(app, "обнов.", &p, cx, |a, cx| a.files_refresh(cx)),
+        action_button(app, "обновить", &p, cx, |a, cx| a.files_refresh(cx)),
     ];
     let op_actions: Vec<AnyElement> = vec![
-        action_button(app, "+папка", &p, cx, |a, cx| a.files_new_dir(cx)),
-        action_button(app, "переим.", &p, cx, |a, cx| a.files_rename(cx)),
-        action_button(app, "удал.", &p, cx, |a, cx| a.files_delete(cx)),
-        action_button(app, "архив", &p, cx, |a, cx| a.files_archive(cx)),
-        action_button(app, "распак.", &p, cx, |a, cx| a.files_extract(cx)),
-        action_button(app, "копия →", &p, cx, |a, cx| {
+        action_button(app, "создать папку", &p, cx, |a, cx| a.files_new_dir(cx)),
+        action_button(app, "переименовать", &p, cx, |a, cx| a.files_rename(cx)),
+        action_button(app, "удалить", &p, cx, |a, cx| a.files_delete(cx)),
+        action_button(app, "архивировать", &p, cx, |a, cx| a.files_archive(cx)),
+        action_button(app, "распаковать", &p, cx, |a, cx| a.files_extract(cx)),
+        action_button(app, "копировать →", &p, cx, |a, cx| {
             a.files_copy_move(false, cx)
         }),
-        action_button(app, "перенос →", &p, cx, |a, cx| {
+        action_button(app, "переместить →", &p, cx, |a, cx| {
             a.files_copy_move(true, cx)
         }),
     ];
@@ -1529,8 +1527,6 @@ pub fn render_files(
         .px(px(6.0))
         .py(px(4.0))
         .bg(c(p.bg))
-        .border_b_1()
-        .border_color(c(p.border))
         .child(
             div()
                 .w_full()
@@ -1557,7 +1553,7 @@ pub fn render_files(
         .flex_row()
         .flex_1()
         .min_h_0()
-        .gap(px(4.0))
+        .gap(px(8.0))
         .p(px(4.0))
         .child(render_pane(app, 0, &p, cx))
         .child(render_pane(app, 1, &p, cx));
@@ -1569,6 +1565,7 @@ pub fn render_files(
         .flex()
         .flex_row()
         .justify_between()
+        .gap(px(8.0))
         .bg(c(p.surface))
         .border_t_1()
         .border_color(c(p.border))
@@ -1580,16 +1577,8 @@ pub fn render_files(
                 .min_w_0()
                 .overflow_hidden()
                 .whitespace_nowrap()
-                .child("дважды — открыть · копия/перенос в другую панель"),
-        )
-        .child(format!(
-            "активна: {}",
-            if app.files.active == 0 {
-                "левая"
-            } else {
-                "правая"
-            }
-        ));
+                .child("двойное касание — открыть · → другая панель"),
+        );
 
     div()
         .size_full()

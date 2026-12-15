@@ -17,9 +17,7 @@ fn row(label: &str, p: &Palette, right: AnyElement) -> AnyElement {
         .justify_between()
         .gap(px(10.0))
         .px(px(10.0))
-        .py(px(4.0))
-        .border_b_1()
-        .border_color(alpha(p.border, 0.6))
+        .py(px(3.0))
         .child(
             div()
                 .flex_shrink_0()
@@ -37,7 +35,7 @@ fn section(title: &str, p: &Palette, children: Vec<AnyElement>) -> AnyElement {
         .flex()
         .flex_col()
         .flex_shrink_0()
-        .gap(px(4.0))
+        .gap(px(6.0))
         .child(crate::ui::section_label(title, p))
         .child(
             div()
@@ -45,10 +43,7 @@ fn section(title: &str, p: &Palette, children: Vec<AnyElement>) -> AnyElement {
                 .flex()
                 .flex_col()
                 .flex_shrink_0()
-                .bg(c(p.surface))
-                .border_1()
-                .border_color(c(p.border))
-                .rounded(px(2.0))
+                .gap(px(2.0))
                 .children(children),
         )
         .into_any_element()
@@ -176,7 +171,7 @@ pub fn render_settings(
                     .into_any_element(),
             ),
             row(
-                "Прокрутка (строк)",
+                "История терминала (строк)",
                 &p,
                 div()
                     .flex()
@@ -204,7 +199,7 @@ pub fn render_settings(
                     .into_any_element(),
             ),
             row(
-                "Полоса вкладок",
+                "Панель вкладок",
                 &p,
                 text_btn(
                     if app.config.terminal.show_tab_strip {
@@ -295,7 +290,7 @@ pub fn render_settings(
                 .into_any_element(),
         ),
         row(
-            "Высота портрет (dp)",
+            "Высота в портретном режиме (dp)",
             &p,
             div()
                 .flex()
@@ -321,7 +316,7 @@ pub fn render_settings(
                 .into_any_element(),
         ),
         row(
-            "Высота альбом (dp)",
+            "Высота в альбомном режиме (dp)",
             &p,
             div()
                 .flex()
@@ -423,7 +418,7 @@ pub fn render_settings(
             div()
                 .text_size(px(10.5))
                 .text_color(c(p.muted))
-                .child(format!("задано в config.toml: {}", kb.quick_commands.len()))
+                .child(format!("команд в config.toml: {}", kb.quick_commands.len()))
                 .into_any_element(),
         ),
     ];
@@ -459,7 +454,7 @@ pub fn render_settings(
         "ПАКЕТЫ",
         &p,
         vec![
-            row("Адрес индекса", &p, url_input),
+            row("URL каталога пакетов", &p, url_input),
             row(
                 "Обновлять индекс",
                 &p,
@@ -487,14 +482,14 @@ pub fn render_settings(
                     .flex()
                     .flex_row()
                     .gap(px(4.0))
-                    .child(text_btn("починить", false, &p).on_click(cx.listener(|app, _ev, _window, cx| {
+                    .child(text_btn("восстановить", false, &p).on_click(cx.listener(|app, _ev, _window, cx| {
                         let mgr = app.pkg_manager.clone();
                         match mgr.recover() {
                             Ok(true) => {
-                                app.show_toast("прерванная транзакция откатена", false, cx)
+                                app.show_toast("прерванная операция отменена", false, cx)
                             }
-                            Ok(false) => app.show_toast("прерванных транзакций нет", false, cx),
-                            Err(e) => app.show_toast(format!("ошибка починки: {e}"), true, cx),
+                            Ok(false) => app.show_toast("прерванных операций нет", false, cx),
+                            Err(e) => app.show_toast(format!("ошибка восстановления: {e}"), true, cx),
                         }
                     })))
                     .child(text_btn("открыть пакеты", true, &p).on_click(cx.listener(|app, _ev, _window, cx| app.open_tool(Tool::Packages, cx))))
@@ -615,7 +610,7 @@ pub fn render_settings(
                     .into_any_element(),
             ),
             row(
-                "Дом",
+                "Домашняя папка",
                 &p,
                 div()
                     .max_w(px(240.0))

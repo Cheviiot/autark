@@ -318,9 +318,9 @@ impl AutarkApp {
     fn pkg_repair(&mut self, cx: &mut Context<Self>) {
         let mgr = self.pkg_manager.clone();
         match mgr.recover() {
-            Ok(true) => self.show_toast("прерванная транзакция откатена", false, cx),
-            Ok(false) => self.show_toast("прерванных транзакций нет", false, cx),
-            Err(e) => self.show_toast(format!("ошибка починки: {e}"), true, cx),
+            Ok(true) => self.show_toast("прерванная операция отменена", false, cx),
+            Ok(false) => self.show_toast("прерванных операций нет", false, cx),
+            Err(e) => self.show_toast(format!("ошибка восстановления: {e}"), true, cx),
         }
         cx.notify();
     }
@@ -595,8 +595,6 @@ pub fn render_packages(
         .gap(px(6.0))
         .px(px(8.0))
         .pb(px(5.0))
-        .border_b_1()
-        .border_color(c(p.border))
         .child(
             crate::ui::soft_button(div(), &p, false)
                 .child("обновить")
@@ -618,7 +616,7 @@ pub fn render_packages(
         )
         .child(
             crate::ui::soft_button(div(), &p, false)
-                .child("починить")
+                .child("восстановить")
                 .on_click(cx.listener(|app, _ev, _window, cx| app.pkg_repair(cx))),
         );
 
@@ -631,8 +629,6 @@ pub fn render_packages(
         .gap(px(6.0))
         .px(px(8.0))
         .py(px(5.0))
-        .border_b_1()
-        .border_color(c(p.border))
         .child(
             div()
                 .id("pkg-search")
@@ -734,8 +730,6 @@ pub fn render_packages(
                     .gap(px(8.0))
                     .px(px(10.0))
                     .py(px(4.0))
-                    .border_b_1()
-                    .border_color(alpha(p.border, 0.5))
                     .cursor_pointer();
                 if show_desc {
                     row = row.child(
@@ -858,8 +852,6 @@ pub fn render_packages(
                     .gap(px(8.0))
                     .px(px(10.0))
                     .py(px(4.0))
-                    .border_b_1()
-                    .border_color(alpha(p.border, 0.5))
                     .cursor_pointer();
                 if show_desc {
                     row = row.child(
@@ -942,8 +934,6 @@ pub fn render_packages(
                         .gap(px(8.0))
                         .px(px(10.0))
                         .py(px(4.0))
-                        .border_b_1()
-                        .border_color(alpha(p.border, 0.5))
                         .child(if show_desc {
                             div()
                                 .w(px(150.0))

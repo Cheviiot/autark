@@ -706,7 +706,7 @@ pub fn render_ssh(
                     crate::ui::card(div(), &p).w_full().p(px(12.0)).flex().flex_col().gap(px(6.0))
                         .child(div().text_size(px(12.0)).child("SSH-подключений пока нет"))
                         .child(div().text_size(px(10.5)).text_color(c(p.muted)).child(
-                            "Профили хранятся в ~/.config/autark/ssh.toml. Ключи Ed25519; пароли держатся в памяти только на время сеанса.",
+                            "Профили хранятся в ~/.config/autark/ssh.toml. Ключи Ed25519; пароли хранятся только в памяти до конца сеанса.",
                         ))
                         .into_any_element(),
                 );
@@ -1043,7 +1043,7 @@ pub fn render_ssh(
         SshTab::KnownHosts => {
             if app.ssh.known_hosts.is_empty() {
                 body.push(crate::ui::card(div(), &p).w_full().p(px(12.0)).text_size(px(11.0)).text_color(c(p.muted)).child(
-                    "Ключей узлов пока нет. При первом подключении ключ сервера сохранится здесь (доверие при первой встрече).",
+                    "Пока нет сохранённых ключей серверов. При первом подключении ключ будет сохранён здесь. При следующих подключениях Autark проверит, что он не изменился.",
                 ).into_any_element());
             }
             for (host, preview) in app.ssh.known_hosts.clone() {

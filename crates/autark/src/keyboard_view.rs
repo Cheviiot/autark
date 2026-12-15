@@ -141,7 +141,7 @@ fn label_for(app: &AutarkApp, action: &KeyAction, shift: bool) -> String {
             }
         }
         KeyAction::Named(n) => match n {
-            NamedKey::Backspace => "стереть".into(),
+            NamedKey::Backspace => "⌫".into(),
             NamedKey::Enter => "ввод".into(),
             NamedKey::Esc => "esc".into(),
             other => other.label(),
@@ -149,7 +149,7 @@ fn label_for(app: &AutarkApp, action: &KeyAction, shift: bool) -> String {
         KeyAction::Modifier(m) => match m {
             autark_core::Modifier::Ctrl => "ctrl".into(),
             autark_core::Modifier::Alt => "alt".into(),
-            autark_core::Modifier::Shift => "смена".into(),
+            autark_core::Modifier::Shift => "shift".into(),
             autark_core::Modifier::Super => "super".into(),
         },
         KeyAction::Layer(layer) => match layer {

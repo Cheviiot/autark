@@ -350,8 +350,8 @@ pub fn render_menu(
             Tool::Files => "локально · архивы · SAF · SFTP",
             Tool::Ssh => "профили · ключи · туннели",
             Tool::Packages => "установка · обновление",
-            Tool::Settings => "конфигурация · среда",
-            Tool::Themes => "мгновенная смена",
+            Tool::Settings => "настройки · окружение",
+            Tool::Themes => "палитра интерфейса",
             Tool::Terminal => "",
         };
         push(
@@ -411,7 +411,7 @@ pub fn render_menu(
                 .text_size(px(10.0))
                 .font_weight(FontWeight::BOLD)
                 .text_color(c(p.muted))
-                .child("РАБОЧИЕ СТОЛЫ"),
+                .child("ПРОСТРАНСТВА"),
         );
     for i in 0..app.workspaces.len().min(8) {
         let active = i == ws_index;
@@ -502,7 +502,7 @@ pub fn render_menu(
                         _ => "вкладок",
                     };
                     format!(
-                        "стол {} · {} {} · {}",
+                        "пространство {} · {} {} · {}",
                         ws_index + 1,
                         tab_count,
                         tabs_word,
