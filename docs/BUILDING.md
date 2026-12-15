@@ -1,60 +1,54 @@
-# Building Autark
+# Сборка Autark
 
-## Host prerequisites
+## Требования к хосту
 
-- Linux x86_64 with Python 3.11+ (uses `tomllib`), `git`, `make`, `gcc`,
-  `autoconf`, `bison`, `flex`, `patch`, `zstd`, `tar`, `zip`, `curl`.
-- Rust stable (edition 2024 support, 1.85+) with targets
-  `aarch64-linux-android` and `x86_64-linux-android`:
+- Linux x86_64 с Python 3.11+ (используется `tomllib`), `git`, `make`, `gcc`, `autoconf`, `bison`, `flex`, `patch`, `zstd`, `tar`, `zip`, `curl`.
+- Rust stable (edition 2024, 1.85+) с целями `aarch64-linux-android` и `x86_64-linux-android`:
   `rustup target add aarch64-linux-android x86_64-linux-android`.
-- JDK 21 and Android SDK:
+- JDK 21 и Android SDK:
   - platform `android-36`
   - build-tools `36.1.0`
   - NDK `29.0.14206865`
-  - optional: emulator + `system-images;android-36;default;x86_64`
+  - опционально: эмулятор и `system-images;android-36;default;x86_64`
 
-Default toolchain locations expected by the scripts:
+Пути тулчейнов по умолчанию:
 
 ```
 ~/.local/share/toolchains/jdk-21
 ~/.local/share/toolchains/android-sdk
 ```
 
-Override with `JAVA_HOME`, `ANDROID_HOME` / `ANDROID_SDK_ROOT`,
+Переопределяются переменными `JAVA_HOME`, `ANDROID_HOME`/`ANDROID_SDK_ROOT`,
 `ANDROID_NDK_HOME`, `GPUI_MOBILE_DIR`, `AUTARK_BUILD_DIR`.
 
-Heavy builds run with `nice -n 19 ionice -c3` and `CARGO_BUILD_JOBS` limited.
-All intermediate files stay under `$HOME/.cache/agent-work/` (override with
-`AUTARK_BUILD_DIR` and `AUTARK_PKG_BUILD_DIR`).
+Тяжёлые сборки запускаются с `nice -n 19 ionice -c3` и ограниченным `CARGO_BUILD_JOBS`. Промежуточные файлы остаются в `$HOME/.cache/agent-work/` (переопределяется `AUTARK_BUILD_DIR` и `AUTARK_PKG_BUILD_DIR`).
 
-## Steps
+## Шаги
 
 ```sh
-# 1. Pinned gpui-mobile checkout (Java adapters + Rust dependency)
+# 1. Закреплённая версия gpui-mobile (Java-адаптеры и Rust-зависимость)
 python3 tools/fetch_deps.py
 
-# 2. Host tests
+# 2. Тесты хоста
 cargo test --workspace --exclude autark
 
-# 3. Packages (per architecture; repeat with --arch x86_64)
+# 3. Пакеты (для каждой архитектуры; повторить с --arch x86_64)
 AUTARK_PACKAGE_BASE_URL=https://github.com/Cheviiot/autark/releases/download/packages-v1 \
   python3 tools/package_build.py --arch aarch64 \
   --packages ncurses,bash,coreutils,tar,gzip,less,nano,htop,jq,ripgrep,fd-find,bat,eza,zoxide,starship,autark
 
-# 4. Native libraries for the APK (builds libautark.so and the exec shim)
+# 4. Нативные библиотеки для APK (libautark.so и шим exec)
 python3 tools/build_android.py --profile release --abis arm64-v8a --skip-apk
 
-# 5. Bootstrap archive embedded in the APK
+# 5. Bootstrap-архив, встраиваемый в APK
 python3 tools/build_bootstrap.py --arch aarch64
 
-# 6. APK (reuses compiled Rust if --skip-rust is passed)
+# 6. APK (переиспользует собранный Rust при --skip-rust)
 python3 tools/build_android.py --profile release --abis arm64-v8a --skip-rust
 # -> dist/autark-release-arm64-v8a.apk
 ```
 
-For local signing, `build_android.py` creates a local keystore under
-`~/.cache/agent-work/build/autark/signing/local.keystore` automatically. For
-real releases set:
+Для локальной подписи `build_android.py` сам создаёт keystore в `~/.cache/agent-work/build/autark/signing/local.keystore`. Для релизов задайте:
 
 ```
 AUTARK_KEYSTORE=/path/release.keystore
@@ -63,7 +57,7 @@ AUTARK_KEY_ALIAS=autark
 AUTARK_KEY_PASSWORD=…
 ```
 
-## Emulator smoke test
+## Проверка на эмуляторе
 
 ```sh
 emulator -avd autark_api36 -no-window -gpu lavapipe -no-snapshot &
@@ -72,10 +66,9 @@ adb install -r dist/autark-release-x86_64.apk
 adb shell am start -n io.github.cheviiot.autark/.AutarkActivity
 ```
 
-Debug builds are much larger and may hit Vulkan debug-utils calls unsupported
-by llvmpipe; use `--profile release` on emulators.
+Debug-сборки значительно больше и могут упираться в вызовы Vulkan debug utils, не поддерживаемые llvmpipe; на эмуляторе используйте `--profile release`.
 
-## Signed index
+## Подписанный индекс
 
 ```sh
 python3 tools/update_index.py --key-file /secure/index.key.b64 \
@@ -83,13 +76,9 @@ python3 tools/update_index.py --key-file /secure/index.key.b64 \
 target/release/autark-pkg verify-index --input index/stable.json
 ```
 
-## Tests
+## Тесты
 
-- `cargo test --workspace --exclude autark` runs unit tests for core, runtime,
-  exec shim (host preload behavior), packages and SSH configuration/keys, plus
-  `crates/autark-ssh/tests/live.rs` which spawns a throwaway local `sshd` when
-  available and exercises exec, SFTP upload/download/list/rename/mkdir/remove,
-  TOFU known_hosts and port forwarding.
-- For the Android app crate, cross-check with:
-  `cargo check --target aarch64-linux-android -p autark --lib` after exporting
-  the NDK clang linker/CC environment as `tools/build_android.py` does.
+- `cargo test --workspace --exclude autark` запускает модульные тесты core, runtime, exec-шима, пакетного менеджера и SSH, а также `crates/autark-ssh/tests/live.rs`, который поднимает временный локальный `sshd` (если доступен) и проверяет exec, SFTP (загрузка/скачивание/список/переименование/удаление), TOFU `known_hosts` и проброс порта.
+- Для Android-крейта приложения — кросс-проверка:
+  `cargo check --target aarch64-linux-android -p autark --lib` с переменными NDK clang, как в `tools/build_android.py`.
+- Визуально проверяйте экраны на реальном устройстве или эмуляторе в портретной и альбомной ориентациях: безопасные зоны, вырез камеры, русские подписи и отсутствие обрезки кнопок.

@@ -1,89 +1,45 @@
-# Autark architecture
+# Архитектура Autark
 
-Autark is a single Rust workspace that produces the Android application, the
-userland CLI package and the reusable runtime/package/SSH libraries.
+Autark — единое рабочее пространство Rust, из которого собираются Android-приложение, пакет CLI для окружения и переиспользуемые библиотеки runtime, пакетного менеджера и SSH.
 
-## Runtime model
+## Модель запуска
 
-Android forbids executing files from an app's private data directory directly
-(W^X). Autark therefore launches every native binary as
+Android запрещает прямой запуск файлов из приватного каталога приложения (W^X). Поэтому Autark запускает каждый нативный бинарник через
 
 ```
-/system/bin/linker64 /data/user/0/io.github.cheviiot.autark/files/usr/bin/<prog> [args...]
+/system/bin/linker64 /data/user/0/io.github.cheviiot.autark/files/usr/bin/<программа> [аргументы...]
 ```
 
-with `LD_PRELOAD=$PREFIX/lib/libautark-exec.so` and `LD_LIBRARY_PATH=$PREFIX/lib`.
-The exec shim intercepts `execve`, `execv`, `execvp`, `execvpe`, `fexecve`,
-`posix_spawn`/`posix_spawnp`, resolves shebangs (`#!/usr/bin/env bash` etc.)
-and rewrites the target through `linker64`, preserving `LD_PRELOAD` and
-`LD_LIBRARY_PATH` for children. Because `AT_EXECFN` and `/proc/self/exe` point
-at `linker64` after launch, utilities that inspect their own executable name
-must fall back to `argv[0]` (see `recipes/coreutils/01-android-linker64-execfn.patch`).
+с `LD_PRELOAD=$PREFIX/lib/libautark-exec.so` и `LD_LIBRARY_PATH=$PREFIX/lib`. Шим перехватывает `execve`, `execv`, `execvp`, `execvpe`, `fexecve`, `posix_spawn`/`posix_spawnp`, разбирает shebang (`#!/usr/bin/env bash` и т. п.) и переписывает запуск через `linker64`, сохраняя `LD_PRELOAD` и `LD_LIBRARY_PATH` для дочерних процессов. После запуска `AT_EXECFN` и `/proc/self/exe` указывают на `linker64`, поэтому утилиты, определяющие себя по имени исполняемого файла, должны использовать fallback на `argv[0]` (см. `recipes/coreutils/01-android-linker64-execfn.patch`).
 
-`autark-runtime` opens a PTY (`posix_openpt`/`grantpt`/`unlockpt`), forks,
-creates a session and controlling terminal (`setsid`, `TIOCSCTTY`), sets the
-environment and window size and supervises the child. The UI receives output
-and child exit events through channels.
+`autark-runtime` открывает PTY (`posix_openpt`/`grantpt`/`unlockpt`), делает `fork`, создаёт сессию и управляющий терминал (`setsid`, `TIOCSCTTY`), выставляет окружение и размер окна и наблюдает за процессом. Интерфейс получает вывод и события завершения через каналы.
 
-## Terminal engine
+## Терминальный движок
 
-`crates/autark/src/terminal.rs` wraps `alacritty_terminal::term::Term` with a
-VTE processor and an event proxy. Every pane owns a terminal engine; tabs and
-splits are represented by `PaneNode` trees inside `Workspace` structures.
-`terminal_view.rs` renders cells with GPUI text shaping, supports scrollback
-with wheel/touch gestures, selection and OSC title updates; `keyboard_view.rs`
-renders the built-in keyboard and encodes keys into terminal byte sequences
-using `autark-core::keyboard` (modifiers, application cursor mode, etc.).
+`crates/autark/src/terminal.rs` оборачивает `alacritty_terminal::term::Term` с VTE-процессором и прокси событий. Каждая панель владеет движком терминала; вкладки и разделения представлены деревом `PaneNode` внутри `Workspace`. `terminal_view.rs` рисует ячейки через GPUI text shaping, поддерживает прокрутку, выделение и заголовки OSC; `keyboard_view.rs` рисует встроенную клавиатуру и кодирует клавиши в байты терминала через `autark-core::keyboard` (модификаторы, режим application cursor и т. д.).
 
-## UI
+## Интерфейс
 
-`crates/autark/src/app.rs` holds application state: `AutarkApp` owns config,
-paths, theme registry, workspaces, panes, the Files/SSH/Packages tools, menu,
-modals, input fields and background message channel. `views.rs` composes the
-active tool, on-screen keyboard, floating Λ widget, menu, modal dialogs and
-toasts.
+`crates/autark/src/app.rs` хранит состояние приложения: `AutarkApp` владеет конфигурацией, путями, реестром тем, рабочими столами, панелями, инструментами «Файлы»/SSH/«Пакеты», меню, модалками, полями ввода и фоновым каналом сообщений. `views.rs` собирает активный инструмент, экранную клавиатуру, виджет Λ, меню, модальные окна и уведомления. Безопасные зоны платформы (`window.insets().safe_area`) учитываются для контента, клавиатуры, виджета и меню.
 
-The visual language is a compact, square, monospace design system tuned for
-AMOLED displays: `ui.rs` defines shared components, the default `autark-oled`
-theme uses pure black backgrounds with near-black surfaces, crisp 2 px corners
-and a single blue accent. Other themes only change palette values.
+Визуальный язык — компактная квадратная моноширинная система, рассчитанная на AMOLED: `ui.rs` задаёт общие компоненты, тема по умолчанию `autark-oled` использует чистый чёрный фон, почти чёрные поверхности, тонкие рамки и синий акцент. Остальные темы меняют только палитру. Весь видимый текст интерфейса и CLI — на русском языке.
 
-Tools:
+Инструменты:
 
-- **Files** (`files_tool.rs`, `fsops.rs`): two panes; `FileLocation` is local,
-  SFTP or Android SAF document tree. SAF calls go through `AutarkStorage.java`
-  via JNI (`platform.rs`). Archives are `.zip` or deterministic `.tar.zst`;
-  extraction rejects traversal and absolute paths.
-- **SSH** (`ssh_tool.rs` + `autark-ssh`): profiles and tunnels are stored in
-  `~/.config/autark/ssh.toml`; keys are Ed25519 OpenSSH files under
-  `~/.config/autark/ssh/keys`; `known_hosts` uses trust-on-first-use and rejects
-  changed host keys.
-- **Packages** (`packages_tool.rs` + `autark-pkg`): GUI and CLI call the same
-  `PkgManager`. See [PACKAGING.md](PACKAGING.md).
-- **Settings/Themes** (`settings_tool.rs`, `themes_tool.rs`): edit config and
-  switch themes live; applying a theme writes `~/.config/autark/theme.toml` and
-  `theme.env` so shell tools (starship, bat, eza, etc.) follow the GUI palette.
+- **Файлы** (`files_tool.rs`, `fsops.rs`): две панели; `FileLocation` — локальный путь, SFTP или дерево документов Android SAF. Вызовы SAF идут через `AutarkStorage.java` по JNI (`platform.rs`). Архивы `.zip` и детерминированные `.tar.zst`; распаковка отклоняет обход путей и абсолютные пути.
+- **SSH** (`ssh_tool.rs` + `autark-ssh`): профили и туннели в `~/.config/autark/ssh.toml`; ключи Ed25519 OpenSSH в `~/.config/autark/ssh/keys`; `known_hosts` работает по принципу доверия при первой встрече и отклоняет подмену ключа узла.
+- **Пакеты** (`packages_tool.rs` + `autark-pkg`): GUI и CLI вызывают один `PkgManager`. См. [PACKAGING.md](PACKAGING.md).
+- **Настройки/Темы** (`settings_tool.rs`, `themes_tool.rs`): редактируют конфигурацию и переключают тему на лету; применение темы записывает `~/.config/autark/theme.toml` и `theme.env`, чтобы shell-инструменты (starship, bat, eza и др.) следовали палитре интерфейса.
 
-## Android shell
+## Android-обёртка
 
-The Android side is deliberately small:
+Android-часть намеренно минимальна:
 
-- `AndroidManifest.xml` declares a single `AutarkActivity` (fullscreen,
-  orientation-unspecified, API 36) plus internet/vibrate permissions.
-- `AutarkActivity.java` extends `GpuiInputActivity` (from pinned gpui-mobile),
-  hides system bars and exposes tiny JNI helpers (directories, SDK version,
-  clipboard fallback, SAF tree picker).
-- `AutarkStorage.java` implements SAF listing/import/export/mkdir/rename/delete
-  with framework `DocumentsContract` only.
-- No Gradle, AndroidX, Kotlin, Compose, Material or WebView are used.
-  `tools/build_android.py` invokes `aapt2`, `javac`, `d8`, `zip`, `zipalign -P 16 4`
-  and `apksigner` directly.
+- `AndroidManifest.xml` объявляет одну `AutarkActivity` (полный экран, без фиксированной ориентации, API 36) и разрешения интернета/вибрации.
+- `AutarkActivity.java` наследует `GpuiInputActivity` из закреплённой версии gpui-mobile, скрывает системные панели и предоставляет небольшие JNI-хелперы (каталоги, версия SDK, буфер обмена, выбор дерева SAF).
+- `AutarkStorage.java` реализует список/импорт/экспорт/создание/переименование/удаление SAF только средствами `DocumentsContract`.
+- Gradle, AndroidX, Kotlin, Compose, Material и WebView не используются. `tools/build_android.py` напрямую вызывает `aapt2`, `javac`, `d8`, `zip`, `zipalign -P 16 4` и `apksigner`.
 
-## First-run bootstrap
+## Первый запуск
 
-`bootstrap.rs` checks `$PREFIX/.autark-bootstrap-v1`. If absent it reads
-`assets/bootstrap-<arch>.tar.zst` from the APK (built by
-`tools/build_bootstrap.py` from the locally built base packages), extracts it
-into `$PREFIX` with `autark-pkg`'s safe extractor, and writes defaults into
-`~/.config/autark` and `$HOME`. Fonts are loaded from `$PREFIX/share/fonts`
-into Cosmic Text at startup.
+`bootstrap.rs` проверяет `$PREFIX/.autark-bootstrap-v1`. Если маркера нет, он читает `assets/bootstrap-<arch>.tar.zst` из APK (собирается `tools/build_bootstrap.py` из базовых пакетов), безопасно распаковывает его через `autark-pkg` и создаёт файлы по умолчанию в `~/.config/autark` и `$HOME`, а также начальную базу установленных пакетов `var/lib/autark/installed.json`. Шрифты загружаются из `$PREFIX/share/fonts` в Cosmic Text при старте.
