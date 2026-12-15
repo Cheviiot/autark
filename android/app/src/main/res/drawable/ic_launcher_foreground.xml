@@ -4,11 +4,14 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Stylised independent arch / A mark -->
+    <!-- Portal and command cursor: a compact mark for an independent shell. -->
     <path
         android:fillColor="#7aa2f7"
-        android:pathData="M54,27 L33,80 H44.5 L54,53 L63.5,80 H75 Z" />
+        android:pathData="M24,30 L24,78 L39,78 L39,67 L35,67 L35,41 L73,41 L73,67 L69,67 L69,78 L84,78 L84,30 Z" />
     <path
         android:fillColor="#e0af68"
-        android:pathData="M54,27 L48.5,42 L54,46 L59.5,42 Z" />
+        android:pathData="M45,51 L56,59 L45,67 L45,72 L63,59 L45,46 Z" />
+    <path
+        android:fillColor="#e0af68"
+        android:pathData="M61,69h13v5h-13z" />
 </vector>

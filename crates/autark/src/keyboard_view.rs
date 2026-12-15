@@ -5,13 +5,11 @@
 //! layer with F1–F12, arrows, Home/End/PgUp/PgDn, clipboard keys and quick
 //! commands.  Modifiers latch via one tap (one-shot) or two taps (locked).
 
-use autark_core::{
-    Config, KeyAction, KeyDef, KeyStyle, Layer, LayoutRegistry, NamedKey, UiState,
-};
-use gpui::{div, prelude::*, px, AnyElement, Context, FontWeight, MouseButton};
+use autark_core::{Config, KeyAction, KeyDef, KeyStyle, Layer, LayoutRegistry, NamedKey, UiState};
+use gpui::{AnyElement, Context, FontWeight, MouseButton, div, prelude::*, px};
 
 use crate::app::AutarkApp;
-use crate::ui::{alpha, c, Palette};
+use crate::ui::{Palette, alpha, c};
 
 #[derive(Clone, Debug)]
 pub struct KeyboardState {
@@ -111,10 +109,12 @@ fn build_symbol_rows() -> Vec<Vec<KeyDef>> {
 
 fn build_fn_rows(app: &AutarkApp) -> Vec<Vec<KeyDef>> {
     let f_row: Vec<KeyDef> = (1..=12).map(|n| token_w(&format!("f{n}"), 1.0)).collect();
-    let nav: Vec<KeyDef> = ["home", "end", "pgup", "pgdn", "ins", "del", "left", "up", "down", "right"]
-        .iter()
-        .map(|t| token(t))
-        .collect();
+    let nav: Vec<KeyDef> = [
+        "home", "end", "pgup", "pgdn", "ins", "del", "left", "up", "down", "right",
+    ]
+    .iter()
+    .map(|t| token(t))
+    .collect();
     let mut quick = vec![token_w("copy", 1.1), token_w("paste", 1.2)];
     let count = app.config.keyboard.quick_commands.len().min(4);
     for i in 0..count {
@@ -207,7 +207,11 @@ fn label_font_size(label: &str, is_quick: bool) -> f32 {
     }
 }
 
-pub fn render_keyboard(app: &mut AutarkApp, window: &mut gpui::Window, cx: &mut Context<AutarkApp>) -> AnyElement {
+pub fn render_keyboard(
+    app: &mut AutarkApp,
+    window: &mut gpui::Window,
+    cx: &mut Context<AutarkApp>,
+) -> AnyElement {
     let p = Palette::from_theme(&app.theme);
     let viewport = window.viewport_size();
     let landscape = viewport.width.as_f32() > viewport.height.as_f32();
@@ -215,10 +219,12 @@ pub fn render_keyboard(app: &mut AutarkApp, window: &mut gpui::Window, cx: &mut 
     let total_h = app.config.keyboard.height_for(landscape);
     let pad = 4.0f32;
     let gap = 3.0f32;
-    let toolbar_h = 28.0f32;
-    let row_h = ((total_h - pad * 2.0 - toolbar_h - gap * 4.0) / 4.0).max(26.0);
+    let toolbar_h = 36.0f32;
+    let row_h = ((total_h - pad * 2.0 - toolbar_h - gap * 4.0) / 4.0).max(34.0);
     let family = app.config.general.font_family.clone();
-    build_keyboard_element(app, window, cx, p, opacity, total_h, pad, gap, toolbar_h, row_h, family)
+    build_keyboard_element(
+        app, window, cx, p, opacity, total_h, pad, gap, toolbar_h, row_h, family,
+    )
 }
 
 fn build_keyboard_element(

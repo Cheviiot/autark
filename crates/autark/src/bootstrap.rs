@@ -43,7 +43,9 @@ pub fn bootstrap_asset_name(arch: &str) -> String {
 }
 
 fn marker_path(paths: &AutarkPaths) -> std::path::PathBuf {
-    paths.prefix.join(format!(".autark-bootstrap-v{BOOTSTRAP_VERSION}"))
+    paths
+        .prefix
+        .join(format!(".autark-bootstrap-v{BOOTSTRAP_VERSION}"))
 }
 
 /// Ensure directories, userland and default configs exist.
@@ -58,7 +60,9 @@ pub fn ensure_environment<F>(
 where
     F: Fn(&str) -> Option<Vec<u8>>,
 {
-    paths.ensure_base_dirs().map_err(|e| format!("не удалось создать каталоги Autark: {e}"))?;
+    paths
+        .ensure_base_dirs()
+        .map_err(|e| format!("не удалось создать каталоги Autark: {e}"))?;
     let marker = marker_path(paths);
     let mut extracted_bootstrap = false;
     let mut warnings = Vec::new();
@@ -69,7 +73,8 @@ where
         "bootstrap v{BOOTSTRAP_VERSION} extracted for {arch} at {}\n",
         autark_core::VERSION
     );
-    let marker_bootstrap_current = marker_text.contains(&format!("bootstrap v{BOOTSTRAP_VERSION} "));
+    let marker_bootstrap_current =
+        marker_text.contains(&format!("bootstrap v{BOOTSTRAP_VERSION} "));
     if !marker.exists() || !marker_bootstrap_current {
         let bytes = read_asset(&asset_name).ok_or_else(|| {
             format!(
@@ -101,10 +106,13 @@ where
                         warnings.push(format!("не удалось объединить базу пакетов: {err}"));
                     }
                 }
-                Err(err) => warnings.push(format!("не удалось прочитать новую базу пакетов: {err}")),
+                Err(err) => {
+                    warnings.push(format!("не удалось прочитать новую базу пакетов: {err}"))
+                }
             }
         }
-        write_atomic(&marker, fresh_marker.as_bytes()).map_err(|e| format!("не удалось записать маркер bootstrap: {e}"))?;
+        write_atomic(&marker, fresh_marker.as_bytes())
+            .map_err(|e| format!("не удалось записать маркер bootstrap: {e}"))?;
         marker_text = fresh_marker.clone();
         extracted_bootstrap = true;
     } else if !marker_text.contains(&format!(" at {}", autark_core::VERSION)) {
@@ -118,9 +126,13 @@ where
                         .map_err(|e| format!("не удалось обновить маркер bootstrap: {e}"))?;
                     marker_text = fresh_marker.clone();
                 }
-                Err(err) => warnings.push(format!("не удалось обновить CLI Autark из bootstrap: {err}")),
+                Err(err) => warnings.push(format!(
+                    "не удалось обновить CLI Autark из bootstrap: {err}"
+                )),
             },
-            None => warnings.push(format!("bootstrap asset {asset_name} отсутствует; CLI обновлён не будет")),
+            None => warnings.push(format!(
+                "bootstrap asset {asset_name} отсутствует; CLI обновлён не будет"
+            )),
         }
     }
     let _ = &marker_text;
@@ -146,14 +158,21 @@ where
         (Path::new(".bash_profile"), DEFAULT_BASH_PROFILE),
         (Path::new(".config/autark/config.toml"), DEFAULT_CONFIG),
         (Path::new(".config/autark/starship.toml"), DEFAULT_STARSHIP),
-        (Path::new(".config/autark/layouts/en.toml"), DEFAULT_LAYOUT_EN),
-        (Path::new(".config/autark/layouts/ru.toml"), DEFAULT_LAYOUT_RU),
+        (
+            Path::new(".config/autark/layouts/en.toml"),
+            DEFAULT_LAYOUT_EN,
+        ),
+        (
+            Path::new(".config/autark/layouts/ru.toml"),
+            DEFAULT_LAYOUT_RU,
+        ),
         (Path::new(".hushlogin"), ""),
     ];
     for (rel, content) in defaults {
         let target = paths.home.join(rel);
         if !target.exists() {
-            write_default(&target, content).map_err(|e| format!("не удалось записать {}: {e}", target.display()))?;
+            write_default(&target, content)
+                .map_err(|e| format!("не удалось записать {}: {e}", target.display()))?;
             created_defaults.push(rel.display().to_string());
         }
     }
@@ -168,14 +187,27 @@ where
         Err(err) => warnings.push(format!("не удалось записать конфигурацию OpenCode: {err}")),
     }
 
-    if !paths.bin_dir().join(&autark_core::Config::load(paths).map(|c| c.general.shell).unwrap_or_else(|_| "bash".into())).exists() {
+    if !paths
+        .bin_dir()
+        .join(
+            &autark_core::Config::load(paths)
+                .map(|c| c.general.shell)
+                .unwrap_or_else(|_| "bash".into()),
+        )
+        .exists()
+    {
         warnings.push(format!(
             "выбранная оболочка отсутствует в {}; установите базовые пакеты",
             paths.bin_dir().display()
         ));
     }
 
-    Ok(BootInfo { arch: arch.to_string(), extracted_bootstrap, created_defaults, warnings })
+    Ok(BootInfo {
+        arch: arch.to_string(),
+        extracted_bootstrap,
+        created_defaults,
+        warnings,
+    })
 }
 
 /// Extract only the Autark CLI, `pkg` symlink and exec shim from an embedded
@@ -183,16 +215,22 @@ where
 fn refresh_runtime_from_bootstrap(bytes: &[u8], paths: &AutarkPaths) -> Result<(), String> {
     use std::io::Read;
 
-    let tar_bytes = zstd::stream::decode_all(std::io::Cursor::new(bytes))
-        .map_err(|e| format!("zstd: {e}"))?;
+    let tar_bytes =
+        zstd::stream::decode_all(std::io::Cursor::new(bytes)).map_err(|e| format!("zstd: {e}"))?;
     let mut archive = tar::Archive::new(std::io::Cursor::new(tar_bytes));
     let entries = archive.entries().map_err(|e| format!("tar: {e}"))?;
     let mut updated = false;
     for entry in entries {
         let mut entry = entry.map_err(|e| format!("tar: {e}"))?;
-        let path = entry.path().map_err(|e| format!("tar path: {e}"))?.into_owned();
+        let path = entry
+            .path()
+            .map_err(|e| format!("tar path: {e}"))?
+            .into_owned();
         let rel = path.to_string_lossy().replace('\\', "/");
-        if !matches!(rel.as_str(), "bin/autark" | "bin/pkg" | "lib/libautark-exec.so") {
+        if !matches!(
+            rel.as_str(),
+            "bin/autark" | "bin/pkg" | "lib/libautark-exec.so"
+        ) {
             continue;
         }
         let dest = paths.prefix.join(&path);
@@ -240,7 +278,9 @@ fn write_default(path: &Path, content: &str) -> io::Result<()> {
 /// Load the bundled font files from `$PREFIX/share/fonts` for the GPUI text system.
 pub fn font_files(paths: &AutarkPaths) -> Vec<std::path::PathBuf> {
     let dir = paths.prefix.join("share/fonts");
-    let Ok(entries) = fs::read_dir(&dir) else { return Vec::new() };
+    let Ok(entries) = fs::read_dir(&dir) else {
+        return Vec::new();
+    };
     let mut files: Vec<_> = entries
         .filter_map(Result::ok)
         .map(|e| e.path())
@@ -288,9 +328,14 @@ mod tests {
         let _ = fs::remove_dir_all(&root);
         fs::create_dir_all(&root).unwrap();
         let paths = AutarkPaths::new(root.join("usr"), root.join("home"));
-        let asset = make_bootstrap_archive(&root, &[("bin/bash", b"fake"), ("share/doc/x", b"doc")]);
+        let asset =
+            make_bootstrap_archive(&root, &[("bin/bash", b"fake"), ("share/doc/x", b"doc")]);
         let read = |name: &str| {
-            if name == "bootstrap-aarch64.tar.zst" { Some(asset.clone()) } else { None }
+            if name == "bootstrap-aarch64.tar.zst" {
+                Some(asset.clone())
+            } else {
+                None
+            }
         };
         let info = ensure_environment(&paths, "aarch64", read).unwrap();
         assert!(info.extracted_bootstrap);

@@ -101,7 +101,14 @@ fn android_main(app: android_activity::AndroidApp) {
         let paths_for_window = paths.clone();
         let boot_for_window = boot.clone();
         let opened = cx.open_window(gpui::WindowOptions::default(), move |window, cx| {
-            cx.new(|cx| AutarkApp::new(paths_for_window.clone(), boot_for_window.clone(), window, cx))
+            cx.new(|cx| {
+                AutarkApp::new(
+                    paths_for_window.clone(),
+                    boot_for_window.clone(),
+                    window,
+                    cx,
+                )
+            })
         });
         match opened {
             Ok(_) => log::info!("main window opened"),

@@ -4,18 +4,16 @@ use std::collections::BTreeMap;
 use std::path::PathBuf;
 
 use autark_core::AutarkPaths;
-use autark_ssh::{
-    AuthMethod, KeyInfo, SshConfig, SshPaths, SshProfile, TunnelDef,
-};
+use autark_ssh::{AuthMethod, KeyInfo, SshConfig, SshPaths, SshProfile, TunnelDef};
 use futures::channel::mpsc::UnboundedSender;
-use gpui::{div, prelude::*, px, AnyElement, Context, FontWeight, MouseButton};
+use gpui::{AnyElement, Context, FontWeight, MouseButton, div, prelude::*, px};
 
 use crate::app::{
-    palette_for, AppMessage, AutarkApp, ConfirmAction, InputTarget, PromptAction, Tool,
+    AppMessage, AutarkApp, ConfirmAction, InputTarget, PromptAction, Tool, palette_for,
 };
 use crate::platform;
 use crate::terminal::spawn_command_session;
-use crate::ui::{alpha, c, input_box, Palette};
+use crate::ui::{Palette, alpha, c, input_box};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum ProfileField {
@@ -76,7 +74,9 @@ impl ProfileForm {
         match field {
             ProfileField::Name => self.name = value,
             ProfileField::Host => self.host = value.trim().to_string(),
-            ProfileField::Port => self.port = value.chars().filter(|c| c.is_ascii_digit()).collect(),
+            ProfileField::Port => {
+                self.port = value.chars().filter(|c| c.is_ascii_digit()).collect()
+            }
             ProfileField::User => self.user = value.trim().to_string(),
             ProfileField::Key => self.key = value.trim().to_string(),
         }
@@ -100,7 +100,11 @@ pub struct TunnelRuntime {
 
 #[derive(Debug)]
 pub enum SshMessage {
-    TunnelStatus { id: String, status: String, finished: bool },
+    TunnelStatus {
+        id: String,
+        status: String,
+        finished: bool,
+    },
 }
 
 pub struct SshUi {
@@ -139,7 +143,11 @@ impl SshUi {
 
     pub fn handle_message(&mut self, msg: SshMessage, _sp: &SshPaths) -> Option<(String, bool)> {
         match msg {
-            SshMessage::TunnelStatus { id, status, finished } => {
+            SshMessage::TunnelStatus {
+                id,
+                status,
+                finished,
+            } => {
                 let entry = self.tunnels.entry(id.clone()).or_insert(TunnelRuntime {
                     status: String::new(),
                     running: false,
@@ -187,7 +195,9 @@ impl AutarkApp {
     }
 
     fn ssh_save_profile(&mut self, cx: &mut Context<Self>) {
-        let Some(form) = self.ssh.form.clone() else { return };
+        let Some(form) = self.ssh.form.clone() else {
+            return;
+        };
         let host = form.host.trim().to_string();
         let user = form.user.trim().to_string();
         if host.is_empty() || user.is_empty() {
@@ -195,8 +205,15 @@ impl AutarkApp {
             return;
         }
         let port: u16 = form.port.parse().unwrap_or(22).max(1);
-        let key = if form.key.trim().is_empty() { "id_ed25519".to_string() } else { form.key.trim().to_string() };
-        let id = form.id.clone().unwrap_or_else(|| self.ssh_config.next_profile_id());
+        let key = if form.key.trim().is_empty() {
+            "id_ed25519".to_string()
+        } else {
+            form.key.trim().to_string()
+        };
+        let id = form
+            .id
+            .clone()
+            .unwrap_or_else(|| self.ssh_config.next_profile_id());
         let profile = SshProfile {
             id: id.clone(),
             name: form.name.trim().to_string(),
@@ -223,7 +240,13 @@ impl AutarkApp {
     }
 
     fn ssh_connect(&mut self, profile_id: String, cx: &mut Context<Self>) {
-        let Some(profile) = self.ssh_config.profiles.iter().find(|p| p.id == profile_id).cloned() else {
+        let Some(profile) = self
+            .ssh_config
+            .profiles
+            .iter()
+            .find(|p| p.id == profile_id)
+            .cloned()
+        else {
             self.show_toast("профиль не найден", true, cx);
             return;
         };
@@ -234,7 +257,14 @@ impl AutarkApp {
         }
         let args = vec!["ssh".to_string(), "connect".to_string(), profile.id.clone()];
         let title = format!("ssh · {}", profile.display_name());
-        match spawn_command_session(&self.paths, &self.config, &self.theme_env, cli.to_string_lossy().as_ref(), args, &title) {
+        match spawn_command_session(
+            &self.paths,
+            &self.config,
+            &self.theme_env,
+            cli.to_string_lossy().as_ref(),
+            args,
+            &title,
+        ) {
             Ok((engine, rx)) => {
                 let pane_id = self.next_pane_id;
                 self.next_pane_id += 1;
@@ -263,7 +293,11 @@ impl AutarkApp {
     pub(crate) fn ssh_add_tunnel_from_spec(&mut self, spec: &str, cx: &mut Context<Self>) {
         let parts: Vec<&str> = spec.split_whitespace().collect();
         if parts.len() < 2 {
-            self.show_toast("формат: локальный_порт remote_host:remote_port [профиль]", true, cx);
+            self.show_toast(
+                "формат: локальный_порт remote_host:remote_port [профиль]",
+                true,
+                cx,
+            );
             return;
         }
         let Ok(local_port) = parts[0].parse::<u16>() else {
@@ -307,7 +341,9 @@ impl AutarkApp {
     }
 
     fn ssh_start_tunnel(&mut self, tunnel_id: String, cx: &mut Context<Self>) {
-        let Some(tunnel) = self.ssh_config.tunnel(&tunnel_id).cloned() else { return };
+        let Some(tunnel) = self.ssh_config.tunnel(&tunnel_id).cloned() else {
+            return;
+        };
         let Some(profile) = self.ssh_config.profile(&tunnel.profile_id).cloned() else {
             self.show_toast("профиль туннеля не найден", true, cx);
             return;
@@ -323,13 +359,20 @@ impl AutarkApp {
         let (stop_tx, stop_rx) = tokio::sync::watch::channel(false);
         self.ssh.tunnels.insert(
             tunnel_id.clone(),
-            TunnelRuntime { status: "подключение…".into(), running: true, stop: Some(stop_tx) },
+            TunnelRuntime {
+                status: "подключение…".into(),
+                running: true,
+                stop: Some(stop_tx),
+            },
         );
         let tx = self.bg_sender();
         let sp = self.ssh_paths.clone();
         let id = tunnel_id.clone();
         std::thread::spawn(move || {
-            let runtime = match tokio::runtime::Builder::new_multi_thread().enable_all().build() {
+            let runtime = match tokio::runtime::Builder::new_multi_thread()
+                .enable_all()
+                .build()
+            {
                 Ok(rt) => rt,
                 Err(e) => {
                     let _ = tx.unbounded_send(AppMessage::Ssh(SshMessage::TunnelStatus {
@@ -342,13 +385,20 @@ impl AutarkApp {
             };
             let tx_status = tx.clone();
             let id_status = id.clone();
-            let result = runtime.block_on(autark_ssh::run_tunnel(&sp, &profile, &tunnel, None, stop_rx, move |line| {
-                let _ = tx_status.unbounded_send(AppMessage::Ssh(SshMessage::TunnelStatus {
-                    id: id_status.clone(),
-                    status: line,
-                    finished: false,
-                }));
-            }));
+            let result = runtime.block_on(autark_ssh::run_tunnel(
+                &sp,
+                &profile,
+                &tunnel,
+                None,
+                stop_rx,
+                move |line| {
+                    let _ = tx_status.unbounded_send(AppMessage::Ssh(SshMessage::TunnelStatus {
+                        id: id_status.clone(),
+                        status: line,
+                        finished: false,
+                    }));
+                },
+            ));
             let final_status = match result {
                 Ok(()) => "остановлен".to_string(),
                 Err(e) => format!("ошибка: {e}"),
@@ -377,16 +427,32 @@ fn tab_button(label: &str, active: bool, p: &Palette) -> gpui::Div {
     crate::ui::soft_button(div(), p, active).child(label.to_string())
 }
 
-fn field_box(app: &AutarkApp, label: &str, field: ProfileField, form: &ProfileForm, p: &Palette, cx: &mut Context<AutarkApp>) -> AnyElement {
+fn field_box(
+    app: &AutarkApp,
+    label: &str,
+    field: ProfileField,
+    form: &ProfileForm,
+    p: &Palette,
+    cx: &mut Context<AutarkApp>,
+) -> AnyElement {
     let focused = matches!(app.input.as_ref().map(|i| &i.target), Some(InputTarget::SshField(f)) if *f == field);
     let value = form.field(field);
     let secure = false;
-    let width = if field == ProfileField::Port { 70.0 } else { 150.0 };
+    let width = if field == ProfileField::Port {
+        70.0
+    } else {
+        150.0
+    };
     div()
         .flex()
         .flex_col()
         .gap(px(2.0))
-        .child(div().text_size(px(9.5)).text_color(c(p.muted)).child(label.to_string()))
+        .child(
+            div()
+                .text_size(px(9.5))
+                .text_color(c(p.muted))
+                .child(label.to_string()),
+        )
         .child(
             div()
                 .id(("ssh-field", field as usize))
@@ -396,7 +462,12 @@ fn field_box(app: &AutarkApp, label: &str, field: ProfileField, form: &ProfileFo
                 .on_mouse_down(
                     MouseButton::Left,
                     cx.listener(move |app, _ev, _window, cx| {
-                        let text = app.ssh.form.as_ref().map(|f| f.field(field)).unwrap_or_default();
+                        let text = app
+                            .ssh
+                            .form
+                            .as_ref()
+                            .map(|f| f.field(field))
+                            .unwrap_or_default();
                         app.focus_input(InputTarget::SshField(field), text, false, cx);
                     }),
                 ),
@@ -404,7 +475,11 @@ fn field_box(app: &AutarkApp, label: &str, field: ProfileField, form: &ProfileFo
         .into_any_element()
 }
 
-pub fn render_ssh(app: &mut AutarkApp, _window: &mut gpui::Window, cx: &mut Context<AutarkApp>) -> AnyElement {
+pub fn render_ssh(
+    app: &mut AutarkApp,
+    _window: &mut gpui::Window,
+    cx: &mut Context<AutarkApp>,
+) -> AnyElement {
     let p = palette_for(app);
 
     let header = div()
@@ -421,9 +496,17 @@ pub fn render_ssh(app: &mut AutarkApp, _window: &mut gpui::Window, cx: &mut Cont
         .child(
             crate::ui::soft_button(div(), &p, false)
                 .child("← терминал")
-                .on_mouse_down(MouseButton::Left, cx.listener(|app, _ev, _window, cx| app.open_tool(Tool::Terminal, cx))),
+                .on_mouse_down(
+                    MouseButton::Left,
+                    cx.listener(|app, _ev, _window, cx| app.open_tool(Tool::Terminal, cx)),
+                ),
         )
-        .child(div().text_size(px(13.0)).font_weight(FontWeight::BOLD).child("SSH"))
+        .child(
+            div()
+                .text_size(px(13.0))
+                .font_weight(FontWeight::BOLD)
+                .child("SSH"),
+        )
         .child(div().w(px(8.0)))
         .child(div().flex_1())
         .child(crate::menu_view::menu_button(&p, cx));
@@ -439,23 +522,52 @@ pub fn render_ssh(app: &mut AutarkApp, _window: &mut gpui::Window, cx: &mut Cont
         .py(px(5.0))
         .border_b_1()
         .border_color(c(p.border))
-        .child(tab_button("Подключения", app.ssh.tab == SshTab::Profiles, &p).on_mouse_down(MouseButton::Left, cx.listener(|app, _ev, _window, cx| {
-            app.ssh.tab = SshTab::Profiles;
-            cx.notify();
-        })))
-        .child(tab_button(&format!("Ключи ({})", app.ssh.keys.len()), app.ssh.tab == SshTab::Keys, &p).on_mouse_down(MouseButton::Left, cx.listener(|app, _ev, _window, cx| {
-            app.ssh.tab = SshTab::Keys;
-            cx.notify();
-        })))
-        .child(tab_button(&format!("Туннели ({})", app.ssh_config.tunnels.len()), app.ssh.tab == SshTab::Tunnels, &p).on_mouse_down(MouseButton::Left, cx.listener(|app, _ev, _window, cx| {
-            app.ssh.tab = SshTab::Tunnels;
-            cx.notify();
-        })))
-        .child(tab_button("Узлы", app.ssh.tab == SshTab::KnownHosts, &p).on_mouse_down(MouseButton::Left, cx.listener(|app, _ev, _window, cx| {
-            app.ssh.tab = SshTab::KnownHosts;
-            cx.notify();
-        })));
-
+        .child(
+            tab_button("Подключения", app.ssh.tab == SshTab::Profiles, &p).on_mouse_down(
+                MouseButton::Left,
+                cx.listener(|app, _ev, _window, cx| {
+                    app.ssh.tab = SshTab::Profiles;
+                    cx.notify();
+                }),
+            ),
+        )
+        .child(
+            tab_button(
+                &format!("Ключи ({})", app.ssh.keys.len()),
+                app.ssh.tab == SshTab::Keys,
+                &p,
+            )
+            .on_mouse_down(
+                MouseButton::Left,
+                cx.listener(|app, _ev, _window, cx| {
+                    app.ssh.tab = SshTab::Keys;
+                    cx.notify();
+                }),
+            ),
+        )
+        .child(
+            tab_button(
+                &format!("Туннели ({})", app.ssh_config.tunnels.len()),
+                app.ssh.tab == SshTab::Tunnels,
+                &p,
+            )
+            .on_mouse_down(
+                MouseButton::Left,
+                cx.listener(|app, _ev, _window, cx| {
+                    app.ssh.tab = SshTab::Tunnels;
+                    cx.notify();
+                }),
+            ),
+        )
+        .child(
+            tab_button("Узлы", app.ssh.tab == SshTab::KnownHosts, &p).on_mouse_down(
+                MouseButton::Left,
+                cx.listener(|app, _ev, _window, cx| {
+                    app.ssh.tab = SshTab::KnownHosts;
+                    cx.notify();
+                }),
+            ),
+        );
 
     let mut body: Vec<AnyElement> = Vec::new();
     match app.ssh.tab {
@@ -477,8 +589,24 @@ pub fn render_ssh(app: &mut AutarkApp, _window: &mut gpui::Window, cx: &mut Cont
                         .flex()
                         .flex_col()
                         .gap(px(8.0))
-                        .child(div().text_size(px(12.0)).font_weight(FontWeight::BOLD).child(if is_new { "Новый SSH-профиль" } else { "Изменить SSH-профиль" }))
-                        .child(div().flex().flex_row().flex_wrap().gap(px(8.0)).children(row1))
+                        .child(
+                            div()
+                                .text_size(px(12.0))
+                                .font_weight(FontWeight::BOLD)
+                                .child(if is_new {
+                                    "Новый SSH-профиль"
+                                } else {
+                                    "Изменить SSH-профиль"
+                                }),
+                        )
+                        .child(
+                            div()
+                                .flex()
+                                .flex_row()
+                                .flex_wrap()
+                                .gap(px(8.0))
+                                .children(row1),
+                        )
                         .child(
                             div()
                                 .flex()
@@ -486,27 +614,61 @@ pub fn render_ssh(app: &mut AutarkApp, _window: &mut gpui::Window, cx: &mut Cont
                                 .flex_wrap()
                                 .items_end()
                                 .gap(px(8.0))
-                                .child(field_box(app, "Пользователь", ProfileField::User, &form, &p, cx))
+                                .child(field_box(
+                                    app,
+                                    "Пользователь",
+                                    ProfileField::User,
+                                    &form,
+                                    &p,
+                                    cx,
+                                ))
                                 .child(field_box(app, "Ключ", ProfileField::Key, &form, &p, cx))
                                 .child(
                                     div()
                                         .flex()
                                         .flex_col()
                                         .gap(px(2.0))
-                                        .child(div().text_size(px(9.5)).text_color(c(p.muted)).child("Вход"))
+                                        .child(
+                                            div()
+                                                .text_size(px(9.5))
+                                                .text_color(c(p.muted))
+                                                .child("Вход"),
+                                        )
                                         .child(
                                             div()
                                                 .flex()
                                                 .flex_row()
                                                 .gap(px(4.0))
-                                                .child(tab_button("Ключ", auth == AuthMethod::Key, &p).on_mouse_down(MouseButton::Left, cx.listener(|app, _ev, _window, cx| {
-                                                    if let Some(f) = app.ssh.form.as_mut() { f.auth = AuthMethod::Key; }
-                                                    cx.notify();
-                                                })))
-                                                .child(tab_button("Пароль", auth == AuthMethod::Password, &p).on_mouse_down(MouseButton::Left, cx.listener(|app, _ev, _window, cx| {
-                                                    if let Some(f) = app.ssh.form.as_mut() { f.auth = AuthMethod::Password; }
-                                                    cx.notify();
-                                                }))),
+                                                .child(
+                                                    tab_button("Ключ", auth == AuthMethod::Key, &p)
+                                                        .on_mouse_down(
+                                                            MouseButton::Left,
+                                                            cx.listener(|app, _ev, _window, cx| {
+                                                                if let Some(f) =
+                                                                    app.ssh.form.as_mut()
+                                                                {
+                                                                    f.auth = AuthMethod::Key;
+                                                                }
+                                                                cx.notify();
+                                                            }),
+                                                        ),
+                                                )
+                                                .child(
+                                                    tab_button(
+                                                        "Пароль",
+                                                        auth == AuthMethod::Password,
+                                                        &p,
+                                                    )
+                                                    .on_mouse_down(
+                                                        MouseButton::Left,
+                                                        cx.listener(|app, _ev, _window, cx| {
+                                                            if let Some(f) = app.ssh.form.as_mut() {
+                                                                f.auth = AuthMethod::Password;
+                                                            }
+                                                            cx.notify();
+                                                        }),
+                                                    ),
+                                                ),
                                         ),
                                 ),
                         )
@@ -516,28 +678,58 @@ pub fn render_ssh(app: &mut AutarkApp, _window: &mut gpui::Window, cx: &mut Cont
                                 .flex_row()
                                 .justify_end()
                                 .gap(px(6.0))
-                                .child(crate::ui::soft_button(div(), &p, false).child("отмена").on_mouse_down(MouseButton::Left, cx.listener(|app, _ev, _window, cx| {
-                                    app.commit_input(cx);
-                                    app.ssh.form = None;
-                                    app.input = None;
-                                    cx.notify();
-                                })))
-                                .child(crate::ui::accent_button(div(), &p).child("сохранить профиль").on_mouse_down(MouseButton::Left, cx.listener(|app, _ev, _window, cx| {
-                                    app.commit_input(cx);
-                                    app.ssh_save_profile(cx);
-                                }))),
+                                .child(
+                                    crate::ui::soft_button(div(), &p, false)
+                                        .child("отмена")
+                                        .on_mouse_down(
+                                            MouseButton::Left,
+                                            cx.listener(|app, _ev, _window, cx| {
+                                                app.commit_input(cx);
+                                                app.ssh.form = None;
+                                                app.input = None;
+                                                cx.notify();
+                                            }),
+                                        ),
+                                )
+                                .child(
+                                    crate::ui::accent_button(div(), &p)
+                                        .child("сохранить профиль")
+                                        .on_mouse_down(
+                                            MouseButton::Left,
+                                            cx.listener(|app, _ev, _window, cx| {
+                                                app.commit_input(cx);
+                                                app.ssh_save_profile(cx);
+                                            }),
+                                        ),
+                                ),
                         )
                         .into_any_element(),
                 );
             } else {
-                let default_key = app.ssh.keys.first().map(|k| k.name.clone()).unwrap_or_else(|| "id_ed25519".into());
+                let default_key = app
+                    .ssh
+                    .keys
+                    .first()
+                    .map(|k| k.name.clone())
+                    .unwrap_or_else(|| "id_ed25519".into());
                 body.push(
-                    div().flex().flex_row().justify_end().child(
-                        crate::ui::accent_button(div(), &p).child("+ новый профиль").on_mouse_down(MouseButton::Left, cx.listener(move |app, _ev, _window, cx| {
-                            app.ssh.form = Some(ProfileForm::new_profile(default_key.clone()));
-                            cx.notify();
-                        })),
-                    ).into_any_element(),
+                    div()
+                        .flex()
+                        .flex_row()
+                        .justify_end()
+                        .child(
+                            crate::ui::accent_button(div(), &p)
+                                .child("+ новый профиль")
+                                .on_mouse_down(
+                                    MouseButton::Left,
+                                    cx.listener(move |app, _ev, _window, cx| {
+                                        app.ssh.form =
+                                            Some(ProfileForm::new_profile(default_key.clone()));
+                                        cx.notify();
+                                    }),
+                                ),
+                        )
+                        .into_any_element(),
                 );
             }
 
@@ -605,52 +797,95 @@ pub fn render_ssh(app: &mut AutarkApp, _window: &mut gpui::Window, cx: &mut Cont
                     .flex_wrap()
                     .items_center()
                     .gap(px(6.0))
-                    .child(div().text_size(px(11.0)).text_color(c(p.muted)).child("Новый ключ"))
                     .child(
-                        div().w(px(140.0)).id("ssh-new-key-name").cursor_pointer()
+                        div()
+                            .text_size(px(11.0))
+                            .text_color(c(p.muted))
+                            .child("Новый ключ"),
+                    )
+                    .child(
+                        div()
+                            .w(px(140.0))
+                            .id("ssh-new-key-name")
+                            .cursor_pointer()
                             .child(input_box(
                                 &app.ssh.new_key_name,
                                 "имя",
-                                matches!(app.input.as_ref().map(|i| &i.target), Some(InputTarget::SshKeyName)),
+                                matches!(
+                                    app.input.as_ref().map(|i| &i.target),
+                                    Some(InputTarget::SshKeyName)
+                                ),
                                 &p,
                                 false,
                                 true,
                             ))
-                            .on_mouse_down(MouseButton::Left, cx.listener(|app, _ev, _window, cx| {
-                                let text = app.ssh.new_key_name.clone();
-                                app.focus_input(InputTarget::SshKeyName, text, false, cx);
-                            })),
+                            .on_mouse_down(
+                                MouseButton::Left,
+                                cx.listener(|app, _ev, _window, cx| {
+                                    let text = app.ssh.new_key_name.clone();
+                                    app.focus_input(InputTarget::SshKeyName, text, false, cx);
+                                }),
+                            ),
                     )
-                    .child(crate::ui::accent_button(div(), &p).child("создать").on_mouse_down(MouseButton::Left, cx.listener(|app, _ev, _window, cx| {
-                        app.commit_input(cx);
-                        let name = app.ssh.new_key_name.trim().to_string();
-                        if name.is_empty() {
-                            app.show_toast("сначала введите имя ключа", true, cx);
-                        } else {
-                            match autark_ssh::generate_key(&app.ssh_paths, &name) {
-                                Ok(info) => {
-                                    app.ssh.new_key_name.clear();
-                                    app.input = None;
-                                    app.ssh.reload(&app.ssh_paths);
-                                    app.show_toast(format!("ключ {} создан · {}", info.name, info.fingerprint), false, cx);
-                                }
-                                Err(e) => app.show_toast(e.to_string(), true, cx),
-                            }
-                        }
-                    })))
-                    .child(crate::ui::soft_button(div(), &p, false).child("импорт").on_mouse_down(MouseButton::Left, cx.listener(|app, _ev, _window, cx| {
-                        app.open_prompt(
-                            "Импорт закрытого ключа OpenSSH",
-                            "Формат: имя_ключа /путь/к/id_ed25519",
-                            "",
-                            PromptAction::SshKeyImport,
-                            cx,
-                        );
-                    })))
+                    .child(
+                        crate::ui::accent_button(div(), &p)
+                            .child("создать")
+                            .on_mouse_down(
+                                MouseButton::Left,
+                                cx.listener(|app, _ev, _window, cx| {
+                                    app.commit_input(cx);
+                                    let name = app.ssh.new_key_name.trim().to_string();
+                                    if name.is_empty() {
+                                        app.show_toast("сначала введите имя ключа", true, cx);
+                                    } else {
+                                        match autark_ssh::generate_key(&app.ssh_paths, &name) {
+                                            Ok(info) => {
+                                                app.ssh.new_key_name.clear();
+                                                app.input = None;
+                                                app.ssh.reload(&app.ssh_paths);
+                                                app.show_toast(
+                                                    format!(
+                                                        "ключ {} создан · {}",
+                                                        info.name, info.fingerprint
+                                                    ),
+                                                    false,
+                                                    cx,
+                                                );
+                                            }
+                                            Err(e) => app.show_toast(e.to_string(), true, cx),
+                                        }
+                                    }
+                                }),
+                            ),
+                    )
+                    .child(
+                        crate::ui::soft_button(div(), &p, false)
+                            .child("импорт")
+                            .on_mouse_down(
+                                MouseButton::Left,
+                                cx.listener(|app, _ev, _window, cx| {
+                                    app.open_prompt(
+                                        "Импорт закрытого ключа OpenSSH",
+                                        "Формат: имя_ключа /путь/к/id_ed25519",
+                                        "",
+                                        PromptAction::SshKeyImport,
+                                        cx,
+                                    );
+                                }),
+                            ),
+                    )
                     .into_any_element(),
             );
             if app.ssh.keys.is_empty() {
-                body.push(crate::ui::card(div(), &p).w_full().p(px(12.0)).text_size(px(11.0)).text_color(c(p.muted)).child("Нет ключей в ~/.config/autark/ssh/keys").into_any_element());
+                body.push(
+                    crate::ui::card(div(), &p)
+                        .w_full()
+                        .p(px(12.0))
+                        .text_size(px(11.0))
+                        .text_color(c(p.muted))
+                        .child("Нет ключей в ~/.config/autark/ssh/keys")
+                        .into_any_element(),
+                );
             }
             for key in app.ssh.keys.clone() {
                 let name = key.name.clone();
@@ -665,36 +900,98 @@ pub fn render_ssh(app: &mut AutarkApp, _window: &mut gpui::Window, cx: &mut Cont
                         .flex_col()
                         .gap(px(3.0))
                         .child(
-                            div().w_full().flex().flex_row().items_center().gap(px(8.0))
-                                .child(div().text_size(px(12.0)).font_weight(FontWeight::BOLD).child(name.clone()))
+                            div()
+                                .w_full()
+                                .flex()
+                                .flex_row()
+                                .items_center()
+                                .gap(px(8.0))
+                                .child(
+                                    div()
+                                        .text_size(px(12.0))
+                                        .font_weight(FontWeight::BOLD)
+                                        .child(name.clone()),
+                                )
                                 .child(div().flex_1())
-                                .child(crate::ui::soft_button(div(), &p, false).child("копировать").on_mouse_down(MouseButton::Left, cx.listener(move |app, _ev, _window, cx| {
-                                    platform::set_clipboard(&pubkey);
-                                    app.show_toast("открытый ключ скопирован", false, cx);
-                                })))
-                                .child(crate::ui::soft_button(div(), &p, false).child("удалить").on_mouse_down(MouseButton::Left, cx.listener(move |app, _ev, _window, cx| {
-                                    app.open_confirm("Удалить SSH-ключ?", format!("Удалить {name} и его .pub?"), "Удалить", ConfirmAction::SshDeleteKey(name.clone()), cx);
-                                }))),
+                                .child(
+                                    crate::ui::soft_button(div(), &p, false)
+                                        .child("копировать")
+                                        .on_mouse_down(
+                                            MouseButton::Left,
+                                            cx.listener(move |app, _ev, _window, cx| {
+                                                platform::set_clipboard(&pubkey);
+                                                app.show_toast(
+                                                    "открытый ключ скопирован",
+                                                    false,
+                                                    cx,
+                                                );
+                                            }),
+                                        ),
+                                )
+                                .child(
+                                    crate::ui::soft_button(div(), &p, false)
+                                        .child("удалить")
+                                        .on_mouse_down(
+                                            MouseButton::Left,
+                                            cx.listener(move |app, _ev, _window, cx| {
+                                                app.open_confirm(
+                                                    "Удалить SSH-ключ?",
+                                                    format!("Удалить {name} и его .pub?"),
+                                                    "Удалить",
+                                                    ConfirmAction::SshDeleteKey(name.clone()),
+                                                    cx,
+                                                );
+                                            }),
+                                        ),
+                                ),
                         )
-                        .child(div().w_full().min_w_0().overflow_hidden().whitespace_nowrap().text_size(px(10.0)).text_color(c(p.muted)).child(fingerprint.clone()))
-                        .child(div().w_full().min_w_0().overflow_hidden().whitespace_nowrap().text_size(px(9.5)).text_color(c(p.cyan)).child(key.public_key.chars().take(110).collect::<String>()))
+                        .child(
+                            div()
+                                .w_full()
+                                .min_w_0()
+                                .overflow_hidden()
+                                .whitespace_nowrap()
+                                .text_size(px(10.0))
+                                .text_color(c(p.muted))
+                                .child(fingerprint.clone()),
+                        )
+                        .child(
+                            div()
+                                .w_full()
+                                .min_w_0()
+                                .overflow_hidden()
+                                .whitespace_nowrap()
+                                .text_size(px(9.5))
+                                .text_color(c(p.cyan))
+                                .child(key.public_key.chars().take(110).collect::<String>()),
+                        )
                         .into_any_element(),
                 );
             }
         }
         SshTab::Tunnels => {
             body.push(
-                div().flex().flex_row().justify_end().child(
-                    crate::ui::accent_button(div(), &p).child("+ новый туннель").on_mouse_down(MouseButton::Left, cx.listener(|app, _ev, _window, cx| {
-                        app.open_prompt(
-                            "Новый локальный туннель",
-                            "локальный_порт remote_host:remote_port [профиль]",
-                            "8080 127.0.0.1:80",
-                            PromptAction::SshNewTunnel,
-                            cx,
-                        );
-                    })),
-                ).into_any_element(),
+                div()
+                    .flex()
+                    .flex_row()
+                    .justify_end()
+                    .child(
+                        crate::ui::accent_button(div(), &p)
+                            .child("+ новый туннель")
+                            .on_mouse_down(
+                                MouseButton::Left,
+                                cx.listener(|app, _ev, _window, cx| {
+                                    app.open_prompt(
+                                        "Новый локальный туннель",
+                                        "локальный_порт remote_host:remote_port [профиль]",
+                                        "8080 127.0.0.1:80",
+                                        PromptAction::SshNewTunnel,
+                                        cx,
+                                    );
+                                }),
+                            ),
+                    )
+                    .into_any_element(),
             );
             if app.ssh_config.tunnels.is_empty() {
                 body.push(crate::ui::card(div(), &p).w_full().p(px(12.0)).text_size(px(11.0)).text_color(c(p.muted)).child(
@@ -708,7 +1005,11 @@ pub fn render_ssh(app: &mut AutarkApp, _window: &mut gpui::Window, cx: &mut Cont
                 let id_start = tunnel.id.clone();
                 let id_stop = tunnel.id.clone();
                 let id_del = tunnel.id.clone();
-                let profile_name = app.ssh_config.profile(&tunnel.profile_id).map(|p| p.display_name()).unwrap_or_else(|| tunnel.profile_id.clone());
+                let profile_name = app
+                    .ssh_config
+                    .profile(&tunnel.profile_id)
+                    .map(|p| p.display_name())
+                    .unwrap_or_else(|| tunnel.profile_id.clone());
                 body.push(
                     crate::ui::card(div(), &p)
                         .w_full()
@@ -718,20 +1019,82 @@ pub fn render_ssh(app: &mut AutarkApp, _window: &mut gpui::Window, cx: &mut Cont
                         .flex_col()
                         .gap(px(6.0))
                         .child(
-                            div().w_full().min_w_0().flex().flex_col().gap(px(1.0))
-                                .child(div().text_size(px(12.0)).font_weight(FontWeight::BOLD).child(tunnel.label()))
-                                .child(div().w_full().min_w_0().text_size(px(10.0)).text_color(if status.starts_with("ошибка") || status.starts_with("error") { c(p.red) } else if running { c(p.green) } else { c(p.muted) }).overflow_hidden().whitespace_nowrap().child(format!("{profile_name} · {status}"))),
+                            div()
+                                .w_full()
+                                .min_w_0()
+                                .flex()
+                                .flex_col()
+                                .gap(px(1.0))
+                                .child(
+                                    div()
+                                        .text_size(px(12.0))
+                                        .font_weight(FontWeight::BOLD)
+                                        .child(tunnel.label()),
+                                )
+                                .child(
+                                    div()
+                                        .w_full()
+                                        .min_w_0()
+                                        .text_size(px(10.0))
+                                        .text_color(
+                                            if status.starts_with("ошибка")
+                                                || status.starts_with("error")
+                                            {
+                                                c(p.red)
+                                            } else if running {
+                                                c(p.green)
+                                            } else {
+                                                c(p.muted)
+                                            },
+                                        )
+                                        .overflow_hidden()
+                                        .whitespace_nowrap()
+                                        .child(format!("{profile_name} · {status}")),
+                                ),
                         )
                         .child(
-                            div().w_full().flex().flex_row().flex_wrap().items_center().gap(px(6.0))
+                            div()
+                                .w_full()
+                                .flex()
+                                .flex_row()
+                                .flex_wrap()
+                                .items_center()
+                                .gap(px(6.0))
                                 .child(if running {
-                                    crate::ui::soft_button(div(), &p, false).child("стоп").on_mouse_down(MouseButton::Left, cx.listener(move |app, _ev, _window, cx| app.ssh_stop_tunnel(&id_stop, cx)))
+                                    crate::ui::soft_button(div(), &p, false)
+                                        .child("стоп")
+                                        .on_mouse_down(
+                                            MouseButton::Left,
+                                            cx.listener(move |app, _ev, _window, cx| {
+                                                app.ssh_stop_tunnel(&id_stop, cx)
+                                            }),
+                                        )
                                 } else {
-                                    crate::ui::accent_button(div(), &p).child("запуск").on_mouse_down(MouseButton::Left, cx.listener(move |app, _ev, _window, cx| app.ssh_start_tunnel(id_start.clone(), cx)))
+                                    crate::ui::accent_button(div(), &p)
+                                        .child("запуск")
+                                        .on_mouse_down(
+                                            MouseButton::Left,
+                                            cx.listener(move |app, _ev, _window, cx| {
+                                                app.ssh_start_tunnel(id_start.clone(), cx)
+                                            }),
+                                        )
                                 })
-                                .child(crate::ui::soft_button(div(), &p, false).child("удалить").on_mouse_down(MouseButton::Left, cx.listener(move |app, _ev, _window, cx| {
-                                    app.open_confirm("Удалить туннель?", "Описание туннеля будет удалено из ssh.toml.", "Удалить", ConfirmAction::SshDeleteTunnel(id_del.clone()), cx);
-                                }))),
+                                .child(
+                                    crate::ui::soft_button(div(), &p, false)
+                                        .child("удалить")
+                                        .on_mouse_down(
+                                            MouseButton::Left,
+                                            cx.listener(move |app, _ev, _window, cx| {
+                                                app.open_confirm(
+                                                    "Удалить туннель?",
+                                                    "Описание туннеля будет удалено из ssh.toml.",
+                                                    "Удалить",
+                                                    ConfirmAction::SshDeleteTunnel(id_del.clone()),
+                                                    cx,
+                                                );
+                                            }),
+                                        ),
+                                ),
                         )
                         .into_any_element(),
                 );
@@ -770,6 +1133,7 @@ pub fn render_ssh(app: &mut AutarkApp, _window: &mut gpui::Window, cx: &mut Cont
         .max_w(px(860.0))
         .flex()
         .flex_col()
+        .flex_shrink_0()
         .gap(px(8.0))
         .p(px(10.0))
         .children(body);
@@ -782,7 +1146,17 @@ pub fn render_ssh(app: &mut AutarkApp, _window: &mut gpui::Window, cx: &mut Cont
         .text_color(c(p.fg))
         .child(header)
         .child(tabs)
-        .child(div().id("ssh-scroll").flex_1().overflow_y_scroll().flex().justify_center().child(page))
+        .child(
+            div()
+                .id("ssh-scroll")
+                .flex_1()
+                .min_h_0()
+                .overflow_y_scroll()
+                .flex()
+                .flex_col()
+                .items_center()
+                .child(page),
+        )
         .into_any_element()
 }
 

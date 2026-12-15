@@ -15,7 +15,9 @@ use alacritty_terminal::term::{Config as TermConfig, Term, TermMode};
 use alacritty_terminal::vte::ansi::{
     Color as AnsiColor, CursorShape, CursorStyle, NamedColor, Processor, Rgb,
 };
-use autark_core::{AutarkPaths, Color, Config, KeyInput, Modifiers, TerminalPalette, Theme, encode_terminal_key};
+use autark_core::{
+    AutarkPaths, Color, Config, KeyInput, Modifiers, TerminalPalette, Theme, encode_terminal_key,
+};
 use autark_runtime::{
     ChildExit, CommandSpec, SessionEvent, SessionHandle, build_shell_env, spawn_channel,
 };
@@ -95,15 +97,24 @@ impl TerminalEngine {
         scrollback: usize,
     ) -> Result<(Self, UnboundedReceiver<SessionEvent>), String> {
         let events: Arc<Mutex<Vec<Event>>> = Arc::new(Mutex::new(Vec::new()));
-        let proxy = EventProxy { events: Arc::clone(&events) };
+        let proxy = EventProxy {
+            events: Arc::clone(&events),
+        };
         let config = TermConfig {
             scrolling_history: scrollback,
-            default_cursor_style: CursorStyle { shape: CursorShape::Block, blinking: false },
+            default_cursor_style: CursorStyle {
+                shape: CursorShape::Block,
+                blinking: false,
+            },
             ..TermConfig::default()
         };
-        let dims = TermDims { cols: spec.cols as usize, rows: spec.rows as usize };
+        let dims = TermDims {
+            cols: spec.cols as usize,
+            rows: spec.rows as usize,
+        };
         let term = Term::new(config, &dims, proxy);
-        let (session, rx) = spawn_channel(spec).map_err(|e| format!("не удалось запустить процесс: {e}"))?;
+        let (session, rx) =
+            spawn_channel(spec).map_err(|e| format!("не удалось запустить процесс: {e}"))?;
         let inner = TermInner {
             term,
             processor: Processor::new(),
@@ -121,7 +132,10 @@ impl TerminalEngine {
             pane_y: 0.0,
         };
         Ok((
-            Self { inner: Rc::new(RefCell::new(inner)), session: Rc::new(session) },
+            Self {
+                inner: Rc::new(RefCell::new(inner)),
+                session: Rc::new(session),
+            },
             rx,
         ))
     }
@@ -154,7 +168,11 @@ impl TerminalEngine {
             for event in events {
                 match event {
                     Event::Title(title) => {
-                        inner.title = if title.is_empty() { "Terminal".into() } else { title };
+                        inner.title = if title.is_empty() {
+                            "Terminal".into()
+                        } else {
+                            title
+                        };
                     }
                     Event::ResetTitle => inner.title = "Terminal".into(),
                     Event::PtyWrite(text) => writes.extend_from_slice(text.as_bytes()),
@@ -239,7 +257,11 @@ impl TerminalEngine {
 
     pub fn scroll_page(&self, up: bool) {
         let rows = self.inner.borrow().rows as i32;
-        let delta = if up { rows.saturating_sub(2).max(1) } else { -rows.saturating_sub(2).max(1) };
+        let delta = if up {
+            rows.saturating_sub(2).max(1)
+        } else {
+            -rows.saturating_sub(2).max(1)
+        };
         self.scroll_lines(delta);
     }
 
@@ -259,7 +281,11 @@ impl TerminalEngine {
         let grid = inner.term.grid();
         let rows = inner.rows;
         let cols = inner.cols;
-        let history = if include_scrollback { grid.history_size() } else { 0 };
+        let history = if include_scrollback {
+            grid.history_size()
+        } else {
+            0
+        };
         let total = history + rows;
         let take = max_lines.max(1).min(total);
         let end = rows as i32 - 1;
@@ -354,7 +380,10 @@ impl TerminalEngine {
         }
         let col = (lx / inner.cell_width).floor() as usize;
         let row = (ly / inner.cell_height).floor() as usize;
-        Some((row.min(inner.rows.saturating_sub(1)), col.min(inner.cols.saturating_sub(1))))
+        Some((
+            row.min(inner.rows.saturating_sub(1)),
+            col.min(inner.cols.saturating_sub(1)),
+        ))
     }
 }
 
@@ -371,7 +400,11 @@ pub fn shell_command_spec(
     env.insert("AUTARK_SESSION".into(), "1".into());
     let cwd = paths.home.clone();
     let shell_name = config.general.shell.trim();
-    let shell_name = if shell_name.is_empty() { "bash" } else { shell_name };
+    let shell_name = if shell_name.is_empty() {
+        "bash"
+    } else {
+        shell_name
+    };
     let program = paths.bin_dir().join(shell_name);
     if !program.exists() {
         return Err(format!(
@@ -502,9 +535,22 @@ pub fn resolve_color(
 
 pub fn palette_ansi(p: &TerminalPalette) -> [Color; 16] {
     [
-        p.black, p.red, p.green, p.yellow, p.blue, p.magenta, p.cyan, p.white,
-        p.bright_black, p.bright_red, p.bright_green, p.bright_yellow,
-        p.bright_blue, p.bright_magenta, p.bright_cyan, p.bright_white,
+        p.black,
+        p.red,
+        p.green,
+        p.yellow,
+        p.blue,
+        p.magenta,
+        p.cyan,
+        p.white,
+        p.bright_black,
+        p.bright_red,
+        p.bright_green,
+        p.bright_yellow,
+        p.bright_blue,
+        p.bright_magenta,
+        p.bright_cyan,
+        p.bright_white,
     ]
 }
 
@@ -570,15 +616,27 @@ mod tests {
 
     #[test]
     fn resolves_theme_colors() {
-        let theme = autark_core::ThemeRegistry::builtin().resolve("tokyo-night").clone();
+        let theme = autark_core::ThemeRegistry::builtin()
+            .resolve("tokyo-night")
+            .clone();
         let colors = TermColors::default();
-        let fg = resolve_color(AnsiColor::Named(NamedColor::Foreground), &theme.terminal, &colors, false);
+        let fg = resolve_color(
+            AnsiColor::Named(NamedColor::Foreground),
+            &theme.terminal,
+            &colors,
+            false,
+        );
         assert_eq!(fg, theme.terminal.foreground);
         let red = resolve_color(AnsiColor::Indexed(1), &theme.terminal, &colors, false);
         assert_eq!(red, theme.terminal.red);
         let bright_red = resolve_color(AnsiColor::Indexed(9), &theme.terminal, &colors, false);
         assert_eq!(bright_red, theme.terminal.bright_red);
-        let spec = resolve_color(AnsiColor::Spec(Rgb { r: 1, g: 2, b: 3 }), &theme.terminal, &colors, false);
+        let spec = resolve_color(
+            AnsiColor::Spec(Rgb { r: 1, g: 2, b: 3 }),
+            &theme.terminal,
+            &colors,
+            false,
+        );
         assert_eq!(spec, Color::new(1, 2, 3));
     }
 }

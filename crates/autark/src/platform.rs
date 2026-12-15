@@ -144,7 +144,6 @@ pub fn device_description() -> String {
     }
 }
 
-
 #[derive(Clone, Debug)]
 pub struct SafEntry {
     pub name: String,
@@ -154,7 +153,12 @@ pub struct SafEntry {
 }
 
 #[cfg(target_os = "android")]
-fn call_static_strings(class_name: &str, method: &str, sig: &str, args: &[&str]) -> Result<String, String> {
+fn call_static_strings(
+    class_name: &str,
+    method: &str,
+    sig: &str,
+    args: &[&str],
+) -> Result<String, String> {
     use gpui_mobile::android::jni as jni_helpers;
     let class_name = class_name.to_string();
     let method_owned = method.to_string();
@@ -258,23 +262,39 @@ pub fn saf_list(root_uri: &str, doc_uri: &str) -> Result<Vec<SafEntry>, String> 
             &[root_uri, doc_uri],
         );
         let text = parse_saf_result(result)?;
-        let value: serde_json::Value = serde_json::from_str(&text).map_err(|e| format!("некорректный ответ SAF: {e}"))?;
+        let value: serde_json::Value =
+            serde_json::from_str(&text).map_err(|e| format!("некорректный ответ SAF: {e}"))?;
         let mut out = Vec::new();
         if let Some(arr) = value.as_array() {
             for item in arr {
-                let name = item.get("name").and_then(|v| v.as_str()).unwrap_or("").to_string();
+                let name = item
+                    .get("name")
+                    .and_then(|v| v.as_str())
+                    .unwrap_or("")
+                    .to_string();
                 if name.is_empty() {
                     continue;
                 }
                 out.push(SafEntry {
                     name,
-                    is_dir: item.get("is_dir").and_then(|v| v.as_bool()).unwrap_or(false),
+                    is_dir: item
+                        .get("is_dir")
+                        .and_then(|v| v.as_bool())
+                        .unwrap_or(false),
                     size: item.get("size").and_then(|v| v.as_u64()).unwrap_or(0),
-                    doc_uri: item.get("uri").and_then(|v| v.as_str()).unwrap_or("").to_string(),
+                    doc_uri: item
+                        .get("uri")
+                        .and_then(|v| v.as_str())
+                        .unwrap_or("")
+                        .to_string(),
                 });
             }
         }
-        out.sort_by(|a, b| b.is_dir.cmp(&a.is_dir).then_with(|| a.name.to_lowercase().cmp(&b.name.to_lowercase())));
+        out.sort_by(|a, b| {
+            b.is_dir
+                .cmp(&a.is_dir)
+                .then_with(|| a.name.to_lowercase().cmp(&b.name.to_lowercase()))
+        });
         Ok(out)
     }
     #[cfg(not(target_os = "android"))]
@@ -294,7 +314,11 @@ pub fn saf_import(doc_uri: &str, dest: &std::path::Path) -> Result<(), String> {
             "(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
             &[doc_uri, &dest],
         ))?;
-        if text.starts_with("OK:") { Ok(()) } else { Err(text) }
+        if text.starts_with("OK:") {
+            Ok(())
+        } else {
+            Err(text)
+        }
     }
     #[cfg(not(target_os = "android"))]
     {
@@ -303,7 +327,11 @@ pub fn saf_import(doc_uri: &str, dest: &std::path::Path) -> Result<(), String> {
     }
 }
 
-pub fn saf_export(parent_doc_uri: &str, src: &std::path::Path, name: &str) -> Result<String, String> {
+pub fn saf_export(
+    parent_doc_uri: &str,
+    src: &std::path::Path,
+    name: &str,
+) -> Result<String, String> {
     #[cfg(target_os = "android")]
     {
         let src = src.to_string_lossy().to_string();
@@ -331,7 +359,11 @@ pub fn saf_mkdir(parent_doc_uri: &str, name: &str) -> Result<(), String> {
             "(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
             &[parent_doc_uri, name],
         ))?;
-        if text.starts_with("OK:") { Ok(()) } else { Err(text) }
+        if text.starts_with("OK:") {
+            Ok(())
+        } else {
+            Err(text)
+        }
     }
     #[cfg(not(target_os = "android"))]
     {
@@ -349,7 +381,11 @@ pub fn saf_delete(doc_uri: &str) -> Result<(), String> {
             "(Landroid/app/Activity;Ljava/lang/String;)Ljava/lang/String;",
             &[doc_uri],
         ))?;
-        if text.starts_with("OK") { Ok(()) } else { Err(text) }
+        if text.starts_with("OK") {
+            Ok(())
+        } else {
+            Err(text)
+        }
     }
     #[cfg(not(target_os = "android"))]
     {

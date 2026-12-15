@@ -1,21 +1,23 @@
 //! Root view, modal dialogs and toast notifications.
 
-use gpui::{
-    div, prelude::*, px, rgb, AnyElement, Context, FontWeight, MouseButton, Window,
-};
+use gpui::{AnyElement, Context, FontWeight, MouseButton, Window, div, prelude::*, px, rgb};
 
-use crate::app::{palette_for, AutarkApp, Modal, Tool};
+use crate::app::{AutarkApp, Modal, Tool, palette_for};
 use crate::files_tool::render_files;
 use crate::keyboard_view::render_keyboard;
-use crate::menu_view::{render_menu, render_widget};
+use crate::menu_view::render_menu;
 use crate::packages_tool::render_packages;
 use crate::settings_tool::render_settings;
 use crate::ssh_tool::render_ssh;
 use crate::terminal_view::render_terminal;
 use crate::themes_tool::render_themes;
-use crate::ui::{alpha, c, input_box, Palette};
+use crate::ui::{Palette, alpha, c, input_box};
 
-fn render_modal(app: &mut AutarkApp, _window: &mut Window, cx: &mut Context<AutarkApp>) -> AnyElement {
+fn render_modal(
+    app: &mut AutarkApp,
+    _window: &mut Window,
+    cx: &mut Context<AutarkApp>,
+) -> AnyElement {
     let p = palette_for(app);
     let Some(modal) = app.modal.clone() else {
         return div().into_any_element();
@@ -39,7 +41,11 @@ fn render_modal(app: &mut AutarkApp, _window: &mut Window, cx: &mut Context<Auta
         }
         Modal::Confirm(m) => (
             m.title.clone(),
-            div().text_size(px(12.0)).text_color(c(p.fg)).child(m.message.clone()).into_any_element(),
+            div()
+                .text_size(px(12.0))
+                .text_color(c(p.fg))
+                .child(m.message.clone())
+                .into_any_element(),
             None,
             m.confirm_label.clone(),
             false,
@@ -62,7 +68,12 @@ fn render_modal(app: &mut AutarkApp, _window: &mut Window, cx: &mut Context<Auta
         .border_color(alpha(p.accent, 0.45))
         .rounded(px(3.0))
         .text_color(c(p.fg))
-        .child(div().text_size(px(14.0)).font_weight(FontWeight::BOLD).child(title));
+        .child(
+            div()
+                .text_size(px(14.0))
+                .font_weight(FontWeight::BOLD)
+                .child(title),
+        );
     if !hint.is_empty() {
         panel = panel.child(div().text_size(px(10.5)).text_color(c(p.muted)).child(hint));
     }
@@ -78,18 +89,24 @@ fn render_modal(app: &mut AutarkApp, _window: &mut Window, cx: &mut Context<Auta
         .child(
             crate::ui::soft_button(div(), &p, false)
                 .child("отмена")
-                .on_mouse_down(gpui::MouseButton::Left, cx.listener(|app, _ev, _window, cx| app.close_modal(cx))),
+                .on_mouse_down(
+                    gpui::MouseButton::Left,
+                    cx.listener(|app, _ev, _window, cx| app.close_modal(cx)),
+                ),
         )
         .child(
             crate::ui::accent_button(div(), &p)
                 .child(confirm_label)
-                .on_mouse_down(gpui::MouseButton::Left, cx.listener(move |app, _ev, _window, cx| {
-                    if is_prompt {
-                        app.submit_prompt_public(cx);
-                    } else {
-                        app.confirm_modal(cx);
-                    }
-                })),
+                .on_mouse_down(
+                    gpui::MouseButton::Left,
+                    cx.listener(move |app, _ev, _window, cx| {
+                        if is_prompt {
+                            app.submit_prompt_public(cx);
+                        } else {
+                            app.confirm_modal(cx);
+                        }
+                    }),
+                ),
         );
     panel = panel.child(actions);
 
@@ -117,9 +134,18 @@ fn render_modal(app: &mut AutarkApp, _window: &mut Window, cx: &mut Context<Auta
         .into_any_element()
 }
 
-fn render_toast(toast: &crate::app::Toast, p: &Palette, keyboard_visible: bool, keyboard_height: f32) -> AnyElement {
+fn render_toast(
+    toast: &crate::app::Toast,
+    p: &Palette,
+    keyboard_visible: bool,
+    keyboard_height: f32,
+) -> AnyElement {
     let border = if toast.is_error { p.red } else { p.accent };
-    let bottom = if keyboard_visible { keyboard_height + 12.0 } else { 16.0 };
+    let bottom = if keyboard_visible {
+        keyboard_height + 12.0
+    } else {
+        16.0
+    };
     div()
         .absolute()
         .left_0()
@@ -202,9 +228,6 @@ impl gpui::Render for AutarkApp {
             column = column.child(render_keyboard(self, window, cx));
         }
         stack = stack.child(column);
-        if self.tool == Tool::Terminal {
-            stack = stack.child(render_widget(self, window, cx));
-        }
         if self.menu_open {
             stack = stack.child(render_menu(self, window, cx));
         }

@@ -1,15 +1,19 @@
 //! Floating Autark widget and the unified Omarchy-style menu.
 
-use gpui::{div, prelude::*, px, rgb, rgba, AnyElement, Context, FontWeight, MouseButton, MouseDownEvent, MouseMoveEvent, MouseUpEvent, Window};
+use gpui::{
+    AnyElement, Context, FontWeight, MouseButton, MouseDownEvent, MouseMoveEvent, MouseUpEvent,
+    Window, div, prelude::*, px, rgb, rgba,
+};
 
-use crate::app::{palette_for, AutarkApp, Tool};
-use crate::ui::{alpha, c, Palette};
-
+use crate::app::{AutarkApp, Tool, palette_for};
+use crate::ui::{Palette, alpha, c};
 
 /// Compact header button that opens the unified Autark menu from tool pages.
 pub fn menu_button(p: &Palette, cx: &mut Context<AutarkApp>) -> AnyElement {
     crate::ui::soft_button(div(), p, false)
-        .child("Λ меню")
+        .w(px(40.0))
+        .flex_shrink_0()
+        .child("☰")
         .on_mouse_down(
             MouseButton::Left,
             cx.listener(|app, _ev, _window, cx| app.toggle_menu(cx)),
@@ -17,7 +21,11 @@ pub fn menu_button(p: &Palette, cx: &mut Context<AutarkApp>) -> AnyElement {
         .into_any_element()
 }
 
-pub fn render_widget(app: &mut AutarkApp, window: &mut Window, cx: &mut Context<AutarkApp>) -> AnyElement {
+pub fn render_widget(
+    app: &mut AutarkApp,
+    window: &mut Window,
+    cx: &mut Context<AutarkApp>,
+) -> AnyElement {
     let p = palette_for(app);
     let viewport = window.viewport_size();
     let vw = viewport.width.as_f32();
@@ -53,7 +61,11 @@ pub fn render_widget(app: &mut AutarkApp, window: &mut Window, cx: &mut Context<
         .rounded(px(1.0))
         .bg(alpha(bg, 0.96))
         .border_1()
-        .border_color(if active { c(accent) } else { alpha(accent, 0.65) })
+        .border_color(if active {
+            c(accent)
+        } else {
+            alpha(accent, 0.65)
+        })
         .text_color(c(fg))
         .text_size(px(19.0))
         .font_weight(FontWeight::BOLD)
@@ -81,7 +93,9 @@ pub fn render_widget(app: &mut AutarkApp, window: &mut Window, cx: &mut Context<
             }),
         )
         .on_mouse_move(cx.listener(move |app, ev: &MouseMoveEvent, window, cx| {
-            let Some(drag) = app.widget_drag.clone() else { return };
+            let Some(drag) = app.widget_drag.clone() else {
+                return;
+            };
             if ev.pressed_button != Some(MouseButton::Left) {
                 return;
             }
@@ -96,10 +110,17 @@ pub fn render_widget(app: &mut AutarkApp, window: &mut Window, cx: &mut Context<
             };
             let free_w = (vw - sl - sr - size - margin * 2.0).max(1.0);
             let free_h = (vh - st - sb - keyboard_h - size - margin * 2.0).max(1.0);
-            let nx = ((ev.position.x.as_f32() - drag.grab_dx - sl - margin) / free_w).clamp(0.0, 1.0);
-            let ny = ((ev.position.y.as_f32() - drag.grab_dy - st - margin) / free_h).clamp(0.0, 1.0);
-            if (nx - app.ui_state.widget_x).abs() > 0.005 || (ny - app.ui_state.widget_y).abs() > 0.005 {
-                app.widget_drag = Some(crate::app::WidgetDrag { moved: true, ..drag });
+            let nx =
+                ((ev.position.x.as_f32() - drag.grab_dx - sl - margin) / free_w).clamp(0.0, 1.0);
+            let ny =
+                ((ev.position.y.as_f32() - drag.grab_dy - st - margin) / free_h).clamp(0.0, 1.0);
+            if (nx - app.ui_state.widget_x).abs() > 0.005
+                || (ny - app.ui_state.widget_y).abs() > 0.005
+            {
+                app.widget_drag = Some(crate::app::WidgetDrag {
+                    moved: true,
+                    ..drag
+                });
             }
             app.ui_state.widget_x = nx;
             app.ui_state.widget_y = ny;
@@ -108,7 +129,9 @@ pub fn render_widget(app: &mut AutarkApp, window: &mut Window, cx: &mut Context<
         .on_mouse_up(
             MouseButton::Left,
             cx.listener(move |app, _ev: &MouseUpEvent, _window, cx| {
-                let Some(drag) = app.widget_drag.take() else { return };
+                let Some(drag) = app.widget_drag.take() else {
+                    return;
+                };
                 if drag.moved {
                     let _ = app.ui_state.save(&app.paths);
                 } else {
@@ -143,7 +166,13 @@ enum MenuAction {
     Theme,
 }
 
-fn menu_row(entry: MenuEntry, index: usize, app: &AutarkApp, p: &Palette, cx: &mut Context<AutarkApp>) -> AnyElement {
+fn menu_row(
+    entry: MenuEntry,
+    index: usize,
+    app: &AutarkApp,
+    p: &Palette,
+    cx: &mut Context<AutarkApp>,
+) -> AnyElement {
     let hint = entry.hint;
     let icon = entry.icon;
     let label = entry.label;
@@ -173,9 +202,12 @@ fn menu_row(entry: MenuEntry, index: usize, app: &AutarkApp, p: &Palette, cx: &m
         )
         .child(div().flex_1().text_size(px(12.5)).child(label))
         .child(div().text_size(px(10.0)).text_color(c(p.muted)).child(hint))
-        .on_mouse_down(gpui::MouseButton::Left, cx.listener(move |app, _ev, _window, cx| {
-            app.menu_action(action.clone(), cx);
-        }))
+        .on_mouse_down(
+            gpui::MouseButton::Left,
+            cx.listener(move |app, _ev, _window, cx| {
+                app.menu_action(action.clone(), cx);
+            }),
+        )
         .into_any_element()
 }
 
@@ -217,7 +249,11 @@ impl AutarkApp {
     }
 }
 
-pub fn render_menu(app: &mut AutarkApp, window: &mut Window, cx: &mut Context<AutarkApp>) -> AnyElement {
+pub fn render_menu(
+    app: &mut AutarkApp,
+    window: &mut Window,
+    cx: &mut Context<AutarkApp>,
+) -> AnyElement {
     let p = palette_for(app);
     let vw = window.viewport_size().width.as_f32();
     let vh = window.viewport_size().height.as_f32();
@@ -243,19 +279,75 @@ pub fn render_menu(app: &mut AutarkApp, window: &mut Window, cx: &mut Context<Au
     let tab_count = app.workspace().tabs.len();
     let pane_active = app.active_engine().is_some();
 
-    push(MenuEntry { icon: ">_", label: "Новая вкладка".into(), hint: "оболочка", action: MenuAction::NewTab, accent: true }, &mut rows, &mut idx);
-    push(MenuEntry { icon: "|", label: "Разделить вправо".into(), hint: "", action: MenuAction::SplitRow, accent: false }, &mut rows, &mut idx);
-    push(MenuEntry { icon: "-", label: "Разделить вниз".into(), hint: "", action: MenuAction::SplitColumn, accent: false }, &mut rows, &mut idx);
+    push(
+        MenuEntry {
+            icon: ">_",
+            label: "Новая вкладка".into(),
+            hint: "оболочка",
+            action: MenuAction::NewTab,
+            accent: true,
+        },
+        &mut rows,
+        &mut idx,
+    );
+    push(
+        MenuEntry {
+            icon: "|",
+            label: "Разделить вправо".into(),
+            hint: "",
+            action: MenuAction::SplitRow,
+            accent: false,
+        },
+        &mut rows,
+        &mut idx,
+    );
+    push(
+        MenuEntry {
+            icon: "-",
+            label: "Разделить вниз".into(),
+            hint: "",
+            action: MenuAction::SplitColumn,
+            accent: false,
+        },
+        &mut rows,
+        &mut idx,
+    );
     if tab_count > 1 {
-        push(MenuEntry { icon: "x", label: "Закрыть вкладку".into(), hint: "", action: MenuAction::CloseTab, accent: false }, &mut rows, &mut idx);
+        push(
+            MenuEntry {
+                icon: "x",
+                label: "Закрыть вкладку".into(),
+                hint: "",
+                action: MenuAction::CloseTab,
+                accent: false,
+            },
+            &mut rows,
+            &mut idx,
+        );
     }
     if pane_active {
-        push(MenuEntry { icon: "x", label: "Закрыть панель".into(), hint: "", action: MenuAction::ClosePane, accent: false }, &mut rows, &mut idx);
+        push(
+            MenuEntry {
+                icon: "x",
+                label: "Закрыть панель".into(),
+                hint: "",
+                action: MenuAction::ClosePane,
+                accent: false,
+            },
+            &mut rows,
+            &mut idx,
+        );
     }
 
     rows.push(div().h(px(1.0)).w_full().bg(c(p.border)).into_any_element());
 
-    for tool in [Tool::Files, Tool::Ssh, Tool::Packages, Tool::Settings, Tool::Themes] {
+    for tool in [
+        Tool::Files,
+        Tool::Ssh,
+        Tool::Packages,
+        Tool::Settings,
+        Tool::Themes,
+    ] {
         let label = tool.label().to_string();
         let hint = match tool {
             Tool::Files => "локально · архивы · SAF · SFTP",
@@ -265,26 +357,65 @@ pub fn render_menu(app: &mut AutarkApp, window: &mut Window, cx: &mut Context<Au
             Tool::Themes => "мгновенная смена",
             Tool::Terminal => "",
         };
-        push(MenuEntry { icon: tool.icon(), label, hint, action: MenuAction::Tool(tool), accent: false }, &mut rows, &mut idx);
+        push(
+            MenuEntry {
+                icon: tool.icon(),
+                label,
+                hint,
+                action: MenuAction::Tool(tool),
+                accent: false,
+            },
+            &mut rows,
+            &mut idx,
+        );
     }
 
     rows.push(div().h(px(1.0)).w_full().bg(c(p.border)).into_any_element());
 
-    push(MenuEntry {
-        icon: "kb",
-        label: if app.keyboard.visible { "Скрыть клавиатуру".into() } else { "Показать клавиатуру".into() },
-        hint: "",
-        action: MenuAction::ToggleKeyboard,
-        accent: false,
-    }, &mut rows, &mut idx);
+    push(
+        MenuEntry {
+            icon: "kb",
+            label: if app.keyboard.visible {
+                "Скрыть клавиатуру".into()
+            } else {
+                "Показать клавиатуру".into()
+            },
+            hint: "",
+            action: MenuAction::ToggleKeyboard,
+            accent: false,
+        },
+        &mut rows,
+        &mut idx,
+    );
     if app.config.keyboard.allow_system_keyboard {
-        push(MenuEntry { icon: "ime", label: "Системная клавиатура".into(), hint: "", action: MenuAction::SystemKeyboard, accent: false }, &mut rows, &mut idx);
+        push(
+            MenuEntry {
+                icon: "ime",
+                label: "Системная клавиатура".into(),
+                hint: "",
+                action: MenuAction::SystemKeyboard,
+                accent: false,
+            },
+            &mut rows,
+            &mut idx,
+        );
     }
 
     // Workspaces row.
-    let mut ws_row = div().flex().flex_row().items_center().gap(px(4.0)).px(px(10.0)).py(px(6.0)).child(
-        div().text_size(px(10.0)).font_weight(FontWeight::BOLD).text_color(c(p.muted)).child("РАБОЧИЕ СТОЛЫ"),
-    );
+    let mut ws_row = div()
+        .flex()
+        .flex_row()
+        .items_center()
+        .gap(px(4.0))
+        .px(px(10.0))
+        .py(px(6.0))
+        .child(
+            div()
+                .text_size(px(10.0))
+                .font_weight(FontWeight::BOLD)
+                .text_color(c(p.muted))
+                .child("РАБОЧИЕ СТОЛЫ"),
+        );
     for i in 0..app.workspaces.len().min(8) {
         let active = i == ws_index;
         let mut b = div()
@@ -298,11 +429,21 @@ pub fn render_menu(app: &mut AutarkApp, window: &mut Window, cx: &mut Context<Au
             .text_size(px(11.0))
             .cursor_pointer()
             .child(format!("{}", i + 1))
-            .on_mouse_down(gpui::MouseButton::Left, cx.listener(move |app, _ev, _window, cx| app.switch_workspace(i, cx)));
+            .on_mouse_down(
+                gpui::MouseButton::Left,
+                cx.listener(move |app, _ev, _window, cx| app.switch_workspace(i, cx)),
+            );
         if active {
-            b = b.bg(c(p.accent)).text_color(c(p.bg)).font_weight(FontWeight::BOLD);
+            b = b
+                .bg(c(p.accent))
+                .text_color(c(p.bg))
+                .font_weight(FontWeight::BOLD);
         } else {
-            b = b.bg(c(p.overlay)).border_1().border_color(c(p.border)).text_color(c(p.fg));
+            b = b
+                .bg(c(p.overlay))
+                .border_1()
+                .border_color(c(p.border))
+                .text_color(c(p.fg));
         }
         ws_row = ws_row.child(b);
     }
@@ -318,10 +459,23 @@ pub fn render_menu(app: &mut AutarkApp, window: &mut Window, cx: &mut Context<Au
         .flex_row()
         .items_center()
         .gap(px(8.0))
-        .child(div().text_size(px(11.0)).text_color(c(p.muted)).child("Тема"))
-        .child(div().text_size(px(11.5)).text_color(c(p.accent)).child(current_theme))
+        .child(
+            div()
+                .text_size(px(11.0))
+                .text_color(c(p.muted))
+                .child("Тема"),
+        )
+        .child(
+            div()
+                .text_size(px(11.5))
+                .text_color(c(p.accent))
+                .child(current_theme),
+        )
         .cursor_pointer()
-        .on_mouse_down(gpui::MouseButton::Left, cx.listener(|app, _ev, _window, cx| app.open_tool(Tool::Themes, cx)));
+        .on_mouse_down(
+            gpui::MouseButton::Left,
+            cx.listener(|app, _ev, _window, cx| app.open_tool(Tool::Themes, cx)),
+        );
     let _ = theme_entry;
 
     let header = div()
@@ -333,19 +487,37 @@ pub fn render_menu(app: &mut AutarkApp, window: &mut Window, cx: &mut Context<Au
         .items_center()
         .justify_between()
         .child(
-            div().flex().flex_col().gap(px(1.0))
-                .child(div().text_size(px(15.0)).font_weight(FontWeight::BOLD).text_color(c(p.fg)).child("Autark"))
+            div()
+                .flex()
+                .flex_col()
+                .gap(px(1.0))
+                .child(
+                    div()
+                        .text_size(px(15.0))
+                        .font_weight(FontWeight::BOLD)
+                        .text_color(c(p.fg))
+                        .child("Autark"),
+                )
                 .child(div().text_size(px(10.0)).text_color(c(p.muted)).child({
                     let tabs_word = match tab_count {
                         1 => "вкладка",
                         2..=4 => "вкладки",
                         _ => "вкладок",
                     };
-                    format!("стол {} · {} {} · {}", ws_index + 1, tab_count, tabs_word, app.theme.name)
+                    format!(
+                        "стол {} · {} {} · {}",
+                        ws_index + 1,
+                        tab_count,
+                        tabs_word,
+                        app.theme.name
+                    )
                 })),
         )
         .child(
-            div().text_size(px(10.0)).text_color(c(p.muted)).child(format!("v{}", autark_core::VERSION)),
+            div()
+                .text_size(px(10.0))
+                .text_color(c(p.muted))
+                .child(format!("v{}", autark_core::VERSION)),
         );
 
     let panel = div()
@@ -365,6 +537,8 @@ pub fn render_menu(app: &mut AutarkApp, window: &mut Window, cx: &mut Context<Au
                 .flex()
                 .flex_col()
                 .id("menu-scroll")
+                .flex_1()
+                .min_h_0()
                 .p(px(6.0))
                 .gap(px(1.0))
                 .overflow_y_scroll()

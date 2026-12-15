@@ -6,14 +6,14 @@ use alacritty_terminal::index::{Column as TermColumn, Line as TermLine, Point as
 use alacritty_terminal::term::cell::{Cell, Flags};
 use autark_core::{Color, TerminalPalette};
 use gpui::{
-    canvas, div, fill, point, prelude::*, px, rgb, size, rgba, AnyElement, Bounds, Context, Font,
-    FontStyle, FontWeight, MouseButton, MouseDownEvent, MouseMoveEvent, MouseUpEvent, Pixels,
-    ScrollDelta, ScrollEvent, SharedString, TextAlign, TextRun, Window,
+    AnyElement, Bounds, Context, Font, FontStyle, FontWeight, MouseButton, MouseDownEvent,
+    MouseMoveEvent, MouseUpEvent, Pixels, ScrollDelta, ScrollEvent, SharedString, TextAlign,
+    TextRun, Window, canvas, div, fill, point, prelude::*, px, rgb, rgba, size,
 };
 
 use crate::app::{AutarkApp, PaneNode, SelectionDrag, SplitDir};
 use crate::terminal::{TerminalEngine, cell_style};
-use crate::ui::{alpha, c, Palette};
+use crate::ui::{Palette, alpha, c};
 
 fn render_pane(
     app: &mut AutarkApp,
@@ -55,9 +55,17 @@ fn render_pane(
                 underline: None,
                 strikethrough: None,
             };
-            let sample = window.text_system().shape_line("M".into(), fs, std::slice::from_ref(&sample_run), None);
+            let sample = window.text_system().shape_line(
+                "M".into(),
+                fs,
+                std::slice::from_ref(&sample_run),
+                None,
+            );
             let cell_w = sample.width().as_f32().max(1.0);
-            let cell_h = (sample.ascent + sample.descent).as_f32().max(font_size * 1.1).ceil();
+            let cell_h = (sample.ascent + sample.descent)
+                .as_f32()
+                .max(font_size * 1.1)
+                .ceil();
             let inner_w = bounds.size.width.as_f32() - padding * 2.0;
             let inner_h = bounds.size.height.as_f32() - padding * 2.0;
             let cols = ((inner_w / cell_w).floor() as usize).max(2);
@@ -75,7 +83,10 @@ fn render_pane(
             let _ = font_id;
             (cell_w, cell_h)
         },
-        move |bounds: Bounds<Pixels>, (cell_w, cell_h): (f32, f32), window: &mut Window, cx: &mut gpui::App| {
+        move |bounds: Bounds<Pixels>,
+              (cell_w, cell_h): (f32, f32),
+              window: &mut Window,
+              cx: &mut gpui::App| {
             let fs = px(font_size);
             let inner = engine_paint.inner.borrow();
             let rows = inner.rows;
@@ -93,7 +104,8 @@ fn render_pane(
             let selection = content.selection;
             let cursor_shape = content.cursor.shape;
             let cursor_pt = content.cursor.point;
-            let cursor_viewport = alacritty_terminal::term::point_to_viewport(display_offset, cursor_pt);
+            let cursor_viewport =
+                alacritty_terminal::term::point_to_viewport(display_offset, cursor_pt);
             let grid = inner.term.grid();
             let palette = &palette_paint;
 
@@ -115,10 +127,13 @@ fn render_pane(
                             info.fg = palette.selection_foreground;
                         }
                     }
-                    let is_cursor_cell = focused
-                        && cursor_viewport == Some(TermPoint::new(row, TermColumn(col)));
+                    let is_cursor_cell =
+                        focused && cursor_viewport == Some(TermPoint::new(row, TermColumn(col)));
                     if is_cursor_cell
-                        && matches!(cursor_shape, alacritty_terminal::vte::ansi::CursorShape::Block)
+                        && matches!(
+                            cursor_shape,
+                            alacritty_terminal::vte::ansi::CursorShape::Block
+                        )
                     {
                         info.bg = palette.cursor;
                         info.fg = palette.background;
@@ -139,7 +154,10 @@ fn render_pane(
                         let y = oy + row as f32 * cell_h;
                         let w = (end - col) as f32 * cell_w;
                         window.paint_quad(fill(
-                            Bounds { origin: point(px(x), px(y)), size: size(px(w), px(cell_h)) },
+                            Bounds {
+                                origin: point(px(x), px(y)),
+                                size: size(px(w), px(cell_h)),
+                            },
                             rgb(bg.to_u32()),
                         ));
                     }
@@ -201,7 +219,10 @@ fn render_pane(
                 run_key = None;
                 for col in 0..cols {
                     let cell: &Cell = &grid[TermPoint::new(grid_line, TermColumn(col))];
-                    if cell.flags.intersects(Flags::WIDE_CHAR_SPACER | Flags::LEADING_WIDE_CHAR_SPACER) {
+                    if cell
+                        .flags
+                        .intersects(Flags::WIDE_CHAR_SPACER | Flags::LEADING_WIDE_CHAR_SPACER)
+                    {
                         continue;
                     }
                     let info = &styles[col];
@@ -282,22 +303,52 @@ fn render_pane(
                         CursorShape::Hidden | CursorShape::Block => {}
                         CursorShape::Underline => {
                             window.paint_quad(fill(
-                                Bounds { origin: point(px(x), px(y + cell_h - 2.0)), size: size(px(cell_w), px(2.0)) },
+                                Bounds {
+                                    origin: point(px(x), px(y + cell_h - 2.0)),
+                                    size: size(px(cell_w), px(2.0)),
+                                },
                                 cursor_color,
                             ));
                         }
                         CursorShape::Beam => {
                             window.paint_quad(fill(
-                                Bounds { origin: point(px(x), px(y)), size: size(px(2.0), px(cell_h)) },
+                                Bounds {
+                                    origin: point(px(x), px(y)),
+                                    size: size(px(2.0), px(cell_h)),
+                                },
                                 cursor_color,
                             ));
                         }
                         CursorShape::HollowBlock => {
                             let border = 1.5;
-                            window.paint_quad(fill(Bounds { origin: point(px(x), px(y)), size: size(px(cell_w), px(border)) }, cursor_color));
-                            window.paint_quad(fill(Bounds { origin: point(px(x), px(y + cell_h - border)), size: size(px(cell_w), px(border)) }, cursor_color));
-                            window.paint_quad(fill(Bounds { origin: point(px(x), px(y)), size: size(px(border), px(cell_h)) }, cursor_color));
-                            window.paint_quad(fill(Bounds { origin: point(px(x + cell_w - border), px(y)), size: size(px(border), px(cell_h)) }, cursor_color));
+                            window.paint_quad(fill(
+                                Bounds {
+                                    origin: point(px(x), px(y)),
+                                    size: size(px(cell_w), px(border)),
+                                },
+                                cursor_color,
+                            ));
+                            window.paint_quad(fill(
+                                Bounds {
+                                    origin: point(px(x), px(y + cell_h - border)),
+                                    size: size(px(cell_w), px(border)),
+                                },
+                                cursor_color,
+                            ));
+                            window.paint_quad(fill(
+                                Bounds {
+                                    origin: point(px(x), px(y)),
+                                    size: size(px(border), px(cell_h)),
+                                },
+                                cursor_color,
+                            ));
+                            window.paint_quad(fill(
+                                Bounds {
+                                    origin: point(px(x + cell_w - border), px(y)),
+                                    size: size(px(border), px(cell_h)),
+                                },
+                                cursor_color,
+                            ));
                         }
                     }
                 }
@@ -374,7 +425,13 @@ fn render_node(
         PaneNode::Leaf(id) => render_pane(app, *id, *id == active_pane, window, cx),
         PaneNode::Split { dir, children } => {
             let p = Palette::from_theme(&app.theme);
-            let mut container = div().flex().flex_1().min_w_0().min_h_0().gap(px(1.0)).bg(c(p.border));
+            let mut container = div()
+                .flex()
+                .flex_1()
+                .min_w_0()
+                .min_h_0()
+                .gap(px(1.0))
+                .bg(c(p.border));
             container = match dir {
                 SplitDir::Row => container.flex_row(),
                 SplitDir::Column => container.flex_col(),
@@ -387,7 +444,11 @@ fn render_node(
     }
 }
 
-pub fn render_terminal(app: &mut AutarkApp, window: &mut Window, cx: &mut Context<AutarkApp>) -> AnyElement {
+pub fn render_terminal(
+    app: &mut AutarkApp,
+    window: &mut Window,
+    cx: &mut Context<AutarkApp>,
+) -> AnyElement {
     let p = Palette::from_theme(&app.theme);
 
     if let Some(err) = app.boot_error.clone() {
@@ -402,8 +463,18 @@ pub fn render_terminal(app: &mut AutarkApp, window: &mut Window, cx: &mut Contex
                 .gap(px(10.0))
                 .bg(c(p.bg))
                 .text_color(c(p.fg))
-                .child(div().text_size(px(20.0)).font_weight(FontWeight::BOLD).child("Autark"))
-                .child(div().text_size(px(12.0)).text_color(c(p.red)).child("Не удалось запустить окружение"))
+                .child(
+                    div()
+                        .text_size(px(20.0))
+                        .font_weight(FontWeight::BOLD)
+                        .child("Autark"),
+                )
+                .child(
+                    div()
+                        .text_size(px(12.0))
+                        .text_color(c(p.red))
+                        .child("Не удалось запустить окружение"),
+                )
                 .child(
                     div()
                         .max_w(px(520.0))
@@ -420,8 +491,9 @@ pub fn render_terminal(app: &mut AutarkApp, window: &mut Window, cx: &mut Contex
                 .child(
                     crate::ui::accent_button(div(), &p)
                         .child("Повторить запуск")
-                        .on_mouse_down(gpui::MouseButton::Left, cx.listener(|app, _ev, _window, cx| {
-                            match app.spawn_shell_pane(cx) {
+                        .on_mouse_down(
+                            gpui::MouseButton::Left,
+                            cx.listener(|app, _ev, _window, cx| match app.spawn_shell_pane(cx) {
                                 Ok(pane_id) => {
                                     app.boot_error = None;
                                     let next_tab_id = app.next_tab_id.max(1);
@@ -444,8 +516,8 @@ pub fn render_terminal(app: &mut AutarkApp, window: &mut Window, cx: &mut Contex
                                     cx.notify();
                                 }
                                 Err(e) => app.show_toast(e, true, cx),
-                            }
-                        })),
+                            }),
+                        ),
                 );
             root = root.child(
                 div()
@@ -459,16 +531,20 @@ pub fn render_terminal(app: &mut AutarkApp, window: &mut Window, cx: &mut Contex
     }
 
     let ws = app.workspace();
-    let Some(tab) = ws.tabs.get(ws.active_tab.min(ws.tabs.len().saturating_sub(1))).cloned() else {
+    let Some(tab) = ws
+        .tabs
+        .get(ws.active_tab.min(ws.tabs.len().saturating_sub(1)))
+        .cloned()
+    else {
         return div().size_full().bg(c(p.bg)).into_any_element();
     };
 
     let mut root = div().size_full().flex().flex_col().bg(c(p.bg));
 
-    if ws.tabs.len() > 1 && app.config.terminal.show_tab_strip {
+    {
         let mut strip = div()
             .w_full()
-            .h(px(28.0))
+            .h(px(44.0))
             .flex()
             .flex_row()
             .items_center()
@@ -481,19 +557,31 @@ pub fn render_terminal(app: &mut AutarkApp, window: &mut Window, cx: &mut Contex
         let active_tab_idx = ws.active_tab.min(ws.tabs.len() - 1);
         for (idx, t) in ws.tabs.iter().enumerate() {
             let active = idx == active_tab_idx;
-            let title = if t.title.chars().count() > 18 { let short: String = t.title.chars().take(17).collect(); format!("{short}…") } else { t.title.clone() };
+            let title = if t.title.chars().count() > 18 {
+                let short: String = t.title.chars().take(17).collect();
+                format!("{short}…")
+            } else {
+                t.title.clone()
+            };
             let mut tab_el = div()
                 .id(("tab", t.id))
                 .px(px(8.0))
-                .h(px(24.0))
+                .h(px(40.0))
                 .flex()
                 .items_center()
                 .rounded(px(1.0))
                 .cursor_pointer()
                 .child(title)
-                .on_mouse_down(gpui::MouseButton::Left, cx.listener(move |app, _ev, _window, cx| app.switch_tab(idx, cx)));
+                .on_mouse_down(
+                    gpui::MouseButton::Left,
+                    cx.listener(move |app, _ev, _window, cx| app.switch_tab(idx, cx)),
+                );
             if active {
-                tab_el = tab_el.bg(alpha(p.selection, 0.8)).text_color(c(p.fg)).border_b_1().border_color(c(p.accent));
+                tab_el = tab_el
+                    .bg(alpha(p.selection, 0.8))
+                    .text_color(c(p.fg))
+                    .border_b_1()
+                    .border_color(c(p.accent));
             } else {
                 tab_el = tab_el.text_color(c(p.muted)).hover(|s| s.bg(c(p.overlay)));
             }
@@ -503,16 +591,19 @@ pub fn render_terminal(app: &mut AutarkApp, window: &mut Window, cx: &mut Contex
             div()
                 .id("tab-new")
                 .px(px(8.0))
-                .h(px(24.0))
+                .h(px(40.0))
                 .flex()
                 .items_center()
                 .rounded(px(1.0))
                 .text_color(c(p.accent))
                 .cursor_pointer()
                 .child("+")
-                .on_mouse_down(gpui::MouseButton::Left, cx.listener(|app, _ev, _window, cx| {
-                    app.new_tab(cx);
-                })),
+                .on_mouse_down(
+                    gpui::MouseButton::Left,
+                    cx.listener(|app, _ev, _window, cx| {
+                        app.new_tab(cx);
+                    }),
+                ),
         );
         // spacer
         strip = strip.child(div().flex_1());
@@ -520,14 +611,25 @@ pub fn render_terminal(app: &mut AutarkApp, window: &mut Window, cx: &mut Contex
             div()
                 .id("tab-close")
                 .px(px(8.0))
-                .h(px(24.0))
+                .h(px(40.0))
                 .flex()
                 .items_center()
                 .rounded(px(1.0))
                 .text_color(c(p.muted))
                 .cursor_pointer()
                 .child("×")
-                .on_mouse_down(gpui::MouseButton::Left, cx.listener(|app, _ev, _window, cx| app.close_active_tab(cx))),
+                .on_mouse_down(
+                    gpui::MouseButton::Left,
+                    cx.listener(|app, _ev, _window, cx| app.close_active_tab(cx)),
+                ),
+        );
+        strip = strip.child(
+            crate::ui::soft_button(div(), &p, app.menu_open)
+                .child("☰")
+                .on_mouse_down(
+                    gpui::MouseButton::Left,
+                    cx.listener(|app, _ev, _window, cx| app.toggle_menu(cx)),
+                ),
         );
         root = root.child(strip);
     }
@@ -541,22 +643,33 @@ impl AutarkApp {
     pub fn pane_mouse_down(&mut self, pane_id: usize, ev: &MouseDownEvent, cx: &mut Context<Self>) {
         self.activate_pane(pane_id, cx);
         self.menu_open = false;
-        let Some(engine) = self.panes.get(&pane_id).cloned() else { return };
+        let Some(engine) = self.panes.get(&pane_id).cloned() else {
+            return;
+        };
         let x = ev.position.x.as_f32();
         let y = ev.position.y.as_f32();
         if let Some((row, col)) = engine.hit_test(x, y) {
             engine.selection_start(row, col);
-            self.selection_drag = Some(SelectionDrag { pane_id, start_row: row, start_col: col, active: true });
+            self.selection_drag = Some(SelectionDrag {
+                pane_id,
+                start_row: row,
+                start_col: col,
+                active: true,
+            });
         }
         cx.notify();
     }
 
     pub fn pane_mouse_move(&mut self, pane_id: usize, ev: &MouseMoveEvent, cx: &mut Context<Self>) {
-        let Some(drag) = self.selection_drag.as_mut() else { return };
+        let Some(drag) = self.selection_drag.as_mut() else {
+            return;
+        };
         if !drag.active || drag.pane_id != pane_id {
             return;
         }
-        let Some(engine) = self.panes.get(&pane_id).cloned() else { return };
+        let Some(engine) = self.panes.get(&pane_id).cloned() else {
+            return;
+        };
         if let Some((row, col)) = engine.hit_test(ev.position.x.as_f32(), ev.position.y.as_f32()) {
             if (row, col) != (drag.start_row, drag.start_col) {
                 engine.selection_update(row, col);
@@ -566,7 +679,9 @@ impl AutarkApp {
     }
 
     pub fn pane_mouse_up(&mut self, pane_id: usize, _ev: &MouseUpEvent, cx: &mut Context<Self>) {
-        let Some(drag) = self.selection_drag.take() else { return };
+        let Some(drag) = self.selection_drag.take() else {
+            return;
+        };
         if drag.pane_id != pane_id {
             return;
         }
@@ -583,7 +698,9 @@ impl AutarkApp {
     }
 
     pub fn pane_scroll(&mut self, pane_id: usize, ev: &ScrollEvent, cx: &mut Context<Self>) {
-        let Some(engine) = self.panes.get(&pane_id).cloned() else { return };
+        let Some(engine) = self.panes.get(&pane_id).cloned() else {
+            return;
+        };
         let cell_h = engine.inner.borrow().cell_height.max(1.0);
         let delta_lines = match ev.delta {
             ScrollDelta::Lines(p) => p.y,

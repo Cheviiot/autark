@@ -56,7 +56,11 @@ pub fn list_local(dir: &Path, show_hidden: bool) -> io::Result<Vec<FileEntry>> {
             modified,
         });
     }
-    out.sort_by(|a, b| b.is_dir.cmp(&a.is_dir).then_with(|| a.name.to_lowercase().cmp(&b.name.to_lowercase())));
+    out.sort_by(|a, b| {
+        b.is_dir
+            .cmp(&a.is_dir)
+            .then_with(|| a.name.to_lowercase().cmp(&b.name.to_lowercase()))
+    });
     Ok(out)
 }
 
@@ -150,8 +154,12 @@ pub fn create_archive(src: &Path, archive: &Path) -> io::Result<()> {
 fn create_zip(src: &Path, archive: &Path) -> io::Result<()> {
     let file = File::create(archive)?;
     let mut zip = zip::ZipWriter::new(file);
-    let options = zip::write::SimpleFileOptions::default().compression_method(zip::CompressionMethod::Deflated);
-    let base = src.file_name().map(PathBuf::from).unwrap_or_else(|| PathBuf::from("archive"));
+    let options = zip::write::SimpleFileOptions::default()
+        .compression_method(zip::CompressionMethod::Deflated);
+    let base = src
+        .file_name()
+        .map(PathBuf::from)
+        .unwrap_or_else(|| PathBuf::from("archive"));
     if src.is_dir() {
         add_zip_dir(&mut zip, src, &base, options)?;
     } else {
@@ -188,7 +196,9 @@ fn add_zip_dir(
 
 fn create_tar_zst(src: &Path, archive: &Path) -> io::Result<()> {
     let parent = src.parent().unwrap_or(Path::new("."));
-    let name = src.file_name().ok_or_else(|| io::Error::new(io::ErrorKind::InvalidInput, "нет имени файла"))?;
+    let name = src
+        .file_name()
+        .ok_or_else(|| io::Error::new(io::ErrorKind::InvalidInput, "нет имени файла"))?;
     let file = File::create(archive)?;
     let enc = zstd::stream::write::Encoder::new(file, 9)?;
     let mut builder = tar::Builder::new(enc);
@@ -215,7 +225,10 @@ pub fn extract_archive(archive: &Path, dest: &Path) -> io::Result<()> {
             .map(|_| ())
             .map_err(|e| io::Error::new(io::ErrorKind::InvalidData, e))
     } else {
-        Err(io::Error::new(io::ErrorKind::InvalidInput, "поддерживаются архивы .zip и .tar.zst"))
+        Err(io::Error::new(
+            io::ErrorKind::InvalidInput,
+            "поддерживаются архивы .zip и .tar.zst",
+        ))
     }
 }
 
@@ -226,7 +239,10 @@ fn extract_zip(archive: &Path, dest: &Path) -> io::Result<()> {
     for i in 0..zip.len() {
         let mut entry = zip.by_index(i)?;
         let Some(enclosed) = entry.enclosed_name().map(|p| p.to_path_buf()) else {
-            return Err(io::Error::new(io::ErrorKind::InvalidData, "небезопасный путь в zip-архиве"));
+            return Err(io::Error::new(
+                io::ErrorKind::InvalidData,
+                "небезопасный путь в zip-архиве",
+            ));
         };
         let out_path = dest.join(enclosed);
         if entry.is_dir() {
@@ -283,7 +299,10 @@ mod tests {
         fs::write(root.join("afile"), b"hello").unwrap();
         fs::write(root.join(".hidden"), b"x").unwrap();
         let entries = list_local(&root, false).unwrap();
-        assert_eq!(entries.iter().map(|e| e.name.as_str()).collect::<Vec<_>>(), vec!["zdir", "afile"]);
+        assert_eq!(
+            entries.iter().map(|e| e.name.as_str()).collect::<Vec<_>>(),
+            vec!["zdir", "afile"]
+        );
         let all = list_local(&root, true).unwrap();
         assert_eq!(all.len(), 3);
         assert_eq!(all[0].name, "zdir");

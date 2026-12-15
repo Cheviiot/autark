@@ -14,7 +14,11 @@ impl TextField {
     pub fn new(text: impl Into<String>, secure: bool) -> Self {
         let text = text.into();
         let cursor = text.len();
-        Self { text, cursor, secure }
+        Self {
+            text,
+            cursor,
+            secure,
+        }
     }
 
     pub fn clear(&mut self) {
@@ -119,7 +123,10 @@ impl TextField {
                 KeyInput::Char('w') => {
                     let before = &self.text[..self.cursor.min(self.text.len())];
                     let trimmed = before.trim_end();
-                    let cut = trimmed.rfind(char::is_whitespace).map(|i| i + 1).unwrap_or(0);
+                    let cut = trimmed
+                        .rfind(char::is_whitespace)
+                        .map(|i| i + 1)
+                        .unwrap_or(0);
                     self.text.replace_range(cut..self.cursor, "");
                     self.cursor = cut;
                     return true;
@@ -173,7 +180,12 @@ impl TextField {
 mod tests {
     use super::*;
 
-    const NONE: Modifiers = Modifiers { shift: false, ctrl: false, alt: false, super_key: false };
+    const NONE: Modifiers = Modifiers {
+        shift: false,
+        ctrl: false,
+        alt: false,
+        super_key: false,
+    };
 
     #[test]
     fn edits_ascii_and_unicode_by_char_boundary() {

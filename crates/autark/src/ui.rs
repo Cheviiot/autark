@@ -2,7 +2,7 @@
 //! design system inspired by Omarchy (no Material Design / Material You).
 
 use autark_core::{Color, Theme};
-use gpui::{div, prelude::*, px, rgb, rgba, Div, FontWeight, Rgba, SharedString, Window};
+use gpui::{Div, FontWeight, Rgba, SharedString, Window, div, prelude::*, px, rgb, rgba};
 
 #[derive(Clone, Copy, Debug)]
 pub struct Palette {
@@ -91,13 +91,19 @@ pub fn card(div: Div, p: &Palette) -> Div {
 pub fn soft_button(div: Div, p: &Palette, active: bool) -> Div {
     let base = div
         .px(px(8.0))
-        .py(px(4.0))
+        .py(px(8.0))
+        .min_h(px(40.0))
+        .flex()
+        .items_center()
+        .justify_center()
         .rounded(px(2.0))
         .border_1()
         .text_size(px(11.5))
         .cursor_pointer();
     if active {
-        base.bg(c(p.accent)).border_color(c(p.accent)).text_color(c(p.bg))
+        base.bg(c(p.accent))
+            .border_color(c(p.accent))
+            .text_color(c(p.bg))
     } else {
         base.bg(c(p.surface))
             .border_color(c(p.border))
@@ -142,8 +148,19 @@ pub fn divider(p: &Palette) -> Div {
 }
 
 /// Render a single-line text input box with a cursor marker at the end.
-pub fn input_box(text: &str, placeholder: &str, focused: bool, p: &Palette, secure: bool, width_full: bool) -> Div {
-    let shown = if secure { "•".repeat(text.chars().count()) } else { text.to_string() };
+pub fn input_box(
+    text: &str,
+    placeholder: &str,
+    focused: bool,
+    p: &Palette,
+    secure: bool,
+    width_full: bool,
+) -> Div {
+    let shown = if secure {
+        "•".repeat(text.chars().count())
+    } else {
+        text.to_string()
+    };
     let display = if shown.is_empty() && !focused {
         placeholder.to_string()
     } else {
@@ -157,15 +174,15 @@ pub fn input_box(text: &str, placeholder: &str, focused: bool, p: &Palette, secu
         .border_color(if focused { c(p.accent) } else { c(p.border) })
         .bg(c(p.bg))
         .text_size(px(12.0))
-        .text_color(if text.is_empty() && !focused { c(p.muted) } else { c(p.fg) })
+        .text_color(if text.is_empty() && !focused {
+            c(p.muted)
+        } else {
+            c(p.fg)
+        })
         .overflow_hidden()
         .whitespace_nowrap()
         .child(format!("{display}{}", if focused { "▏" } else { "" }));
-    if width_full {
-        body.w_full()
-    } else {
-        body
-    }
+    if width_full { body.w_full() } else { body }
 }
 
 pub fn font_family(name: &str) -> SharedString {
