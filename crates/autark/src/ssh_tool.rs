@@ -562,33 +562,35 @@ pub fn render_ssh(app: &mut AutarkApp, _window: &mut gpui::Window, cx: &mut Cont
                         .px(px(10.0))
                         .py(px(7.0))
                         .flex()
-                        .flex_row()
-                        .items_center()
-                        .gap(px(8.0))
+                        .flex_col()
+                        .gap(px(6.0))
                         .child(
-                            div().flex().flex_col().gap(px(1.0)).flex_1()
+                            div().w_full().min_w_0().flex().flex_col().gap(px(1.0))
                                 .child(div().text_size(px(12.0)).font_weight(FontWeight::BOLD).child(profile.display_name()))
-                                .child(div().text_size(px(10.5)).text_color(c(p.muted)).child(format!(
+                                .child(div().w_full().min_w_0().text_size(px(10.5)).text_color(c(p.muted)).whitespace_nowrap().overflow_hidden().child(format!(
                                     "{} · {} · ключ={}",
                                     profile.target(),
                                     if profile.auth == AuthMethod::Key { "открытый ключ" } else { "пароль (запрос)" },
                                     profile.key
                                 ))),
                         )
-                        .child(crate::ui::accent_button(div(), &p).child("подключиться").on_mouse_down(MouseButton::Left, cx.listener({
-                            let id_connect = id.clone();
-                            move |app, _ev, _window, cx| {
-                                app.ssh_connect(id_connect.clone(), cx);
-                            }
-                        })))
-                        .child(crate::ui::soft_button(div(), &p, false).child("изменить").on_mouse_down(MouseButton::Left, cx.listener(move |app, _ev, _window, cx| {
-                            app.commit_input(cx);
-                            app.ssh.form = Some(edit_form.clone());
-                            cx.notify();
-                        })))
-                        .child(crate::ui::soft_button(div(), &p, false).child("удалить").on_mouse_down(MouseButton::Left, cx.listener(move |app, _ev, _window, cx| {
-                            app.open_confirm("Удалить SSH-профиль?", "Профиль будет удалён из ssh.toml. Ключи останутся на диске.", "Удалить", ConfirmAction::SshDeleteProfile(id_del.clone()), cx);
-                        })))
+                        .child(
+                            div().w_full().flex().flex_row().flex_wrap().items_center().gap(px(6.0))
+                                .child(crate::ui::accent_button(div(), &p).child("подключиться").on_mouse_down(MouseButton::Left, cx.listener({
+                                    let id_connect = id.clone();
+                                    move |app, _ev, _window, cx| {
+                                        app.ssh_connect(id_connect.clone(), cx);
+                                    }
+                                })))
+                                .child(crate::ui::soft_button(div(), &p, false).child("изменить").on_mouse_down(MouseButton::Left, cx.listener(move |app, _ev, _window, cx| {
+                                    app.commit_input(cx);
+                                    app.ssh.form = Some(edit_form.clone());
+                                    cx.notify();
+                                })))
+                                .child(crate::ui::soft_button(div(), &p, false).child("удалить").on_mouse_down(MouseButton::Left, cx.listener(move |app, _ev, _window, cx| {
+                                    app.open_confirm("Удалить SSH-профиль?", "Профиль будет удалён из ssh.toml. Ключи останутся на диске.", "Удалить", ConfirmAction::SshDeleteProfile(id_del.clone()), cx);
+                                }))),
+                        )
                         .into_any_element(),
                 );
             }
@@ -713,22 +715,24 @@ pub fn render_ssh(app: &mut AutarkApp, _window: &mut gpui::Window, cx: &mut Cont
                         .px(px(10.0))
                         .py(px(7.0))
                         .flex()
-                        .flex_row()
-                        .items_center()
-                        .gap(px(8.0))
+                        .flex_col()
+                        .gap(px(6.0))
                         .child(
-                            div().flex().flex_col().gap(px(1.0)).flex_1()
+                            div().w_full().min_w_0().flex().flex_col().gap(px(1.0))
                                 .child(div().text_size(px(12.0)).font_weight(FontWeight::BOLD).child(tunnel.label()))
-                                .child(div().text_size(px(10.0)).text_color(if status.starts_with("ошибка") || status.starts_with("error") { c(p.red) } else if running { c(p.green) } else { c(p.muted) }).child(format!("{profile_name} · {status}"))),
+                                .child(div().w_full().min_w_0().text_size(px(10.0)).text_color(if status.starts_with("ошибка") || status.starts_with("error") { c(p.red) } else if running { c(p.green) } else { c(p.muted) }).overflow_hidden().whitespace_nowrap().child(format!("{profile_name} · {status}"))),
                         )
-                        .child(if running {
-                            crate::ui::soft_button(div(), &p, false).child("стоп").on_mouse_down(MouseButton::Left, cx.listener(move |app, _ev, _window, cx| app.ssh_stop_tunnel(&id_stop, cx)))
-                        } else {
-                            crate::ui::accent_button(div(), &p).child("запуск").on_mouse_down(MouseButton::Left, cx.listener(move |app, _ev, _window, cx| app.ssh_start_tunnel(id_start.clone(), cx)))
-                        })
-                        .child(crate::ui::soft_button(div(), &p, false).child("удалить").on_mouse_down(MouseButton::Left, cx.listener(move |app, _ev, _window, cx| {
-                            app.open_confirm("Удалить туннель?", "Описание туннеля будет удалено из ssh.toml.", "Удалить", ConfirmAction::SshDeleteTunnel(id_del.clone()), cx);
-                        })))
+                        .child(
+                            div().w_full().flex().flex_row().flex_wrap().items_center().gap(px(6.0))
+                                .child(if running {
+                                    crate::ui::soft_button(div(), &p, false).child("стоп").on_mouse_down(MouseButton::Left, cx.listener(move |app, _ev, _window, cx| app.ssh_stop_tunnel(&id_stop, cx)))
+                                } else {
+                                    crate::ui::accent_button(div(), &p).child("запуск").on_mouse_down(MouseButton::Left, cx.listener(move |app, _ev, _window, cx| app.ssh_start_tunnel(id_start.clone(), cx)))
+                                })
+                                .child(crate::ui::soft_button(div(), &p, false).child("удалить").on_mouse_down(MouseButton::Left, cx.listener(move |app, _ev, _window, cx| {
+                                    app.open_confirm("Удалить туннель?", "Описание туннеля будет удалено из ssh.toml.", "Удалить", ConfirmAction::SshDeleteTunnel(id_del.clone()), cx);
+                                }))),
+                        )
                         .into_any_element(),
                 );
             }
