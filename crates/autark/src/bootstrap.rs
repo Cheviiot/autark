@@ -13,7 +13,7 @@ use autark_core::config::write_atomic;
 use autark_core::paths::AutarkPaths;
 
 /// Increment when the bootstrap archive layout or default dotfiles change.
-pub const BOOTSTRAP_VERSION: u32 = 1;
+pub const BOOTSTRAP_VERSION: u32 = 3;
 
 pub const DEFAULT_CONFIG: &str = include_str!("../../../config/default/config.toml");
 pub const DEFAULT_BASHRC: &str = include_str!("../../../config/default/bashrc");
@@ -69,16 +69,43 @@ where
         "bootstrap v{BOOTSTRAP_VERSION} extracted for {arch} at {}\n",
         autark_core::VERSION
     );
-    if !marker.exists() {
+    let marker_bootstrap_current = marker_text.contains(&format!("bootstrap v{BOOTSTRAP_VERSION} "));
+    if !marker.exists() || !marker_bootstrap_current {
         let bytes = read_asset(&asset_name).ok_or_else(|| {
             format!(
                 "bootstrap asset {asset_name} is missing from the APK; \
                  build it with tools/build_bootstrap.py"
             )
         })?;
+        // Preserve the old installed-package database before replacing the
+        // base userland.  Packages the user installed on top of the old
+        // bootstrap are merged back after extraction; their files are not
+        // part of the bootstrap archive and remain untouched.
+        let db_path = paths.installed_db();
+        let old_db = autark_pkg::InstalledDb::load(&db_path).ok();
+        if db_path.is_file() {
+            let backup = db_path.with_file_name("installed.json.pre-bootstrap-v2");
+            if let Err(err) = fs::copy(&db_path, &backup) {
+                warnings.push(format!("не удалось сохранить старую базу пакетов: {err}"));
+            }
+        }
         autark_pkg::archive::extract_bytes(&bytes, &paths.prefix)
             .map_err(|e| format!("не удалось распаковать {asset_name}: {e}"))?;
+        if let Some(old_db) = old_db {
+            match autark_pkg::InstalledDb::load(&db_path) {
+                Ok(mut new_db) => {
+                    for (name, pkg) in old_db.packages {
+                        new_db.packages.entry(name).or_insert(pkg);
+                    }
+                    if let Err(err) = new_db.save(&db_path) {
+                        warnings.push(format!("не удалось объединить базу пакетов: {err}"));
+                    }
+                }
+                Err(err) => warnings.push(format!("не удалось прочитать новую базу пакетов: {err}")),
+            }
+        }
         write_atomic(&marker, fresh_marker.as_bytes()).map_err(|e| format!("не удалось записать маркер bootstrap: {e}"))?;
+        marker_text = fresh_marker.clone();
         extracted_bootstrap = true;
     } else if !marker_text.contains(&format!(" at {}", autark_core::VERSION)) {
         // App update: refresh only the Autark CLI, pkg link and exec shim from

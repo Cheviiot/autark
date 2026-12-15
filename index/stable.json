@@ -4,7 +4,7 @@
   "payload": {
     "repository": "autark",
     "channel": "stable",
-    "generated_at": "2026-12-15T08:49:00Z",
+    "generated_at": "2026-12-15T10:23:33Z",
     "architectures": [
       "aarch64",
       "x86_64"
@@ -634,7 +634,7 @@
       },
       {
         "name": "autark",
-        "version": "0.4.0",
+        "version": "0.4.1",
         "revision": 1,
         "description": "CLI Autark, менеджер пакетов и инструменты среды",
         "license": "Apache-2.0",
@@ -645,13 +645,13 @@
         "conflicts": [],
         "provides": [],
         "size": 6964574,
-        "download_size": 2667180,
-        "sha256": "2d67b4df3e6ee662833b16b707d0701040500012700b98563114a549d677de8c",
-        "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/autark-0.4.0-1-aarch64.tar.zst"
+        "download_size": 2667154,
+        "sha256": "47884c5cd5759d68de956e369bd21dd8753bd17d48f561b777df57ba635b2257",
+        "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/autark-0.4.1-1-aarch64.tar.zst"
       },
       {
         "name": "autark",
-        "version": "0.4.0",
+        "version": "0.4.1",
         "revision": 1,
         "description": "CLI Autark, менеджер пакетов и инструменты среды",
         "license": "Apache-2.0",
@@ -662,9 +662,9 @@
         "conflicts": [],
         "provides": [],
         "size": 8943758,
-        "download_size": 2832830,
-        "sha256": "86754684e1049a614e0e69582a59bec8a5f107902e66ef3c679ff22e1b3f5633",
-        "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/autark-0.4.0-1-x86_64.tar.zst"
+        "download_size": 2832850,
+        "sha256": "d5557d1cff3f8a942e553ee908ad086ab0c1ec432dc2c9f72675f67da937c3ab",
+        "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/autark-0.4.1-1-x86_64.tar.zst"
       },
       {
         "name": "autocshell",
@@ -13700,5 +13700,5 @@
       }
     ]
   },
-  "signature": "wf1JtupqfTSslVvMCSH2fohTtNlQawJZL334vm25ioRd30nFX30IzvfEcc6wSLlBcIHx2z5iyMxuo3D77ccOAQ=="
+  "signature": "jI8XohyJIoeKzPdiha1DXTpE2BMeQ7+ElpunS0zqyJaBqJee8u0Y09YcSjQkmAPCBrnwvc4UWYXUuYHN3kB3CA=="
 }
