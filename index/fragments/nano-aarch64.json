@@ -1,0 +1,19 @@
+{
+  "name": "nano",
+  "version": "8.6",
+  "revision": 1,
+  "description": "Простой текстовый редактор для терминала",
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://www.nano-editor.org/",
+  "recipe": "recipes/nano/recipe.toml",
+  "arch": "aarch64",
+  "deps": [
+    "ncurses>=6.5"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 879203,
+  "download_size": 289537,
+  "sha256": "f687f781f8f1c7562ffb25ceeb8c99c431657ecb37c302a2f5c33568db499006",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/nano-8.6-1-aarch64.tar.zst"
+}

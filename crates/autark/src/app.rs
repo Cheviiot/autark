@@ -37,22 +37,22 @@ pub enum Tool {
 impl Tool {
     pub fn label(&self) -> &'static str {
         match self {
-            Tool::Terminal => "Terminal",
-            Tool::Files => "Files",
+            Tool::Terminal => "Терминал",
+            Tool::Files => "Файлы",
             Tool::Ssh => "SSH",
-            Tool::Packages => "Packages",
-            Tool::Settings => "Settings",
-            Tool::Themes => "Themes",
+            Tool::Packages => "Пакеты",
+            Tool::Settings => "Настройки",
+            Tool::Themes => "Темы",
         }
     }
     pub fn icon(&self) -> &'static str {
         match self {
             Tool::Terminal => ">_",
-            Tool::Files => "[]",
+            Tool::Files => "ФЛ",
             Tool::Ssh => "SSH",
-            Tool::Packages => "PKG",
-            Tool::Settings => "cfg",
-            Tool::Themes => "thm",
+            Tool::Packages => "ПКГ",
+            Tool::Settings => "нст",
+            Tool::Themes => "темы",
         }
     }
 }
@@ -804,7 +804,7 @@ impl AutarkApp {
         }
         self.theme = theme;
         let name = self.theme.name.clone();
-        self.show_toast(format!("Theme: {name}"), false, cx);
+        self.show_toast(format!("Тема: {name}"), false, cx);
         cx.notify();
     }
 
@@ -883,7 +883,7 @@ impl AutarkApp {
                 self.commit_input(cx);
                 let name = self.ssh.new_key_name.trim().to_string();
                 if name.is_empty() {
-                    self.show_toast("key name is empty", true, cx);
+                    self.show_toast("имя ключа не задано", true, cx);
                     return;
                 }
                 let sp = self.ssh_paths.clone();
@@ -892,7 +892,7 @@ impl AutarkApp {
                         self.ssh.reload(&sp);
                         self.ssh.new_key_name.clear();
                         self.input = None;
-                        self.show_toast(format!("key {} created ({})", info.name, info.fingerprint), false, cx);
+                        self.show_toast(format!("ключ {} создан ({})", info.name, info.fingerprint), false, cx);
                     }
                     Err(err) => self.show_toast(err.to_string(), true, cx),
                 }
@@ -954,7 +954,7 @@ impl AutarkApp {
         let value = input.field.text.trim().to_string();
         if value.is_empty() {
             if let Some(Modal::Prompt(p)) = self.modal.as_mut() {
-                p.error = Some("value must not be empty".into());
+                p.error = Some("значение не может быть пустым".into());
             }
             cx.notify();
             return;
@@ -994,7 +994,7 @@ impl AutarkApp {
                 match autark_ssh::import_key(&sp, &name, std::path::Path::new(&source)) {
                     Ok(info) => {
                         self.ssh.reload(&self.ssh_paths);
-                        Ok(Some(format!("imported key {} ({})", info.name, info.fingerprint)))
+                        Ok(Some(format!("ключ {} импортирован ({})", info.name, info.fingerprint)))
                     }
                     Err(e) => Err(e.to_string()),
                 }
@@ -1002,7 +1002,7 @@ impl AutarkApp {
             PromptAction::SshNewKey => {
                 let sp = self.ssh_paths.clone();
                 autark_ssh::generate_key(&sp, &value)
-                    .map(|info| Some(format!("key {} created ({})", info.name, info.fingerprint)))
+                    .map(|info| Some(format!("ключ {} создан ({})", info.name, info.fingerprint)))
                     .map_err(|e| e.to_string())
             }
             _ => Ok(None),
@@ -1027,7 +1027,7 @@ impl AutarkApp {
                 if let Some(msg) = message {
                     self.show_toast(msg, false, cx);
                 } else if matches!(prompt.action, PromptAction::FilesRename { .. } | PromptAction::FilesArchive { .. }) {
-                    self.show_toast("done", false, cx);
+                    self.show_toast("готово", false, cx);
                 }
                 cx.notify();
             }
@@ -1047,31 +1047,31 @@ impl AutarkApp {
             ConfirmAction::FilesDelete { pane, path } => {
                 match crate::fsops::remove_any(&path) {
                     Ok(()) => {
-                        let _ = self.files.handle_message(FilesMessage::OperationDone(Ok("deleted".into())), &self.config, &self.paths, &self.ssh_paths, &self.ssh_config, self.bg_tx.clone());
+                        let _ = self.files.handle_message(FilesMessage::OperationDone(Ok("удалено".into())), &self.config, &self.paths, &self.ssh_paths, &self.ssh_config, self.bg_tx.clone());
                         let pane = self.files.active;
                         let tx = self.bg_tx.clone();
                         self.files.refresh_pane_async(pane, &self.paths, &self.config, &self.ssh_paths, &self.ssh_config, tx);
                     }
-                    Err(e) => self.show_toast(format!("delete failed: {e}"), true, cx),
+                    Err(e) => self.show_toast(format!("ошибка удаления: {e}"), true, cx),
                 }
             }
             ConfirmAction::SshDeleteProfile(id) => {
                 self.ssh_config.profiles.retain(|p| p.id != id);
                 let _ = self.ssh_config.save(&self.ssh_paths);
                 self.ssh.reload(&self.ssh_paths);
-                self.show_toast("profile deleted", false, cx);
+                self.show_toast("профиль удалён", false, cx);
             }
             ConfirmAction::SshDeleteTunnel(id) => {
                 self.ssh_config.tunnels.retain(|t| t.id != id);
                 let _ = self.ssh_config.save(&self.ssh_paths);
                 self.ssh.reload(&self.ssh_paths);
-                self.show_toast("tunnel deleted", false, cx);
+                self.show_toast("туннель удалён", false, cx);
             }
             ConfirmAction::SshDeleteKey(name) => {
                 match autark_ssh::delete_key(&self.ssh_paths, &name) {
                     Ok(()) => {
                         self.ssh.reload(&self.ssh_paths);
-                        self.show_toast(format!("key {name} deleted"), false, cx);
+                        self.show_toast(format!("ключ {name} удалён"), false, cx);
                     }
                     Err(e) => self.show_toast(e.to_string(), true, cx),
                 }
@@ -1081,12 +1081,12 @@ impl AutarkApp {
                 self.save_config();
                 self.theme = self.themes.resolve(&self.config.general.theme).clone();
                 self.load_settings_into_ui();
-                self.show_toast("configuration reset to defaults", false, cx);
+                self.show_toast("настройки сброшены", false, cx);
             }
             ConfirmAction::ResetState => {
                 self.ui_state = UiState::default();
                 let _ = self.ui_state.save(&self.paths);
-                self.show_toast("UI state reset", false, cx);
+                self.show_toast("состояние интерфейса сброшено", false, cx);
             }
             ConfirmAction::ForgetKnownHost(host) => {
                 if let Ok(text) = std::fs::read_to_string(&self.ssh_paths.known_hosts) {
@@ -1100,7 +1100,7 @@ impl AutarkApp {
                     );
                 }
                 self.ssh.reload(&self.ssh_paths);
-                self.show_toast(format!("forgot host key for {host}"), false, cx);
+                self.show_toast(format!("ключ узла {host} забыт"), false, cx);
             }
         }
         cx.notify();
@@ -1136,7 +1136,7 @@ impl AutarkApp {
         self.ui_state.keyboard_layout = Some(next.clone());
         let _ = self.ui_state.save(&self.paths);
         let title = self.layouts.resolve(&next).title.clone();
-        self.show_toast(format!("Layout: {title}"), false, cx);
+        self.show_toast(format!("Раскладка: {title}"), false, cx);
     }
 
     pub fn toggle_keyboard(&mut self, cx: &mut Context<Self>) {
@@ -1279,21 +1279,21 @@ impl AutarkApp {
     pub fn copy_from_active(&mut self, cx: &mut Context<Self>) {
         if let Some(active) = self.input.as_ref() {
             platform::set_clipboard(&active.field.text);
-            self.show_toast("copied", false, cx);
+            self.show_toast("скопировано", false, cx);
             return;
         }
         if let Some(engine) = self.active_engine() {
             if engine.copy_selection().is_some() {
-                self.show_toast("copied", false, cx);
+                self.show_toast("скопировано", false, cx);
             } else {
-                self.show_toast("nothing selected", false, cx);
+                self.show_toast("ничего не выбрано", false, cx);
             }
         }
     }
 
     pub fn paste_to_active(&mut self, cx: &mut Context<Self>) {
         let Some(text) = platform::get_clipboard() else {
-            self.show_toast("clipboard is empty", false, cx);
+            self.show_toast("буфер обмена пуст", false, cx);
             return;
         };
         if let Some(active) = self.input.as_mut() {
@@ -1493,7 +1493,7 @@ impl AutarkApp {
 
     pub fn current_tool_title(&self) -> String {
         match self.tool {
-            Tool::Terminal => self.active_tab().map(|t| t.title.clone()).unwrap_or_else(|| "Terminal".into()),
+            Tool::Terminal => self.active_tab().map(|t| t.title.clone()).unwrap_or_else(|| "Терминал".into()),
             other => other.label().to_string(),
         }
     }

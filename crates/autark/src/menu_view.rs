@@ -9,7 +9,7 @@ use crate::ui::{alpha, c, Palette};
 /// Compact header button that opens the unified Autark menu from tool pages.
 pub fn menu_button(p: &Palette, cx: &mut Context<AutarkApp>) -> AnyElement {
     crate::ui::soft_button(div(), p, false)
-        .child("Λ menu")
+        .child("Λ меню")
         .on_mouse_down(
             MouseButton::Left,
             cx.listener(|app, _ev, _window, cx| app.toggle_menu(cx)),
@@ -30,10 +30,11 @@ pub fn render_widget(app: &mut AutarkApp, window: &mut Window, cx: &mut Context<
     } else {
         0.0
     };
-    let free_w = (vw - size - margin * 2.0).max(1.0);
-    let free_h = (vh - keyboard_h - size - margin * 2.0).max(1.0);
-    let x = margin + app.ui_state.widget_x * free_w;
-    let y = margin + app.ui_state.widget_y * free_h;
+    let (sa_top, sa_bottom, sa_left, sa_right) = crate::ui::safe_area(window);
+    let free_w = (vw - sa_left - sa_right - size - margin * 2.0).max(1.0);
+    let free_h = (vh - sa_top - sa_bottom - keyboard_h - size - margin * 2.0).max(1.0);
+    let x = sa_left + margin + app.ui_state.widget_x * free_w;
+    let y = sa_top + margin + app.ui_state.widget_y * free_h;
     let active = app.menu_open;
     let accent = p.accent;
     let bg = if active { accent } else { p.surface };
@@ -66,10 +67,11 @@ pub fn render_widget(app: &mut AutarkApp, window: &mut Window, cx: &mut Context<
                 // Record grab offset relative to the widget origin in pixels so
                 // dragging feels attached to the finger.
                 let vp = window.viewport_size();
-                let free_w = (vp.width.as_f32() - size - margin * 2.0).max(1.0);
-                let free_h = (vp.height.as_f32() - margin * 2.0 - size).max(1.0);
-                let px0 = margin + wx * free_w;
-                let py0 = margin + wy * free_h;
+                let (st, sb, sl, sr) = crate::ui::safe_area(window);
+                let free_w = (vp.width.as_f32() - sl - sr - size - margin * 2.0).max(1.0);
+                let free_h = (vp.height.as_f32() - st - sb - margin * 2.0 - size).max(1.0);
+                let px0 = sl + margin + wx * free_w;
+                let py0 = st + margin + wy * free_h;
                 app.widget_drag = Some(crate::app::WidgetDrag {
                     grab_dx: ev.position.x.as_f32() - px0,
                     grab_dy: ev.position.y.as_f32() - py0,
@@ -86,15 +88,16 @@ pub fn render_widget(app: &mut AutarkApp, window: &mut Window, cx: &mut Context<
             let vp = window.viewport_size();
             let vw = vp.width.as_f32();
             let vh = vp.height.as_f32();
+            let (st, sb, sl, sr) = crate::ui::safe_area(window);
             let keyboard_h = if app.keyboard.visible {
                 app.config.keyboard.height_for(vw > vh)
             } else {
                 0.0
             };
-            let free_w = (vw - size - margin * 2.0).max(1.0);
-            let free_h = (vh - keyboard_h - size - margin * 2.0).max(1.0);
-            let nx = ((ev.position.x.as_f32() - drag.grab_dx - margin) / free_w).clamp(0.0, 1.0);
-            let ny = ((ev.position.y.as_f32() - drag.grab_dy - margin) / free_h).clamp(0.0, 1.0);
+            let free_w = (vw - sl - sr - size - margin * 2.0).max(1.0);
+            let free_h = (vh - st - sb - keyboard_h - size - margin * 2.0).max(1.0);
+            let nx = ((ev.position.x.as_f32() - drag.grab_dx - sl - margin) / free_w).clamp(0.0, 1.0);
+            let ny = ((ev.position.y.as_f32() - drag.grab_dy - st - margin) / free_h).clamp(0.0, 1.0);
             if (nx - app.ui_state.widget_x).abs() > 0.005 || (ny - app.ui_state.widget_y).abs() > 0.005 {
                 app.widget_drag = Some(crate::app::WidgetDrag { moved: true, ..drag });
             }
@@ -220,12 +223,13 @@ pub fn render_menu(app: &mut AutarkApp, window: &mut Window, cx: &mut Context<Au
     let vh = window.viewport_size().height.as_f32();
     let landscape = vw > vh;
     let panel_w = (vw - 24.0).min(380.0).max(260.0);
+    let (sa_top, sa_bottom, _sa_left, _sa_right) = crate::ui::safe_area(window);
     let keyboard_h = if app.keyboard.visible {
         app.config.keyboard.height_for(landscape)
     } else {
         0.0
     };
-    let available_h = (vh - keyboard_h - 24.0).max(240.0);
+    let available_h = (vh - sa_top - sa_bottom - keyboard_h - 24.0).max(240.0);
     let menu_max_h = (available_h - 24.0).max(220.0);
 
     let mut rows: Vec<AnyElement> = Vec::new();
@@ -239,14 +243,14 @@ pub fn render_menu(app: &mut AutarkApp, window: &mut Window, cx: &mut Context<Au
     let tab_count = app.workspace().tabs.len();
     let pane_active = app.active_engine().is_some();
 
-    push(MenuEntry { icon: ">_", label: "New terminal tab".into(), hint: "shell", action: MenuAction::NewTab, accent: true }, &mut rows, &mut idx);
-    push(MenuEntry { icon: "|", label: "Split right".into(), hint: "", action: MenuAction::SplitRow, accent: false }, &mut rows, &mut idx);
-    push(MenuEntry { icon: "-", label: "Split down".into(), hint: "", action: MenuAction::SplitColumn, accent: false }, &mut rows, &mut idx);
+    push(MenuEntry { icon: ">_", label: "Новая вкладка".into(), hint: "оболочка", action: MenuAction::NewTab, accent: true }, &mut rows, &mut idx);
+    push(MenuEntry { icon: "|", label: "Разделить вправо".into(), hint: "", action: MenuAction::SplitRow, accent: false }, &mut rows, &mut idx);
+    push(MenuEntry { icon: "-", label: "Разделить вниз".into(), hint: "", action: MenuAction::SplitColumn, accent: false }, &mut rows, &mut idx);
     if tab_count > 1 {
-        push(MenuEntry { icon: "x", label: "Close tab".into(), hint: "", action: MenuAction::CloseTab, accent: false }, &mut rows, &mut idx);
+        push(MenuEntry { icon: "x", label: "Закрыть вкладку".into(), hint: "", action: MenuAction::CloseTab, accent: false }, &mut rows, &mut idx);
     }
     if pane_active {
-        push(MenuEntry { icon: "x", label: "Close pane".into(), hint: "", action: MenuAction::ClosePane, accent: false }, &mut rows, &mut idx);
+        push(MenuEntry { icon: "x", label: "Закрыть панель".into(), hint: "", action: MenuAction::ClosePane, accent: false }, &mut rows, &mut idx);
     }
 
     rows.push(div().h(px(1.0)).w_full().bg(c(p.border)).into_any_element());
@@ -254,11 +258,11 @@ pub fn render_menu(app: &mut AutarkApp, window: &mut Window, cx: &mut Context<Au
     for tool in [Tool::Files, Tool::Ssh, Tool::Packages, Tool::Settings, Tool::Themes] {
         let label = tool.label().to_string();
         let hint = match tool {
-            Tool::Files => "local · archive · SAF · SFTP",
-            Tool::Ssh => "profiles · keys · tunnels",
-            Tool::Packages => "install · upgrade · repair",
-            Tool::Settings => "config · environment",
-            Tool::Themes => "instant theme switch",
+            Tool::Files => "локально · архивы · SAF · SFTP",
+            Tool::Ssh => "профили · ключи · туннели",
+            Tool::Packages => "установка · обновление",
+            Tool::Settings => "конфигурация · среда",
+            Tool::Themes => "мгновенная смена",
             Tool::Terminal => "",
         };
         push(MenuEntry { icon: tool.icon(), label, hint, action: MenuAction::Tool(tool), accent: false }, &mut rows, &mut idx);
@@ -268,18 +272,18 @@ pub fn render_menu(app: &mut AutarkApp, window: &mut Window, cx: &mut Context<Au
 
     push(MenuEntry {
         icon: "kb",
-        label: if app.keyboard.visible { "Hide keyboard".into() } else { "Show keyboard".into() },
+        label: if app.keyboard.visible { "Скрыть клавиатуру".into() } else { "Показать клавиатуру".into() },
         hint: "",
         action: MenuAction::ToggleKeyboard,
         accent: false,
     }, &mut rows, &mut idx);
     if app.config.keyboard.allow_system_keyboard {
-        push(MenuEntry { icon: "ime", label: "System keyboard".into(), hint: "", action: MenuAction::SystemKeyboard, accent: false }, &mut rows, &mut idx);
+        push(MenuEntry { icon: "ime", label: "Системная клавиатура".into(), hint: "", action: MenuAction::SystemKeyboard, accent: false }, &mut rows, &mut idx);
     }
 
     // Workspaces row.
     let mut ws_row = div().flex().flex_row().items_center().gap(px(4.0)).px(px(10.0)).py(px(6.0)).child(
-        div().text_size(px(10.0)).font_weight(FontWeight::BOLD).text_color(c(p.muted)).child("WORKSPACES"),
+        div().text_size(px(10.0)).font_weight(FontWeight::BOLD).text_color(c(p.muted)).child("РАБОЧИЕ СТОЛЫ"),
     );
     for i in 0..app.workspaces.len().min(8) {
         let active = i == ws_index;
@@ -314,7 +318,7 @@ pub fn render_menu(app: &mut AutarkApp, window: &mut Window, cx: &mut Context<Au
         .flex_row()
         .items_center()
         .gap(px(8.0))
-        .child(div().text_size(px(11.0)).text_color(c(p.muted)).child("Theme"))
+        .child(div().text_size(px(11.0)).text_color(c(p.muted)).child("Тема"))
         .child(div().text_size(px(11.5)).text_color(c(p.accent)).child(current_theme))
         .cursor_pointer()
         .on_mouse_down(gpui::MouseButton::Left, cx.listener(|app, _ev, _window, cx| app.open_tool(Tool::Themes, cx)));
@@ -331,13 +335,14 @@ pub fn render_menu(app: &mut AutarkApp, window: &mut Window, cx: &mut Context<Au
         .child(
             div().flex().flex_col().gap(px(1.0))
                 .child(div().text_size(px(15.0)).font_weight(FontWeight::BOLD).text_color(c(p.fg)).child("Autark"))
-                .child(div().text_size(px(10.0)).text_color(c(p.muted)).child(format!(
-                    "workspace {} · {} tab{} · {}",
-                    ws_index + 1,
-                    tab_count,
-                    if tab_count == 1 { "" } else { "s" },
-                    app.theme.name
-                ))),
+                .child(div().text_size(px(10.0)).text_color(c(p.muted)).child({
+                    let tabs_word = match tab_count {
+                        1 => "вкладка",
+                        2..=4 => "вкладки",
+                        _ => "вкладок",
+                    };
+                    format!("стол {} · {} {} · {}", ws_index + 1, tab_count, tabs_word, app.theme.name)
+                })),
         )
         .child(
             div().text_size(px(10.0)).text_color(c(p.muted)).child(format!("v{}", autark_core::VERSION)),
@@ -384,11 +389,19 @@ pub fn render_menu(app: &mut AutarkApp, window: &mut Window, cx: &mut Context<Au
         .left_0()
         .top_0()
         .size_full()
-        .flex()
-        .items_center()
-        .justify_center()
-        .pb(px(keyboard_h))
         .child(backdrop)
-        .child(panel)
+        .child(
+            div()
+                .absolute()
+                .left_0()
+                .top_0()
+                .size_full()
+                .flex()
+                .items_center()
+                .justify_center()
+                .pt(px(sa_top))
+                .pb(px(sa_bottom + keyboard_h))
+                .child(panel),
+        )
         .into_any_element()
 }

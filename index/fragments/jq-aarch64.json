@@ -1,0 +1,17 @@
+{
+  "name": "jq",
+  "version": "1.7.1",
+  "revision": 1,
+  "description": "Обработка JSON из командной строки",
+  "license": "MIT AND BSD-2-Clause",
+  "homepage": "https://jqlang.github.io/jq/",
+  "recipe": "recipes/jq/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1059190,
+  "download_size": 333304,
+  "sha256": "3d37fbd74d02c0a3f976ea3a4db9da1af62203cdf345b32ed18904246cbb327c",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/jq-1.7.1-1-aarch64.tar.zst"
+}

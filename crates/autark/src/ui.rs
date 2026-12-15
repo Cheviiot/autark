@@ -2,7 +2,7 @@
 //! design system inspired by Omarchy (no Material Design / Material You).
 
 use autark_core::{Color, Theme};
-use gpui::{div, prelude::*, px, rgb, rgba, Div, FontWeight, Rgba, SharedString};
+use gpui::{div, prelude::*, px, rgb, rgba, Div, FontWeight, Rgba, SharedString, Window};
 
 #[derive(Clone, Copy, Debug)]
 pub struct Palette {
@@ -64,6 +64,19 @@ pub fn color_alpha(color: Color, a: f32) -> Rgba {
 }
 
 /// Base surface style for tool panels and cards.
+
+/// Logical-pixel safe-area insets (top, bottom, left, right) reported by the
+/// platform: display cutout, status area and gesture/navigation bar.
+pub fn safe_area(window: &Window) -> (f32, f32, f32, f32) {
+    let sa = window.insets().safe_area;
+    (
+        sa.top.as_f32().max(0.0),
+        sa.bottom.as_f32().max(0.0),
+        sa.left.as_f32().max(0.0),
+        sa.right.as_f32().max(0.0),
+    )
+}
+
 pub fn panel(div: Div, p: &Palette) -> Div {
     div.bg(c(p.bg)).text_color(c(p.fg))
 }
@@ -146,6 +159,7 @@ pub fn input_box(text: &str, placeholder: &str, focused: bool, p: &Palette, secu
         .text_size(px(12.0))
         .text_color(if text.is_empty() && !focused { c(p.muted) } else { c(p.fg) })
         .overflow_hidden()
+        .whitespace_nowrap()
         .child(format!("{display}{}", if focused { "▏" } else { "" }));
     if width_full {
         body.w_full()

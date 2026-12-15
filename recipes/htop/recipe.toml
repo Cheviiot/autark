@@ -1,0 +1,16 @@
+name = "htop"
+version = "3.4.1"
+revision = 1
+description = "Интерактивный монитор процессов и ресурсов"
+license = "GPL-2.0-or-later"
+homepage = "https://htop.dev/"
+license_files = ["COPYING"]
+arch = ["aarch64", "x86_64"]
+deps = ["ncurses>=6.5"]
+
+[[sources]]
+url = "https://github.com/htop-dev/htop/releases/download/3.4.1/htop-3.4.1.tar.xz"
+sha256 = "904f7d4580fc11cffc7e0f06895a4789e0c1c054435752c151e812fead9f6220"
+
+[build]
+type = "script"

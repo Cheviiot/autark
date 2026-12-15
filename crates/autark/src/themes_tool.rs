@@ -30,20 +30,20 @@ pub fn render_themes(app: &mut AutarkApp, _window: &mut gpui::Window, cx: &mut C
         .border_color(c(p.border))
         .child(
             crate::ui::soft_button(div(), &p, false)
-                .child("← terminal")
+                .child("← терминал")
                 .on_mouse_down(gpui::MouseButton::Left, cx.listener(|app, _ev, _window, cx| app.open_tool(Tool::Terminal, cx))),
         )
-        .child(div().text_size(px(13.0)).font_weight(FontWeight::BOLD).child("Themes"))
+        .child(div().text_size(px(13.0)).font_weight(FontWeight::BOLD).child("Темы"))
         .child(div().flex_1())
         .child(
-            crate::ui::soft_button(div(), &p, false).child("reload").on_mouse_down(gpui::MouseButton::Left, cx.listener(
+            crate::ui::soft_button(div(), &p, false).child("обновить").on_mouse_down(gpui::MouseButton::Left, cx.listener(
                 |app, _ev, _window, cx| {
                     let (registry, errors) = autark_core::ThemeRegistry::load(&app.paths.themes_dir());
                     app.themes = registry;
                     let msg = if errors.is_empty() {
-                        format!("{} themes available", app.themes.len())
+                        format!("доступно тем: {}", app.themes.len())
                     } else {
-                        format!("{} theme file(s) failed to parse", errors.len())
+                        format!("не удалось прочитать файлов тем: {}", errors.len())
                     };
                     app.show_toast(msg, !errors.is_empty(), cx);
                     cx.notify();
@@ -115,7 +115,7 @@ pub fn render_themes(app: &mut AutarkApp, _window: &mut gpui::Window, cx: &mut C
                                 .bg(rgb(ui.overlay.to_u32()))
                                 .text_size(px(9.5))
                                 .text_color(rgb(ui.muted.to_u32()))
-                                .child(if theme.is_dark() { "dark" } else { "light" }),
+                                .child(if theme.is_dark() { "тёмная" } else { "светлая" }),
                         ),
                 )
                 .child(preview)
@@ -130,7 +130,7 @@ pub fn render_themes(app: &mut AutarkApp, _window: &mut gpui::Window, cx: &mut C
                             div()
                                 .text_size(px(9.5))
                                 .text_color(if active { rgb(ui.accent.to_u32()) } else { rgb(ui.muted.to_u32()) })
-                                .child(if active { "active".to_string() } else { slug_label }),
+                                .child(if active { "активна".to_string() } else { slug_label }),
                         ),
                 )
                 .on_mouse_down(gpui::MouseButton::Left, cx.listener(move |app, _ev, _window, cx| {
@@ -141,7 +141,7 @@ pub fn render_themes(app: &mut AutarkApp, _window: &mut gpui::Window, cx: &mut C
     );
 
     if app.themes.len() == 0 {
-        grid = grid.child(div().p(px(12.0)).text_color(c(p.muted)).child("No themes found."));
+        grid = grid.child(div().p(px(12.0)).text_color(c(p.muted)).child("Темы не найдены."));
     }
 
     let footer = div()
@@ -154,7 +154,7 @@ pub fn render_themes(app: &mut AutarkApp, _window: &mut gpui::Window, cx: &mut C
         .text_size(px(10.0))
         .text_color(c(p.muted))
         .child(format!(
-            "{} themes · terminal palette, keyboard and GUI switch instantly · add TOML files to ~/.config/autark/themes/",
+            "тем: {} · палитра терминала, клавиатуры и интерфейса меняется сразу · добавляйте TOML в ~/.config/autark/themes/",
             app.themes.len()
         ));
 

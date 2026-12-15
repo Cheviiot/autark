@@ -1,57 +1,57 @@
 # Autark
 
-**Beautiful. Native. Independent.** A native Rust Unix environment for Android 16+, built in the spirit of [Omarchy](https://github.com/basecamp/omarchy): opinionated, fast, keyboard-friendly and entirely under your control.
+**Красивая. Нативная. Независимая.** Нативная Unix-среда на Rust для Android 16+, в духе [Omarchy](https://github.com/basecamp/omarchy): цельная, быстрая, удобная с клавиатуры и полностью под вашим контролем.
 
-Autark turns an Android device into a self-contained terminal workstation — without root, proot, containers, emulation, WebView, Compose or Material Design. The UI is rendered natively with [GPUI Mobile](https://github.com/itsbalamurali/gpui-mobile) over Vulkan/wgpu, the terminal emulator core is `alacritty_terminal`, and every supporting tool (Files, SSH, Packages, Settings, Themes) is written in Rust in this repository.
+Autark превращает Android-устройство в автономную терминальную рабочую станцию — без root, proot, контейнеров, эмуляции, WebView, Compose и Material Design. Интерфейс рисуется нативно через [GPUI Mobile](https://github.com/itsbalamurali/gpui-mobile) поверх Vulkan/wgpu, ядро терминала — `alacritty_terminal`, а все инструменты (Файлы, SSH, Пакеты, Настройки, Темы) написаны на Rust в этом репозитории. Интерфейс полностью на русском языке и учитывает безопасные зоны экрана (вырез камеры и системные панели).
 
 <p align="center">
-  <img src="docs/screenshots/terminal.png" width="30%" alt="Autark terminal with built-in keyboard">
-  <img src="docs/screenshots/files.png" width="30%" alt="Two-pane Files tool">
-  <img src="docs/screenshots/packages.png" width="30%" alt="Packages tool">
+  <img src="docs/screenshots/terminal.png" width="30%" alt="Терминал Autark со встроенной клавиатурой">
+  <img src="docs/screenshots/files.png" width="30%" alt="Файловый менеджер с двумя панелями">
+  <img src="docs/screenshots/packages.png" width="30%" alt="Менеджер пакетов">
 </p>
 <p align="center">
-  <img src="docs/screenshots/settings.png" width="30%" alt="Settings tool">
-  <img src="docs/screenshots/themes.png" width="30%" alt="Themes tool">
-  <img src="docs/screenshots/ssh.png" width="30%" alt="SSH keys tool">
+  <img src="docs/screenshots/settings.png" width="30%" alt="Настройки">
+  <img src="docs/screenshots/themes.png" width="30%" alt="Темы">
+  <img src="docs/screenshots/ssh.png" width="30%" alt="Ключи SSH">
 </p>
 
-## Highlights
+## Возможности
 
-- **Android 16 (API 36), ARM64 and x86_64**, 16 KB page alignment, true-black **Autark OLED** theme by default; 24 Omarchy-derived themes switch the terminal palette, GUI palette and shell environment together.
-- **Real Unix userland, no root.** A first-run bootstrap embedded in the APK extracts `bash`, `ncurses`, `uutils coreutils`, `ripgrep`, `fd`, `bat`, `eza`, `zoxide`, `starship` and the `autark` CLI into the app's private prefix. Binaries are launched through Android's `/system/bin/linker64` with a small `LD_PRELOAD` shim (`libautark-exec.so`) that makes `execve`/`posix_spawn`, shebangs and `env -S` work from app data.
-- **Own PTY and process engine.** `posix_openpt` + `fork` + `setsid` + `TIOCSCTTY` in `autark-runtime`; sessions, splits, tabs, workspaces, scrollback, selection and copy/paste are handled in Rust.
-- **Built-in on-screen keyboard.** English and Russian layouts (TOML-configurable), symbols layer, Fn layer with F1–F12, arrows, navigation, clipboard and quick commands; one-shot and locked modifiers, key repeat, haptics, opacity and portrait/landscape height; optional system keyboard fallback.
-- **Files.** Two independent panes with local storage, Android Storage Access Framework (SAF) trees, and SFTP. Copy/move between panes, rename/delete/new folder, `.zip` and `.tar.zst` archive creation and extraction, hidden-file toggle.
-- **SSH & SFTP.** Pure-Rust `russh`: Ed25519 key management, profiles in `~/.config/autark/ssh.toml`, trust-on-first-use `known_hosts`, interactive sessions, local port-forwarding tunnels, SFTP browsing/transfer, plus a matching CLI.
-- **Signed package manager.** `autark` / `pkg` CLI and a native Packages GUI share one engine: Ed25519-signed index verified with a built-in public key, `resolvo` SAT dependency resolution, deterministic `.tar.zst` archives with SHA-256 checks, transactional installs with journal, backup and `repair` rollback, content-addressed updates and removal.
-- **Everything is files.** Configuration lives in `~/.config/autark/`, themes are TOML, packages are recipes in Git (`recipes/`), the signed index is `index/stable.json`, and package archives are published as GitHub Releases (`packages-v1`). There is no server API or VPS.
+- **Android 16 (API 36), ARM64 и x86_64**, выравнивание страниц 16 КБ, тема по умолчанию **Autark OLED** (чистый чёрный фон, квадратные элементы); ещё 24 темы из Omarchy мгновенно меняют палитру терминала, интерфейса и окружение оболочки.
+- **Настоящий Unix без root.** Встроенный bootstrap распаковывает в приватный префикс приложения `bash`, `ncurses`, `uutils coreutils`, `tar`, `gzip`, `less`, `nano`, `htop`, `jq`, `ripgrep`, `fd`, `bat`, `eza`, `zoxide`, `starship` и CLI `autark`. Бинарники запускаются через `/system/bin/linker64` с небольшим `LD_PRELOAD`-шимом (`libautark-exec.so`), который обеспечивает работу `execve`/`posix_spawn`, shebang и `env -S` из данных приложения.
+- **Собственный PTY и процессы.** `posix_openpt` + `fork` + `setsid` + `TIOCSCTTY` в `autark-runtime`; сессии, разделения, вкладки, рабочие столы, прокрутка, выделение и копирование/вставка — на Rust.
+- **Встроенная экранная клавиатура.** Английская и русская раскладки (TOML), слой символов, слой `доп.` с F1–F12, стрелками, навигацией, буфером обмена и быстрыми командами; модификаторы с фиксацией, автоповтор, вибрация, прозрачность и высота для портретной/альбомной ориентации; дополнительно системная клавиатура.
+- **Файлы.** Две независимые панели: локальное хранилище, деревья Android SAF и SFTP. Копирование/перенос между панелями, переименование/удаление/создание папок, архивы `.zip` и `.tar.zst`, показ скрытых файлов.
+- **SSH и SFTP.** Чистый Rust (`russh`): ключи Ed25519, профили в `~/.config/autark/ssh.toml`, `known_hosts` с доверием при первой встрече, интерактивные сессии, локальные туннели, SFTP и CLI.
+- **Подписанный менеджер пакетов.** CLI `autark`/`pkg` и GUI «Пакеты» используют общее ядро: индекс с подписью Ed25519 и встроенным открытым ключом, разрешение зависимостей `resolvo`, детерминированные `.tar.zst` с проверкой SHA-256, транзакции с журналом, резервными копиями и откатом `починить`, обновление и удаление.
+- **Всё — файлы.** Конфигурация в `~/.config/autark/`, темы в TOML, рецепты пакетов в Git (`recipes/`), подписанный индекс `index/stable.json`, архивы пакетов — в GitHub Releases (`packages-v1`). Серверного API или VPS нет.
 
-## Install
+## Установка
 
-Download the APK for your device from the [Releases](https://github.com/Cheviiot/autark/releases) page:
+Скачайте APK для своего устройства со страницы [Releases](https://github.com/Cheviiot/autark/releases):
 
-- `autark-<version>-arm64-v8a.apk` — phones and tablets (ARM64).
-- `autark-<version>-x86_64.apk` — x86_64 emulators and devices.
+- `autark-0.2.0-arm64-v8a.apk` — телефоны и планшеты (ARM64).
+- `autark-0.2.0-x86_64.apk` — эмуляторы и устройства x86_64.
 
-The APK is signed and 16 KB page aligned. On first launch Autark extracts its embedded bootstrap userland (a few seconds), writes default configs and opens a ready shell.
+APK подписан и выровнен по страницам 16 КБ. При первом запуске Autark распаковывает встроенный bootstrap (несколько секунд), создаёт конфигурацию по умолчанию и открывает готовую оболочку.
 
-Minimum Android version: **Android 16 (API 36)**. Requirements: Vulkan-capable GPU/driver (SwiftShader/llvmpipe works in emulators with `-gpu lavapipe`).
+Минимальная версия: **Android 16 (API 36)**. Требуется Vulkan (в эмуляторе работает `-gpu lavapipe`).
 
-## Using Autark
+## Использование
 
-- The floating **Λ** handle is draggable. Tap it to open the unified menu: new tab, split right/down, close pane, tools, keyboard controls and workspaces. Inside tool pages the same menu is in the header as **Λ menu**.
-- **Terminal:** tap keys on the built-in keyboard, use `ctrl`/`alt`/`super` (tap once to latch, twice to lock), `fn` for F-keys/navigation/clipboard/quick commands, `?123` for symbols, `EN`/`RU` to switch layout.
-- **Package management** works from both the GUI and the shell:
+- Плавающий виджет **Λ** можно перетаскивать. Нажатие открывает единое меню: новая вкладка, разделить вправо/вниз, закрыть панель, инструменты, клавиатура и рабочие столы. В инструментах то же меню доступно кнопкой **Λ меню** в заголовке.
+- **Терминал:** клавиши встроенной клавиатуры, `ctrl`/`alt`/`super` (один тап — фиксация, два — блокировка), `доп.` — F-клавиши, навигация, буфер и быстрые команды, `?123` — символы, `EN`/`RU` — раскладка.
+- **Пакеты** — из GUI или оболочки:
 
   ```sh
-  pkg refresh                 # fetch and verify the signed index
+  pkg refresh                 # загрузить и проверить подписанный индекс
   pkg search ripgrep
-  pkg install ripgrep         # resolves dependencies and installs transactionally
-  pkg upgrade                 # upgrade installed packages
-  pkg remove <name>
-  pkg repair                  # roll back an interrupted transaction
-  autark status               # environment overview
-  autark doctor               # health checks
+  pkg install nano            # разрешить зависимости и установить транзакционно
+  pkg upgrade                 # обновить установленные пакеты
+  pkg remove <имя>
+  pkg repair                  # откатить прерванную транзакцию
+  autark status               # сведения об окружении
+  autark doctor               # проверка состояния среды
   ```
 
 - **SSH:**
@@ -59,63 +59,65 @@ Minimum Android version: **Android 16 (API 36)**. Requirements: Vulkan-capable G
   ```sh
   autark ssh keys generate work
   autark ssh keys list
-  autark ssh connect work             # interactive shell (profile from ~/.config/autark/ssh.toml)
-  autark ssh tunnel web               # local port-forward tunnel
+  autark ssh connect work             # интерактивная оболочка (профиль из ~/.config/autark/ssh.toml)
+  autark ssh tunnel web               # локальный туннель
   autark sftp ls work /srv
   autark sftp put work ./file.bin /srv/file.bin
   ```
 
-  The SSH GUI creates keys, edits profiles, starts/stops tunnels and connects a profile into a terminal tab; the Files tool browses remote directories over SFTP.
+  GUI SSH создаёт ключи, редактирует профили, запускает туннели и подключает профиль во вкладке терминала; «Файлы» работают с SFTP.
 
-## Repository layout
+## Состав репозитория
 
-| Path | Purpose |
+| Путь | Назначение |
 | --- | --- |
-| `crates/autark-core` | Paths, config, UI state, TOML themes (built-in collection), keyboard layouts, modifier logic |
-| `crates/autark-runtime` | PTY/process spawning through `linker64`, shell environment |
-| `crates/autark-exec` | `libautark-exec.so` `LD_PRELOAD` exec shim |
-| `crates/autark-pkg` | Signed index, ED25519 verification, `resolvo` resolution, transactions, archive format, HTTP(s)/file client |
-| `crates/autark-ssh` | SSH profiles/keys/TOFU known_hosts, exec/interactive sessions, tunnels, SFTP |
-| `crates/autark-cli` | `autark` and `pkg` command-line tools |
-| `crates/autark` | GPUI Mobile application: terminal view, built-in keyboard, menu, Files, SSH, Packages, Settings, Themes, JNI bridge, bootstrap |
-| `android/` | Minimal Android project: manifest, resources, Java adapters (`AutarkActivity`, `AutarkStorage`) — no Gradle/AndroidX |
-| `recipes/` | Package recipes (TOML + optional `build.sh`/`post.sh`) for the bootstrap and repository packages |
-| `themes/` | 24 Omarchy-derived TOML themes + `autark-oled.toml` |
-| `config/default/` | Default `config.toml`, `bashrc`, `starship.toml`, EN/RU layouts |
-| `index/` | `fragments/*.json` package metadata and signed `stable.json` |
-| `tools/` | Python build tooling (APK, packages, bootstrap, index signing, theme import, dependency fetch) |
-| `docs/` | Architecture, packaging and build documentation |
+| `crates/autark-core` | Пути, конфигурация, состояние UI, темы TOML (встроенная коллекция), раскладки и модификаторы клавиатуры |
+| `crates/autark-runtime` | PTY/процессы через `linker64`, окружение оболочки |
+| `crates/autark-exec` | `LD_PRELOAD`-шим `libautark-exec.so` |
+| `crates/autark-pkg` | Подписанный индекс, проверка Ed25519, `resolvo`, транзакции, архивы, HTTP(s)/file-клиент |
+| `crates/autark-ssh` | SSH-профили/ключи/TOFU `known_hosts`, сессии, туннели, SFTP |
+| `crates/autark-cli` | Команды `autark` и `pkg` |
+| `crates/autark` | Приложение GPUI Mobile: терминал, клавиатура, меню, Файлы, SSH, Пакеты, Настройки, Темы, JNI-мост, bootstrap |
+| `android/` | Минимальный Android-проект: манифест, ресурсы, Java-адаптеры (`AutarkActivity`, `AutarkStorage`) — без Gradle/AndroidX |
+| `recipes/` | Рецепты пакетов (TOML + `build.sh`/`post.sh`): bash, ncurses, coreutils, tar, gzip, less, nano, htop, jq, ripgrep, fd-find, bat, eza, zoxide, starship, autark |
+| `themes/` | 24 темы из Omarchy + `autark-oled.toml` |
+| `config/default/` | `config.toml`, `bashrc`, `starship.toml`, раскладки EN/RU |
+| `index/` | Фрагменты `fragments/*.json` и подписанный `stable.json` |
+| `tools/` | Python-инструменты сборки (APK, пакеты, bootstrap, подпись индекса, импорт тем, загрузка зависимостей) |
+| `docs/` | Архитектура, формат пакетов и сборка |
 
-## Build from source
+## Сборка из исходников
 
-See [docs/BUILDING.md](docs/BUILDING.md) for toolchains and exact commands. In short:
+Подробности в [docs/BUILDING.md](docs/BUILDING.md). Кратко:
 
 ```sh
-python3 tools/fetch_deps.py                       # pinned gpui-mobile checkout into external/
-cargo test --workspace --exclude autark           # host tests
-python3 tools/package_build.py --arch aarch64 --packages ncurses,bash,coreutils,ripgrep,fd-find,bat,eza,zoxide,starship,autark
+python3 tools/fetch_deps.py                       # закреплённая копия gpui-mobile в external/
+cargo test --workspace --exclude autark           # тесты хоста
+python3 tools/package_build.py --arch aarch64 \
+  --packages ncurses,bash,coreutils,tar,gzip,less,nano,htop,jq,ripgrep,fd-find,bat,eza,zoxide,starship,autark
 python3 tools/build_android.py --profile release --abis arm64-v8a --skip-apk
 python3 tools/build_bootstrap.py --arch aarch64
 python3 tools/build_android.py --profile release --abis arm64-v8a --skip-rust
 ```
 
-GitHub Actions workflows build the packages, bootstrap archives and release APKs, publish them to Releases and verify the signed index. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/PACKAGING.md](docs/PACKAGING.md) for details.
+GitHub Actions проверяет тесты хоста и кросс-сборку под `aarch64`/`x86_64`, а также умеет собирать пакеты, bootstrap и APK для релизов.
 
-## Security and trust
+## Безопасность и доверие
 
-- **App packages:** archives are SHA-256 verified against the signed index; Ed25519 signature (`key_id = autark-2026`, public key `FE6/kvi5/P0uYPuRV4QwdEcB90vZBSqp30Xo3S153X4=`) is checked on every refresh and install. The private signing key lives only in GitHub Actions secrets and the maintainer's offline storage.
-- **SSH:** keys never leave `~/.config/autark/ssh/keys`; host keys are pinned on first use and mismatches are rejected.
-- **Archives:** path traversal and symlink escapes are rejected during bootstrap and package extraction.
-- **APK:** release builds are signed with the project's release key and verified with `apksigner`; native libraries are linked with 16 KB page alignment (`max-page-size=16384`).
+- **Пакеты:** архивы проверяются по SHA-256 из подписанного индекса; подпись Ed25519 (`key_id = autark-2026`, открытый ключ `FE6/kvi5/P0uYPuRV4QwdEcB90vZBSqp30Xo3S153X4=`) проверяется при каждом обновлении и установке. Закрытый ключ хранится только в секретах GitHub Actions и офлайн у владельца.
+- **SSH:** ключи не покидают `~/.config/autark/ssh/keys`; ключи узлов закрепляются при первом подключении, несовпадение отклоняется.
+- **Архивы:** обход путей и выход по ссылкам запрещены при распаковке bootstrap и пакетов.
+- **APK:** релизные сборки подписываются ключом проекта и проверяются `apksigner`; нативные библиотеки слинкованы с выравниванием 16 КБ (`max-page-size=16384`).
 
-## Status and limitations
+## Состояние и ограничения
 
-- Tested on Android 16 (API 36) x86_64 emulator with Vulkan llvmpipe: bootstrap, shell, coreutils, built-in keyboard, menu, Files, Packages, Settings and Themes.
-- ARM64 packages, bootstrap and APK are built and signature/alignment-verified; on-device ARM64 testing was not possible while the maintainer's phone was offline.
-- Static (non-PIE) binaries are not supported on Android; packages must be built as PIE executables/shared libraries and launched through `linker64`.
-- SFTP in the Files tool supports key-based SSH profiles; password profiles prompt in the terminal for interactive SSH.
-- Unverified areas are called out explicitly in release notes.
+- Проверено на реальном ARM64-устройстве (Android 16): bootstrap, терминал и оболочка, встроенная русская клавиатура, меню, «Файлы», «Пакеты», «Настройки», русский интерфейс и отступы под вырез камеры (сборка до добавления новых пакетов).
+- Проверено на эмуляторе Android 16 (API 36) x86_64 с Vulkan llvmpipe: финальная сборка 0.2.0 — bootstrap из 16 пакетов, работа `tar`/`gzip` (включая запуск дочерних процессов через шим), `jq`, `less`, `nano`, `htop`, русский CLI `autark 0.2.0`, «Файлы», SFTP к локальному OpenSSH, «Пакеты» (обновление индекса с GitHub, установка/удаление), «Настройки», «Темы».
+- ARM64-сборка 0.2.0 с новыми пакетами собрана и проверена на подпись и выравнивание; её запуск на телефоне не проверялся — телефон забрали до финального теста.
+- Статические (не PIE) бинарники Android не поддерживаются: пакеты собираются как PIE и запускаются через `linker64`.
+- SFTP в «Файлах» работает с профилями по ключу; профили с паролем запрашивают пароль в терминале при интерактивном SSH.
+- Непроверенное явно указано в примечаниях к релизу.
 
-## License
+## Лицензия
 
-Autark is licensed under the [Apache License 2.0](LICENSE). Third-party components and attributions are listed in [NOTICE](NOTICE). Omarchy themes are MIT-licensed by David Heinemeier Hansson; JetBrains Mono Nerd Font is licensed under the SIL Open Font License 1.1.
+Autark распространяется по лицензии [Apache License 2.0](LICENSE). Сторонние компоненты и атрибуция перечислены в [NOTICE](NOTICE). Темы Omarchy — MIT, Дэвид Хайнемайер Ханссон; JetBrains Mono Nerd Font — SIL Open Font License 1.1.

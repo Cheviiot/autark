@@ -191,9 +191,9 @@ impl DependencyProvider for ResolverProvider {
 
 #[derive(Debug, thiserror::Error)]
 pub enum ResolveError {
-    #[error("unknown package {0:?}")]
+    #[error("неизвестный пакет {0:?}")]
     UnknownPackage(String),
-    #[error("cannot resolve dependencies:\n{0}")]
+    #[error("не удалось разрешить зависимости:\n{0}")]
     Unsolvable(String),
 }
 
@@ -270,7 +270,7 @@ pub fn resolve_requirements(
         Err(resolvo::UnsolvableOrCancelled::Unsolvable(conflict)) => {
             Err(ResolveError::Unsolvable(conflict.display_user_friendly(&solver).to_string()))
         }
-        Err(_) => Err(ResolveError::Unsolvable("resolution cancelled".into())),
+        Err(_) => Err(ResolveError::Unsolvable("разрешение отменено".into())),
     }
 }
 

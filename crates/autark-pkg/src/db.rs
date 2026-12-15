@@ -60,7 +60,7 @@ impl InstalledDb {
                 if db.schema != DB_SCHEMA {
                     return Err(io::Error::new(
                         io::ErrorKind::InvalidData,
-                        format!("unsupported installed database schema {}", db.schema),
+                        format!("неподдерживаемая версия базы установленных: {}", db.schema),
                     ));
                 }
                 Ok(db)

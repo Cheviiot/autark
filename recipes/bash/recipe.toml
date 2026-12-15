@@ -1,7 +1,7 @@
 name = "bash"
 version = "5.2.37"
 revision = 1
-description = "GNU Bourne-Again SHell"
+description = "Командная оболочка GNU Bash"
 license = "GPL-3.0-or-later"
 homepage = "https://www.gnu.org/software/bash/"
 license_files = ["COPYING"]

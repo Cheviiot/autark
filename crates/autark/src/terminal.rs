@@ -103,7 +103,7 @@ impl TerminalEngine {
         };
         let dims = TermDims { cols: spec.cols as usize, rows: spec.rows as usize };
         let term = Term::new(config, &dims, proxy);
-        let (session, rx) = spawn_channel(spec).map_err(|e| format!("cannot start process: {e}"))?;
+        let (session, rx) = spawn_channel(spec).map_err(|e| format!("не удалось запустить процесс: {e}"))?;
         let inner = TermInner {
             term,
             processor: Processor::new(),
@@ -179,7 +179,7 @@ impl TerminalEngine {
             return;
         }
         if let Err(err) = self.session.write(bytes) {
-            log::debug!("pty write failed: {err}");
+            log::debug!("ошибка записи в PTY: {err}");
         }
     }
 
@@ -337,7 +337,7 @@ pub fn shell_command_spec(
     let program = paths.bin_dir().join(shell_name);
     if !program.exists() {
         return Err(format!(
-            "shell {} is not installed yet. Run `autark pkg install base` or rebuild the bootstrap.",
+            "оболочка {} ещё не установлена. Установите пакеты: autark pkg install bash ncurses",
             program.display()
         ));
     }

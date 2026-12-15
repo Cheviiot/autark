@@ -438,7 +438,7 @@ def main() -> int:
     if args.all:
         names = sorted(p.parent.name for p in (ROOT / "recipes").glob("*/recipe.toml"))
         # Preferred dependency order for the base set.
-        order = ["ncurses", "bash", "coreutils", "autark", "ripgrep", "fd-find", "bat", "eza", "zoxide", "starship"]
+        order = ["ncurses", "bash", "coreutils", "tar", "gzip", "less", "nano", "htop", "jq", "autark", "ripgrep", "fd-find", "bat", "eza", "zoxide", "starship"]
         names = [n for n in order if n in names] + [n for n in names if n not in order]
     elif args.packages:
         names = [n.strip() for n in args.packages.split(",") if n.strip()]

@@ -2,7 +2,7 @@
   "name": "ripgrep",
   "version": "16.0.0",
   "revision": 1,
-  "description": "Fast recursive grep written in Rust",
+  "description": "Быстрый рекурсивный поиск текста на Rust",
   "license": "MIT",
   "homepage": "https://github.com/BurntSushi/ripgrep",
   "recipe": "recipes/ripgrep/recipe.toml",

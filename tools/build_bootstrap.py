@@ -21,8 +21,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE_PACKAGES = [
-    "ncurses", "bash", "coreutils", "autark", "ripgrep", "fd-find",
-    "bat", "eza", "zoxide", "starship",
+    "ncurses", "bash", "coreutils", "tar", "gzip", "less", "nano", "htop",
+    "jq", "autark", "ripgrep", "fd-find", "bat", "eza", "zoxide", "starship",
 ]
 FONTS = [
     "JetBrainsMonoNerdFont-Regular.ttf",

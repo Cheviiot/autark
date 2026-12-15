@@ -1,0 +1,17 @@
+{
+  "name": "tar",
+  "version": "1.35",
+  "revision": 1,
+  "description": "GNU tar: архивация и распаковка файлов",
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://www.gnu.org/software/tar/",
+  "recipe": "recipes/tar/recipe.toml",
+  "arch": "aarch64",
+  "deps": [],
+  "conflicts": [],
+  "provides": [],
+  "size": 1404232,
+  "download_size": 415195,
+  "sha256": "91cbed35a74db698c5844414f9e65e8d8d22197329109331ef8b0d9a179bb1b2",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/tar-1.35-1-aarch64.tar.zst"
+}

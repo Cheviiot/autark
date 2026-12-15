@@ -31,36 +31,36 @@ fn main() -> ExitCode {
 
 fn usage() -> String {
     format!(
-        "autark {VERSION} — Beautiful. Native. Independent.\n\
+        "autark {VERSION} — красивая. нативная. независимая.\n\
 \n\
-USAGE\n\
-  autark <command> [arguments]\n\
+ИСПОЛЬЗОВАНИЕ\n\
+  autark <команда> [аргументы]\n\
 \n\
-PACKAGES\n\
-  autark pkg refresh                 fetch and verify the signed index\n\
-  autark pkg search <query>          search the catalogue\n\
-  autark pkg install <spec>...       install packages (name, name@version, name>=1.0)\n\
-  autark pkg upgrade [name...]       upgrade installed packages\n\
-  autark pkg remove <name>...        remove packages (--force ignores dependents)\n\
-  autark pkg list [--installed]      list catalogue or installed packages\n\
-  autark pkg show <name>             package details\n\
-  autark pkg files <name>            files owned by an installed package\n\
-  autark pkg repair                  roll back an interrupted transaction\n\
-  autark pkg repos                   show repository configuration\n\
+ПАКЕТЫ\n\
+  autark pkg refresh                 загрузить и проверить подписанный индекс\n\
+  autark pkg search <запрос>         поиск по каталогу\n\
+  autark pkg install <имя>...        установить пакеты (имя, имя@версия, имя>=1.0)\n\
+  autark pkg upgrade [имя...]        обновить установленные пакеты\n\
+  autark pkg remove <имя>...         удалить пакеты (--force игнорирует зависимости)\n\
+  autark pkg list [--installed]      список каталога или установленных пакетов\n\
+  autark pkg show <имя>              сведения о пакете\n\
+  autark pkg files <имя>             файлы установленного пакета\n\
+  autark pkg repair                  откатить прерванную транзакцию\n\
+  autark pkg repos                   показать настройки репозитория\n\
 \n\
-  `pkg` is a shortcut for `autark pkg` (pkg update = refresh).\n\
+  `pkg` — краткая команда для `autark pkg` (pkg update = refresh).\n\
 \n\
-SSH & SFTP\n\
-  autark ssh connect <profile> [--command CMD]\n\
-  autark ssh tunnel <tunnel>\n\
-  autark ssh keys list|generate <name>|delete <name>|import <file> <name>|show <name>\n\
+SSH и SFTP\n\
+  autark ssh connect <профиль> [--command КОМАНДА]\n\
+  autark ssh tunnel <туннель>\n\
+  autark ssh keys list|generate <имя>|delete <имя>|import <файл> <имя>|show <имя>\n\
   autark ssh profiles\n\
-  autark sftp ls <profile> [path] | get <profile> <remote> [local] | put <profile> <local> <remote>\n\
+  autark sftp ls <профиль> [путь] | get <профиль> <удалённый> [локальный] | put <профиль> <локальный> <удалённый>\n\
 \n\
-ENVIRONMENT\n\
-  autark status                       show environment details\n\
-  autark doctor                       check runtime health\n\
-  autark theme list | set <slug>     manage colour themes\n"
+ОКРУЖЕНИЕ\n\
+  autark status                       сведения об окружении\n\
+  autark doctor                       проверка состояния среды\n\
+  autark theme list | set <тема>     управление темами оформления\n"
     )
 }
 
@@ -88,7 +88,7 @@ fn run(args: &[String]) -> Result<i32, String> {
         "theme" | "themes" => cmd_theme(rest),
         "ssh" => cmd_ssh(args.get(2).map(String::as_str).unwrap_or(""), if args.len() > 3 { &args[3..] } else { &[] }),
         "sftp" => cmd_sftp(args.get(2).map(String::as_str).unwrap_or(""), if args.len() > 3 { &args[3..] } else { &[] }),
-        other => Err(format!("unknown command {other:?}; run `autark help`")),
+        other => Err(format!("неизвестная команда {other:?}; выполните `autark help`")),
     }
 }
 
@@ -162,13 +162,13 @@ fn print_progress(interactive: bool) -> impl FnMut(Progress) {
         }
         Progress::IndexFetched { packages } => {
             if !interactive {
-                eprintln!("index: {packages} packages");
+                eprintln!("индекс: пакетов {packages}");
             }
         }
         Progress::Resolving => {}
         Progress::Verifying { package } => {
             if !interactive {
-                eprintln!("verifying {package}…");
+                eprintln!("проверка {package}…");
             }
         }
         Progress::Extracting { .. } | Progress::Applying { .. } => {}
@@ -194,11 +194,11 @@ fn run_pkg(sub: &str, args: &[String]) -> Result<i32, String> {
         }
         "refresh" | "update" => {
             if sub == "update" {
-                println!("Refreshing package index…");
+                println!("Обновление индекса пакетов…");
             }
             let index = mgr.refresh_index().map_err(map_err)?;
             println!(
-                "{} packages available ({} {})",
+                "доступно пакетов: {} ({} {})",
                 index.packages.len(),
                 index.repository,
                 index.channel
@@ -210,7 +210,7 @@ fn run_pkg(sub: &str, args: &[String]) -> Result<i32, String> {
             let index = mgr.load_index(true).map_err(map_err)?;
             let hits = mgr.search(&index, &query);
             if hits.is_empty() {
-                println!("no packages match {query:?}");
+                println!("по запросу {query:?} ничего не найдено");
                 return Ok(1);
             }
             let width = hits.iter().map(|p| p.name.len()).max().unwrap_or(4).max(4);
@@ -220,48 +220,48 @@ fn run_pkg(sub: &str, args: &[String]) -> Result<i32, String> {
             Ok(0)
         }
         "show" | "info" => {
-            let Some(name) = clean.first() else { return Err("usage: autark pkg show <name>".into()) };
+            let Some(name) = clean.first() else { return Err("использование: autark pkg show <имя>".into()) };
             let index = mgr.load_index(true).map_err(map_err)?;
             let Some(pkg) = index.find(name, &mgr.arch) else {
-                return Err(format!("package {name:?} not found in the index"));
+                return Err(format!("пакет {name:?} не найден в индексе"));
             };
             let installed = mgr.installed().map_err(map_err)?;
             println!("{} {}", pkg.name, pkg.display_version());
             println!("  {}", pkg.description);
-            println!("  license:  {}", pkg.license);
+            println!("  лицензия: {}", pkg.license);
             if let Some(home) = &pkg.homepage {
-                println!("  homepage: {home}");
+                println!("  сайт:     {home}");
             }
-            println!("  arch:     {}", pkg.arch);
-            println!("  size:     {} download, {} installed", human_bytes(pkg.download_size), human_bytes(pkg.size));
+            println!("  арх:      {}", pkg.arch);
+            println!("  размер:   {} загрузка, {} установлено", human_bytes(pkg.download_size), human_bytes(pkg.size));
             if !pkg.deps.is_empty() {
-                println!("  deps:     {}", pkg.deps.iter().map(|d| d.to_string()).collect::<Vec<_>>().join(", "));
+                println!("  зависит:  {}", pkg.deps.iter().map(|d| d.to_string()).collect::<Vec<_>>().join(", "));
             }
-            println!("  status:   {}", match installed.get(name) {
-                Some(p) if p.version == pkg.version && p.revision == pkg.revision => "installed".to_string(),
-                Some(p) => format!("installed {} (update available)", p.display_version()),
-                None => "not installed".to_string(),
+            println!("  статус:   {}", match installed.get(name) {
+                Some(p) if p.version == pkg.version && p.revision == pkg.revision => "установлен".to_string(),
+                Some(p) => format!("установлен {} (доступно обновление)", p.display_version()),
+                None => "не установлен".to_string(),
             });
             Ok(0)
         }
         "install" | "add" => {
             if clean.is_empty() {
-                return Err("usage: autark pkg install <package>...".into());
+                return Err("использование: autark pkg install <пакет>...".into());
             }
             let index = mgr.load_index(true).map_err(map_err)?;
             progress(Progress::IndexFetched { packages: index.packages.len() });
             progress(Progress::Resolving);
             let plan = mgr.plan_install(&index, &clean, false, false).map_err(map_err)?;
             if plan.actions.is_empty() {
-                println!("everything is already installed and up to date");
+                println!("всё уже установлено и актуально");
                 return Ok(0);
             }
             for action in &plan.actions {
                 println!(
                     "  {} {} ({})",
                     match action.kind {
-                        autark_pkg::ActionKind::Install => "install",
-                        autark_pkg::ActionKind::Upgrade => "upgrade",
+                        autark_pkg::ActionKind::Install => "установка",
+                        autark_pkg::ActionKind::Upgrade => "обновление",
                     },
                     action.package.full_name(),
                     human_bytes(action.package.download_size)
@@ -276,7 +276,7 @@ fn run_pkg(sub: &str, args: &[String]) -> Result<i32, String> {
             if clean.is_empty() {
                 let upgradable = mgr.upgradable(&index).map_err(map_err)?;
                 if upgradable.is_empty() {
-                    println!("all packages are up to date");
+                    println!("все пакеты актуальны");
                     return Ok(0);
                 }
                 for (old, new) in &upgradable {
@@ -289,7 +289,7 @@ fn run_pkg(sub: &str, args: &[String]) -> Result<i32, String> {
                 progress(Progress::Resolving);
                 let plan = mgr.plan_install(&index, &clean, false, true).map_err(map_err)?;
                 if plan.actions.is_empty() {
-                    println!("all packages are up to date");
+                    println!("все пакеты актуальны");
                     return Ok(0);
                 }
                 mgr.execute_install(&plan, &mut progress).map_err(map_err)?;
@@ -298,11 +298,11 @@ fn run_pkg(sub: &str, args: &[String]) -> Result<i32, String> {
         }
         "remove" | "uninstall" | "del" => {
             if clean.is_empty() {
-                return Err("usage: autark pkg remove <package>...".into());
+                return Err("использование: autark pkg remove <пакет>...".into());
             }
             let force = args.iter().any(|a| a == "--force");
             let removed = mgr.remove(&clean, force, &mut progress).map_err(map_err)?;
-            println!("removed {}", removed.join(", "));
+            println!("удалено {}", removed.join(", "));
             Ok(0)
         }
         "list" | "list-installed" => {
@@ -310,7 +310,7 @@ fn run_pkg(sub: &str, args: &[String]) -> Result<i32, String> {
             let show_installed = sub == "list-installed" || args.iter().any(|a| a == "--installed");
             if show_installed {
                 if installed.packages.is_empty() {
-                    println!("no packages installed");
+                    println!("установленных пакетов нет");
                 }
                 for pkg in installed.packages.values() {
                     println!("{:16} {}  {}", pkg.name, pkg.display_version(), pkg.description);
@@ -338,7 +338,7 @@ fn run_pkg(sub: &str, args: &[String]) -> Result<i32, String> {
                 }
                 for (name, pkg) in latest {
                     let mark = if let Some(inst) = installed.get(name) {
-                        if inst.version == pkg.version && inst.revision == pkg.revision { "installed" } else { "upgrade" }
+                        if inst.version == pkg.version && inst.revision == pkg.revision { "установлен" } else { "обновить" }
                     } else {
                         ""
                     };
@@ -348,10 +348,10 @@ fn run_pkg(sub: &str, args: &[String]) -> Result<i32, String> {
             Ok(0)
         }
         "files" => {
-            let Some(name) = clean.first() else { return Err("usage: autark pkg files <name>".into()) };
+            let Some(name) = clean.first() else { return Err("использование: autark pkg files <имя>".into()) };
             let installed = mgr.installed().map_err(map_err)?;
             let Some(pkg) = installed.get(name) else {
-                return Err(format!("package {name:?} is not installed"));
+                return Err(format!("пакет {name:?} не установлен"));
             };
             for f in &pkg.files {
                 println!("{}/{}", mgr.paths.prefix.display(), f);
@@ -359,15 +359,15 @@ fn run_pkg(sub: &str, args: &[String]) -> Result<i32, String> {
             Ok(0)
         }
         "repos" => {
-            println!("autark  {}  (trusted key: {})", mgr.index_url, autark_pkg::BUILTIN_KEY_ID);
+            println!("autark  {}  (доверенный ключ: {})", mgr.index_url, autark_pkg::BUILTIN_KEY_ID);
             Ok(0)
         }
         "repair" => {
             let recovered = mgr.recover().map_err(map_err)?;
             if recovered {
-                println!("rolled back an interrupted transaction");
+                println!("прерванная транзакция откатена");
             } else {
-                println!("no interrupted transaction found");
+                println!("прерванных транзакций нет");
             }
             Ok(0)
         }
@@ -383,10 +383,10 @@ fn run_pkg(sub: &str, args: &[String]) -> Result<i32, String> {
                     }
                 }
             }
-            println!("freed {}", human_bytes(freed));
+            println!("освобождено {}", human_bytes(freed));
             Ok(0)
         }
-        other => Err(format!("unknown pkg command {other:?}; run `autark pkg help`")),
+        other => Err(format!("неизвестная команда pkg {other:?}; выполните `autark pkg help`")),
     }
 }
 
@@ -399,12 +399,12 @@ fn cmd_status() -> Result<i32, String> {
     let theme = registry.resolve(&cfg.general.theme);
     let installed = autark_pkg::InstalledDb::load(&paths.installed_db()).map_err(|e| e.to_string())?;
     println!("Autark {VERSION}");
-    println!("  arch:     {}", arch_name());
-    println!("  prefix:   {}", paths.prefix.display());
-    println!("  home:     {}", paths.home.display());
-    println!("  shell:    {}", paths.bin_dir().join(&cfg.general.shell).display());
-    println!("  theme:    {} ({})", theme.name, theme.slug);
-    println!("  packages: {} installed", installed.packages.len());
+    println!("  арх:      {}", arch_name());
+    println!("  префикс:  {}", paths.prefix.display());
+    println!("  дом:      {}", paths.home.display());
+    println!("  оболочка: {}", paths.bin_dir().join(&cfg.general.shell).display());
+    println!("  тема:     {} ({})", theme.name, theme.slug);
+    println!("  пакеты:   установлено {}", installed.packages.len());
     Ok(0)
 }
 
@@ -417,30 +417,30 @@ fn cmd_doctor() -> Result<i32, String> {
             ok = false;
         }
     };
-    check("prefix", paths.prefix.is_dir(), paths.prefix.display().to_string());
-    check("home", paths.home.is_dir(), paths.home.display().to_string());
+    check("префикс", paths.prefix.is_dir(), paths.prefix.display().to_string());
+    check("дом", paths.home.is_dir(), paths.home.display().to_string());
     let shim = paths.lib_dir().join("libautark-exec.so");
-    check("exec shim", shim.is_file(), shim.display().to_string());
+    check("шим exec", shim.is_file(), shim.display().to_string());
     let cfg = Config::load(&paths);
     match &cfg {
-        Ok(c) => check("config", true, format!("theme={} shell={}", c.general.theme, c.general.shell)),
-        Err(e) => check("config", false, e.to_string()),
+        Ok(c) => check("конфигурация", true, format!("тема={} оболочка={}", c.general.theme, c.general.shell)),
+        Err(e) => check("конфигурация", false, e.to_string()),
     }
     let cfg = cfg.unwrap_or_default();
     let shell = paths.bin_dir().join(&cfg.general.shell);
-    check("shell", shell.is_file(), shell.display().to_string());
+    check("оболочка", shell.is_file(), shell.display().to_string());
     let cli = paths.bin_dir().join("autark");
     check("autark CLI", cli.is_file(), cli.display().to_string());
     let (reg, errors) = ThemeRegistry::load(&paths.themes_dir());
-    check("themes", errors.is_empty(), format!("{} available; {} user errors", reg.len(), errors.len()));
+    check("темы", errors.is_empty(), format!("доступно {}; ошибок пользователя {}", reg.len(), errors.len()));
     let db = autark_pkg::InstalledDb::load(&paths.installed_db());
-    check("package db", db.is_ok(), match db { Ok(d) => format!("{} installed", d.packages.len()), Err(e) => e.to_string() });
+    check("база пакетов", db.is_ok(), match db { Ok(d) => format!("установлено {}", d.packages.len()), Err(e) => e.to_string() });
     let active = autark_pkg::txn::active_transaction(&paths).is_some();
-    check("transactions", !active, if active { "interrupted transaction present — run `autark pkg repair`".into() } else { "clean".into() });
+    check("транзакции", !active, if active { "есть прерванная транзакция — выполните `autark pkg repair`".into() } else { "чисто".into() });
     let writable = paths.home.join(".autark-write-test");
     let w = std::fs::write(&writable, b"ok").is_ok();
     let _ = std::fs::remove_file(&writable);
-    check("writable home", w, paths.home.display().to_string());
+    check("запись в дом", w, paths.home.display().to_string());
     Ok(if ok { 0 } else { 1 })
 }
 
@@ -452,21 +452,21 @@ fn cmd_theme(args: &[String]) -> Result<i32, String> {
             let cfg = Config::load(&paths).map_err(|e| e.to_string())?;
             for theme in registry.list() {
                 let mark = if theme.slug == cfg.general.theme { "*" } else { " " };
-                println!("{mark} {:20} {} ({})", theme.slug, theme.name, if theme.is_dark() { "dark" } else { "light" });
+                println!("{mark} {:20} {} ({})", theme.slug, theme.name, if theme.is_dark() { "тёмная" } else { "светлая" });
             }
             Ok(0)
         }
         Some("set") => {
-            let Some(slug) = args.get(1) else { return Err("usage: autark theme set <slug>".into()) };
+            let Some(slug) = args.get(1) else { return Err("использование: autark theme set <тема>".into()) };
             let Some(theme) = registry.get(slug) else {
-                return Err(format!("unknown theme {slug:?}; run `autark theme list`"));
+                return Err(format!("неизвестная тема {slug:?}; выполните `autark theme list`"));
             };
             let mut cfg = Config::load(&paths).map_err(|e| e.to_string())?;
             cfg.general.theme = theme.slug.clone();
             cfg.save(&paths).map_err(|e| e.to_string())?;
             let applied = theme.apply_to_environment(&paths).map_err(|e| e.to_string())?;
             println!(
-                "theme set to {} ({}); wrote {} files. New shells pick it up automatically; existing shells can `source ~/.config/autark/theme.env`.",
+                "тема установлена: {} ({}); записано файлов: {}. Новые оболочки подхватят её автоматически; в текущей выполните `source ~/.config/autark/theme.env`.",
                 theme.name,
                 theme.slug,
                 applied.files.len()
@@ -479,7 +479,7 @@ fn cmd_theme(args: &[String]) -> Result<i32, String> {
             print!("{}", theme.to_toml());
             Ok(0)
         }
-        Some(other) => Err(format!("unknown theme command {other:?}")),
+        Some(other) => Err(format!("неизвестная команда theme {other:?}")),
     }
 }
 
@@ -492,18 +492,18 @@ fn cmd_ssh(sub: &str, args: &[String]) -> Result<i32, String> {
     let map = |e: SshError| format!("{e}");
     match sub {
         "" | "help" | "-h" | "--help" => {
-            println!("usage: autark ssh connect <profile> [--command CMD]");
-            println!("       autark ssh tunnel <tunnel>");
-            println!("       autark ssh keys list|generate <name>|delete <name>|import <file> <name>|show <name>");
-            println!("       autark ssh profiles | known-hosts | forget-host <host>");
+            println!("использование: autark ssh connect <профиль> [--command КОМАНДА]");
+            println!("       autark ssh tunnel <туннель>");
+            println!("       autark ssh keys list|generate <имя>|delete <имя>|import <файл> <имя>|show <имя>");
+            println!("       autark ssh profiles | known-hosts | forget-host <узел>");
             Ok(0)
         }
         "profiles" | "list" => {
             if cfg.profiles.is_empty() {
-                println!("no SSH profiles configured (~/.config/autark/ssh.toml)");
+                println!("SSH-профили не настроены (~/.config/autark/ssh.toml)");
             }
             for p in &cfg.profiles {
-                println!("{}  {}  {:?}  key={}", p.id, p.target(), p.auth, p.key);
+                println!("{}  {}  {}  ключ={}", p.id, p.target(), match p.auth { autark_ssh::AuthMethod::Key => "ключ", autark_ssh::AuthMethod::Password => "пароль" }, p.key);
             }
             Ok(0)
         }
@@ -517,34 +517,34 @@ fn cmd_ssh(sub: &str, args: &[String]) -> Result<i32, String> {
                     Ok(0)
                 }
                 "generate" | "gen" => {
-                    let name = args.get(1).ok_or("usage: autark ssh keys generate <name>")?;
+                    let name = args.get(1).ok_or("использование: autark ssh keys generate <имя>")?;
                     let info = autark_ssh::generate_key(&sp, name).map_err(map)?;
                     println!("{}", info.public_key);
                     Ok(0)
                 }
                 "delete" | "rm" => {
-                    let name = args.get(1).ok_or("usage: autark ssh keys delete <name>")?;
+                    let name = args.get(1).ok_or("использование: autark ssh keys delete <имя>")?;
                     autark_ssh::delete_key(&sp, name).map_err(map)?;
-                    println!("deleted key {name}");
+                    println!("ключ {name} удалён");
                     Ok(0)
                 }
                 "import" => {
-                    let file = args.get(1).ok_or("usage: autark ssh keys import <file> <name>")?;
-                    let name = args.get(2).ok_or("usage: autark ssh keys import <file> <name>")?;
+                    let file = args.get(1).ok_or("использование: autark ssh keys import <файл> <имя>")?;
+                    let name = args.get(2).ok_or("использование: autark ssh keys import <файл> <имя>")?;
                     let info = autark_ssh::import_key(&sp, name, Path::new(file)).map_err(map)?;
                     println!("{}", info.public_key);
                     Ok(0)
                 }
                 "show" => {
-                    let name = args.get(1).ok_or("usage: autark ssh keys show <name>")?;
+                    let name = args.get(1).ok_or("использование: autark ssh keys show <имя>")?;
                     let keys = autark_ssh::list_keys(&sp);
                     let Some(k) = keys.iter().find(|k| k.name == *name) else {
-                        return Err(format!("key {name:?} not found"));
+                        return Err(format!("ключ {name:?} не найден"));
                     };
                     println!("{}", k.public_key);
                     Ok(0)
                 }
-                other => Err(format!("unknown ssh keys command {other:?}")),
+                other => Err(format!("неизвестная команда ssh keys {other:?}")),
             }
         }
         "known-hosts" => {
@@ -554,7 +554,7 @@ fn cmd_ssh(sub: &str, args: &[String]) -> Result<i32, String> {
             Ok(0)
         }
         "forget-host" => {
-            let host = args.get(1).ok_or("usage: autark ssh forget-host <host>")?;
+            let host = args.get(1).ok_or("использование: autark ssh forget-host <узел>")?;
             if sp.known_hosts.exists() {
                 let text = std::fs::read_to_string(&sp.known_hosts).map_err(|e| e.to_string())?;
                 let kept: Vec<&str> = text
@@ -567,11 +567,11 @@ fn cmd_ssh(sub: &str, args: &[String]) -> Result<i32, String> {
             Ok(0)
         }
         "connect" => {
-            let Some(query) = args.first() else { return Err("usage: autark ssh connect <profile> [--command CMD]".into()) };
+            let Some(query) = args.first() else { return Err("использование: autark ssh connect <профиль> [--command КОМАНДА]".into()) };
             let profile = autark_ssh::resolve_profile(&cfg, query).map_err(map)?.clone();
             let command = args.iter().position(|a| a == "--command").and_then(|i| args.get(i + 1)).cloned();
             let password = if profile.auth == autark_ssh::AuthMethod::Password {
-                Some(autark_ssh::prompt_password(&format!("{}@{}'s password: ", profile.user, profile.host)).map_err(map)?)
+                Some(autark_ssh::prompt_password(&format!("Пароль {}@{}: ", profile.user, profile.host)).map_err(map)?)
             } else {
                 None
             };
@@ -587,11 +587,11 @@ fn cmd_ssh(sub: &str, args: &[String]) -> Result<i32, String> {
             }
         }
         "tunnel" => {
-            let Some(query) = args.first() else { return Err("usage: autark ssh tunnel <tunnel>".into()) };
-            let tunnel = cfg.tunnel(query).ok_or_else(|| format!("tunnel {query:?} not found"))?.clone();
+            let Some(query) = args.first() else { return Err("использование: autark ssh tunnel <туннель>".into()) };
+            let tunnel = cfg.tunnel(query).ok_or_else(|| format!("туннель {query:?} не найден"))?.clone();
             let profile = autark_ssh::resolve_profile(&cfg, &tunnel.profile_id).map_err(map)?.clone();
             let password = if profile.auth == autark_ssh::AuthMethod::Password {
-                Some(autark_ssh::prompt_password(&format!("{}@{}'s password: ", profile.user, profile.host)).map_err(map)?)
+                Some(autark_ssh::prompt_password(&format!("Пароль {}@{}: ", profile.user, profile.host)).map_err(map)?)
             } else {
                 None
             };
@@ -615,7 +615,7 @@ fn cmd_ssh(sub: &str, args: &[String]) -> Result<i32, String> {
             })?;
             Ok(0)
         }
-        other => Err(format!("unknown ssh command {other:?}")),
+        other => Err(format!("неизвестная команда ssh {other:?}")),
     }
 }
 
@@ -624,10 +624,10 @@ fn cmd_sftp(sub: &str, args: &[String]) -> Result<i32, String> {
     let sp = SshPaths::from_paths(&paths);
     let cfg = SshConfig::load(&sp);
     let map = |e: SshError| format!("{e}");
-    let profile_name = args.first().map(String::as_str).ok_or("usage: autark sftp <ls|get|put> <profile> ...")?;
+    let profile_name = args.first().map(String::as_str).ok_or("использование: autark sftp <ls|get|put> <профиль> ...")?;
     let profile = autark_ssh::resolve_profile(&cfg, profile_name).map_err(map)?.clone();
     let password = if profile.auth == autark_ssh::AuthMethod::Password {
-        Some(autark_ssh::prompt_password(&format!("{}@{}'s password: ", profile.user, profile.host)).map_err(map)?)
+        Some(autark_ssh::prompt_password(&format!("Пароль {}@{}: ", profile.user, profile.host)).map_err(map)?)
     } else {
         None
     };
@@ -652,7 +652,7 @@ fn cmd_sftp(sub: &str, args: &[String]) -> Result<i32, String> {
                 Ok(0)
             }
             "get" => {
-                let remote = rest.first().ok_or("usage: autark sftp get <profile> <remote> [local]")?;
+                let remote = rest.first().ok_or("использование: autark sftp get <профиль> <удалённый> [локальный]")?;
                 let local = rest
                     .get(1)
                     .map(std::path::PathBuf::from)
@@ -667,13 +667,13 @@ fn cmd_sftp(sub: &str, args: &[String]) -> Result<i32, String> {
                 Ok(0)
             }
             "put" => {
-                let local = rest.first().ok_or("usage: autark sftp put <profile> <local> <remote>")?;
-                let remote = rest.get(1).ok_or("usage: autark sftp put <profile> <local> <remote>")?;
+                let local = rest.first().ok_or("использование: autark sftp put <профиль> <локальный> <удалённый>")?;
+                let remote = rest.get(1).ok_or("использование: autark sftp put <профиль> <локальный> <удалённый>")?;
                 let n = conn.upload(Path::new(local), remote).await.map_err(map)?;
                 println!("{} → {} ({})", local, remote, human_bytes(n));
                 Ok(0)
             }
-            other => Err(format!("unknown sftp command {other:?}")),
+            other => Err(format!("неизвестная команда sftp {other:?}")),
         }
     })
 }

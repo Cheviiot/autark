@@ -117,7 +117,7 @@ impl IndexPayload {
 
     pub fn validate(&self) -> Result<(), IndexError> {
         if self.repository.trim().is_empty() {
-            return Err(IndexError::Invalid("empty repository name".into()));
+            return Err(IndexError::Invalid("пустое имя репозитория".into()));
         }
         let mut seen = BTreeSet::new();
         for pkg in &self.packages {
@@ -127,35 +127,35 @@ impl IndexPayload {
                     .chars()
                     .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || matches!(c, '-' | '_' | '+'))
             {
-                return Err(IndexError::Invalid(format!("invalid package name {:?}", pkg.name)));
+                return Err(IndexError::Invalid(format!("неверное имя пакета {:?}", pkg.name)));
             }
             if pkg.version.trim().is_empty() {
-                return Err(IndexError::Invalid(format!("{}: empty version", pkg.name)));
+                return Err(IndexError::Invalid(format!("{}: пустая версия", pkg.name)));
             }
             if pkg.arch != "any" && pkg.arch != "aarch64" && pkg.arch != "x86_64" {
-                return Err(IndexError::Invalid(format!("{}: unknown arch {:?}", pkg.name, pkg.arch)));
+                return Err(IndexError::Invalid(format!("{}: неизвестная архитектура {:?}", pkg.name, pkg.arch)));
             }
             if pkg.sha256.len() != 64 || !pkg.sha256.bytes().all(|b| b.is_ascii_hexdigit()) {
-                return Err(IndexError::Invalid(format!("{}: invalid sha256", pkg.name)));
+                return Err(IndexError::Invalid(format!("{}: неверный sha256", pkg.name)));
             }
             if pkg.url.is_empty() {
-                return Err(IndexError::Invalid(format!("{}: missing url", pkg.name)));
+                return Err(IndexError::Invalid(format!("{}: отсутствует url", pkg.name)));
             }
             if !(pkg.url.starts_with("https://") || pkg.url.starts_with("file://")) {
                 return Err(IndexError::Invalid(format!(
-                    "{}: package url must be https:// or file://",
+                    "{}: url пакета должен начинаться с https:// или file://",
                     pkg.name
                 )));
             }
             if !seen.insert((pkg.name.clone(), pkg.version.clone(), pkg.revision, pkg.arch.clone())) {
                 return Err(IndexError::Invalid(format!(
-                    "duplicate package {} {}-{} for {}",
+                    "дубликат пакета {} {}-{} для {}",
                     pkg.name, pkg.version, pkg.revision, pkg.arch
                 )));
             }
             for dep in pkg.deps.iter().chain(pkg.conflicts.iter()) {
                 if dep.name.is_empty() {
-                    return Err(IndexError::Invalid(format!("{}: empty dependency", pkg.name)));
+                    return Err(IndexError::Invalid(format!("{}: пустая зависимость", pkg.name)));
                 }
             }
         }
@@ -173,19 +173,19 @@ pub struct IndexFile {
 
 #[derive(Debug, thiserror::Error)]
 pub enum IndexError {
-    #[error("invalid index JSON: {0}")]
+    #[error("некорректный JSON индекса: {0}")]
     Json(#[from] serde_json::Error),
-    #[error("unsupported index schema {0}")]
+    #[error("неподдерживаемая схема индекса {0}")]
     Schema(u32),
-    #[error("untrusted or unknown signing key {0:?}")]
+    #[error("недоверенный или неизвестный ключ подписи {0:?}")]
     UnknownKey(String),
-    #[error("invalid signature encoding")]
+    #[error("неверное кодирование подписи")]
     BadSignatureEncoding,
-    #[error("index signature verification failed")]
+    #[error("проверка подписи индекса не пройдена")]
     BadSignature,
-    #[error("invalid index: {0}")]
+    #[error("некорректный индекс: {0}")]
     Invalid(String),
-    #[error("io error: {0}")]
+    #[error("ошибка ввода-вывода: {0}")]
     Io(#[from] std::io::Error),
 }
 
@@ -219,17 +219,17 @@ impl IndexFile {
         let key_id = raw
             .get("key_id")
             .and_then(|v| v.as_str())
-            .ok_or_else(|| IndexError::Invalid("missing key_id".into()))?
+            .ok_or_else(|| IndexError::Invalid("отсутствует key_id".into()))?
             .to_string();
         let signature = raw
             .get("signature")
             .and_then(|v| v.as_str())
-            .ok_or_else(|| IndexError::Invalid("missing signature".into()))?
+            .ok_or_else(|| IndexError::Invalid("отсутствует signature".into()))?
             .to_string();
         let payload: IndexPayload = serde_json::from_value(
             raw.get("payload")
                 .cloned()
-                .ok_or_else(|| IndexError::Invalid("missing payload".into()))?,
+                .ok_or_else(|| IndexError::Invalid("отсутствует payload".into()))?,
         )?;
         let file = Self { schema, key_id, payload, signature };
         file.verify(trust)?;
@@ -283,12 +283,12 @@ impl TrustStore {
     pub fn add_public_key(&mut self, key_id: &str, base64_key: &str) -> Result<(), IndexError> {
         let bytes = B64
             .decode(base64_key.trim())
-            .map_err(|_| IndexError::Invalid(format!("invalid public key for {key_id}")))?;
+            .map_err(|_| IndexError::Invalid(format!("неверный открытый ключ для {key_id}")))?;
         let arr: [u8; 32] = bytes
             .try_into()
-            .map_err(|_| IndexError::Invalid(format!("public key for {key_id} must be 32 bytes")))?;
+            .map_err(|_| IndexError::Invalid(format!("открытый ключ для {key_id} должен быть 32 байта")))?;
         let vk = VerifyingKey::from_bytes(&arr)
-            .map_err(|_| IndexError::Invalid(format!("invalid ed25519 public key for {key_id}")))?;
+            .map_err(|_| IndexError::Invalid(format!("неверный открытый ключ ed25519 для {key_id}")))?;
         self.keys.insert(key_id.to_string(), vk);
         Ok(())
     }

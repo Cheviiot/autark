@@ -106,7 +106,7 @@ pub struct DepReq {
 }
 
 #[derive(Debug, thiserror::Error, PartialEq, Eq)]
-#[error("invalid dependency requirement {0:?}")]
+#[error("неверное требование зависимости {0:?}")]
 pub struct DepReqError(pub String);
 
 impl DepReq {

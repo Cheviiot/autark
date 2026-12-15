@@ -235,7 +235,7 @@ fn live_ssh_sftp_and_tunnel() {
     let mut listening = false;
     while Instant::now() < deadline {
         match status_rx.recv_timeout(Duration::from_millis(200)) {
-            Ok(line) if line.starts_with("listening") => {
+            Ok(line) if line.starts_with("слушаю") => {
                 listening = true;
                 break;
             }

@@ -46,11 +46,11 @@ pub struct TxnJournal {
 
 #[derive(Debug, thiserror::Error)]
 pub enum TxnError {
-    #[error("io error: {0}")]
+    #[error("ошибка ввода-вывода: {0}")]
     Io(#[from] io::Error),
-    #[error("archive error: {0}")]
+    #[error("ошибка архива: {0}")]
     Archive(#[from] archive::ArchiveError),
-    #[error("transaction error: {0}")]
+    #[error("ошибка транзакции: {0}")]
     Invalid(String),
 }
 
@@ -269,7 +269,7 @@ fn append_progress(paths: &AutarkPaths, rel: &str) -> io::Result<()> {
 
 fn validate_rel_path(rel: &str) -> Result<(), TxnError> {
     if rel.is_empty() || rel.contains('\n') || rel.starts_with('/') || rel.split('/').any(|c| c == ".." || c == "." || c.is_empty()) {
-        return Err(TxnError::Invalid(format!("unsafe package path {rel:?}")));
+        return Err(TxnError::Invalid(format!("небезопасный путь пакета {rel:?}")));
     }
     Ok(())
 }
@@ -299,7 +299,7 @@ struct TxnSetup {
 
 fn begin(paths: &AutarkPaths, kind: &str, packages: Vec<TxnPackage>, will_write: Vec<String>, will_remove: Vec<String>) -> Result<TxnSetup, TxnError> {
     if journal_path(paths).exists() {
-        return Err(TxnError::Invalid("another transaction is already active; run repair".into()));
+        return Err(TxnError::Invalid("другая транзакция уже активна; выполните repair".into()));
     }
     let txn_dir = paths.txn_dir();
     fs::create_dir_all(&txn_dir)?;
@@ -335,7 +335,7 @@ pub fn apply_install(
     new_db: &InstalledDb,
 ) -> Result<TxnJournal, TxnError> {
     if staged.is_empty() {
-        return Err(TxnError::Invalid("empty transaction".into()));
+        return Err(TxnError::Invalid("пустая транзакция".into()));
     }
     // Collect the complete write set and reject duplicate paths across packages.
     let mut seen = BTreeSet::new();
@@ -347,7 +347,7 @@ pub fn apply_install(
             validate_rel_path(rel)?;
             if !seen.insert(rel.clone()) {
                 return Err(TxnError::Invalid(format!(
-                    "packages {} and another package both own {rel}",
+                    "пакеты {} и другой пакет владеют одним файлом {rel}",
                     pkg.meta.name
                 )));
             }
@@ -383,7 +383,7 @@ pub fn apply_install(
         for rel in &pkg.files {
             let src = pkg.stage_dir.join(rel);
             fs::symlink_metadata(&src).map_err(|e| {
-                TxnError::Invalid(format!("staged file missing {}: {e}", src.display()))
+                TxnError::Invalid(format!("отсутствует подготовленный файл {}: {e}", src.display()))
             })?;
         }
     }
@@ -444,7 +444,7 @@ pub fn apply_remove(
     new_db: &InstalledDb,
 ) -> Result<TxnJournal, TxnError> {
     if removed.is_empty() {
-        return Err(TxnError::Invalid("empty removal transaction".into()));
+        return Err(TxnError::Invalid("пустая транзакция удаления".into()));
     }
     let mut will_remove = Vec::new();
     let mut txn_packages = Vec::new();

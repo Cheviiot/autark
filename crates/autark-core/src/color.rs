@@ -15,7 +15,7 @@ pub struct Color {
 
 #[derive(Debug, thiserror::Error, PartialEq, Eq)]
 pub enum ColorError {
-    #[error("colour must be #rrggbb, got {0:?}")]
+    #[error("цвет должен быть в формате #rrggbb, получено {0:?}")]
     Invalid(String),
 }
 

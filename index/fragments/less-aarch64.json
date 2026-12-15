@@ -1,0 +1,19 @@
+{
+  "name": "less",
+  "version": "668",
+  "revision": 1,
+  "description": "Постраничный просмотр текста в терминале",
+  "license": "GPL-3.0-or-later OR BSD-2-Clause",
+  "homepage": "https://greenwoodsoftware.com/less/",
+  "recipe": "recipes/less/recipe.toml",
+  "arch": "aarch64",
+  "deps": [
+    "ncurses>=6.5"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 446898,
+  "download_size": 151148,
+  "sha256": "d28ad210555fb45e82ec43d7146c569a788fb11559a7642471355f1e7e5032a0",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/less-668-1-aarch64.tar.zst"
+}

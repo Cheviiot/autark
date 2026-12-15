@@ -160,7 +160,7 @@ fn call_static_strings(class_name: &str, method: &str, sig: &str, args: &[&str])
     let method_owned = method.to_string();
     let values_owned: Vec<String> = args.iter().map(|s| s.to_string()).collect();
     let runtime_sig = jni::signature::RuntimeMethodSignature::from_str(sig)
-        .map_err(|e| format!("bad JNI signature {sig}: {e}"))?;
+        .map_err(|e| format!("неверная подпись JNI {sig}: {e}"))?;
     jni_helpers::with_env(move |env| {
         let activity = jni_helpers::activity(env)?;
         let cls = jni_helpers::find_app_class(env, &class_name)?;
@@ -210,7 +210,7 @@ pub fn saf_pick_tree() -> Result<(), String> {
     }
     #[cfg(not(target_os = "android"))]
     {
-        Err("SAF is available on Android only".into())
+        Err("SAF доступен только на Android".into())
     }
 }
 
@@ -258,7 +258,7 @@ pub fn saf_list(root_uri: &str, doc_uri: &str) -> Result<Vec<SafEntry>, String> 
             &[root_uri, doc_uri],
         );
         let text = parse_saf_result(result)?;
-        let value: serde_json::Value = serde_json::from_str(&text).map_err(|e| format!("bad SAF response: {e}"))?;
+        let value: serde_json::Value = serde_json::from_str(&text).map_err(|e| format!("некорректный ответ SAF: {e}"))?;
         let mut out = Vec::new();
         if let Some(arr) = value.as_array() {
             for item in arr {
@@ -280,7 +280,7 @@ pub fn saf_list(root_uri: &str, doc_uri: &str) -> Result<Vec<SafEntry>, String> 
     #[cfg(not(target_os = "android"))]
     {
         let _ = (root_uri, doc_uri);
-        Err("SAF is available on Android only".into())
+        Err("SAF доступен только на Android".into())
     }
 }
 
@@ -299,7 +299,7 @@ pub fn saf_import(doc_uri: &str, dest: &std::path::Path) -> Result<(), String> {
     #[cfg(not(target_os = "android"))]
     {
         let _ = (doc_uri, dest);
-        Err("SAF is available on Android only".into())
+        Err("SAF доступен только на Android".into())
     }
 }
 
@@ -318,7 +318,7 @@ pub fn saf_export(parent_doc_uri: &str, src: &std::path::Path, name: &str) -> Re
     #[cfg(not(target_os = "android"))]
     {
         let _ = (parent_doc_uri, src, name);
-        Err("SAF is available on Android only".into())
+        Err("SAF доступен только на Android".into())
     }
 }
 
@@ -336,7 +336,7 @@ pub fn saf_mkdir(parent_doc_uri: &str, name: &str) -> Result<(), String> {
     #[cfg(not(target_os = "android"))]
     {
         let _ = (parent_doc_uri, name);
-        Err("SAF is available on Android only".into())
+        Err("SAF доступен только на Android".into())
     }
 }
 
@@ -354,7 +354,7 @@ pub fn saf_delete(doc_uri: &str) -> Result<(), String> {
     #[cfg(not(target_os = "android"))]
     {
         let _ = doc_uri;
-        Err("SAF is available on Android only".into())
+        Err("SAF доступен только на Android".into())
     }
 }
 

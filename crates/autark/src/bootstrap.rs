@@ -58,7 +58,7 @@ pub fn ensure_environment<F>(
 where
     F: Fn(&str) -> Option<Vec<u8>>,
 {
-    paths.ensure_base_dirs().map_err(|e| format!("cannot create Autark directories: {e}"))?;
+    paths.ensure_base_dirs().map_err(|e| format!("не удалось создать каталоги Autark: {e}"))?;
     let marker = marker_path(paths);
     let mut extracted_bootstrap = false;
     let mut warnings = Vec::new();
@@ -72,12 +72,12 @@ where
             )
         })?;
         autark_pkg::archive::extract_bytes(&bytes, &paths.prefix)
-            .map_err(|e| format!("cannot extract {asset_name}: {e}"))?;
+            .map_err(|e| format!("не удалось распаковать {asset_name}: {e}"))?;
         let note = format!(
             "bootstrap v{BOOTSTRAP_VERSION} extracted for {arch} at {}\n",
             autark_core::VERSION
         );
-        write_atomic(&marker, note.as_bytes()).map_err(|e| format!("cannot write bootstrap marker: {e}"))?;
+        write_atomic(&marker, note.as_bytes()).map_err(|e| format!("не удалось записать маркер bootstrap: {e}"))?;
         extracted_bootstrap = true;
     }
 
@@ -109,14 +109,14 @@ where
     for (rel, content) in defaults {
         let target = paths.home.join(rel);
         if !target.exists() {
-            write_default(&target, content).map_err(|e| format!("cannot write {}: {e}", target.display()))?;
+            write_default(&target, content).map_err(|e| format!("не удалось записать {}: {e}", target.display()))?;
             created_defaults.push(rel.display().to_string());
         }
     }
 
     if !paths.bin_dir().join(&autark_core::Config::load(paths).map(|c| c.general.shell).unwrap_or_else(|_| "bash".into())).exists() {
         warnings.push(format!(
-            "configured shell is missing under {}; install the base package set",
+            "выбранная оболочка отсутствует в {}; установите базовые пакеты",
             paths.bin_dir().display()
         ));
     }

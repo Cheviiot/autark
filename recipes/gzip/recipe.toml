@@ -1,0 +1,15 @@
+name = "gzip"
+version = "1.13"
+revision = 1
+description = "GNU gzip: сжатие и распаковка файлов"
+license = "GPL-3.0-or-later"
+homepage = "https://www.gnu.org/software/gzip/"
+license_files = ["COPYING"]
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://ftp.gnu.org/gnu/gzip/gzip-1.13.tar.xz"
+sha256 = "7454eb6935db17c6655576c2e1b0fabefd38b4d0936e0f87f48cd062ce91a057"
+
+[build]
+type = "script"

@@ -344,7 +344,7 @@ fn render_pane(
                 .bg(alpha(ui.surface, 0.9))
                 .text_size(px(10.5))
                 .text_color(c(ui.muted))
-                .child(format!("[process {}]", exit.describe())),
+                .child(format!("[процесс {}]", exit.describe())),
         );
     }
     if !is_active {
@@ -403,7 +403,7 @@ pub fn render_terminal(app: &mut AutarkApp, window: &mut Window, cx: &mut Contex
                 .bg(c(p.bg))
                 .text_color(c(p.fg))
                 .child(div().text_size(px(20.0)).font_weight(FontWeight::BOLD).child("Autark"))
-                .child(div().text_size(px(12.0)).text_color(c(p.red)).child("The environment could not start"))
+                .child(div().text_size(px(12.0)).text_color(c(p.red)).child("Не удалось запустить окружение"))
                 .child(
                     div()
                         .max_w(px(520.0))
@@ -419,7 +419,7 @@ pub fn render_terminal(app: &mut AutarkApp, window: &mut Window, cx: &mut Contex
                 )
                 .child(
                     crate::ui::accent_button(div(), &p)
-                        .child("Retry shell")
+                        .child("Повторить запуск")
                         .on_mouse_down(gpui::MouseButton::Left, cx.listener(|app, _ev, _window, cx| {
                             match app.spawn_shell_pane(cx) {
                                 Ok(pane_id) => {
@@ -452,7 +452,7 @@ pub fn render_terminal(app: &mut AutarkApp, window: &mut Window, cx: &mut Contex
                     .mt(px(8.0))
                     .text_size(px(10.0))
                     .text_color(c(p.muted))
-                    .child(format!("prefix: {}", app.paths.prefix.display())),
+                    .child(format!("префикс: {}", app.paths.prefix.display())),
             );
             return root.into_any_element();
         }
@@ -481,7 +481,7 @@ pub fn render_terminal(app: &mut AutarkApp, window: &mut Window, cx: &mut Contex
         let active_tab_idx = ws.active_tab.min(ws.tabs.len() - 1);
         for (idx, t) in ws.tabs.iter().enumerate() {
             let active = idx == active_tab_idx;
-            let title = if t.title.len() > 18 { format!("{}…", &t.title[..17]) } else { t.title.clone() };
+            let title = if t.title.chars().count() > 18 { let short: String = t.title.chars().take(17).collect(); format!("{short}…") } else { t.title.clone() };
             let mut tab_el = div()
                 .id(("tab", t.id))
                 .px(px(8.0))

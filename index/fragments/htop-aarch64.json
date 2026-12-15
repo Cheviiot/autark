@@ -1,0 +1,19 @@
+{
+  "name": "htop",
+  "version": "3.4.1",
+  "revision": 1,
+  "description": "Интерактивный монитор процессов и ресурсов",
+  "license": "GPL-2.0-or-later",
+  "homepage": "https://htop.dev/",
+  "recipe": "recipes/htop/recipe.toml",
+  "arch": "aarch64",
+  "deps": [
+    "ncurses>=6.5"
+  ],
+  "conflicts": [],
+  "provides": [],
+  "size": 438326,
+  "download_size": 161234,
+  "sha256": "7ddcf043cc62e3103244603b57382c3450093193f87feb619449c1f3a0b29252",
+  "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/htop-3.4.1-1-aarch64.tar.zst"
+}

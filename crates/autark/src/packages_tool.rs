@@ -122,14 +122,14 @@ impl PackagesState {
                     self.loaded = true;
                     self.index_error = None;
                     self.index_url = mgr.index_url.clone();
-                    self.push_log(format!("index refreshed: {} packages", index.packages.len()));
+                    self.push_log(format!("индекс обновлён: пакетов {}", index.packages.len()));
                     self.catalog = index.packages;
                     None
                 }
                 Err(err) => {
                     self.index_error = Some(err.clone());
-                    self.push_log(format!("index error: {err}"));
-                    Some((format!("package index: {err}"), true))
+                    self.push_log(format!("ошибка индекса: {err}"));
+                    Some((format!("индекс пакетов: {err}"), true))
                 }
             },
             PackagesMessage::InstalledLoaded(result) => match result {
@@ -137,7 +137,7 @@ impl PackagesState {
                     self.installed = db;
                     None
                 }
-                Err(err) => Some((format!("cannot read installed database: {err}"), true)),
+                Err(err) => Some((format!("не удалось прочитать базу установленных: {err}"), true)),
             },
             PackagesMessage::Progress(line) => {
                 self.push_log(line);
@@ -151,7 +151,7 @@ impl PackagesState {
                         Some((msg, false))
                     }
                     Err(err) => {
-                        self.push_log(format!("error: {err}"));
+                        self.push_log(format!("ошибка: {err}"));
                         Some((err, true))
                     }
                 }
@@ -164,20 +164,20 @@ impl AutarkApp {
     fn pkg_progress_to_string(p: Progress) -> Option<String> {
         match p {
             Progress::Message(m) => Some(m),
-            Progress::IndexFetched { packages } => Some(format!("index: {packages} packages")),
-            Progress::Resolving => Some("resolving dependencies…".into()),
+            Progress::IndexFetched { packages } => Some(format!("индекс: пакетов {packages}")),
+            Progress::Resolving => Some("разрешение зависимостей…".into()),
             Progress::Downloading { package, done, total } => {
                 if total > 0 && done >= total {
-                    Some(format!("downloaded {package} ({})", autark_pkg::human_bytes(done)))
+                    Some(format!("скачано {package} ({})", autark_pkg::human_bytes(done)))
                 } else if done == 0 {
-                    Some(format!("downloading {package}…"))
+                    Some(format!("скачивание {package}…"))
                 } else {
                     None
                 }
             }
-            Progress::Verifying { package } => Some(format!("verifying {package}…")),
-            Progress::Extracting { package } => Some(format!("extracting {package}…")),
-            Progress::Applying { package } => Some(format!("applying {package}…")),
+            Progress::Verifying { package } => Some(format!("проверка {package}…")),
+            Progress::Extracting { package } => Some(format!("распаковка {package}…")),
+            Progress::Applying { package } => Some(format!("применение {package}…")),
             Progress::Done(msg) => Some(msg),
         }
     }
@@ -189,7 +189,7 @@ impl AutarkApp {
         action: impl FnOnce(PkgManager, &mut dyn FnMut(Progress)) -> Result<String, String> + Send + 'static,
     ) {
         if self.packages.busy.is_some() {
-            self.show_toast("a package operation is already running", false, cx);
+            self.show_toast("операция с пакетами уже выполняется", false, cx);
             return;
         }
         self.packages.busy = Some(label.to_string());
@@ -214,45 +214,45 @@ impl AutarkApp {
     }
 
     fn pkg_install(&mut self, spec: String, upgrade_only: bool, cx: &mut Context<Self>) {
-        let label = format!("{} {}", if upgrade_only { "upgrading" } else { "installing" }, spec);
+        let label = format!("{} {}", if upgrade_only { "обновление" } else { "установка" }, spec);
         self.pkg_run_action(&label, cx, move |mgr, progress| {
             let index = mgr.load_index(true).map_err(|e| e.to_string())?;
             let plan = mgr
                 .plan_install(&index, &[spec.clone()], false, upgrade_only)
                 .map_err(|e| e.to_string())?;
             if plan.is_empty() {
-                return Ok("already installed and up to date".into());
+                return Ok("уже установлен и актуален".into());
             }
             let report = mgr.execute_install(&plan, progress).map_err(|e| e.to_string())?;
             let mut parts = Vec::new();
             if !report.installed.is_empty() {
-                parts.push(format!("installed {}", report.installed.join(", ")));
+                parts.push(format!("установлено {}", report.installed.join(", ")));
             }
             if !report.upgraded.is_empty() {
-                parts.push(format!("upgraded {}", report.upgraded.join(", ")));
+                parts.push(format!("обновлено {}", report.upgraded.join(", ")));
             }
-            Ok(if parts.is_empty() { "nothing to do".into() } else { parts.join("; ") })
+            Ok(if parts.is_empty() { "нечего делать".into() } else { parts.join("; ") })
         });
     }
 
     fn pkg_remove(&mut self, name: String, cx: &mut Context<Self>) {
-        let label = format!("removing {name}");
+        let label = format!("удаление {name}");
         self.pkg_run_action(&label, cx, move |mgr, progress| {
             let removed = mgr.remove(&[name], false, progress).map_err(|e| e.to_string())?;
-            Ok(format!("removed {}", removed.join(", ")))
+            Ok(format!("удалено {}", removed.join(", ")))
         });
     }
 
     fn pkg_upgrade_all(&mut self, cx: &mut Context<Self>) {
-        self.pkg_run_action("upgrading all packages", cx, |mgr, progress| {
+        self.pkg_run_action("обновление всех пакетов", cx, |mgr, progress| {
             let index = mgr.load_index(true).map_err(|e| e.to_string())?;
             let plan = mgr.plan_install(&index, &[], true, false).map_err(|e| e.to_string())?;
             if plan.is_empty() {
-                return Ok("all packages are up to date".into());
+                return Ok("все пакеты обновлены".into());
             }
             let report = mgr.execute_install(&plan, progress).map_err(|e| e.to_string())?;
             Ok(format!(
-                "installed {}, upgraded {}",
+                "установлено {}, обновлено {}",
                 report.installed.len(),
                 report.upgraded.len()
             ))
@@ -262,9 +262,9 @@ impl AutarkApp {
     fn pkg_repair(&mut self, cx: &mut Context<Self>) {
         let mgr = self.pkg_manager.clone();
         match mgr.recover() {
-            Ok(true) => self.show_toast("rolled back an interrupted transaction", false, cx),
-            Ok(false) => self.show_toast("no interrupted transaction found", false, cx),
-            Err(e) => self.show_toast(format!("repair failed: {e}"), true, cx),
+            Ok(true) => self.show_toast("прерванная транзакция откатена", false, cx),
+            Ok(false) => self.show_toast("прерванных транзакций нет", false, cx),
+            Err(e) => self.show_toast(format!("ошибка починки: {e}"), true, cx),
         }
         cx.notify();
     }
@@ -289,7 +289,7 @@ fn detail_panel(app: &mut AutarkApp, name: &str, p: &Palette, cx: &mut Context<A
         .cloned();
     let installed = app.packages.installed.get(name).cloned();
     let Some(meta) = latest else {
-        return div().p(px(10.0)).text_size(px(11.0)).text_color(c(p.muted)).child("Package not found in index").into_any_element();
+        return div().p(px(10.0)).text_size(px(11.0)).text_color(c(p.muted)).child("Пакет не найден в индексе").into_any_element();
     };
     let is_installed = installed.is_some();
     let up_to_date = installed
@@ -303,7 +303,7 @@ fn detail_panel(app: &mut AutarkApp, name: &str, p: &Palette, cx: &mut Context<A
 
     let mut buttons = Vec::new();
     if !up_to_date {
-        let label = if is_installed { "upgrade" } else { "install" };
+        let label = if is_installed { "обновить" } else { "установить" };
         let mut b = action_btn(label, true, p);
         if !busy {
             b = b.on_mouse_down(
@@ -316,7 +316,7 @@ fn detail_panel(app: &mut AutarkApp, name: &str, p: &Palette, cx: &mut Context<A
         buttons.push(b.into_any_element());
     }
     if is_installed {
-        let mut b = action_btn("remove", false, p);
+        let mut b = action_btn("удалить", false, p);
         if !busy {
             b = b.on_mouse_down(
                 MouseButton::Left,
@@ -330,12 +330,12 @@ fn detail_panel(app: &mut AutarkApp, name: &str, p: &Palette, cx: &mut Context<A
     if let Some(home) = &meta.homepage {
         let url = home.clone();
         buttons.push(
-            action_btn("homepage", false, p)
+            action_btn("сайт", false, p)
                 .on_mouse_down(
                     MouseButton::Left,
                     cx.listener(move |app, _ev, _window, cx| {
                         crate::platform::open_url(&url);
-                        app.show_toast("opened in browser", false, cx);
+                        app.show_toast("открыто в браузере", false, cx);
                     }),
                 )
                 .into_any_element(),
@@ -343,7 +343,7 @@ fn detail_panel(app: &mut AutarkApp, name: &str, p: &Palette, cx: &mut Context<A
     }
 
     let deps = if meta.deps.is_empty() {
-        "none".to_string()
+        "нет".to_string()
     } else {
         meta.deps.iter().map(|d| d.to_string()).collect::<Vec<_>>().join(", ")
     };
@@ -360,9 +360,9 @@ fn detail_panel(app: &mut AutarkApp, name: &str, p: &Palette, cx: &mut Context<A
                 .child(div().text_size(px(11.0)).text_color(c(p.accent)).child(meta.display_version()))
                 .child(div().flex_1())
                 .child(if up_to_date {
-                    div().text_size(px(10.0)).px(px(6.0)).py(px(2.0)).rounded(px(1.0)).bg(alpha(p.green, 0.2)).text_color(c(p.green)).child("installed")
+                    div().text_size(px(10.0)).px(px(6.0)).py(px(2.0)).rounded(px(1.0)).bg(alpha(p.green, 0.2)).text_color(c(p.green)).child("установлен")
                 } else if is_installed {
-                    div().text_size(px(10.0)).px(px(6.0)).py(px(2.0)).rounded(px(1.0)).bg(alpha(p.yellow, 0.2)).text_color(c(p.yellow)).child(format!("update from {}", installed.as_ref().map(|i| i.display_version()).unwrap_or_default()))
+                    div().text_size(px(10.0)).px(px(6.0)).py(px(2.0)).rounded(px(1.0)).bg(alpha(p.yellow, 0.2)).text_color(c(p.yellow)).child(format!("обновление с {}", installed.as_ref().map(|i| i.display_version()).unwrap_or_default()))
                 } else {
                     div()
                 }),
@@ -370,11 +370,11 @@ fn detail_panel(app: &mut AutarkApp, name: &str, p: &Palette, cx: &mut Context<A
         .child(div().text_size(px(11.5)).text_color(c(p.fg)).child(meta.description.clone()))
         .child(
             div().flex().flex_row().flex_wrap().gap(px(12.0)).text_size(px(10.0)).text_color(c(p.muted))
-                .child(format!("license: {}", meta.license))
-                .child(format!("download: {}", autark_pkg::human_bytes(meta.download_size)))
-                .child(format!("installed: {}", autark_pkg::human_bytes(meta.size)))
-                .child(format!("arch: {}", meta.arch))
-                .child(format!("deps: {deps}")),
+                .child(format!("лицензия: {}", meta.license))
+                .child(format!("загрузка: {}", autark_pkg::human_bytes(meta.download_size)))
+                .child(format!("установлено: {}", autark_pkg::human_bytes(meta.size)))
+                .child(format!("арх: {}", meta.arch))
+                .child(format!("зависимости: {deps}")),
         )
         .child(div().flex().flex_row().flex_wrap().gap(px(6.0)).children(buttons))
         .into_any_element()
@@ -404,10 +404,10 @@ pub fn render_packages(app: &mut AutarkApp, window: &mut gpui::Window, cx: &mut 
         .border_color(c(p.border))
         .child(
             crate::ui::soft_button(div(), &p, false)
-                .child("← terminal")
+                .child("← терминал")
                 .on_mouse_down(MouseButton::Left, cx.listener(|app, _ev, _window, cx| app.open_tool(Tool::Terminal, cx))),
         )
-        .child(div().text_size(px(13.0)).font_weight(FontWeight::BOLD).child("Packages"))
+        .child(div().text_size(px(13.0)).font_weight(FontWeight::BOLD).child("Пакеты"))
         .child(div().flex_1())
         .child(crate::menu_view::menu_button(&p, cx));
 
@@ -422,7 +422,7 @@ pub fn render_packages(app: &mut AutarkApp, window: &mut gpui::Window, cx: &mut 
         .pb(px(3.0))
         .child(
             crate::ui::soft_button(div(), &p, tab == PackagesTab::Catalog)
-                .child(format!("Catalog ({})", latest.len()))
+                .child(format!("Каталог ({})", latest.len()))
                 .on_mouse_down(MouseButton::Left, cx.listener(|app, _ev, _window, cx| {
                     app.packages.tab = PackagesTab::Catalog;
                     cx.notify();
@@ -430,7 +430,7 @@ pub fn render_packages(app: &mut AutarkApp, window: &mut gpui::Window, cx: &mut 
         )
         .child(
             crate::ui::soft_button(div(), &p, tab == PackagesTab::Installed)
-                .child(format!("Installed ({})", app.packages.installed.packages.len()))
+                .child(format!("Установлено ({})", app.packages.installed.packages.len()))
                 .on_mouse_down(MouseButton::Left, cx.listener(|app, _ev, _window, cx| {
                     app.packages.tab = PackagesTab::Installed;
                     cx.notify();
@@ -438,7 +438,7 @@ pub fn render_packages(app: &mut AutarkApp, window: &mut gpui::Window, cx: &mut 
         )
         .child(
             crate::ui::soft_button(div(), &p, tab == PackagesTab::Updates)
-                .child(format!("Updates ({})", upgradable.len()))
+                .child(format!("Обновления ({})", upgradable.len()))
                 .on_mouse_down(MouseButton::Left, cx.listener(|app, _ev, _window, cx| {
                     app.packages.tab = PackagesTab::Updates;
                     cx.notify();
@@ -456,22 +456,22 @@ pub fn render_packages(app: &mut AutarkApp, window: &mut gpui::Window, cx: &mut 
         .border_b_1()
         .border_color(c(p.border))
         .child(
-            crate::ui::soft_button(div(), &p, false).child("refresh").on_mouse_down(MouseButton::Left, cx.listener(|app, _ev, _window, cx| {
+            crate::ui::soft_button(div(), &p, false).child("обновить").on_mouse_down(MouseButton::Left, cx.listener(|app, _ev, _window, cx| {
                 let mgr = app.pkg_manager.clone();
                 let tx = app.bg_sender();
                 app.packages.refresh_index(cx, &mgr, tx);
                 let tx2 = app.bg_sender();
                 app.packages.refresh_installed(cx, &app.paths, tx2);
-                app.show_toast("refreshing package index…", false, cx);
+                app.show_toast("обновление индекса пакетов…", false, cx);
             })),
         )
         .child(
-            crate::ui::soft_button(div(), &p, false).child("upgrade all").on_mouse_down(MouseButton::Left, cx.listener(|app, _ev, _window, cx| {
+            crate::ui::soft_button(div(), &p, false).child("обновить всё").on_mouse_down(MouseButton::Left, cx.listener(|app, _ev, _window, cx| {
                 app.pkg_upgrade_all(cx);
             })),
         )
         .child(
-            crate::ui::soft_button(div(), &p, false).child("repair").on_mouse_down(MouseButton::Left, cx.listener(|app, _ev, _window, cx| app.pkg_repair(cx))),
+            crate::ui::soft_button(div(), &p, false).child("починить").on_mouse_down(MouseButton::Left, cx.listener(|app, _ev, _window, cx| app.pkg_repair(cx))),
         );
 
     // Search bar for catalog/installed/updates.
@@ -492,7 +492,7 @@ pub fn render_packages(app: &mut AutarkApp, window: &mut gpui::Window, cx: &mut 
                 .cursor_pointer()
                 .child(input_box(
                     &app.packages.search,
-                    "search packages by name or description…",
+                    "поиск пакетов по имени или описанию…",
                     search_focused,
                     &p,
                     false,
@@ -504,7 +504,7 @@ pub fn render_packages(app: &mut AutarkApp, window: &mut gpui::Window, cx: &mut 
                 })),
         )
         .when(!app.packages.search.is_empty(), |d| {
-            d.child(crate::ui::soft_button(div(), &p, false).child("clear").on_mouse_down(MouseButton::Left, cx.listener(|app, _ev, _window, cx| {
+            d.child(crate::ui::soft_button(div(), &p, false).child("очистить").on_mouse_down(MouseButton::Left, cx.listener(|app, _ev, _window, cx| {
                 app.packages.search.clear();
                 if matches!(app.input.as_ref().map(|i| &i.target), Some(InputTarget::PackagesSearch)) {
                     if let Some(input) = app.input.as_mut() {
@@ -522,9 +522,9 @@ pub fn render_packages(app: &mut AutarkApp, window: &mut gpui::Window, cx: &mut 
             if app.packages.index_error.is_some() && latest.is_empty() {
                 rows.push(
                     crate::ui::card(div(), &p).p(px(12.0)).flex().flex_col().gap(px(6.0))
-                        .child(div().text_size(px(12.0)).text_color(c(p.red)).child("Package index unavailable"))
+                        .child(div().text_size(px(12.0)).text_color(c(p.red)).child("Индекс пакетов недоступен"))
                         .child(div().text_size(px(11.0)).text_color(c(p.muted)).child(app.packages.index_error.clone().unwrap_or_default()))
-                        .child(div().text_size(px(10.5)).text_color(c(p.muted)).child(format!("repository: {}", app.package_index_url())))
+                        .child(div().text_size(px(10.5)).text_color(c(p.muted)).child(format!("репозиторий: {}", app.package_index_url())))
                         .into_any_element(),
                 );
             }
@@ -569,7 +569,7 @@ pub fn render_packages(app: &mut AutarkApp, window: &mut gpui::Window, cx: &mut 
                 }
                 if !status.is_empty() {
                     let color = if status == "installed" { p.green } else { p.yellow };
-                    row = row.child(div().px(px(6.0)).py(px(2.0)).rounded(px(1.0)).border_1().border_color(alpha(color, 0.45)).bg(alpha(color, 0.2)).text_color(c(color)).text_size(px(9.5)).child(status));
+                    row = row.child(div().px(px(6.0)).py(px(2.0)).rounded(px(1.0)).border_1().border_color(alpha(color, 0.45)).bg(alpha(color, 0.2)).text_color(c(color)).text_size(px(9.5)).child(match status { "installed" => "установлен", "update" => "обновление", other => other }));
                 }
                 let mut row = row.on_mouse_down(MouseButton::Left, cx.listener(move |app, _ev, _window, cx| {
                     app.packages.selected = Some(name_click.clone());
@@ -587,7 +587,7 @@ pub fn render_packages(app: &mut AutarkApp, window: &mut gpui::Window, cx: &mut 
             let mut installed_list: Vec<InstalledPackage> = app.packages.installed.packages.values().cloned().collect();
             installed_list.sort_by(|a, b| a.name.cmp(&b.name));
             if installed_list.is_empty() {
-                rows.push(div().p(px(12.0)).text_size(px(11.0)).text_color(c(p.muted)).child("No packages installed yet. Open the Catalog tab and install a package.").into_any_element());
+                rows.push(div().p(px(12.0)).text_size(px(11.0)).text_color(c(p.muted)).child("Пакеты ещё не установлены. Откройте «Каталог» и установите пакет.").into_any_element());
             }
             for inst in installed_list {
                 if !search.is_empty()
@@ -634,7 +634,7 @@ pub fn render_packages(app: &mut AutarkApp, window: &mut gpui::Window, cx: &mut 
         }
         PackagesTab::Updates => {
             if upgradable.is_empty() {
-                rows.push(div().p(px(12.0)).text_size(px(11.0)).text_color(c(p.muted)).child("All installed packages are up to date with the signed index.").into_any_element());
+                rows.push(div().p(px(12.0)).text_size(px(11.0)).text_color(c(p.muted)).child("Все установленные пакеты соответствуют подписанному индексу.").into_any_element());
             }
             for (old, new) in upgradable {
                 let spec = old.name.clone();
@@ -660,7 +660,7 @@ pub fn render_packages(app: &mut AutarkApp, window: &mut gpui::Window, cx: &mut 
                         .child(div().text_size(px(10.5)).text_color(c(p.muted)).child(format!("{} → ", old.display_version())))
                         .child(div().text_size(px(10.5)).text_color(c(p.accent)).child(new.display_version()))
                         .when(show_desc, |d| d.child(div().flex_1().min_w_0().text_size(px(10.5)).text_color(c(p.muted)).overflow_hidden().whitespace_nowrap().child(new.description.clone())))
-                        .child(crate::ui::accent_button(div(), &p).child("upgrade").on_mouse_down(MouseButton::Left, cx.listener(move |app, _ev, _window, cx| {
+                        .child(crate::ui::accent_button(div(), &p).child("обновить").on_mouse_down(MouseButton::Left, cx.listener(move |app, _ev, _window, cx| {
                             app.pkg_install(spec.clone(), true, cx);
                         })))
                         .on_mouse_down(MouseButton::Left, cx.listener(move |app, _ev, _window, cx| {
@@ -735,7 +735,7 @@ pub fn render_packages(app: &mut AutarkApp, window: &mut gpui::Window, cx: &mut 
         .border_color(c(p.border))
         .text_size(px(9.5))
         .text_color(c(p.muted))
-        .child(div().w_full().overflow_hidden().whitespace_nowrap().child(clip(&format!("repo: {}", app.packages.index_url), 56)))
+        .child(div().w_full().overflow_hidden().whitespace_nowrap().child(clip(&format!("источник: {}", app.packages.index_url), 56)))
         .when_some(last_log, |d, line| {
             d.child(div().w_full().overflow_hidden().whitespace_nowrap().child(line))
         });

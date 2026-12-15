@@ -67,17 +67,17 @@ pub fn render_settings(app: &mut AutarkApp, _window: &mut Window, cx: &mut Conte
         .border_color(c(p.border))
         .child(
             crate::ui::soft_button(div(), &p, false)
-                .child("← terminal")
+                .child("← терминал")
                 .on_mouse_down(gpui::MouseButton::Left, cx.listener(|app, _ev, _window, cx| app.open_tool(Tool::Terminal, cx))),
         )
-        .child(div().text_size(px(13.0)).font_weight(FontWeight::BOLD).child("Settings"))
+        .child(div().text_size(px(13.0)).font_weight(FontWeight::BOLD).child("Настройки"))
         .child(div().flex_1())
         .child(
             crate::ui::soft_button(div(), &p, false)
-                .child("save")
+                .child("сохранить")
                 .on_mouse_down(gpui::MouseButton::Left, cx.listener(|app, _ev, _window, cx| {
                     app.save_config();
-                    app.show_toast("configuration saved", false, cx);
+                    app.show_toast("настройки сохранены", false, cx);
                 })),
         )
         .child(crate::menu_view::menu_button(&p, cx));
@@ -90,18 +90,18 @@ pub fn render_settings(app: &mut AutarkApp, _window: &mut Window, cx: &mut Conte
     let padding = app.config.terminal.padding;
     let scrollback = app.config.terminal.scrollback;
     content.push(section(
-        "APPEARANCE",
+        "ВНЕШНИЙ ВИД",
         &p,
         vec![
             row(
-                "Theme",
+                "Тема",
                 &p,
                 text_btn(&theme_name, true, &p)
                     .on_mouse_down(gpui::MouseButton::Left, cx.listener(|app, _ev, _window, cx| app.open_tool(Tool::Themes, cx)))
                     .into_any_element(),
             ),
             row(
-                "Font size",
+                "Размер шрифта",
                 &p,
                 div()
                     .flex()
@@ -122,7 +122,7 @@ pub fn render_settings(app: &mut AutarkApp, _window: &mut Window, cx: &mut Conte
                     .into_any_element(),
             ),
             row(
-                "Terminal padding",
+                "Отступы терминала",
                 &p,
                 div()
                     .flex()
@@ -143,7 +143,7 @@ pub fn render_settings(app: &mut AutarkApp, _window: &mut Window, cx: &mut Conte
                     .into_any_element(),
             ),
             row(
-                "Scrollback lines",
+                "Прокрутка (строк)",
                 &p,
                 div()
                     .flex()
@@ -164,9 +164,9 @@ pub fn render_settings(app: &mut AutarkApp, _window: &mut Window, cx: &mut Conte
                     .into_any_element(),
             ),
             row(
-                "Show tab strip",
+                "Полоса вкладок",
                 &p,
-                text_btn(if app.config.terminal.show_tab_strip { "on" } else { "off" }, app.config.terminal.show_tab_strip, &p)
+                text_btn(if app.config.terminal.show_tab_strip { "вкл" } else { "выкл" }, app.config.terminal.show_tab_strip, &p)
                     .on_mouse_down(gpui::MouseButton::Left, cx.listener(|app, _ev, _window, cx| {
                         app.config.terminal.show_tab_strip = !app.config.terminal.show_tab_strip;
                         app.save_config();
@@ -175,9 +175,9 @@ pub fn render_settings(app: &mut AutarkApp, _window: &mut Window, cx: &mut Conte
                     .into_any_element(),
             ),
             row(
-                "Copy on select",
+                "Копировать при выборе",
                 &p,
-                text_btn(if app.config.terminal.copy_on_select { "on" } else { "off" }, app.config.terminal.copy_on_select, &p)
+                text_btn(if app.config.terminal.copy_on_select { "вкл" } else { "выкл" }, app.config.terminal.copy_on_select, &p)
                     .on_mouse_down(gpui::MouseButton::Left, cx.listener(|app, _ev, _window, cx| {
                         app.config.terminal.copy_on_select = !app.config.terminal.copy_on_select;
                         app.save_config();
@@ -208,16 +208,16 @@ pub fn render_settings(app: &mut AutarkApp, _window: &mut Window, cx: &mut Conte
     }
     let mut kb_rows = vec![
         row(
-            "Built-in keyboard",
+            "Встроенная клавиатура",
             &p,
-            text_btn(if app.keyboard.visible { "visible" } else { "hidden" }, app.keyboard.visible, &p)
+            text_btn(if app.keyboard.visible { "показана" } else { "скрыта" }, app.keyboard.visible, &p)
                 .on_mouse_down(gpui::MouseButton::Left, cx.listener(|app, _ev, _window, cx| app.toggle_keyboard(cx)))
                 .into_any_element(),
         ),
         row(
-            "Enabled on launch",
+            "Включать при запуске",
             &p,
-            text_btn(if kb.enabled { "on" } else { "off" }, kb.enabled, &p)
+            text_btn(if kb.enabled { "вкл" } else { "выкл" }, kb.enabled, &p)
                 .on_mouse_down(gpui::MouseButton::Left, cx.listener(|app, _ev, _window, cx| {
                     app.config.keyboard.enabled = !app.config.keyboard.enabled;
                     app.save_config();
@@ -227,7 +227,7 @@ pub fn render_settings(app: &mut AutarkApp, _window: &mut Window, cx: &mut Conte
                 .into_any_element(),
         ),
         row(
-            "Portrait height (dp)",
+            "Высота портрет (dp)",
             &p,
             div()
                 .flex()
@@ -248,7 +248,7 @@ pub fn render_settings(app: &mut AutarkApp, _window: &mut Window, cx: &mut Conte
                 .into_any_element(),
         ),
         row(
-            "Landscape height (dp)",
+            "Высота альбом (dp)",
             &p,
             div()
                 .flex()
@@ -269,7 +269,7 @@ pub fn render_settings(app: &mut AutarkApp, _window: &mut Window, cx: &mut Conte
                 .into_any_element(),
         ),
         row(
-            "Opacity",
+            "Непрозрачность",
             &p,
             div()
                 .flex()
@@ -290,9 +290,9 @@ pub fn render_settings(app: &mut AutarkApp, _window: &mut Window, cx: &mut Conte
                 .into_any_element(),
         ),
         row(
-            "Haptic feedback",
+            "Вибрация",
             &p,
-            text_btn(if kb.haptics { "on" } else { "off" }, kb.haptics, &p)
+            text_btn(if kb.haptics { "вкл" } else { "выкл" }, kb.haptics, &p)
                 .on_mouse_down(gpui::MouseButton::Left, cx.listener(|app, _ev, _window, cx| {
                     app.config.keyboard.haptics = !app.config.keyboard.haptics;
                     app.save_config();
@@ -302,9 +302,9 @@ pub fn render_settings(app: &mut AutarkApp, _window: &mut Window, cx: &mut Conte
                 .into_any_element(),
         ),
         row(
-            "Allow system keyboard",
+            "Системная клавиатура",
             &p,
-            text_btn(if kb.allow_system_keyboard { "on" } else { "off" }, kb.allow_system_keyboard, &p)
+            text_btn(if kb.allow_system_keyboard { "вкл" } else { "выкл" }, kb.allow_system_keyboard, &p)
                 .on_mouse_down(gpui::MouseButton::Left, cx.listener(|app, _ev, _window, cx| {
                     app.config.keyboard.allow_system_keyboard = !app.config.keyboard.allow_system_keyboard;
                     app.save_config();
@@ -313,23 +313,23 @@ pub fn render_settings(app: &mut AutarkApp, _window: &mut Window, cx: &mut Conte
                 .into_any_element(),
         ),
         row(
-            format!("Layouts ({layout_title})", layout_title = layout_title).as_str(),
+            format!("Раскладки ({layout_title})", layout_title = layout_title).as_str(),
             &p,
             div().flex().flex_row().gap(px(4.0)).children(lang_buttons).into_any_element(),
         ),
         row(
-            "Quick commands",
+            "Быстрые команды",
             &p,
             div()
                 .text_size(px(10.5))
                 .text_color(c(p.muted))
-                .child(format!("{} configured in config.toml", kb.quick_commands.len()))
+                .child(format!("задано в config.toml: {}", kb.quick_commands.len()))
                 .into_any_element(),
         ),
     ];
     // Labels need 'static for section labels; `row` takes &str.
     content.push(section(
-        "KEYBOARD",
+        "КЛАВИАТУРА",
         &p,
         kb_rows.drain(..).collect(),
     ));
@@ -339,7 +339,8 @@ pub fn render_settings(app: &mut AutarkApp, _window: &mut Window, cx: &mut Conte
     let focused_url = matches!(app.input.as_ref().map(|i| &i.target), Some(InputTarget::SettingsIndexUrl));
     let url_input = div()
         .id("settings-index-url")
-        .w(px(300.0))
+        .flex_1()
+        .min_w_0()
         .cursor_pointer()
         .child(input_box(&index_url, "https://…/index/stable.json", focused_url, &p, false, true))
         .on_mouse_down(gpui::MouseButton::Left, cx.listener(move |app, _ev, _window, cx| {
@@ -348,14 +349,14 @@ pub fn render_settings(app: &mut AutarkApp, _window: &mut Window, cx: &mut Conte
         }))
         .into_any_element();
     content.push(section(
-        "PACKAGES",
+        "ПАКЕТЫ",
         &p,
         vec![
-            row("Index URL", &p, url_input),
+            row("Адрес индекса", &p, url_input),
             row(
-                "Refresh index",
+                "Обновлять индекс",
                 &p,
-                text_btn("on", app.config.packages.auto_refresh_index, &p)
+                text_btn(if app.config.packages.auto_refresh_index { "вкл" } else { "выкл" }, app.config.packages.auto_refresh_index, &p)
                     .on_mouse_down(gpui::MouseButton::Left, cx.listener(|app, _ev, _window, cx| {
                         app.config.packages.auto_refresh_index = !app.config.packages.auto_refresh_index;
                         app.save_config();
@@ -364,21 +365,21 @@ pub fn render_settings(app: &mut AutarkApp, _window: &mut Window, cx: &mut Conte
                     .into_any_element(),
             ),
             row(
-                "Transactions",
+                "Транзакции",
                 &p,
                 div()
                     .flex()
                     .flex_row()
                     .gap(px(4.0))
-                    .child(text_btn("repair", false, &p).on_mouse_down(gpui::MouseButton::Left, cx.listener(|app, _ev, _window, cx| {
+                    .child(text_btn("починить", false, &p).on_mouse_down(gpui::MouseButton::Left, cx.listener(|app, _ev, _window, cx| {
                         let mgr = app.pkg_manager.clone();
                         match mgr.recover() {
-                            Ok(true) => app.show_toast("rolled back an interrupted transaction", false, cx),
-                            Ok(false) => app.show_toast("no interrupted transaction found", false, cx),
-                            Err(e) => app.show_toast(format!("repair failed: {e}"), true, cx),
+                            Ok(true) => app.show_toast("прерванная транзакция откатена", false, cx),
+                            Ok(false) => app.show_toast("прерванных транзакций нет", false, cx),
+                            Err(e) => app.show_toast(format!("ошибка починки: {e}"), true, cx),
                         }
                     })))
-                    .child(text_btn("open packages", true, &p).on_mouse_down(gpui::MouseButton::Left, cx.listener(|app, _ev, _window, cx| app.open_tool(Tool::Packages, cx))))
+                    .child(text_btn("открыть пакеты", true, &p).on_mouse_down(gpui::MouseButton::Left, cx.listener(|app, _ev, _window, cx| app.open_tool(Tool::Packages, cx))))
                     .into_any_element(),
             ),
         ],
@@ -396,7 +397,7 @@ pub fn render_settings(app: &mut AutarkApp, _window: &mut Window, cx: &mut Conte
             b = b.on_mouse_down(gpui::MouseButton::Left, cx.listener(move |app, _ev, _window, cx| {
                 app.config.general.shell = shell_name.clone();
                 app.save_config();
-                app.show_toast(format!("shell set to {}", shell_name), false, cx);
+                app.show_toast(format!("оболочка: {}", shell_name), false, cx);
                 cx.notify();
             }));
         }
@@ -404,26 +405,26 @@ pub fn render_settings(app: &mut AutarkApp, _window: &mut Window, cx: &mut Conte
     }
     let index_settings = index_url.clone();
     content.push(section(
-        "ENVIRONMENT",
+        "ОКРУЖЕНИЕ",
         &p,
         vec![
             row(
-                "Default shell",
+                "Оболочка",
                 &p,
                 div().flex().flex_row().gap(px(4.0)).children(shell_buttons).into_any_element(),
             ),
             row(
-                "Config & state",
+                "Настройки и состояние",
                 &p,
                 div()
                     .flex()
                     .flex_row()
                     .gap(px(4.0))
-                    .child(text_btn("reset config", false, &p).on_mouse_down(gpui::MouseButton::Left, cx.listener(|app, _ev, _window, cx| {
-                        app.open_confirm("Reset configuration?", "All values return to defaults. Theme files and packages are kept.", "Reset", ConfirmAction::ResetConfig, cx);
+                    .child(text_btn("сброс настроек", false, &p).on_mouse_down(gpui::MouseButton::Left, cx.listener(|app, _ev, _window, cx| {
+                        app.open_confirm("Сбросить настройки?", "Все значения вернутся к умолчаниям. Темы и пакеты сохранятся.", "Сбросить", ConfirmAction::ResetConfig, cx);
                     })))
-                    .child(text_btn("reset UI state", false, &p).on_mouse_down(gpui::MouseButton::Left, cx.listener(|app, _ev, _window, cx| {
-                        app.open_confirm("Reset UI state?", "Widget position, layout and workspace state return to defaults.", "Reset", ConfirmAction::ResetState, cx);
+                    .child(text_btn("сброс интерфейса", false, &p).on_mouse_down(gpui::MouseButton::Left, cx.listener(|app, _ev, _window, cx| {
+                        app.open_confirm("Сбросить интерфейс?", "Положение виджета, раскладка и рабочие столы вернутся к умолчаниям.", "Сбросить", ConfirmAction::ResetState, cx);
                     })))
                     .into_any_element(),
             ),
@@ -433,26 +434,26 @@ pub fn render_settings(app: &mut AutarkApp, _window: &mut Window, cx: &mut Conte
     // ── About ────────────────────────────────────────────────────────────────
     let device = platform::device_description();
     let arch = app.boot_info.arch.clone();
-    let health = if app.boot_error.is_some() { "shell unavailable" } else { "ready" };
+    let health = if app.boot_error.is_some() { "оболочка недоступна" } else { "готово" };
     content.push(section(
-        "ABOUT",
+        "О СИСТЕМЕ",
         &p,
         vec![
-            row("Version", &p, div().text_size(px(11.5)).child(format!("Autark {}", autark_core::VERSION)).into_any_element()),
-            row("Device", &p, div().text_size(px(11.5)).child(format!("{device} · {arch}")).into_any_element()),
-            row("Environment", &p, div().text_size(px(11.5)).text_color(if app.boot_error.is_some() { c(p.red) } else { c(p.green) }).child(health).into_any_element()),
-            row("Prefix", &p, div().text_size(px(10.0)).text_color(c(p.muted)).child(app.paths.prefix.display().to_string()).into_any_element()),
-            row("Home", &p, div().text_size(px(10.0)).text_color(c(p.muted)).child(app.paths.home.display().to_string()).into_any_element()),
+            row("Версия", &p, div().text_size(px(11.5)).child(format!("Autark {}", autark_core::VERSION)).into_any_element()),
+            row("Устройство", &p, div().text_size(px(11.5)).child(format!("{device} · {arch}")).into_any_element()),
+            row("Среда", &p, div().text_size(px(11.5)).text_color(if app.boot_error.is_some() { c(p.red) } else { c(p.green) }).child(health).into_any_element()),
+            row("Префикс", &p, div().text_size(px(10.0)).text_color(c(p.muted)).child(app.paths.prefix.display().to_string()).into_any_element()),
+            row("Дом", &p, div().text_size(px(10.0)).text_color(c(p.muted)).child(app.paths.home.display().to_string()).into_any_element()),
             row(
-                "Diagnostics",
+                "Диагностика",
                 &p,
                 div()
                     .flex()
                     .flex_row()
                     .gap(px(4.0))
-                    .child(text_btn("copy details", false, &p).on_mouse_down(gpui::MouseButton::Left, cx.listener(move |app, _ev, _window, cx| {
+                    .child(text_btn("копировать", false, &p).on_mouse_down(gpui::MouseButton::Left, cx.listener(move |app, _ev, _window, cx| {
                         let text = format!(
-                            "Autark {} · {} · {} · prefix={} · home={} · theme={} · index={}",
+                            "Autark {} · {} · {} · префикс={} · дом={} · тема={} · индекс={}",
                             autark_core::VERSION,
                             app.boot_info.arch,
                             platform::device_description(),
@@ -462,22 +463,22 @@ pub fn render_settings(app: &mut AutarkApp, _window: &mut Window, cx: &mut Conte
                             index_settings
                         );
                         platform::set_clipboard(&text);
-                        app.show_toast("diagnostics copied", false, cx);
+                        app.show_toast("диагностика скопирована", false, cx);
                     })))
-                    .child(text_btn("share", false, &p).on_mouse_down(gpui::MouseButton::Left, cx.listener(|app, _ev, _window, cx| {
+                    .child(text_btn("поделиться", false, &p).on_mouse_down(gpui::MouseButton::Left, cx.listener(|app, _ev, _window, cx| {
                         let text = format!(
-                            "Autark {} on {} ({}). Theme: {}",
+                            "Autark {} на {} ({}). Тема: {}",
                             autark_core::VERSION,
                             platform::device_description(),
                             app.boot_info.arch,
                             app.theme.name
                         );
                         platform::share_text(&text);
-                        app.show_toast("shared", false, cx);
+                        app.show_toast("отправлено", false, cx);
                     })))
                     .into_any_element(),
             ),
-            row("Icons & font", &p, div().text_size(px(10.5)).text_color(c(p.muted)).child("JetBrainsMono Nerd Font (OFL-1.1)").into_any_element()),
+            row("Шрифт и значки", &p, div().text_size(px(10.5)).text_color(c(p.muted)).child("JetBrainsMono Nerd Font (OFL-1.1)").into_any_element()),
         ],
     ));
 

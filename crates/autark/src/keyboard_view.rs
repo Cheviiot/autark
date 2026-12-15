@@ -75,9 +75,9 @@ fn build_alpha_rows(app: &AutarkApp) -> Vec<Vec<KeyDef>> {
     rows.truncate(3);
     let bottom = vec![
         token_w("symbols", 1.25),
-        token_w("bksp", 1.25),
+        token_w("bksp", 1.5),
         token_w("lang", 0.95),
-        token_w("space", 4.0),
+        token_w("space", 3.75),
         token_w(",", 0.95),
         token_w(".", 0.95),
         token_w("enter", 1.5),
@@ -135,49 +135,49 @@ fn label_for(app: &AutarkApp, action: &KeyAction, shift: bool) -> String {
         KeyAction::Char { normal, shifted } => {
             let ch = if shift { *shifted } else { *normal };
             if ch == ' ' {
-                "space".into()
+                "пробел".into()
             } else {
                 ch.to_string()
             }
         }
         KeyAction::Named(n) => match n {
-            NamedKey::Backspace => "bksp".into(),
-            NamedKey::Enter => "enter".into(),
+            NamedKey::Backspace => "стереть".into(),
+            NamedKey::Enter => "ввод".into(),
             NamedKey::Esc => "esc".into(),
             other => other.label(),
         },
         KeyAction::Modifier(m) => match m {
             autark_core::Modifier::Ctrl => "ctrl".into(),
             autark_core::Modifier::Alt => "alt".into(),
-            autark_core::Modifier::Shift => "shift".into(),
+            autark_core::Modifier::Shift => "смена".into(),
             autark_core::Modifier::Super => "super".into(),
         },
         KeyAction::Layer(layer) => match layer {
-            Layer::Alpha => "abc".into(),
+            Layer::Alpha => "абв".into(),
             Layer::Symbols => {
                 if app.keyboard.layer == Layer::Symbols {
-                    "abc".into()
+                    "абв".into()
                 } else {
                     "?123".into()
                 }
             }
-            Layer::Fn => "fn".into(),
+            Layer::Fn => "доп.".into(),
         },
         KeyAction::ToggleLanguage => {
             let layout = app.layouts.resolve(&app.current_layout_name());
             layout.title.clone()
         }
-        KeyAction::SystemKeyboard => "sys".into(),
-        KeyAction::HideKeyboard => "hide".into(),
+        KeyAction::SystemKeyboard => "сист.".into(),
+        KeyAction::HideKeyboard => "скрыть".into(),
         KeyAction::QuickCommand(i) => app
             .config
             .keyboard
             .quick_commands
             .get(*i)
             .cloned()
-            .unwrap_or_else(|| "cmd".into()),
-        KeyAction::Copy => "copy".into(),
-        KeyAction::Paste => "paste".into(),
+            .unwrap_or_else(|| "ком.".into()),
+        KeyAction::Copy => "копир.".into(),
+        KeyAction::Paste => "встав.".into(),
     }
 }
 
@@ -236,17 +236,17 @@ fn build_keyboard_element(
 ) -> AnyElement {
     let shift_active = app.keyboard.mods.shift.is_active();
     let mut toolbar = vec![
-        token_w("esc", 1.15),
-        token_w("ctrl", 1.0),
-        token_w("alt", 0.9),
-        token_w("super", 1.1),
-        token_w("tab", 1.0),
+        token_w("esc", 1.05),
+        token_w("ctrl", 0.95),
+        token_w("alt", 0.85),
+        token_w("super", 1.0),
+        token_w("tab", 0.95),
         token_w("fn", 0.95),
     ];
     if app.config.keyboard.allow_system_keyboard {
-        toolbar.push(token_w("sys", 0.95));
+        toolbar.push(token_w("sys", 1.0));
     }
-    toolbar.push(token_w("hide", 0.95));
+    toolbar.push(token_w("hide", 1.2));
 
     let mut rows: Vec<(Vec<KeyDef>, f32)> = vec![(toolbar, toolbar_h)];
     let content_rows = match app.keyboard.layer {

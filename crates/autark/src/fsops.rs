@@ -188,7 +188,7 @@ fn add_zip_dir(
 
 fn create_tar_zst(src: &Path, archive: &Path) -> io::Result<()> {
     let parent = src.parent().unwrap_or(Path::new("."));
-    let name = src.file_name().ok_or_else(|| io::Error::new(io::ErrorKind::InvalidInput, "no file name"))?;
+    let name = src.file_name().ok_or_else(|| io::Error::new(io::ErrorKind::InvalidInput, "нет имени файла"))?;
     let file = File::create(archive)?;
     let enc = zstd::stream::write::Encoder::new(file, 9)?;
     let mut builder = tar::Builder::new(enc);
@@ -215,7 +215,7 @@ pub fn extract_archive(archive: &Path, dest: &Path) -> io::Result<()> {
             .map(|_| ())
             .map_err(|e| io::Error::new(io::ErrorKind::InvalidData, e))
     } else {
-        Err(io::Error::new(io::ErrorKind::InvalidInput, "supported archives: .zip and .tar.zst"))
+        Err(io::Error::new(io::ErrorKind::InvalidInput, "поддерживаются архивы .zip и .tar.zst"))
     }
 }
 
@@ -226,7 +226,7 @@ fn extract_zip(archive: &Path, dest: &Path) -> io::Result<()> {
     for i in 0..zip.len() {
         let mut entry = zip.by_index(i)?;
         let Some(enclosed) = entry.enclosed_name().map(|p| p.to_path_buf()) else {
-            return Err(io::Error::new(io::ErrorKind::InvalidData, "unsafe path in zip archive"));
+            return Err(io::Error::new(io::ErrorKind::InvalidData, "небезопасный путь в zip-архиве"));
         };
         let out_path = dest.join(enclosed);
         if entry.is_dir() {

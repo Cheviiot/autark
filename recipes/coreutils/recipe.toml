@@ -1,7 +1,7 @@
 name = "coreutils"
 version = "0.13.0"
 revision = 1
-description = "Modern Rust implementation of the GNU coreutils"
+description = "Современная реализация coreutils на Rust"
 license = "MIT"
 homepage = "https://github.com/uutils/coreutils"
 license_files = ["LICENSE"]

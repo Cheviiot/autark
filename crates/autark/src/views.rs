@@ -31,9 +31,9 @@ fn render_modal(app: &mut AutarkApp, _window: &mut Window, cx: &mut Context<Auta
             let focused = app.input.is_some();
             (
                 m.title.clone(),
-                input_box(&text, "type here…", focused, &p, false, true).into_any_element(),
+                input_box(&text, "введите здесь…", focused, &p, false, true).into_any_element(),
                 m.error.clone(),
-                "OK".to_string(),
+                "ОК".to_string(),
                 true,
             )
         }
@@ -77,7 +77,7 @@ fn render_modal(app: &mut AutarkApp, _window: &mut Window, cx: &mut Context<Auta
         .gap(px(6.0))
         .child(
             crate::ui::soft_button(div(), &p, false)
-                .child("cancel")
+                .child("отмена")
                 .on_mouse_down(gpui::MouseButton::Left, cx.listener(|app, _ev, _window, cx| app.close_modal(cx))),
         )
         .child(
@@ -181,14 +181,23 @@ impl gpui::Render for AutarkApp {
                     }
                 }),
             );
-        let mut column = div().size_full().flex().flex_col().child(
-            div()
-                .flex_1()
-                .min_h_0()
-                .relative()
-                .overflow_hidden()
-                .child(content),
-        );
+        let (sa_top, sa_bottom, sa_left, sa_right) = crate::ui::safe_area(window);
+        let mut column = div()
+            .size_full()
+            .flex()
+            .flex_col()
+            .pt(px(sa_top))
+            .pb(px(sa_bottom))
+            .pl(px(sa_left))
+            .pr(px(sa_right))
+            .child(
+                div()
+                    .flex_1()
+                    .min_h_0()
+                    .relative()
+                    .overflow_hidden()
+                    .child(content),
+            );
         if keyboard_visible {
             column = column.child(render_keyboard(self, window, cx));
         }

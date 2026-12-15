@@ -1,7 +1,7 @@
 name = "bat"
 version = "0.27.0"
 revision = 1
-description = "Cat clone with syntax highlighting and Git integration"
+description = "Замена cat с подсветкой синтаксиса и интеграцией с Git"
 license = "MIT OR Apache-2.0"
 homepage = "https://github.com/sharkdp/bat"
 license_files = ["LICENSE-APACHE", "LICENSE"]

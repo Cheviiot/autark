@@ -2,7 +2,7 @@
   "name": "eza",
   "version": "0.23.5",
   "revision": 1,
-  "description": "Modern replacement for ls",
+  "description": "Современная замена ls",
   "license": "MIT",
   "homepage": "https://github.com/eza-community/eza",
   "recipe": "recipes/eza/recipe.toml",

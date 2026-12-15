@@ -132,7 +132,7 @@ impl KeyDef {
         match chars.as_slice() {
             [c] => Ok(Self::new(KeyAction::Char { normal: *c, shifted: shifted_char(*c) })),
             [a, b] => Ok(Self::new(KeyAction::Char { normal: *a, shifted: *b })),
-            _ => Err(format!("unknown key token {token:?}")),
+            _ => Err(format!("неизвестный токен клавиши {token:?}")),
         }
     }
 }
@@ -184,17 +184,17 @@ impl LayoutDef {
 
     pub fn validate(&self) -> Result<(), String> {
         if self.name.trim().is_empty() || self.title.trim().is_empty() {
-            return Err("layout name and title must not be empty".into());
+            return Err("имя и заголовок раскладки не должны быть пустыми".into());
         }
         if self.rows.is_empty() || self.rows.len() > 4 {
-            return Err(format!("layout {} must have 1 to 4 rows", self.name));
+            return Err(format!("раскладка {} должна содержать от 1 до 4 рядов", self.name));
         }
         for row in &self.rows {
             if row.is_empty() || row.len() > 14 {
-                return Err(format!("layout {} has an empty or oversized row", self.name));
+                return Err(format!("раскладка {} содержит пустой или слишком длинный ряд", self.name));
             }
             for token in row {
-                KeyDef::from_token(token).map_err(|e| format!("layout {}: {e}", self.name))?;
+                KeyDef::from_token(token).map_err(|e| format!("раскладка {}: {e}", self.name))?;
             }
         }
         Ok(())
@@ -228,7 +228,7 @@ impl LayoutRegistry {
         let mut layouts = BTreeMap::new();
         for (name, text) in BUILTIN_LAYOUTS {
             let layout = LayoutDef::from_toml(text)
-                .unwrap_or_else(|e| panic!("built-in layout {name} invalid: {e}"));
+                .unwrap_or_else(|e| panic!("встроенная раскладка {name} некорректна: {e}"));
             layouts.insert(layout.name.clone(), layout);
         }
         Self { layouts }
@@ -268,7 +268,7 @@ impl LayoutRegistry {
             .get(name)
             .or_else(|| self.layouts.get("en"))
             .or_else(|| self.layouts.values().next())
-            .expect("at least one built-in layout")
+            .expect("нужна хотя бы одна встроенная раскладка")
     }
 
     pub fn list(&self) -> Vec<&LayoutDef> {

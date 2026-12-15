@@ -303,7 +303,7 @@ checksum = "1505bd5d3d116872e7271a6d4e16d81d0c8570876c8de68093a09ac269d8aac0"
 
 [[package]]
 name = "autark"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "alacritty_terminal",
  "android-activity",
@@ -332,7 +332,7 @@ dependencies = [
 
 [[package]]
 name = "autark-cli"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "autark-core",
  "autark-pkg",
@@ -342,7 +342,7 @@ dependencies = [
 
 [[package]]
 name = "autark-core"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -352,14 +352,14 @@ dependencies = [
 
 [[package]]
 name = "autark-exec"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "libc",
 ]
 
 [[package]]
 name = "autark-pkg"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "anyhow",
  "autark-core",
@@ -381,7 +381,7 @@ dependencies = [
 
 [[package]]
 name = "autark-runtime"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "autark-core",
  "futures",
@@ -391,7 +391,7 @@ dependencies = [
 
 [[package]]
 name = "autark-ssh"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "autark-core",
  "futures",

@@ -96,7 +96,7 @@ pub struct TunnelDef {
 
 impl TunnelDef {
     pub fn label(&self) -> String {
-        let name = if self.name.trim().is_empty() { "tunnel" } else { self.name.as_str() };
+        let name = if self.name.trim().is_empty() { "туннель" } else { self.name.as_str() };
         format!("{} · 127.0.0.1:{} → {}:{}", name, self.local_port, self.remote_host, self.remote_port)
     }
 }
@@ -219,10 +219,10 @@ pub fn generate_key(sp: &SshPaths, name: &str) -> Result<KeyInfo, SshError> {
     sp.ensure().map_err(SshError::Io)?;
     let mut rng = rand_core::UnwrapErr(getrandom::SysRng);
     let key = PrivateKey::random(&mut rng, Algorithm::Ed25519)
-        .map_err(|e| SshError::Key(format!("key generation failed: {e}")))?;
+        .map_err(|e| SshError::Key(format!("не удалось создать ключ: {e}")))?;
     let pem = key
         .to_openssh(LineEnding::LF)
-        .map_err(|e| SshError::Key(format!("key encoding failed: {e}")))?;
+        .map_err(|e| SshError::Key(format!("не удалось закодировать ключ: {e}")))?;
     let private_path = sp.keys_dir.join(&name);
     write_atomic(&private_path, pem.as_bytes()).map_err(SshError::Io)?;
     #[cfg(unix)]
@@ -233,7 +233,7 @@ pub fn generate_key(sp: &SshPaths, name: &str) -> Result<KeyInfo, SshError> {
     let public = key.public_key();
     let openssh = public
         .to_openssh()
-        .map_err(|e| SshError::Key(format!("public key encoding failed: {e}")))?;
+        .map_err(|e| SshError::Key(format!("не удалось закодировать открытый ключ: {e}")))?;
     write_atomic(&sp.keys_dir.join(format!("{name}.pub")), format!("{openssh}\n").as_bytes())
         .map_err(SshError::Io)?;
     Ok(KeyInfo {
@@ -257,10 +257,10 @@ pub fn import_key(sp: &SshPaths, name: &str, source: &Path) -> Result<KeyInfo, S
     sp.ensure().map_err(SshError::Io)?;
     let text = fs::read_to_string(source).map_err(SshError::Io)?;
     let key = PrivateKey::from_openssh(text.trim())
-        .map_err(|e| SshError::Key(format!("invalid OpenSSH private key: {e}")))?;
+        .map_err(|e| SshError::Key(format!("неверный закрытый ключ OpenSSH: {e}")))?;
     let pem = key
         .to_openssh(LineEnding::LF)
-        .map_err(|e| SshError::Key(format!("key encoding failed: {e}")))?;
+        .map_err(|e| SshError::Key(format!("не удалось закодировать ключ: {e}")))?;
     let dest = sp.keys_dir.join(&name);
     write_atomic(&dest, pem.as_bytes()).map_err(SshError::Io)?;
     #[cfg(unix)]
@@ -295,7 +295,7 @@ fn sanitize_name(name: &str) -> Result<String, SshError> {
         || !name.chars().all(|c| c.is_ascii_alphanumeric() || matches!(c, '-' | '_' | '.'))
         || name.starts_with('.')
     {
-        return Err(SshError::Key(format!("invalid key name {name:?}")));
+        return Err(SshError::Key(format!("неверное имя ключа {name:?}")));
     }
     Ok(name.to_string())
 }
@@ -303,8 +303,8 @@ fn sanitize_name(name: &str) -> Result<String, SshError> {
 fn load_private_key(sp: &SshPaths, name: &str) -> Result<PrivateKey, SshError> {
     let name = sanitize_name(name)?;
     let path = sp.keys_dir.join(&name);
-    let text = fs::read_to_string(&path).map_err(|e| SshError::Key(format!("cannot read key {name}: {e}")))?;
-    PrivateKey::from_openssh(text.trim()).map_err(|e| SshError::Key(format!("invalid key {name}: {e}")))
+    let text = fs::read_to_string(&path).map_err(|e| SshError::Key(format!("не удалось прочитать ключ {name}: {e}")))?;
+    PrivateKey::from_openssh(text.trim()).map_err(|e| SshError::Key(format!("неверный ключ {name}: {e}")))
 }
 
 /// Trust-on-first-use known_hosts file.
@@ -380,7 +380,7 @@ impl client::Handler for ClientHandler {
                 .fingerprint(HashAlg::Sha256)
                 .to_string();
             *self.rejected.lock().expect("mutex") = Some(format!(
-                "server host key mismatch for {} (got {fp}); remove the entry from known_hosts to trust the new key",
+                "ключ узла {} не совпадает (получен {fp}); удалите запись из known_hosts, чтобы принять новый ключ",
                 self.known_hosts.host_key
             ));
         }
@@ -392,21 +392,21 @@ impl client::Handler for ClientHandler {
 
 #[derive(Debug, thiserror::Error)]
 pub enum SshError {
-    #[error("io error: {0}")]
+    #[error("ошибка ввода-вывода: {0}")]
     Io(#[from] io::Error),
-    #[error("ssh error: {0}")]
+    #[error("ошибка SSH: {0}")]
     Ssh(String),
-    #[error("key error: {0}")]
+    #[error("ошибка ключа: {0}")]
     Key(String),
-    #[error("profile {0:?} not found")]
+    #[error("профиль {0:?} не найден")]
     ProfileNotFound(String),
-    #[error("tunnel {0:?} not found")]
+    #[error("туннель {0:?} не найден")]
     TunnelNotFound(String),
-    #[error("authentication failed for {0}")]
+    #[error("не удалось войти на {0}")]
     AuthFailed(String),
-    #[error("password required")]
+    #[error("требуется пароль")]
     PasswordRequired,
-    #[error("sftp error: {0}")]
+    #[error("ошибка SFTP: {0}")]
     Sftp(String),
 }
 
@@ -433,7 +433,7 @@ pub async fn connect_profile(
     password: Option<&str>,
 ) -> Result<SshConnection, SshError> {
     if profile.host.trim().is_empty() {
-        return Err(SshError::Ssh("profile host is empty".into()));
+        return Err(SshError::Ssh("адрес хоста в профиле пуст".into()));
     }
     sp.ensure()?;
     let known_hosts = KnownHosts::load(sp.known_hosts.clone(), &profile.host, profile.port);
@@ -449,7 +449,7 @@ pub async fn connect_profile(
         if let Some(reason) = rejected.lock().expect("mutex").clone() {
             SshError::Ssh(reason)
         } else {
-            SshError::Ssh(format!("connection to {} failed: {e}", profile.target()))
+            SshError::Ssh(format!("не удалось подключиться к {}: {e}", profile.target()))
         }
     })?;
 
@@ -467,7 +467,7 @@ pub async fn connect_profile(
             handle
                 .authenticate_publickey(profile.user.clone(), key)
                 .await
-                .map_err(|e| SshError::Ssh(format!("authentication error: {e}")))?
+                .map_err(|e| SshError::Ssh(format!("ошибка входа: {e}")))?
         }
         AuthMethod::Password => {
             let Some(password) = password else {
@@ -476,7 +476,7 @@ pub async fn connect_profile(
             handle
                 .authenticate_password(profile.user.clone(), password.to_string())
                 .await
-                .map_err(|e| SshError::Ssh(format!("authentication error: {e}")))?
+                .map_err(|e| SshError::Ssh(format!("ошибка входа: {e}")))?
         }
     };
     if !auth_result.success() {
@@ -497,11 +497,11 @@ impl SshConnection {
             .handle
             .channel_open_session()
             .await
-            .map_err(|e| SshError::Ssh(format!("channel open failed: {e}")))?;
+            .map_err(|e| SshError::Ssh(format!("не удалось открыть канал: {e}")))?;
         channel
             .exec(true, command.as_bytes().to_vec())
             .await
-            .map_err(|e| SshError::Ssh(format!("exec failed: {e}")))?;
+            .map_err(|e| SshError::Ssh(format!("ошибка выполнения: {e}")))?;
         let mut channel = channel;
         let mut out = ExecOutput { stdout: Vec::new(), stderr: Vec::new(), exit_code: None };
         while let Some(msg) = channel.wait().await {
@@ -588,16 +588,16 @@ pub async fn interactive_shell(
         .handle
         .channel_open_session()
         .await
-        .map_err(|e| SshError::Ssh(format!("channel open failed: {e}")))?;
+        .map_err(|e| SshError::Ssh(format!("не удалось открыть канал: {e}")))?;
     let (cols, rows) = terminal_size();
     channel
         .request_pty(true, "xterm-256color", cols, rows, 0, 0, &[])
         .await
-        .map_err(|e| SshError::Ssh(format!("pty request failed: {e}")))?;
+        .map_err(|e| SshError::Ssh(format!("не удалось запросить PTY: {e}")))?;
     channel
         .request_shell(true)
         .await
-        .map_err(|e| SshError::Ssh(format!("shell request failed: {e}")))?;
+        .map_err(|e| SshError::Ssh(format!("не удалось запустить оболочку: {e}")))?;
 
     let _tty = RawTty::enable();
     let (mut read_half, write_half) = channel.split();
@@ -664,15 +664,15 @@ pub async fn run_tunnel<F>(
 where
     F: FnMut(String) + Send,
 {
-    on_status(format!("connecting to {}…", profile.target()));
+    on_status(format!("подключение к {}…", profile.target()));
     let conn = connect_profile(sp, profile, password).await?;
     let handle = Arc::new(conn.handle);
     let addr: SocketAddr = ([127, 0, 0, 1], tunnel.local_port).into();
     let listener = tokio::net::TcpListener::bind(addr)
         .await
-        .map_err(|e| SshError::Ssh(format!("cannot bind 127.0.0.1:{}: {e}", tunnel.local_port)))?;
+        .map_err(|e| SshError::Ssh(format!("не удалось занять 127.0.0.1:{}: {e}", tunnel.local_port)))?;
     on_status(format!(
-        "listening 127.0.0.1:{} → {}:{}",
+        "слушаю 127.0.0.1:{} → {}:{}",
         tunnel.local_port, tunnel.remote_host, tunnel.remote_port
     ));
     loop {
@@ -695,25 +695,25 @@ where
                                     let mut remote = channel.into_stream();
                                     let _ = tokio::io::copy_bidirectional(&mut stream, &mut remote).await;
                                 }
-                                Err(e) => log_tunnel_error(&format!("{peer}: channel open failed: {e}")),
+                                Err(e) => log_tunnel_error(&format!("{peer}: не удалось открыть канал: {e}")),
                             }
                         });
                     }
                     Err(e) => {
-                        on_status(format!("accept error: {e}"));
+                        on_status(format!("ошибка приёма: {e}"));
                         break;
                     }
                 }
             }
         }
     }
-    on_status("stopped".into());
+    on_status("остановлен".into());
     let _ = handle.disconnect(russh::Disconnect::ByApplication, "", "en").await;
     Ok(())
 }
 
 fn log_tunnel_error(message: &str) {
-    eprintln!("autark tunnel: {message}");
+    eprintln!("туннель autark: {message}");
 }
 
 // ── SFTP ─────────────────────────────────────────────────────────────────────
@@ -741,15 +741,15 @@ pub async fn connect_sftp(
         .handle
         .channel_open_session()
         .await
-        .map_err(|e| SshError::Sftp(format!("channel open failed: {e}")))?;
+        .map_err(|e| SshError::Sftp(format!("не удалось открыть канал: {e}")))?;
     channel
         .request_subsystem(true, "sftp")
         .await
-        .map_err(|e| SshError::Sftp(format!("sftp subsystem failed: {e}")))?;
+        .map_err(|e| SshError::Sftp(format!("ошибка подсистемы SFTP: {e}")))?;
     let stream = channel.into_stream();
     let session = SftpSession::new(stream)
         .await
-        .map_err(|e| SshError::Sftp(format!("sftp init failed: {e}")))?;
+        .map_err(|e| SshError::Sftp(format!("ошибка запуска SFTP: {e}")))?;
     session.set_timeout(20);
     Ok(SftpConnection { session, _conn: conn })
 }

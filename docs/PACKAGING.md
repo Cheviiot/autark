@@ -88,14 +88,14 @@ committed.
 ```sh
 # one architecture
 python3 tools/package_build.py --arch aarch64 \
-  --packages ncurses,bash,coreutils,ripgrep,fd-find,bat,eza,zoxide,starship,autark
+  --packages ncurses,bash,coreutils,tar,gzip,less,nano,htop,jq,ripgrep,fd-find,bat,eza,zoxide,starship,autark
 
 # package URLs for a release
 AUTARK_PACKAGE_BASE_URL=https://github.com/Cheviiot/autark/releases/download/packages-v1 \
   python3 tools/package_build.py --arch aarch64 --packages …
 ```
 
-Bootstrap archives are assembled from the base set:
+Bootstrap archives are assembled from the base set (ncurses, bash, coreutils, tar, gzip, less, nano, htop, jq, autark, ripgrep, fd-find, bat, eza, zoxide, starship):
 
 ```sh
 python3 tools/build_bootstrap.py --arch aarch64

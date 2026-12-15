@@ -2,7 +2,7 @@
   "name": "fd-find",
   "version": "10.5.2",
   "revision": 1,
-  "description": "Simple and fast find alternative",
+  "description": "Быстрый поиск файлов (замена find)",
   "license": "MIT OR Apache-2.0",
   "homepage": "https://github.com/sharkdp/fd",
   "recipe": "recipes/fd-find/recipe.toml",

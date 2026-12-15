@@ -33,6 +33,12 @@ Bundled packages (built from recipes/)
 - eza 0.23.5 — MIT
 - zoxide 0.11.0 — MIT
 - starship 1.28.0 — ISC
+- tar (GNU tar) 1.35 — GPL-3.0-or-later
+- gzip 1.13 — GPL-3.0-or-later
+- less 668 — GPL-3.0-or-later OR BSD-2-Clause
+- nano 8.6 — GPL-3.0-or-later
+- htop 3.4.1 — GPL-2.0-or-later
+- jq 1.7.1 — MIT (со встроенной библиотекой Oniguruma, BSD-2-Clause)
 
 Fonts
 -----

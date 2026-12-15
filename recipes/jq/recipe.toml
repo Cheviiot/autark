@@ -1,0 +1,15 @@
+name = "jq"
+version = "1.7.1"
+revision = 1
+description = "Обработка JSON из командной строки"
+license = "MIT AND BSD-2-Clause"
+homepage = "https://jqlang.github.io/jq/"
+license_files = ["COPYING"]
+arch = ["aarch64", "x86_64"]
+
+[[sources]]
+url = "https://github.com/jqlang/jq/releases/download/jq-1.7.1/jq-1.7.1.tar.gz"
+sha256 = "478c9ca129fd2e3443fe27314b455e211e0d8c60bc8ff7df703873deeee580c2"
+
+[build]
+type = "script"

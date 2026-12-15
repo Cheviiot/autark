@@ -162,7 +162,7 @@ impl FilesState {
                 None
             }
             Err(err) => {
-                let msg = format!("cannot open {}: {err}", target.display());
+                let msg = format!("не удалось открыть {}: {err}", target.display());
                 self.panes[pane].location = FileLocation::Local(target);
                 self.panes[pane].entries.clear();
                 self.panes[pane].error = Some(err.to_string());
@@ -213,12 +213,12 @@ impl FilesState {
         tx: UnboundedSender<AppMessage>,
     ) {
         let Some(profile) = ssh_config.profiles.iter().find(|p| p.id == profile_id).cloned() else {
-            let _ = tx.unbounded_send(AppMessage::Files(FilesMessage::OperationDone(Err(format!("SSH profile {profile_id} not found")))));
+            let _ = tx.unbounded_send(AppMessage::Files(FilesMessage::OperationDone(Err(format!("SSH-профиль {profile_id} не найден")))));
             return;
         };
         if profile.auth == autark_ssh::AuthMethod::Password {
             let _ = tx.unbounded_send(AppMessage::Files(FilesMessage::OperationDone(Err(
-                "SFTP with password profiles is not available; use a key profile".into(),
+                "SFTP с профилем по паролю недоступен; используйте профиль с ключом".into(),
             ))));
             return;
         }
@@ -324,18 +324,18 @@ impl FilesState {
 
     pub fn do_new_dir(&mut self, pane: usize, name: &str) -> Result<(), String> {
         if name.contains('/') {
-            return Err("name must not contain '/'".into());
+            return Err("имя не должно содержать '/'".into());
         }
         match self.panes[pane].location.clone() {
             FileLocation::Local(path) => {
-                std::fs::create_dir_all(path.join(name)).map_err(|e| format!("mkdir failed: {e}"))?;
+                std::fs::create_dir_all(path.join(name)).map_err(|e| format!("не удалось создать папку: {e}"))?;
                 self.load_local(pane, path, true);
                 Ok(())
             }
             FileLocation::Sftp { profile_id, path } => {
                 let target = format!("{}/{}", path.trim_end_matches('/'), name);
                 let _ = (profile_id, target);
-                Err("creating SFTP directories is handled asynchronously from the Files toolbar".into())
+                Err("создание папок SFTP выполняется асинхронно из панели «Файлы»".into())
             }
             FileLocation::Saf { doc_uri, .. } => {
                 platform::saf_mkdir(&doc_uri, name)?;
@@ -346,10 +346,10 @@ impl FilesState {
 
     pub fn do_rename(&mut self, pane: usize, original: &Path, name: &str) -> Result<(), String> {
         if name.contains('/') {
-            return Err("name must not contain '/'".into());
+            return Err("имя не должно содержать '/'".into());
         }
         let new_path = original.parent().unwrap_or(Path::new("/")).join(name);
-        std::fs::rename(original, &new_path).map_err(|e| format!("rename failed: {e}"))?;
+        std::fs::rename(original, &new_path).map_err(|e| format!("не удалось переименовать: {e}"))?;
         if let Some(dir) = self.current_local_dir(pane) {
             self.load_local(pane, dir, true);
         }
@@ -357,12 +357,12 @@ impl FilesState {
     }
 
     pub fn do_archive(&mut self, pane: usize, source: &Path, name: &str) -> Result<(), String> {
-        let dir = self.current_local_dir(pane).ok_or("archives are available in local panes")?;
+        let dir = self.current_local_dir(pane).ok_or("архивы доступны только в локальных панелях")?;
         let dest = dir.join(name);
         if dest.exists() {
-            return Err(format!("{} already exists", dest.display()));
+            return Err(format!("{} уже существует", dest.display()));
         }
-        fsops::create_archive(source, &dest).map_err(|e| format!("archive failed: {e}"))?;
+        fsops::create_archive(source, &dest).map_err(|e| format!("ошибка архивации: {e}"))?;
         self.load_local(pane, dir, true);
         Ok(())
     }
@@ -431,13 +431,13 @@ impl FilesState {
     ) {
         if name.contains('/') || name.is_empty() {
             let _ = tx.unbounded_send(AppMessage::Files(FilesMessage::OperationDone(Err(
-                "name must not contain '/'".into(),
+                "имя не должно содержать '/'".into(),
             ))));
             return;
         }
         let Some(profile) = ssh_config.profiles.iter().find(|p| p.id == profile_id).cloned() else {
             let _ = tx.unbounded_send(AppMessage::Files(FilesMessage::OperationDone(Err(
-                "SSH profile not found".into(),
+                "SSH-профиль не найден".into(),
             ))));
             return;
         };
@@ -452,8 +452,8 @@ impl FilesState {
                 conn.mkdir(&target).await.map_err(|e| e.to_string())
             });
             let msg = match result {
-                Ok(()) => Ok(format!("created {target}")),
-                Err(e) => Err(format!("mkdir failed: {e}")),
+                Ok(()) => Ok(format!("создано {target}")),
+                Err(e) => Err(format!("не удалось создать папку: {e}")),
             };
             let _ = tx_inner.unbounded_send(AppMessage::Files(FilesMessage::SftpOperationDone {
                 pane,
@@ -475,9 +475,9 @@ impl FilesState {
 
 fn toolbar_button(label: &str, p: &Palette) -> gpui::Div {
     crate::ui::soft_button(div(), p, false)
-        .px(px(6.0))
-        .py(px(3.0))
-        .text_size(px(10.5))
+        .px(px(5.0))
+        .py(px(2.0))
+        .text_size(px(10.0))
         .child(label.to_string())
 }
 
@@ -494,9 +494,9 @@ fn pane_header(app: &AutarkApp, pane_idx: usize, p: &Palette) -> AnyElement {
             } else if let Some(rest) = s.strip_prefix(&format!("{home}/")) {
                 format!("~/{rest}")
             } else if s == prefix {
-                "prefix".into()
+                "префикс".into()
             } else if let Some(rest) = s.strip_prefix(&format!("{prefix}/")) {
-                format!("prefix/{rest}")
+                format!("префикс/{rest}")
             } else {
                 s
             }
@@ -519,7 +519,7 @@ fn pane_header(app: &AutarkApp, pane_idx: usize, p: &Palette) -> AnyElement {
         .border_color(if active { c(p.accent) } else { c(p.border) })
         .text_size(px(10.5))
         .text_color(if active { c(p.fg) } else { c(p.muted) })
-        .child(div().text_size(px(9.5)).font_weight(FontWeight::BOLD).text_color(if active { c(p.accent) } else { c(p.muted) }).child(if pane_idx == 0 { "L" } else { "R" }))
+        .child(div().text_size(px(9.5)).font_weight(FontWeight::BOLD).text_color(if active { c(p.accent) } else { c(p.muted) }).child(if pane_idx == 0 { "Л" } else { "П" }))
         .child(
             div()
                 .flex_1()
@@ -600,19 +600,19 @@ impl AutarkApp {
         let location = self.files.panes[pane].location.clone();
         match location {
             FileLocation::Local(_) => {
-                self.open_prompt("New directory", "Name for the new folder in this pane", "", PromptAction::FilesNewDir { pane }, cx);
+                self.open_prompt("Новая папка", "Имя новой папки в этой панели", "", PromptAction::FilesNewDir { pane }, cx);
             }
             FileLocation::Sftp { profile_id, path } => {
                 self.open_prompt(
-                    "New directory (SFTP)",
-                    "Name for the remote folder",
+                    "Новая папка (SFTP)",
+                    "Имя удалённой папки",
                     "",
                     PromptAction::FilesSftpMkdir { pane, profile_id, path },
                     cx,
                 );
             }
             FileLocation::Saf { .. } => {
-                self.open_prompt("New directory (SAF)", "Name for the new document tree folder", "", PromptAction::FilesNewDir { pane }, cx);
+                self.open_prompt("Новая папка (SAF)", "Имя новой папки в дереве документов", "", PromptAction::FilesNewDir { pane }, cx);
             }
         }
     }
@@ -621,18 +621,18 @@ impl AutarkApp {
         let pane = self.files.active;
         let location = self.files.panes[pane].location.clone();
         let Some(entry) = self.files.panes[pane].selected_entry().cloned() else {
-            self.show_toast("select an entry first", false, cx);
+            self.show_toast("сначала выберите элемент", false, cx);
             return;
         };
         match location {
             FileLocation::Local(_) => {
                 if let Some(original) = entry.local {
                     let initial = original.file_name().and_then(|n| n.to_str()).unwrap_or("").to_string();
-                    self.open_prompt("Rename", "New name for the selected entry", initial, PromptAction::FilesRename { pane, original }, cx);
+                    self.open_prompt("Переименовать", "Новое имя выбранного элемента", initial, PromptAction::FilesRename { pane, original }, cx);
                 }
             }
             _ => {
-                self.show_toast("rename is available for local panes in this build", false, cx);
+                self.show_toast("переименование пока доступно только в локальных панелях", false, cx);
             }
         }
     }
@@ -641,7 +641,7 @@ impl AutarkApp {
         let pane = self.files.active;
         let location = self.files.panes[pane].location.clone();
         let Some(entry) = self.files.panes[pane].selected_entry().cloned() else {
-            self.show_toast("select an entry first", false, cx);
+            self.show_toast("сначала выберите элемент", false, cx);
             return;
         };
         match location {
@@ -649,16 +649,16 @@ impl AutarkApp {
                 let Some(path) = entry.local else { return };
                 if self.config.files.confirm_delete {
                     self.open_confirm(
-                        "Delete entry?",
-                        format!("{} will be removed permanently.", path.display()),
-                        "Delete",
+                        "Удалить элемент?",
+                        format!("{} будет удалён безвозвратно.", path.display()),
+                        "Удалить",
                         ConfirmAction::FilesDelete { pane, path },
                         cx,
                     );
                 } else {
                     match fsops::remove_any(&path) {
                         Ok(()) => self.files_refresh(cx),
-                        Err(e) => self.show_toast(format!("delete failed: {e}"), true, cx),
+                        Err(e) => self.show_toast(format!("ошибка удаления: {e}"), true, cx),
                     }
                 }
             }
@@ -677,8 +677,8 @@ impl AutarkApp {
                         conn.remove(&remote, is_dir).await.map_err(|e| e.to_string())
                     });
                     let msg = match result {
-                        Ok(()) => Ok(format!("removed {remote}")),
-                        Err(e) => Err(format!("delete failed: {e}")),
+                        Ok(()) => Ok(format!("удалено {remote}")),
+                        Err(e) => Err(format!("ошибка удаления: {e}")),
                     };
                     let _ = tx.unbounded_send(AppMessage::Files(FilesMessage::SftpOperationDone {
                         pane,
@@ -706,43 +706,43 @@ impl AutarkApp {
     fn files_archive(&mut self, cx: &mut Context<Self>) {
         let pane = self.files.active;
         if self.files.panes[pane].location.local_path().is_none() {
-            self.show_toast("archives are created from local panes", false, cx);
+            self.show_toast("архивы создаются в локальных панелях", false, cx);
             return;
         }
         let Some(entry) = self.files.panes[pane].selected_entry().cloned() else {
-            self.show_toast("select an entry to compress", false, cx);
+            self.show_toast("выберите элемент для архивации", false, cx);
             return;
         };
         let Some(source) = entry.local else { return };
         let default_name = format!("{}.tar.zst", entry.name);
-        self.open_prompt("Create archive", "Output file (.tar.zst or .zip)", default_name, PromptAction::FilesArchive { pane, source }, cx);
+        self.open_prompt("Создать архив", "Имя файла (.tar.zst или .zip)", default_name, PromptAction::FilesArchive { pane, source }, cx);
     }
 
     fn files_extract(&mut self, cx: &mut Context<Self>) {
         let pane = self.files.active;
         let Some(dir) = self.files.panes[pane].location.local_path().map(|p| p.to_path_buf()) else {
-            self.show_toast("extract is available in local panes", false, cx);
+            self.show_toast("распаковка доступна в локальных панелях", false, cx);
             return;
         };
         let Some(entry) = self.files.panes[pane].selected_entry().cloned() else {
-            self.show_toast("select a .zip or .tar.zst archive", false, cx);
+            self.show_toast("выберите архив .zip или .tar.zst", false, cx);
             return;
         };
         let Some(path) = entry.local else { return };
         let name = entry.name.clone();
         if !(name.ends_with(".zip") || name.ends_with(".tar.zst") || name.ends_with(".tzst")) {
-            self.show_toast("supported archives: .zip and .tar.zst", false, cx);
+            self.show_toast("поддерживаются архивы .zip и .tar.zst", false, cx);
             return;
         }
         let stem = name.trim_end_matches(".tar.zst").trim_end_matches(".tzst").trim_end_matches(".zip");
         let dest = fsops::unique_destination(&dir, stem);
         match fsops::extract_archive(&path, &dest) {
             Ok(()) => {
-                let msg = format!("extracted to {}", dest.file_name().and_then(|n| n.to_str()).unwrap_or("folder"));
+                let msg = format!("распаковано в {}", dest.file_name().and_then(|n| n.to_str()).unwrap_or("папка"));
                 self.files.load_local(pane, dir, self.config.files.show_hidden);
                 self.show_toast(msg, false, cx);
             }
-            Err(e) => self.show_toast(format!("extract failed: {e}"), true, cx),
+            Err(e) => self.show_toast(format!("ошибка распаковки: {e}"), true, cx),
         }
         cx.notify();
     }
@@ -751,7 +751,7 @@ impl AutarkApp {
         let src_pane = self.files.active;
         let dst_pane = 1 - src_pane;
         let Some(entry) = self.files.panes[src_pane].selected_entry().cloned() else {
-            self.show_toast("select an entry first", false, cx);
+            self.show_toast("сначала выберите элемент", false, cx);
             return;
         };
         let src_loc = self.files.panes[src_pane].location.clone();
@@ -771,7 +771,7 @@ impl AutarkApp {
                 };
                 match result {
                     Ok(()) => {
-                        let verb = if move_it { "moved" } else { "copied" };
+                        let verb = if move_it { "перенесено" } else { "скопировано" };
                         let msg = format!("{verb} {} → {}", entry.name, dest.display());
                         for i in [src_pane, dst_pane] {
                             if let Some(dir) = self.files.panes[i].location.local_path().map(|p| p.to_path_buf()) {
@@ -780,12 +780,12 @@ impl AutarkApp {
                         }
                         self.show_toast(msg, false, cx);
                     }
-                    Err(e) => self.show_toast(format!("transfer failed: {e}"), true, cx),
+                    Err(e) => self.show_toast(format!("ошибка передачи: {e}"), true, cx),
                 }
             }
             (FileLocation::Local(_), FileLocation::Sftp { profile_id, path: remote_dir }) => {
                 let Some(local) = entry.local else {
-                    self.show_toast("directories can be uploaded after archiving", false, cx);
+                    self.show_toast("папки можно загрузить после архивации", false, cx);
                     return;
                 };
                 let Some(profile) = self.ssh_config.profiles.iter().find(|p| p.id == profile_id).cloned() else { return };
@@ -805,9 +805,9 @@ impl AutarkApp {
                             if move_it {
                                 let _ = fsops::remove_any(&local_clone);
                             }
-                            Ok(format!("uploaded {name} → {remote}"))
+                            Ok(format!("загружено {name} → {remote}"))
                         }
-                        Err(e) => Err(format!("upload failed: {e}")),
+                        Err(e) => Err(format!("ошибка загрузки: {e}")),
                     };
                     let _ = tx.unbounded_send(AppMessage::Files(FilesMessage::SftpOperationDone {
                         pane: dst_pane,
@@ -821,7 +821,7 @@ impl AutarkApp {
             }
             (FileLocation::Sftp { profile_id, path: remote_dir }, FileLocation::Local(dst_dir)) => {
                 if entry.is_dir {
-                    self.show_toast("download individual files; directories can be fetched as archives", false, cx);
+                    self.show_toast("скачивайте отдельные файлы; папки — архивом", false, cx);
                     return;
                 }
                 let Some(profile) = self.ssh_config.profiles.iter().find(|p| p.id == profile_id).cloned() else { return };
@@ -841,8 +841,8 @@ impl AutarkApp {
                         Ok::<(), String>(())
                     });
                     let msg = match result {
-                        Ok(_) => Ok(format!("downloaded {name} → {}", dest.display())),
-                        Err(e) => Err(format!("download failed: {e}")),
+                        Ok(_) => Ok(format!("скачано {name} → {}", dest.display())),
+                        Err(e) => Err(format!("ошибка скачивания: {e}")),
                     };
                     let _ = tx.unbounded_send(AppMessage::Files(FilesMessage::SftpOperationDone {
                         pane: src_pane,
@@ -856,7 +856,7 @@ impl AutarkApp {
             }
             (FileLocation::Saf { .. }, FileLocation::Local(dst_dir)) => {
                 if entry.is_dir {
-                    self.show_toast("SAF folders cannot be imported recursively in this build", false, cx);
+                    self.show_toast("папки SAF пока нельзя импортировать рекурсивно", false, cx);
                     return;
                 }
                 let Some(uri) = entry.remote_doc else { return };
@@ -866,19 +866,19 @@ impl AutarkApp {
                         if let Some(dir) = self.files.panes[dst_pane].location.local_path().map(|p| p.to_path_buf()) {
                             self.files.load_local(dst_pane, dir, self.config.files.show_hidden);
                         }
-                        self.show_toast(format!("imported {} → {}", entry.name, dest.display()), false, cx);
+                        self.show_toast(format!("импортировано {} → {}", entry.name, dest.display()), false, cx);
                     }
-                    Err(e) => self.show_toast(format!("SAF import failed: {e}"), true, cx),
+                    Err(e) => self.show_toast(format!("ошибка импорта SAF: {e}"), true, cx),
                 }
             }
-            _ => self.show_toast("select a local source and a local/SFTP destination", false, cx),
+            _ => self.show_toast("выберите локальный источник и назначение (локально или SFTP)", false, cx),
         }
         cx.notify();
     }
 
     fn files_start_sftp(&mut self, cx: &mut Context<Self>) {
         if self.ssh_config.profiles.is_empty() {
-            self.show_toast("add a key-based SSH profile first (SSH tool)", false, cx);
+            self.show_toast("сначала добавьте SSH-профиль с ключом (инструмент SSH)", false, cx);
             return;
         }
         let profiles = self.ssh_config.profiles.clone();
@@ -895,7 +895,7 @@ impl AutarkApp {
 
     fn files_start_saf(&mut self, cx: &mut Context<Self>) {
         if !platform::IS_ANDROID {
-            self.show_toast("SAF is available on Android only", false, cx);
+            self.show_toast("SAF доступен только на Android", false, cx);
             return;
         }
         if let Err(e) = platform::saf_pick_tree() {
@@ -1001,10 +1001,10 @@ fn render_pane(app: &mut AutarkApp, pane_idx: usize, p: &Palette, cx: &mut Conte
         );
     }
     if loading {
-        list = list.child(div().p(px(8.0)).text_size(px(10.5)).text_color(c(p.muted)).child("loading…"));
+        list = list.child(div().p(px(8.0)).text_size(px(10.5)).text_color(c(p.muted)).child("загрузка…"));
     }
     if !loading && total == 0 && pane.error.is_none() {
-        list = list.child(div().p(px(8.0)).text_size(px(10.5)).text_color(c(p.muted)).child("empty directory"));
+        list = list.child(div().p(px(8.0)).text_size(px(10.5)).text_color(c(p.muted)).child("пусто"));
     }
     for (idx, entry) in entries.iter().enumerate() {
         let is_sel = selected == Some(idx);
@@ -1100,50 +1100,69 @@ pub fn render_files(app: &mut AutarkApp, _window: &mut gpui::Window, cx: &mut Co
         .border_color(c(p.border))
         .child(
             crate::ui::soft_button(div(), &p, false)
-                .child("← terminal")
+                .child("← терминал")
                 .on_mouse_down(MouseButton::Left, cx.listener(|app, _ev, _window, cx| app.open_tool(Tool::Terminal, cx))),
         )
-        .child(div().text_size(px(13.0)).font_weight(FontWeight::BOLD).child("Files"))
+        .child(div().text_size(px(13.0)).font_weight(FontWeight::BOLD).child("Файлы"))
         .child(div().flex_1())
         .child(crate::menu_view::menu_button(&p, cx));
 
-    let actions: Vec<AnyElement> = vec![
-        action_button(app, "up", &p, cx, |a, cx| a.files_up(cx)),
+    let nav_actions: Vec<AnyElement> = vec![
+        action_button(app, "вверх", &p, cx, |a, cx| a.files_up(cx)),
         action_button(app, "~", &p, cx, |a, cx| a.files_go_local(a.paths.home.clone(), cx)),
-        action_button(app, "prefix", &p, cx, |a, cx| a.files_go_local(a.paths.prefix.clone(), cx)),
+        action_button(app, "префикс", &p, cx, |a, cx| a.files_go_local(a.paths.prefix.clone(), cx)),
         action_button(app, "/", &p, cx, |a, cx| a.files_go_local(PathBuf::from("/"), cx)),
         action_button(app, "SAF", &p, cx, |a, cx| a.files_start_saf(cx)),
         action_button(app, "SFTP", &p, cx, |a, cx| a.files_start_sftp(cx)),
         crate::ui::soft_button(div(), &p, app.config.files.show_hidden)
-            .px(px(6.0))
-            .py(px(3.0))
-            .text_size(px(10.5))
-            .child(if app.config.files.show_hidden { "hidden ✓" } else { "hidden" })
+            .px(px(5.0))
+            .py(px(2.0))
+            .text_size(px(10.0))
+            .child(if app.config.files.show_hidden { "скрытые ✓" } else { "скрытые" })
             .on_mouse_down(MouseButton::Left, cx.listener(|app, _ev, _window, cx| app.files_toggle_hidden(cx)))
             .into_any_element(),
-        action_button(app, "new dir", &p, cx, |a, cx| a.files_new_dir(cx)),
-        action_button(app, "rename", &p, cx, |a, cx| a.files_rename(cx)),
-        action_button(app, "delete", &p, cx, |a, cx| a.files_delete(cx)),
-        action_button(app, "compress", &p, cx, |a, cx| a.files_archive(cx)),
-        action_button(app, "extract", &p, cx, |a, cx| a.files_extract(cx)),
-        action_button(app, "copy →", &p, cx, |a, cx| a.files_copy_move(false, cx)),
-        action_button(app, "move →", &p, cx, |a, cx| a.files_copy_move(true, cx)),
-        action_button(app, "refresh", &p, cx, |a, cx| a.files_refresh(cx)),
+        action_button(app, "обнов.", &p, cx, |a, cx| a.files_refresh(cx)),
+    ];
+    let op_actions: Vec<AnyElement> = vec![
+        action_button(app, "+папка", &p, cx, |a, cx| a.files_new_dir(cx)),
+        action_button(app, "переим.", &p, cx, |a, cx| a.files_rename(cx)),
+        action_button(app, "удал.", &p, cx, |a, cx| a.files_delete(cx)),
+        action_button(app, "архив", &p, cx, |a, cx| a.files_archive(cx)),
+        action_button(app, "распак.", &p, cx, |a, cx| a.files_extract(cx)),
+        action_button(app, "копия →", &p, cx, |a, cx| a.files_copy_move(false, cx)),
+        action_button(app, "перенос →", &p, cx, |a, cx| a.files_copy_move(true, cx)),
     ];
 
     let toolbar = div()
         .w_full()
         .flex()
-        .flex_row()
-        .flex_wrap()
-        .items_center()
-        .gap(px(4.0))
-        .px(px(8.0))
-        .py(px(5.0))
+        .flex_col()
+        .gap(px(3.0))
+        .px(px(6.0))
+        .py(px(4.0))
         .bg(c(p.bg))
         .border_b_1()
         .border_color(c(p.border))
-        .children(actions);
+        .child(
+            div()
+                .w_full()
+                .flex()
+                .flex_row()
+                .flex_wrap()
+                .items_center()
+                .gap(px(3.0))
+                .children(nav_actions),
+        )
+        .child(
+            div()
+                .w_full()
+                .flex()
+                .flex_row()
+                .flex_wrap()
+                .items_center()
+                .gap(px(3.0))
+                .children(op_actions),
+        );
 
     let panes = div()
         .flex()
@@ -1167,8 +1186,8 @@ pub fn render_files(app: &mut AutarkApp, _window: &mut gpui::Window, cx: &mut Co
         .border_color(c(p.border))
         .text_size(px(9.5))
         .text_color(c(p.muted))
-        .child(div().flex_1().min_w_0().overflow_hidden().whitespace_nowrap().child("tap twice to open · copy/move goes to the other pane"))
-        .child(format!("active: {}", if app.files.active == 0 { "left" } else { "right" }));
+        .child(div().flex_1().min_w_0().overflow_hidden().whitespace_nowrap().child("дважды — открыть · копия/перенос в другую панель"))
+        .child(format!("активна: {}", if app.files.active == 0 { "левая" } else { "правая" }));
 
     div()
         .size_full()

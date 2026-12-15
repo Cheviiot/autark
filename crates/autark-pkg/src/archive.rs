@@ -14,17 +14,17 @@ pub const MAX_ENTRIES: usize = 200_000;
 
 #[derive(Debug, thiserror::Error)]
 pub enum ArchiveError {
-    #[error("io error: {0}")]
+    #[error("ошибка ввода-вывода: {0}")]
     Io(#[from] io::Error),
-    #[error("unsafe archive entry path {0:?}")]
+    #[error("небезопасный путь в архиве {0:?}")]
     UnsafePath(String),
-    #[error("unsafe archive link {0:?} -> {1:?}")]
+    #[error("небезопасная ссылка в архиве {0:?} -> {1:?}")]
     UnsafeLink(String, String),
-    #[error("archive exceeds size limits")]
+    #[error("архив превышает допустимый размер")]
     TooLarge,
-    #[error("unsupported archive entry type for {0:?}")]
+    #[error("неподдерживаемый тип записи архива для {0:?}")]
     Unsupported(String),
-    #[error("checksum mismatch: expected {expected}, got {actual}")]
+    #[error("несовпадение контрольной суммы: ожидалось {expected}, получено {actual}")]
     ChecksumMismatch { expected: String, actual: String },
 }
 

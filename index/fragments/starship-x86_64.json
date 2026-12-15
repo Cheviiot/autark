@@ -2,7 +2,7 @@
   "name": "starship",
   "version": "1.28.0",
   "revision": 1,
-  "description": "Minimal, fast and customizable shell prompt",
+  "description": "Минималистичная настраиваемая подсказка оболочки",
   "license": "ISC",
   "homepage": "https://starship.rs",
   "recipe": "recipes/starship/recipe.toml",

@@ -1,0 +1,16 @@
+name = "less"
+version = "668"
+revision = 1
+description = "Постраничный просмотр текста в терминале"
+license = "GPL-3.0-or-later OR BSD-2-Clause"
+homepage = "https://greenwoodsoftware.com/less/"
+license_files = ["COPYING", "LICENSE"]
+arch = ["aarch64", "x86_64"]
+deps = ["ncurses>=6.5"]
+
+[[sources]]
+url = "https://greenwoodsoftware.com/less/less-668.tar.gz"
+sha256 = "2819f55564d86d542abbecafd82ff61e819a3eec967faa36cd3e68f1596a44b8"
+
+[build]
+type = "script"

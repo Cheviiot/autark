@@ -79,10 +79,10 @@ impl ChildExit {
 
     pub fn describe(&self) -> String {
         match (self.code, self.signal) {
-            (Some(0), _) => "exited normally".into(),
-            (Some(c), _) => format!("exited with status {c}"),
-            (_, Some(s)) => format!("terminated by signal {s}"),
-            _ => "terminated".into(),
+            (Some(0), _) => "завершено нормально".into(),
+            (Some(c), _) => format!("код выхода {c}"),
+            (_, Some(s)) => format!("завершено сигналом {s}"),
+            _ => "завершено".into(),
         }
     }
 }

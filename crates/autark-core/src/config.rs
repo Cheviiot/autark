@@ -209,11 +209,11 @@ impl Default for PackagesConfig {
 
 #[derive(Debug, thiserror::Error)]
 pub enum ConfigError {
-    #[error("cannot read {path}: {source}")]
+    #[error("не удалось прочитать {path}: {source}")]
     Read { path: String, source: io::Error },
-    #[error("cannot parse {path}: {source}")]
+    #[error("не удалось разобрать {path}: {source}")]
     Parse { path: String, source: toml::de::Error },
-    #[error("cannot write {path}: {source}")]
+    #[error("не удалось записать {path}: {source}")]
     Write { path: String, source: io::Error },
 }
 

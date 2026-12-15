@@ -39,7 +39,7 @@ cargo test --workspace --exclude autark
 # 3. Packages (per architecture; repeat with --arch x86_64)
 AUTARK_PACKAGE_BASE_URL=https://github.com/Cheviiot/autark/releases/download/packages-v1 \
   python3 tools/package_build.py --arch aarch64 \
-  --packages ncurses,bash,coreutils,ripgrep,fd-find,bat,eza,zoxide,starship,autark
+  --packages ncurses,bash,coreutils,tar,gzip,less,nano,htop,jq,ripgrep,fd-find,bat,eza,zoxide,starship,autark
 
 # 4. Native libraries for the APK (builds libautark.so and the exec shim)
 python3 tools/build_android.py --profile release --abis arm64-v8a --skip-apk

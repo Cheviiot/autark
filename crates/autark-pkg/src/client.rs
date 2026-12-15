@@ -21,25 +21,25 @@ const MAX_ARCHIVE_BYTES: u64 = 512 * 1024 * 1024;
 
 #[derive(Debug, thiserror::Error)]
 pub enum PkgError {
-    #[error("io error: {0}")]
+    #[error("ошибка ввода-вывода: {0}")]
     Io(#[from] std::io::Error),
-    #[error("index error: {0}")]
+    #[error("ошибка индекса: {0}")]
     Index(#[from] IndexError),
-    #[error("dependency error: {0}")]
+    #[error("ошибка зависимостей: {0}")]
     Resolve(#[from] ResolveError),
-    #[error("network error: {0}")]
+    #[error("сетевая ошибка: {0}")]
     Network(String),
-    #[error("archive error: {0}")]
+    #[error("ошибка архива: {0}")]
     Archive(#[from] ArchiveError),
-    #[error("transaction error: {0}")]
+    #[error("ошибка транзакции: {0}")]
     Txn(#[from] TxnError),
-    #[error("unknown package {0:?}")]
+    #[error("неизвестный пакет {0:?}")]
     UnknownPackage(String),
-    #[error("package {0:?} is not installed")]
+    #[error("пакет {0:?} не установлен")]
     NotInstalled(String),
-    #[error("cannot remove {package}: required by {dependents}")]
+    #[error("нельзя удалить {package}: от него зависят {dependents}")]
     Dependents { package: String, dependents: String },
-    #[error("invalid package specification {0:?}")]
+    #[error("неверное описание пакета {0:?}")]
     InvalidSpec(String),
     #[error("{0}")]
     Message(String),
@@ -150,7 +150,7 @@ impl PkgManager {
     /// Load the verified cached index without network access.
     pub fn cached_index(&self) -> Result<IndexPayload, PkgError> {
         let bytes = fs::read(self.index_cache()).map_err(|e| {
-            PkgError::Message(format!("no cached package index ({}): {e}", self.index_cache().display()))
+            PkgError::Message(format!("нет кэша индекса пакетов ({}): {e}", self.index_cache().display()))
         })?;
         let file = IndexFile::parse_and_verify(&bytes, &self.trust)?;
         Ok(file.payload)
@@ -384,14 +384,14 @@ impl PkgManager {
             let src = Path::new(path);
             let meta_len = fs::metadata(src).map(|m| m.len()).unwrap_or(0);
             if meta_len > MAX_ARCHIVE_BYTES {
-                return Err(PkgError::Message(format!("{}: archive too large", meta.name)));
+                return Err(PkgError::Message(format!("{}: архив слишком большой", meta.name)));
             }
             fs::copy(src, &tmp)?;
             meta_len
         } else if meta.url.starts_with("https://") {
             download_to_file(&meta.url, &tmp, meta.download_size, &meta.name, progress)?
         } else {
-            return Err(PkgError::Message(format!("unsupported package URL {}", meta.url)));
+            return Err(PkgError::Message(format!("неподдерживаемый URL пакета {}", meta.url)));
         };
         progress(Progress::Verifying { package: meta.name.clone() });
         let actual = archive::sha256_file(&tmp)?;
@@ -413,7 +413,7 @@ impl PkgManager {
         progress: &mut dyn FnMut(Progress),
     ) -> Result<InstallReport, PkgError> {
         if plan.actions.is_empty() {
-            progress(Progress::Done("everything is already up to date".into()));
+            progress(Progress::Done("всё уже актуально".into()));
             return Ok(InstallReport::default());
         }
         self.recover()?;
@@ -432,7 +432,7 @@ impl PkgManager {
                 let meta = &action.package;
                 progress(Progress::Message(format!(
                     "{} {} ({}/{})",
-                    match action.kind { ActionKind::Install => "installing", ActionKind::Upgrade => "upgrading" },
+                    match action.kind { ActionKind::Install => "установка", ActionKind::Upgrade => "обновление" },
                     meta.full_name(),
                     idx + 1,
                     plan.actions.len()
@@ -473,10 +473,10 @@ impl PkgManager {
         match result {
             Ok(()) => {
                 let summary = if report.installed.is_empty() && report.upgraded.is_empty() {
-                    "nothing to do".to_string()
+                    "нечего делать".to_string()
                 } else {
                     format!(
-                        "installed {} package(s), upgraded {} package(s)",
+                        "установлено пакетов: {}, обновлено: {}",
                         report.installed.len(),
                         report.upgraded.len()
                     )
@@ -596,7 +596,7 @@ impl PkgManager {
             new_db.packages.remove(&pkg.name);
         }
         txn::apply_remove(&self.paths, removed, &new_db)?;
-        progress(Progress::Done(format!("removed {} package(s)", removed.len())));
+        progress(Progress::Done(format!("удалено пакетов: {}", removed.len())));
         Ok(())
     }
 
@@ -654,12 +654,12 @@ pub fn fetch_url(url: &str, max_bytes: u64) -> Result<Vec<u8>, PkgError> {
     if let Some(path) = url.strip_prefix("file://") {
         let meta = fs::metadata(path).map_err(|e| PkgError::Network(format!("{path}: {e}")))?;
         if meta.len() > max_bytes {
-            return Err(PkgError::Network(format!("{path}: exceeds size limit")));
+            return Err(PkgError::Network(format!("{path}: превышен лимит размера")));
         }
         return fs::read(path).map_err(PkgError::Io);
     }
     if !url.starts_with("https://") && !url.starts_with("http://") {
-        return Err(PkgError::Network(format!("unsupported URL {url}")));
+        return Err(PkgError::Network(format!("неподдерживаемый URL {url}")));
     }
     let agent = ureq::AgentBuilder::new()
         .timeout_connect(std::time::Duration::from_secs(20))
@@ -676,7 +676,7 @@ pub fn fetch_url(url: &str, max_bytes: u64) -> Result<Vec<u8>, PkgError> {
         .read_to_end(&mut bytes)
         .map_err(|e| PkgError::Network(format!("{url}: {e}")))?;
     if bytes.len() as u64 > max_bytes {
-        return Err(PkgError::Network(format!("{url}: exceeds size limit")));
+        return Err(PkgError::Network(format!("{url}: превышен лимит размера")));
     }
     Ok(bytes)
 }
@@ -702,7 +702,7 @@ fn download_to_file(
         .and_then(|v| v.parse::<u64>().ok())
         .unwrap_or(expected_total);
     if total > MAX_ARCHIVE_BYTES {
-        return Err(PkgError::Message(format!("{package}: archive too large ({total} bytes)")));
+        return Err(PkgError::Message(format!("{package}: архив слишком большой ({total} байт)")));
     }
     let mut reader = response.into_reader();
     let mut file = fs::File::create(dest)?;
@@ -717,7 +717,7 @@ fn download_to_file(
         done += n as u64;
         if done > MAX_ARCHIVE_BYTES {
             let _ = fs::remove_file(dest);
-            return Err(PkgError::Message(format!("{package}: archive exceeds size limit")));
+            return Err(PkgError::Message(format!("{package}: архив превышает лимит размера")));
         }
         file.write_all(&buf[..n])?;
         if done - last_report >= 128 * 1024 || done == total {
