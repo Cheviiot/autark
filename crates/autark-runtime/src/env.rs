@@ -42,6 +42,14 @@ pub fn build_shell_env(
         "STARSHIP_CONFIG".into(),
         format!("{home}/.config/autark/starship.toml"),
     );
+    // Connect the native Autark MCP server in OpenCode automatically.
+    let opencode_config = autark_core::opencode::config_path(paths);
+    if opencode_config.is_file() {
+        env.insert(
+            "OPENCODE_CONFIG".into(),
+            opencode_config.to_string_lossy().into_owned(),
+        );
+    }
 
     if android {
         env.insert("ANDROID_ROOT".into(), "/system".into());
@@ -102,6 +110,22 @@ mod tests {
         assert_eq!(env["HOME"], "/app/home");
         assert_eq!(env["AUTARK_THEME"], "nord");
         assert!(!env.contains_key("LD_PRELOAD"));
+        assert!(!env.contains_key("OPENCODE_CONFIG"));
+    }
+
+    #[test]
+    fn shell_env_exports_managed_opencode_config_when_present() {
+        let root = std::env::temp_dir().join(format!("autark-env-oc-test-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        let paths = AutarkPaths::new(root.join("usr"), root.join("home"));
+        std::fs::create_dir_all(paths.config_dir()).unwrap();
+        std::fs::write(paths.config_dir().join("opencode.json"), b"{}").unwrap();
+        let env = build_shell_env(&paths, &BTreeMap::new(), false);
+        assert_eq!(
+            env["OPENCODE_CONFIG"],
+            paths.config_dir().join("opencode.json").to_string_lossy()
+        );
+        std::fs::remove_dir_all(&root).unwrap();
     }
 
     #[test]

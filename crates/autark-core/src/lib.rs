@@ -5,8 +5,10 @@
 
 pub mod color;
 pub mod config;
+pub mod ipc;
 pub mod keyboard;
 pub mod layout;
+pub mod opencode;
 pub mod paths;
 pub mod state;
 pub mod theme;

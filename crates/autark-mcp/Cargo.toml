@@ -1,0 +1,17 @@
+[package]
+name = "autark-mcp"
+description = "Native Model Context Protocol server for Autark"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+autark-core = { path = "../autark-core" }
+autark-pkg = { path = "../autark-pkg" }
+autark-runtime = { path = "../autark-runtime" }
+autark-ssh = { path = "../autark-ssh" }
+serde.workspace = true
+serde_json.workspace = true
+base64.workspace = true
+libc.workspace = true

@@ -60,7 +60,8 @@ SSH и SFTP\n\
 ОКРУЖЕНИЕ\n\
   autark status                       сведения об окружении\n\
   autark doctor                       проверка состояния среды\n\
-  autark theme list | set <тема>     управление темами оформления\n"
+  autark theme list | set <тема>     управление темами оформления\n\
+  autark mcp                          нативный MCP-сервер (stdio) для OpenCode\n"
     )
 }
 
@@ -86,6 +87,11 @@ fn run(args: &[String]) -> Result<i32, String> {
         "status" => cmd_status(),
         "doctor" => cmd_doctor(),
         "theme" | "themes" => cmd_theme(rest),
+        "mcp" => {
+            let paths = AutarkPaths::from_env();
+            autark_mcp::run_stdio(paths).map_err(|e| format!("ошибка MCP-сервера: {e}"))?;
+            Ok(0)
+        }
         "ssh" => cmd_ssh(args.get(2).map(String::as_str).unwrap_or(""), if args.len() > 3 { &args[3..] } else { &[] }),
         "sftp" => cmd_sftp(args.get(2).map(String::as_str).unwrap_or(""), if args.len() > 3 { &args[3..] } else { &[] }),
         other => Err(format!("неизвестная команда {other:?}; выполните `autark help`")),

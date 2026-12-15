@@ -30,8 +30,8 @@ DEFAULT_BUILD = Path.home() / ".cache/agent-work/build/autark/android"
 DEFAULT_NDK = "29.0.14206865"
 MIN_SDK = 36
 TARGET_SDK = 36
-VERSION_NAME = "0.3.0"
-VERSION_CODE = 3
+VERSION_NAME = "0.4.0"
+VERSION_CODE = 4
 BUILD_TOOLS_PREF = "36.1.0"
 
 ABIS = {

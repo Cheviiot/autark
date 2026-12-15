@@ -35,6 +35,27 @@ pub enum Tool {
 }
 
 impl Tool {
+    pub fn id(&self) -> &'static str {
+        match self {
+            Tool::Terminal => "terminal",
+            Tool::Files => "files",
+            Tool::Ssh => "ssh",
+            Tool::Packages => "packages",
+            Tool::Settings => "settings",
+            Tool::Themes => "themes",
+        }
+    }
+    pub fn from_id(id: &str) -> Option<Tool> {
+        match id {
+            "terminal" => Some(Tool::Terminal),
+            "files" => Some(Tool::Files),
+            "ssh" => Some(Tool::Ssh),
+            "packages" => Some(Tool::Packages),
+            "settings" => Some(Tool::Settings),
+            "themes" => Some(Tool::Themes),
+            _ => None,
+        }
+    }
     pub fn label(&self) -> &'static str {
         match self {
             Tool::Terminal => "Терминал",
@@ -264,6 +285,7 @@ pub enum AppMessage {
     Packages(PackagesMessage),
     Ssh(SshMessage),
     ImeText(String),
+    Ipc(crate::ipc::IpcUiRequest),
 }
 
 pub struct AutarkApp {
@@ -346,6 +368,8 @@ impl AutarkApp {
         let pkg_manager = PkgManager::new(paths.clone(), arch);
 
         let (bg_tx, mut bg_rx): (UnboundedSender<AppMessage>, UnboundedReceiver<AppMessage>) = unbounded();
+        let ipc_tx = bg_tx.clone();
+        let ipc_paths = paths.clone();
         let focus_handle = cx.focus_handle();
         #[cfg(target_os = "android")]
         {
@@ -431,6 +455,9 @@ impl AutarkApp {
             ime_task: None,
         };
 
+        // Local IPC server for the native MCP server and CLI tools.
+        crate::ipc::serve(ipc_paths, ipc_tx);
+
         // First shell session: launch immediately so the app opens in a terminal.
         match app.spawn_shell_pane(cx) {
             Ok(pane_id) => {
@@ -491,6 +518,9 @@ impl AutarkApp {
             }
             AppMessage::ImeText(text) => {
                 self.on_ime_text(&text, cx);
+            }
+            AppMessage::Ipc(request) => {
+                self.handle_ipc_request(request, cx);
             }
         }
     }

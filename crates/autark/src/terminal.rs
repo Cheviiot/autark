@@ -252,6 +252,44 @@ impl TerminalEngine {
         self.inner.borrow().term.grid().display_offset()
     }
 
+    /// Plain-text snapshot of the last `max_lines` terminal rows, including
+    /// scrollback when requested.  Used by the native MCP server and IPC.
+    pub fn screen_text(&self, max_lines: usize, include_scrollback: bool) -> String {
+        let inner = self.inner.borrow();
+        let grid = inner.term.grid();
+        let rows = inner.rows;
+        let cols = inner.cols;
+        let history = if include_scrollback { grid.history_size() } else { 0 };
+        let total = history + rows;
+        let take = max_lines.max(1).min(total);
+        let end = rows as i32 - 1;
+        let start = end - take as i32 + 1;
+        let mut lines = Vec::with_capacity(take);
+        for line_idx in start..=end {
+            let mut line = String::with_capacity(cols);
+            for col in 0..cols {
+                let cell = &grid[TermPoint::new(Line(line_idx), Column(col))];
+                if cell
+                    .flags
+                    .intersects(Flags::WIDE_CHAR_SPACER | Flags::LEADING_WIDE_CHAR_SPACER)
+                {
+                    continue;
+                }
+                line.push(if cell.c == '\0' { ' ' } else { cell.c });
+                if let Some(extra) = cell.zerowidth() {
+                    for ch in extra {
+                        line.push(*ch);
+                    }
+                }
+            }
+            lines.push(line.trim_end().to_string());
+        }
+        while lines.last().is_some_and(|line| line.is_empty()) {
+            lines.pop();
+        }
+        lines.join("\n")
+    }
+
     pub fn mark_exited(&self, exit: ChildExit) {
         self.inner.borrow_mut().exited = Some(exit);
     }

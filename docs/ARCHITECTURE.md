@@ -31,6 +31,14 @@ Android запрещает прямой запуск файлов из прив�
 - **Пакеты** (`packages_tool.rs` + `autark-pkg`): GUI и CLI вызывают один `PkgManager`. См. [PACKAGING.md](PACKAGING.md).
 - **Настройки/Темы** (`settings_tool.rs`, `themes_tool.rs`): редактируют конфигурацию и переключают тему на лету; применение темы записывает `~/.config/autark/theme.toml` и `theme.env`, чтобы shell-инструменты (starship, bat, eza и др.) следовали палитре интерфейса.
 
+## MCP и локальный IPC
+
+Нативный MCP-сервер встроен в CLI: `autark mcp` (`crates/autark-mcp`) читает JSON-RPC 2.0 из stdin и пишет ответы в stdout. Сервер реализует классический MCP-хендшейк (`initialize`, `notifications/initialized`, `tools/list`, `tools/call`, `resources/list`, `resources/read`, `prompts/list`) и работает без внешних MCP-библиотек. Инструменты охватывают среду и пакеты (`autark_status`, `autark_doctor`, `autark_run_command`, `autark_packages_*`), конфигурацию и темы, файлы в `~`/префиксе, SSH/SFTP, а также управление запущенным GUI-приложением.
+
+Интеграция с OpenCode включается автоматически. При запуске приложение создаёт управляемый фрагмент `~/.config/autark/opencode.json` с локальным MCP-сервером `autark` (`protocol: legacy`, прямой список инструментов) и не трогает пользовательские `~/.config/opencode/opencode.json(c)`. `autark-runtime::build_shell_env` выставляет `OPENCODE_CONFIG` на этот фрагмент, поэтому OpenCode, запущенный из любого терминала Autark, объединяет его со своей конфигурацией и подключает сервер сразу.
+
+Живым приложением управляет локальный Unix-сокет `$PREFIX/tmp/autark-ipc.sock` (права 0600, приватный каталог приложения). GUI-поток слушает его в отдельном потоке (`crates/autark/src/ipc.rs`), а запросы передаёт в UI через существующий канал `AppMessage::Ipc`, поэтому состояние меняется в UI-потоке GPUI. IPC-методы: `state`, `open_tool`, `reload_config`, `files_open`, `packages_refresh`, `terminal_new_tab`, `terminal_split`, `terminal_close`, `terminal_send`, `terminal_read`. MCP-клиент (`autark_core::ipc::call_app`) подключается к сокету на каждый вызов; если приложение не запущено, GUI-инструменты возвращают понятную ошибку, а остальные инструменты работают headless.
+
 ## Android-обёртка
 
 Android-часть намеренно минимальна:
@@ -42,4 +50,4 @@ Android-часть намеренно минимальна:
 
 ## Первый запуск
 
-`bootstrap.rs` проверяет `$PREFIX/.autark-bootstrap-v1`. Если маркера нет, он читает `assets/bootstrap-<arch>.tar.zst` из APK (собирается `tools/build_bootstrap.py` из базовых пакетов), безопасно распаковывает его через `autark-pkg` и создаёт файлы по умолчанию в `~/.config/autark` и `$HOME`, а также начальную базу установленных пакетов `var/lib/autark/installed.json`. Шрифты загружаются из `$PREFIX/share/fonts` в Cosmic Text при старте.
+`bootstrap.rs` проверяет `$PREFIX/.autark-bootstrap-v2`. Если маркера нет, он читает `assets/bootstrap-<arch>.tar.zst` из APK (собирается `tools/build_bootstrap.py` из базовых пакетов), безопасно распаковывает его через `autark-pkg` и создаёт файлы по умолчанию в `~/.config/autark` и `$HOME`, а также начальную базу установленных пакетов `var/lib/autark/installed.json`. Шрифты загружаются из `$PREFIX/share/fonts` в Cosmic Text при старте.

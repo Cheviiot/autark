@@ -21,6 +21,7 @@ Autark превращает Android-устройство в автономную
 - **Настоящий Unix без root.** Встроенный bootstrap распаковывает в приватный префикс приложения `bash`, `ncurses`, `uutils coreutils`, `busybox`, `tar`, `gzip`, `less`, `nano`, `htop`, `jq`, `ripgrep`, `fd`, `bat`, `eza`, `zoxide`, `starship` и CLI `autark`. Бинарники запускаются через `/system/bin/linker64` с небольшим `LD_PRELOAD`-шимом (`libautark-exec.so`), который обеспечивает работу `execve`/`posix_spawn`, shebang и `env -S` из данных приложения.
 - **Большой каталог пакетов (500+ на каждой архитектуре).** Помимо базового набора доступны 238 пакетов-апплетов BusyBox (`sed`, `awk`, `find`, `vi`, `wget`, `nc`, `ping`, `diff`, `patch`, `xz`, `unzip` и др.) и сотни популярных консольных утилит из crates.io (`opencode`, `inferno`, `comrak`, `hyperfine`, `pastel`, `jql` и др.). Установка одной командой: `pkg install opencode` (ARM64) или `pkg install sed awk find`.
 - **opencode.** Нативная ARM64-сборка AI-агента [opencode](https://github.com/bd-loser/opencode-bionic) (Bionic, без proot/glibc) доступна как пакет `opencode` для `aarch64`: `pkg install opencode`, запуск — `opencode` или `opencode serve`.
+- **Нативный MCP-сервер для OpenCode.** `autark mcp` — встроенный в Autark MCP-сервер (JSON-RPC 2.0 поверх stdio, без внешних SDK). Приложение создаёт управляемый фрагмент `~/.config/autark/opencode.json` и передаёт его OpenCode через `OPENCODE_CONFIG`, поэтому `opencode`, запущенный из терминала Autark, сразу подключает сервер `autark` и его инструменты без правки пользовательской конфигурации: состояние среды и приложения, команды в окружении Autark, файлы, пакеты, настройки и темы, терминалы и инструменты GUI, SSH/SFTP. Ресурсы: `autark://status`, `autark://config`, `autark://themes`, `autark://packages/installed`, `autark://app/state`, `autark://opencode/config`.
 - **Собственный PTY и процессы.** `posix_openpt` + `fork` + `setsid` + `TIOCSCTTY` в `autark-runtime`; сессии, разделения, вкладки, рабочие столы, прокрутка, выделение и копирование/вставка — на Rust.
 - **Встроенная экранная клавиатура.** Английская и русская раскладки (TOML), слой символов, слой `доп.` с F1–F12, стрелками, навигацией, буфером обмена и быстрыми командами; модификаторы с фиксацией, автоповтор, вибрация, прозрачность и высота для портретной/альбомной ориентации; дополнительно системная клавиатура.
 - **Файлы.** Две независимые панели: локальное хранилище, деревья Android SAF и SFTP. Копирование/перенос между панелями, переименование/удаление/создание папок, архивы `.zip` и `.tar.zst`, показ скрытых файлов.
@@ -32,8 +33,8 @@ Autark превращает Android-устройство в автономную
 
 Скачайте APK для своего устройства со страницы [Releases](https://github.com/Cheviiot/autark/releases):
 
-- `autark-0.2.0-arm64-v8a.apk` — телефоны и планшеты (ARM64).
-- `autark-0.2.0-x86_64.apk` — эмуляторы и устройства x86_64.
+- `autark-0.4.0-arm64-v8a.apk` — телефоны и планшеты (ARM64).
+- `autark-0.4.0-x86_64.apk` — эмуляторы и устройства x86_64.
 
 APK подписан и выровнен по страницам 16 КБ. При первом запуске Autark распаковывает встроенный bootstrap (несколько секунд), создаёт конфигурацию по умолчанию и открывает готовую оболочку.
 
@@ -69,6 +70,15 @@ APK подписан и выровнен по страницам 16 КБ. При
 
   GUI SSH создаёт ключи, редактирует профили, запускает туннели и подключает профиль во вкладке терминала; «Файлы» работают с SFTP.
 
+- **MCP и OpenCode.** Установите `opencode` (`pkg install opencode`) и запустите его в терминале Autark — MCP-сервер `autark` подключится автоматически:
+
+  ```sh
+  autark mcp                    # запустить нативный MCP-сервер вручную (stdio)
+  opencode mcp list             # проверить, что сервер autark подключён
+  ```
+
+  Фрагмент конфигурации OpenCode находится в `~/.config/autark/opencode.json` (переменная `OPENCODE_CONFIG`, задаётся оболочкой Autark). Сервер объединяет инструменты `autark_status`, `autark_doctor`, `autark_run_command`, `autark_files_*`, `autark_packages_*`, `autark_config_*`, `autark_themes_list`/`autark_theme_set`, `autark_open_tool`, `autark_terminal_*`, `autark_files_open`, `autark_ssh_*`, `autark_sftp_*`. Управление GUI идёт через локальный IPC-сокет в приватном префиксе (`$PREFIX/tmp/autark-ipc.sock`, режим 0600) и требует запущенного приложения Autark.
+
 ## Состав репозитория
 
 | Путь | Назначение |
@@ -78,7 +88,8 @@ APK подписан и выровнен по страницам 16 КБ. При
 | `crates/autark-exec` | `LD_PRELOAD`-шим `libautark-exec.so` |
 | `crates/autark-pkg` | Подписанный индекс, проверка Ed25519, `resolvo`, транзакции, архивы, HTTP(s)/file-клиент |
 | `crates/autark-ssh` | SSH-профили/ключи/TOFU `known_hosts`, сессии, туннели, SFTP |
-| `crates/autark-cli` | Команды `autark` и `pkg` |
+| `crates/autark-mcp` | Нативный MCP-сервер (`autark mcp`): инструменты, ресурсы, JSON-RPC 2.0 поверх stdio |
+| `crates/autark-cli` | Команды `autark`, `pkg` и `autark mcp` |
 | `crates/autark` | Приложение GPUI Mobile: терминал, клавиатура, меню, Файлы, SSH, Пакеты, Настройки, Темы, JNI-мост, bootstrap |
 | `android/` | Минимальный Android-проект: манифест, ресурсы, Java-адаптеры (`AutarkActivity`, `AutarkStorage`) — без Gradle/AndroidX |
 | `recipes/` | Рецепты 500+ пакетов: базовые (bash, ncurses, coreutils, busybox, tar, gzip, less, nano, htop, jq, ripgrep, fd-find, bat, eza, zoxide, starship, autark), `opencode`, 238 апплетов BusyBox и утилиты из crates.io |

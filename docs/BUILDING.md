@@ -78,7 +78,8 @@ target/release/autark-pkg verify-index --input index/stable.json
 
 ## Тесты
 
-- `cargo test --workspace --exclude autark` запускает модульные тесты core, runtime, exec-шима, пакетного менеджера и SSH, а также `crates/autark-ssh/tests/live.rs`, который поднимает временный локальный `sshd` (если доступен) и проверяет exec, SFTP (загрузка/скачивание/список/переименование/удаление), TOFU `known_hosts` и проброс порта.
+- `cargo test --workspace --exclude autark` запускает модульные тесты core, runtime, exec-шима, пакетного менеджера, MCP-сервера (хендшейк, инструменты, ресурсы, запуск команд и IPC через mock-сокет) и SSH, а также `crates/autark-ssh/tests/live.rs`, который поднимает временный локальный `sshd` (если доступен) и проверяет exec, SFTP (загрузка/скачивание/список/переименование/удаление), TOFU `known_hosts` и проброс порта.
+- Ручная проверка `autark mcp`: подайте на stdin строки JSON-RPC (`initialize`, `tools/list`, `tools/call` с `autark_status` или `autark_run_command`) и проверьте JSON-ответы в stdout; отладочный лог включается `AUTARK_MCP_DEBUG=1` (пишется в stderr).
 - Для Android-крейта приложения — кросс-проверка:
   `cargo check --target aarch64-linux-android -p autark --lib` с переменными NDK clang, как в `tools/build_android.py`.
 - `python3 tools/crate_farm.py` автоматически отбирает популярные binary-крейты из crates.io и генерирует рецепты; `tools/farm_workspace.py` собирает их Cargo-workspace’ами с общим target-кэшем; `tools/publish_packages.py` загружает архивы из `index/stable.json` в `packages-v1`, сверяя SHA-256 с digest’ами GitHub.

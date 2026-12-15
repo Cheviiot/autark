@@ -14,4 +14,5 @@ path = "src/main.rs"
 autark-core = { path = "../autark-core" }
 autark-pkg = { path = "../autark-pkg" }
 autark-ssh = { path = "../autark-ssh" }
+autark-mcp = { path = "../autark-mcp" }
 tokio = { version = "1", features = ["rt", "rt-multi-thread", "macros", "signal", "sync", "time"] }

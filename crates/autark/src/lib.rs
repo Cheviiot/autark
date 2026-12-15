@@ -9,6 +9,7 @@ pub mod bootstrap;
 pub mod files_tool;
 pub mod fsops;
 pub mod input;
+pub mod ipc;
 pub mod keyboard_view;
 pub mod menu_view;
 pub mod packages_tool;

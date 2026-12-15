@@ -13,7 +13,7 @@ use autark_core::config::write_atomic;
 use autark_core::paths::AutarkPaths;
 
 /// Increment when the bootstrap archive layout or default dotfiles change.
-pub const BOOTSTRAP_VERSION: u32 = 1;
+pub const BOOTSTRAP_VERSION: u32 = 2;
 
 pub const DEFAULT_CONFIG: &str = include_str!("../../../config/default/config.toml");
 pub const DEFAULT_BASHRC: &str = include_str!("../../../config/default/bashrc");
@@ -112,6 +112,16 @@ where
             write_default(&target, content).map_err(|e| format!("не удалось записать {}: {e}", target.display()))?;
             created_defaults.push(rel.display().to_string());
         }
+    }
+
+    // Always refresh the Autark-managed OpenCode config fragment so OpenCode
+    // launched from Autark terminals gets the native MCP server immediately.
+    match autark_core::opencode::ensure_config(paths) {
+        Ok(status) if status.created => {
+            created_defaults.push(".config/autark/opencode.json".to_string());
+        }
+        Ok(_) => {}
+        Err(err) => warnings.push(format!("не удалось записать конфигурацию OpenCode: {err}")),
     }
 
     if !paths.bin_dir().join(&autark_core::Config::load(paths).map(|c| c.general.shell).unwrap_or_else(|_| "bash".into())).exists() {
