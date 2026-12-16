@@ -5,14 +5,17 @@ use std::path::{Path, PathBuf};
 use autark_core::{AutarkPaths, Config};
 use autark_ssh::{SshConfig, SshPaths};
 use futures::channel::mpsc::UnboundedSender;
-use gpui::{AnyElement, Context, FontWeight, div, prelude::*, px};
+use gpui::{AnyElement, Context, FontWeight, div, prelude::*, px, relative, rgba};
 
 use crate::app::{
     AppMessage, AutarkApp, ConfirmAction, PromptAction, Tool, palette_for,
 };
 use crate::fsops;
 use crate::platform;
-use crate::ui::{ClickOnRelease as _, Palette, alpha, c};
+use crate::ui::{
+    CONTROL_LINE_HEIGHT, LINE_HEIGHT, Palette, alpha, c, empty_state, font, header_bar,
+    header_title, icon_button, size, space, toolbar_button,
+};
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum FileLocation {
@@ -583,16 +586,7 @@ impl FilesState {
 
 // ── Rendering ────────────────────────────────────────────────────────────────
 
-fn toolbar_button(label: &str, p: &Palette) -> gpui::Div {
-    crate::ui::soft_button(div(), p, false)
-        .px(px(5.0))
-        .py(px(2.0))
-        .text_size(px(10.0))
-        .bg(c(p.bg))
-        .child(label.to_string())
-}
-
-fn pane_header(app: &AutarkApp, pane_idx: usize, p: &Palette) -> AnyElement {
+fn pane_header(app: &AutarkApp, pane_idx: usize, p: &Palette, count: usize) -> AnyElement {
     let pane = &app.files.panes[pane_idx];
     let active = app.files.active == pane_idx;
     let label = match &pane.location {
@@ -628,21 +622,26 @@ fn pane_header(app: &AutarkApp, pane_idx: usize, p: &Palette) -> AnyElement {
     };
     div()
         .w_full()
-        .h(px(24.0))
-        .px(px(6.0))
+        .h(px(size::PANE_HEADER))
+        .flex_shrink_0()
+        .px(px(space::S10))
         .flex()
+        .flex_row()
         .items_center()
-        .gap(px(4.0))
+        .gap(px(space::S8))
         .bg(if active {
-            alpha(p.selection, 0.75)
+            alpha(p.selection, 0.8)
         } else {
             c(p.surface)
         })
-        .text_size(px(10.5))
-        .text_color(if active { c(p.fg) } else { c(p.muted) })
+        .border_b_1()
+        .border_color(c(p.border))
         .child(
             div()
-                .text_size(px(9.5))
+                .flex_shrink_0()
+                .w(px(12.0))
+                .text_size(px(font::SECTION))
+                .line_height(relative(CONTROL_LINE_HEIGHT))
                 .font_weight(FontWeight::BOLD)
                 .text_color(if active { c(p.accent) } else { c(p.muted) })
                 .child(if pane_idx == 0 { "Л" } else { "П" }),
@@ -652,24 +651,33 @@ fn pane_header(app: &AutarkApp, pane_idx: usize, p: &Palette) -> AnyElement {
                 .flex_1()
                 .min_w_0()
                 .overflow_hidden()
-                .whitespace_nowrap().text_ellipsis()
-                .child(if pane.loading {
-                    format!("{label} …")
-                } else {
-                    label
-                }),
+                .whitespace_nowrap()
+                .text_ellipsis()
+                .text_size(px(font::LABEL))
+                .line_height(relative(CONTROL_LINE_HEIGHT))
+                .text_color(if active { c(p.fg) } else { c(p.muted) })
+                .child(if pane.loading { format!("{label} …") } else { label }),
+        )
+        .child(
+            div()
+                .flex_shrink_0()
+                .text_size(px(font::CAPTION))
+                .line_height(relative(CONTROL_LINE_HEIGHT))
+                .text_color(c(p.muted))
+                .child(count.to_string()),
         )
         .into_any_element()
 }
 
 fn action_button(
-    app: &mut AutarkApp,
+    id: &'static str,
     label: &str,
     p: &Palette,
     cx: &mut Context<AutarkApp>,
     action: fn(&mut AutarkApp, &mut Context<AutarkApp>),
 ) -> AnyElement {
-    toolbar_button(label, p)
+    toolbar_button(id, p, false)
+        .child(label.to_string())
         .on_click(cx.listener(move |app, _ev, _window, cx| action(app, cx)))
         .into_any_element()
 }
@@ -1321,12 +1329,15 @@ fn render_pane(
         .min_h_0()
         .overflow_y_scroll()
         .flex()
-        .flex_col();
+        .flex_col()
+        .py(px(space::S4));
     if let Some(err) = error {
         list = list.child(
             div()
-                .p(px(8.0))
-                .text_size(px(10.5))
+                .px(px(space::S12))
+                .py(px(space::S10))
+                .text_size(px(font::CAPTION))
+                .line_height(relative(LINE_HEIGHT))
                 .text_color(c(p.red))
                 .child(err),
         );
@@ -1334,20 +1345,19 @@ fn render_pane(
     if loading {
         list = list.child(
             div()
-                .p(px(8.0))
-                .text_size(px(10.5))
+                .px(px(space::S12))
+                .py(px(space::S10))
+                .text_size(px(font::CAPTION))
                 .text_color(c(p.muted))
                 .child("загрузка…"),
         );
     }
     if !loading && total == 0 && pane.error.is_none() {
-        list = list.child(
-            div()
-                .p(px(8.0))
-                .text_size(px(10.5))
-                .text_color(c(p.muted))
-                .child("пусто"),
-        );
+        list = list.child(empty_state(
+            "Папка пустая",
+            "Здесь пока нет файлов",
+            p,
+        ));
     }
     for (idx, entry) in entries.iter().enumerate() {
         let is_sel = selected == Some(idx);
@@ -1366,38 +1376,60 @@ fn render_pane(
         let mut row = div()
             .id(("file-row", pane_idx * 100_000 + idx))
             .w_full()
-            .h(px(32.0))
+            .flex_shrink_0()
+            .h(px(size::FILE_ROW))
             .flex()
             .flex_row()
             .items_center()
-            .gap(px(5.0))
-            .px(px(6.0))
+            .gap(px(space::S8))
+            .px(px(space::S10))
             .cursor_pointer()
-            .text_size(px(11.0))
+            .text_size(px(font::BODY))
+            .line_height(relative(CONTROL_LINE_HEIGHT))
             .child(
                 div()
-                    .w(px(10.0))
-                    .text_size(px(9.5))
-                    .text_color(if entry.is_dir {
+                    .w(px(2.0))
+                    .h(px(18.0))
+                    .flex_shrink_0()
+                    .rounded(px(1.0))
+                    .bg(if is_sel {
                         c(p.accent)
                     } else {
-                        c(p.muted)
-                    })
+                        alpha(p.accent, 0.0)
+                    }),
+            )
+            .child(
+                div()
+                    .w(px(12.0))
+                    .flex_shrink_0()
+                    .text_size(px(font::SECTION))
+                    .line_height(relative(CONTROL_LINE_HEIGHT))
+                    .font_weight(FontWeight::BOLD)
+                    .text_color(if entry.is_dir { c(p.accent) } else { c(p.muted) })
                     .child(icon),
             )
             .child(
                 div()
                     .flex_1()
+                    .min_w_0()
                     .overflow_hidden()
-                    .whitespace_nowrap().text_ellipsis()
-                    .text_color(if entry.is_dir { c(p.fg) } else { c(p.fg) })
+                    .whitespace_nowrap()
+                    .text_ellipsis()
+                    .text_color(c(p.fg))
                     .child(format!(
                         "{}{}",
                         entry.name,
                         if entry.is_dir { "/" } else { "" }
                     )),
             )
-            .child(div().text_size(px(9.5)).text_color(c(p.muted)).child(size))
+            .child(
+                div()
+                    .flex_shrink_0()
+                    .text_size(px(font::CAPTION))
+                    .line_height(relative(CONTROL_LINE_HEIGHT))
+                    .text_color(c(p.muted))
+                    .child(size),
+            )
             .on_click(cx.listener(move |app, ev: &gpui::ClickEvent, _window, cx| {
                 if ev.click_count() >= 2 {
                     app.files.active = pane_idx;
@@ -1416,11 +1448,14 @@ fn render_pane(
             }));
         if is_sel {
             row = row
-                .bg(alpha(p.selection, 0.85))
-                .border_l_1()
-                .border_color(c(p.accent));
+                .bg(alpha(p.selection, 0.9))
+                .hover(|s| s.bg(c(p.selection)))
+                .active(|s| s.bg(c(p.selection)));
         } else {
-            row = row.hover(|s| s.bg(alpha(p.selection, 0.4)));
+            row = row
+                .bg(rgba(0x00000000))
+                .hover(|s| s.bg(alpha(p.overlay, 0.75)))
+                .active(|s| s.bg(c(p.selection)));
         }
         list = list.child(row);
     }
@@ -1434,9 +1469,15 @@ fn render_pane(
         .flex()
         .flex_col()
         .bg(c(p.bg))
-        .when(active, |d| d.bg(alpha(p.selection, 0.18)))
+        .border_1()
+        .border_color(if active {
+            alpha(p.accent, 0.65)
+        } else {
+            c(p.border)
+        })
+        .rounded(px(size::RADIUS))
         .overflow_hidden()
-        .child(pane_header(app, pane_idx, p))
+        .child(pane_header(app, pane_idx, p, total))
         .child(list)
         .on_click(cx.listener(move |app, _ev, _window, cx| {
             if app.files.active != pane_idx {
@@ -1449,75 +1490,87 @@ fn render_pane(
 
 pub fn render_files(
     app: &mut AutarkApp,
-    _window: &mut gpui::Window,
+    window: &mut gpui::Window,
     cx: &mut Context<AutarkApp>,
 ) -> AnyElement {
     let p = palette_for(app);
+    let viewport_w = window.viewport_size().width.as_f32();
+    let wide = viewport_w >= 480.0;
+    let narrow = viewport_w < 360.0;
 
-    let header = div()
-        .w_full()
-        .h(px(36.0))
-        .flex_shrink_0()
-        .flex()
-        .flex_row()
-        .items_center()
-        .gap(px(8.0))
-        .px(px(8.0))
-        .bg(c(p.surface))
-        .border_b_1()
-        .border_color(c(p.border))
+    let header = header_bar(&p)
         .child(
-            crate::ui::soft_button(div(), &p, false)
-                .child("← терминал")
+            icon_button("files-back", &p, false)
+                .child("←")
                 .on_click(cx.listener(|app, _ev, _window, cx| app.open_tool(Tool::Terminal, cx))),
         )
-        .child(
-            div()
-                .text_size(px(13.0))
-                .font_weight(FontWeight::BOLD)
-                .child("Файлы"),
-        )
+        .child(header_title("Файлы", &p))
         .child(div().flex_1())
-        .child(crate::menu_view::menu_button(&p, cx));
+        .child(crate::menu_view::menu_button("files-menu", &p, cx));
 
     let nav_actions: Vec<AnyElement> = vec![
-        action_button(app, "вверх", &p, cx, |a, cx| a.files_up(cx)),
-        action_button(app, "~", &p, cx, |a, cx| {
+        action_button("files-nav-up", "вверх", &p, cx, |a, cx| a.files_up(cx)),
+        action_button("files-nav-home", "~", &p, cx, |a, cx| {
             a.files_go_local(a.paths.home.clone(), cx)
         }),
-        action_button(app, "префикс", &p, cx, |a, cx| {
+        action_button("files-nav-prefix", "префикс", &p, cx, |a, cx| {
             a.files_go_local(a.paths.prefix.clone(), cx)
         }),
-        action_button(app, "/", &p, cx, |a, cx| {
+        action_button("files-nav-root", "/", &p, cx, |a, cx| {
             a.files_go_local(PathBuf::from("/"), cx)
         }),
-        action_button(app, "SAF", &p, cx, |a, cx| a.files_start_saf(cx)),
-        action_button(app, "SFTP", &p, cx, |a, cx| a.files_start_sftp(cx)),
-        crate::ui::soft_button(div(), &p, app.config.files.show_hidden)
-            .px(px(5.0))
-            .py(px(2.0))
-            .text_size(px(10.0))
-            .child(if app.config.files.show_hidden {
-                "скрытые файлы ✓"
-            } else {
-                "скрытые файлы"
-            })
+        action_button("files-nav-saf", "SAF", &p, cx, |a, cx| a.files_start_saf(cx)),
+        action_button("files-nav-sftp", "SFTP", &p, cx, |a, cx| a.files_start_sftp(cx)),
+        toolbar_button("files-toggle-hidden", &p, app.config.files.show_hidden)
+            .child(if wide { "скрытые файлы" } else { "скрытые" })
             .on_click(cx.listener(|app, _ev, _window, cx| app.files_toggle_hidden(cx)))
             .into_any_element(),
-        action_button(app, "обновить", &p, cx, |a, cx| a.files_refresh(cx)),
+        action_button("files-refresh", "обновить", &p, cx, |a, cx| a.files_refresh(cx)),
     ];
     let op_actions: Vec<AnyElement> = vec![
-        action_button(app, "создать папку", &p, cx, |a, cx| a.files_new_dir(cx)),
-        action_button(app, "переименовать", &p, cx, |a, cx| a.files_rename(cx)),
-        action_button(app, "удалить", &p, cx, |a, cx| a.files_delete(cx)),
-        action_button(app, "архивировать", &p, cx, |a, cx| a.files_archive(cx)),
-        action_button(app, "распаковать", &p, cx, |a, cx| a.files_extract(cx)),
-        action_button(app, "копировать →", &p, cx, |a, cx| {
-            a.files_copy_move(false, cx)
-        }),
-        action_button(app, "переместить →", &p, cx, |a, cx| {
-            a.files_copy_move(true, cx)
-        }),
+        action_button(
+            "files-op-mkdir",
+            if narrow { "+ папка" } else { "создать папку" },
+            &p,
+            cx,
+            |a, cx| a.files_new_dir(cx),
+        ),
+        action_button(
+            "files-op-rename",
+            if narrow { "переим." } else { "переименовать" },
+            &p,
+            cx,
+            |a, cx| a.files_rename(cx),
+        ),
+        action_button("files-op-delete", "удалить", &p, cx, |a, cx| a.files_delete(cx)),
+        action_button(
+            "files-op-archive",
+            if narrow { "архив" } else { "архивировать" },
+            &p,
+            cx,
+            |a, cx| a.files_archive(cx),
+        ),
+        action_button(
+            "files-op-extract",
+            if narrow { "распак." } else { "распаковать" },
+            &p,
+            cx,
+            |a, cx| a.files_extract(cx),
+        ),
+        action_button(
+            "files-op-copy",
+            if narrow { "копия →" } else { "копировать →" },
+            &p,
+            cx,
+            |a, cx| a.files_copy_move(false, cx),
+        ),
+        action_button(
+            "files-op-move",
+            if narrow { "перенос →" } else { "переместить →" },
+            &p,
+            cx,
+            |a, cx| a.files_copy_move(true, cx),
+        ),
     ];
 
     let toolbar = div()
@@ -1525,10 +1578,12 @@ pub fn render_files(
         .flex_shrink_0()
         .flex()
         .flex_col()
-        .gap(px(3.0))
-        .px(px(6.0))
-        .py(px(4.0))
+        .gap(px(space::S2))
+        .px(px(space::S8))
+        .py(px(space::S6))
         .bg(c(p.bg))
+        .border_b_1()
+        .border_color(alpha(p.border, 0.65))
         .child(
             div()
                 .w_full()
@@ -1536,7 +1591,7 @@ pub fn render_files(
                 .flex_row()
                 .flex_wrap()
                 .items_center()
-                .gap(px(3.0))
+                .gap(px(space::S2))
                 .children(nav_actions),
         )
         .child(
@@ -1546,7 +1601,7 @@ pub fn render_files(
                 .flex_row()
                 .flex_wrap()
                 .items_center()
-                .gap(px(3.0))
+                .gap(px(space::S2))
                 .children(op_actions),
         );
 
@@ -1555,38 +1610,40 @@ pub fn render_files(
         .flex_row()
         .flex_1()
         .min_h_0()
-        .gap(px(8.0))
-        .p(px(4.0))
+        .gap(px(space::S8))
+        .p(px(space::S8))
         .child(render_pane(app, 0, &p, cx))
         .child(render_pane(app, 1, &p, cx));
 
     let hint = div()
         .w_full()
+        .h(px(size::FOOTER))
         .flex_shrink_0()
-        .px(px(8.0))
-        .py(px(3.0))
+        .px(px(space::S12))
         .flex()
         .flex_row()
+        .items_center()
         .justify_between()
-        .gap(px(8.0))
+        .gap(px(space::S8))
         .bg(c(p.surface))
         .border_t_1()
         .border_color(c(p.border))
-        .text_size(px(9.5))
+        .text_size(px(font::CAPTION))
+        .line_height(relative(CONTROL_LINE_HEIGHT))
         .text_color(c(p.muted))
         .child(
             div()
                 .flex_1()
                 .min_w_0()
                 .overflow_hidden()
-                .whitespace_nowrap().text_ellipsis()
+                .whitespace_nowrap()
+                .text_ellipsis()
                 .child("двойное касание — открыть · → другая панель"),
         )
         .child(
             div()
                 .flex_shrink_0()
                 .whitespace_nowrap()
-                .text_color(c(p.muted))
                 .child(if app.files.active == 0 {
                     "активна: левая"
                 } else {

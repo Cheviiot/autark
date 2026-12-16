@@ -1,23 +1,20 @@
-//! Themes tool: instant switching across the whole environment.
+//! Themes tool: instant switching across the entire environment.
 
-use gpui::{AnyElement, Context, FontWeight, MouseButton, div, prelude::*, px, rgb};
+use gpui::{AnyElement, Context, FontWeight, Window, div, prelude::*, px, rgb, relative};
 
 use crate::app::{AutarkApp, Tool, palette_for};
-use crate::ui::{ClickOnRelease as _, Palette, alpha, c};
+use crate::ui::{
+    CONTROL_LINE_HEIGHT, alpha, c, empty_state, font, header_bar, header_title, icon_button, size,
+    soft_button, space,
+};
 
 pub fn render_themes(
     app: &mut AutarkApp,
-    window: &mut gpui::Window,
+    window: &mut Window,
     cx: &mut Context<AutarkApp>,
 ) -> AnyElement {
     let p = palette_for(app);
-    let viewport_w = window.viewport_size().width.as_f32();
-    let two_columns = viewport_w >= 680.0;
-    let card_w = if two_columns {
-        ((viewport_w - 24.0) / 2.0).min(560.0)
-    } else {
-        (viewport_w - 16.0).min(560.0)
-    };
+    let vw = window.viewport_size().width.as_f32();
     let geist = app.config.general.font_family.clone();
     let current_slug = app.theme.slug.clone();
 
@@ -28,32 +25,16 @@ pub fn render_themes(
         b_active.cmp(&a_active).then_with(|| a.name.cmp(&b.name))
     });
 
-    let header = div()
-        .w_full()
-        .h(px(36.0))
-        .flex_shrink_0()
-        .flex()
-        .flex_row()
-        .items_center()
-        .gap(px(8.0))
-        .px(px(8.0))
-        .bg(c(p.surface))
-        .border_b_1()
-        .border_color(c(p.border))
+    let header = header_bar(&p)
         .child(
-            crate::ui::soft_button(div(), &p, false)
-                .child("← терминал")
+            icon_button("themes-back", &p, false)
+                .child("←")
                 .on_click(cx.listener(|app, _ev, _window, cx| app.open_tool(Tool::Terminal, cx))),
         )
-        .child(
-            div()
-                .text_size(px(13.0))
-                .font_weight(FontWeight::BOLD)
-                .child("Темы"),
-        )
+        .child(header_title("Темы", &p))
         .child(div().flex_1())
         .child(
-            crate::ui::soft_button(div(), &p, false)
+            soft_button("themes-refresh", &p, false)
                 .child("обновить")
                 .on_click(cx.listener(|app, _ev, _window, cx| {
                     let (registry, errors) =
@@ -68,100 +49,77 @@ pub fn render_themes(
                     cx.notify();
                 })),
         )
-        .child(crate::menu_view::menu_button(&p, cx));
+        .child(crate::menu_view::menu_button("themes-menu", &p, cx));
 
-    let mut grid = div()
+    let grid_pad = space::S12;
+    let gap = space::S12;
+    let inner_w = (vw - grid_pad * 2.0).max(1.0);
+    let two_columns = vw >= 680.0;
+    let card_w = if two_columns {
+        ((inner_w - gap) / 2.0).clamp(300.0, 560.0)
+    } else {
+        inner_w.min(560.0)
+    };
+
+    let grid = div()
         .w_full()
         .flex()
         .flex_row()
         .flex_wrap()
-        .gap(px(8.0))
-        .p(px(8.0))
+        .justify_center()
+        .gap(px(gap))
+        .p(px(grid_pad))
         .children(themes.into_iter().map(|theme| {
             let active = theme.slug == current_slug;
             let slug = theme.slug.clone();
             let slug_label = slug.clone();
             let ui = &theme.ui;
             let t = &theme.terminal;
+            let swatch_border = rgb(ui.border.to_u32());
+            let swatch = |color: u32| {
+                div()
+                    .w(px(size::SWATCH))
+                    .h(px(size::SWATCH))
+                    .rounded(px(1.5))
+                    .bg(rgb(color))
+                    .border_1()
+                    .border_color(swatch_border)
+            };
             let swatches = div()
                 .flex()
                 .flex_row()
-                .gap(px(2.0))
-                .child(
-                    div()
-                        .w(px(14.0))
-                        .h(px(14.0))
-                        .rounded(px(2.0))
-                        .bg(rgb(t.background.to_u32()))
-                        .border_1()
-                        .border_color(rgb(t.bright_black.to_u32())),
-                )
-                .child(
-                    div()
-                        .w(px(14.0))
-                        .h(px(14.0))
-                        .rounded(px(2.0))
-                        .bg(rgb(t.foreground.to_u32())),
-                )
-                .child(
-                    div()
-                        .w(px(14.0))
-                        .h(px(14.0))
-                        .rounded(px(2.0))
-                        .bg(rgb(t.red.to_u32())),
-                )
-                .child(
-                    div()
-                        .w(px(14.0))
-                        .h(px(14.0))
-                        .rounded(px(2.0))
-                        .bg(rgb(t.green.to_u32())),
-                )
-                .child(
-                    div()
-                        .w(px(14.0))
-                        .h(px(14.0))
-                        .rounded(px(2.0))
-                        .bg(rgb(t.yellow.to_u32())),
-                )
-                .child(
-                    div()
-                        .w(px(14.0))
-                        .h(px(14.0))
-                        .rounded(px(2.0))
-                        .bg(rgb(t.blue.to_u32())),
-                )
-                .child(
-                    div()
-                        .w(px(14.0))
-                        .h(px(14.0))
-                        .rounded(px(2.0))
-                        .bg(rgb(t.magenta.to_u32())),
-                )
-                .child(
-                    div()
-                        .w(px(14.0))
-                        .h(px(14.0))
-                        .rounded(px(2.0))
-                        .bg(rgb(t.cyan.to_u32())),
-                );
+                .items_center()
+                .gap(px(space::S4))
+                .child(swatch(t.background.to_u32()))
+                .child(swatch(t.foreground.to_u32()))
+                .child(swatch(t.red.to_u32()))
+                .child(swatch(t.green.to_u32()))
+                .child(swatch(t.yellow.to_u32()))
+                .child(swatch(t.blue.to_u32()))
+                .child(swatch(t.magenta.to_u32()))
+                .child(swatch(t.cyan.to_u32()));
 
             let preview = div()
-                .px(px(7.0))
-                .py(px(5.0))
-                .rounded(px(1.0))
-                .bg(rgb(t.background.to_u32()))
-                .text_size(px(10.5))
-                .font_family(geist.clone())
+                .w_full()
+                .h(px(34.0))
+                .px(px(space::S10))
                 .flex()
                 .flex_row()
-                .gap(px(4.0))
+                .items_center()
+                .gap(px(space::S6))
+                .rounded(px(size::RADIUS))
+                .bg(rgb(t.background.to_u32()))
+                .border_1()
+                .border_color(alpha(t.bright_black.to_u32(), 0.55))
+                .font_family(geist.clone())
+                .text_size(px(font::LABEL))
+                .line_height(relative(CONTROL_LINE_HEIGHT))
                 .child(div().text_color(rgb(t.cyan.to_u32())).child("❯"))
                 .child(div().text_color(rgb(t.foreground.to_u32())).child("ls"))
                 .child(div().text_color(rgb(t.blue.to_u32())).child("src"))
                 .child(div().text_color(rgb(t.green.to_u32())).child("main.rs"));
 
-            let mut card = div()
+            div()
                 .id((
                     "theme",
                     theme
@@ -173,9 +131,9 @@ pub fn render_themes(
                 .flex_none()
                 .flex()
                 .flex_col()
-                .gap(px(6.0))
-                .p(px(8.0))
-                .rounded(px(2.0))
+                .gap(px(space::S8))
+                .p(px(space::S12))
+                .rounded(px(size::RADIUS_PANEL))
                 .bg(rgb(ui.surface.to_u32()))
                 .border_1()
                 .border_color(if active {
@@ -185,25 +143,40 @@ pub fn render_themes(
                 })
                 .cursor_pointer()
                 .text_color(rgb(ui.foreground.to_u32()))
+                .hover(|s| s.border_color(rgb(ui.accent.to_u32())))
+                .active(|s| s.bg(rgb(ui.overlay.to_u32())))
+                .on_click(cx.listener(move |app, _ev, _window, cx| {
+                    app.set_theme(&slug, cx);
+                }))
                 .child(
                     div()
                         .flex()
                         .flex_row()
                         .items_center()
                         .justify_between()
+                        .gap(px(space::S8))
                         .child(
                             div()
-                                .text_size(px(12.5))
+                                .min_w_0()
+                                .overflow_hidden()
+                                .whitespace_nowrap()
+                                .text_ellipsis()
+                                .text_size(px(font::CARD_TITLE))
+                                .line_height(relative(CONTROL_LINE_HEIGHT))
                                 .font_weight(FontWeight::BOLD)
                                 .child(theme.name.clone()),
                         )
                         .child(
                             div()
-                                .px(px(5.0))
-                                .py(px(1.0))
-                                .rounded(px(1.0))
+                                .flex_shrink_0()
+                                .h(px(22.0))
+                                .px(px(space::S6))
+                                .flex()
+                                .items_center()
+                                .rounded(px(size::RADIUS))
                                 .bg(rgb(ui.overlay.to_u32()))
-                                .text_size(px(9.5))
+                                .text_size(px(font::SECTION))
+                                .line_height(relative(CONTROL_LINE_HEIGHT))
                                 .text_color(rgb(ui.muted.to_u32()))
                                 .child(if theme.is_dark() {
                                     "тёмная"
@@ -219,10 +192,18 @@ pub fn render_themes(
                         .flex_row()
                         .items_center()
                         .justify_between()
+                        .gap(px(space::S8))
                         .child(swatches)
                         .child(
                             div()
-                                .text_size(px(9.5))
+                                .flex_shrink_0()
+                                .text_size(px(font::CAPTION))
+                                .line_height(relative(CONTROL_LINE_HEIGHT))
+                                .font_weight(if active {
+                                    FontWeight::BOLD
+                                } else {
+                                    FontWeight::NORMAL
+                                })
                                 .text_color(if active {
                                     rgb(ui.accent.to_u32())
                                 } else {
@@ -235,36 +216,39 @@ pub fn render_themes(
                                 }),
                         ),
                 )
-                .on_click(cx.listener(move |app, _ev, _window, cx| {
-                    app.set_theme(&slug, cx);
-                }));
-            card.into_any_element()
+                .into_any_element()
         }));
 
-    if app.themes.len() == 0 {
-        grid = grid.child(
-            div()
-                .p(px(12.0))
-                .text_color(c(p.muted))
-                .child("Темы не найдены."),
-        );
-    }
+    let content: AnyElement = if app.themes.is_empty() {
+        empty_state(
+            "Темы не найдены",
+            "Добавьте TOML-файлы в ~/.config/autark/themes/",
+            &p,
+        )
+        .into_any_element()
+    } else {
+        grid.flex_shrink_0().into_any_element()
+    };
 
     let footer = div()
         .w_full()
+        .h(px(size::FOOTER))
         .flex_shrink_0()
-        .px(px(10.0))
-        .py(px(5.0))
+        .flex()
+        .items_center()
+        .px(px(space::S12))
         .border_t_1()
         .border_color(c(p.border))
         .bg(c(p.surface))
-        .text_size(px(9.5))
+        .text_size(px(font::CAPTION))
+        .line_height(relative(CONTROL_LINE_HEIGHT))
         .text_color(c(p.muted))
         .child(
             div()
                 .w_full()
                 .overflow_hidden()
-                .whitespace_nowrap().text_ellipsis()
+                .whitespace_nowrap()
+                .text_ellipsis()
                 .child(format!(
                     "тем: {} · свои темы: ~/.config/autark/themes/",
                     app.themes.len()
@@ -286,13 +270,9 @@ pub fn render_themes(
                 .overflow_y_scroll()
                 .flex()
                 .flex_col()
-                .child(grid.flex_shrink_0()),
+                .items_center()
+                .child(content),
         )
         .child(footer)
         .into_any_element()
-}
-
-#[allow(dead_code)]
-fn _keep(_: Palette, _: MouseButton, _: fn(u32, f32) -> gpui::Rgba) {
-    let _ = alpha(0, 0.0);
 }

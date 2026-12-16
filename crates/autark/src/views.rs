@@ -1,8 +1,10 @@
 //! Root view, modal dialogs and toast notifications.
 
-use gpui::{AnyElement, Context, FontWeight, MouseButton, Window, div, prelude::*, px, rgb};
+use gpui::{
+    AnyElement, Context, FontWeight, MouseButton, Window, div, prelude::*, px, relative,
+};
 
-use crate::app::{AutarkApp, Modal, Tool, palette_for};
+use crate::app::{AutarkApp, ConfirmAction, Modal, Tool, palette_for};
 use crate::files_tool::render_files;
 use crate::keyboard_view::render_keyboard;
 use crate::menu_view::render_menu;
@@ -11,7 +13,10 @@ use crate::settings_tool::render_settings;
 use crate::ssh_tool::render_ssh;
 use crate::terminal_view::render_terminal;
 use crate::themes_tool::render_themes;
-use crate::ui::{Palette, alpha, c, input_box};
+use crate::ui::{
+    LINE_HEIGHT, Palette, accent_button, alpha, c, danger_button, font, input_box, size, soft_button,
+    space,
+};
 
 fn render_modal(
     app: &mut AutarkApp,
@@ -23,8 +28,8 @@ fn render_modal(
         return div().into_any_element();
     };
     let viewport = window.viewport_size();
-    let panel_w = (viewport.width.as_f32() - 32.0).clamp(200.0, 360.0);
-    let panel_max_h = (viewport.height.as_f32() - 48.0).max(160.0);
+    let panel_w = (viewport.width.as_f32() - space::S24 * 2.0).clamp(240.0, 360.0);
+    let panel_max_h = (viewport.height.as_f32() - space::S24 * 3.0).max(160.0);
     let (title, body, error, confirm_label, is_prompt) = match &modal {
         Modal::Prompt(m) => {
             let text = app
@@ -45,7 +50,8 @@ fn render_modal(
         Modal::Confirm(m) => (
             m.title.clone(),
             div()
-                .text_size(px(12.0))
+                .text_size(px(font::BODY))
+                .line_height(relative(LINE_HEIGHT))
                 .text_color(c(p.fg))
                 .child(m.message.clone())
                 .into_any_element(),
@@ -58,18 +64,32 @@ fn render_modal(
         Modal::Prompt(m) => m.hint.clone(),
         Modal::Confirm(_) => String::new(),
     };
+    let destructive = matches!(
+        &modal,
+        Modal::Confirm(m)
+            if matches!(
+                m.action,
+                ConfirmAction::FilesDelete { .. }
+                    | ConfirmAction::SshDeleteProfile(_)
+                    | ConfirmAction::SshDeleteTunnel(_)
+                    | ConfirmAction::SshDeleteKey(_)
+                    | ConfirmAction::ResetConfig
+                    | ConfirmAction::ResetState
+                    | ConfirmAction::ForgetKnownHost(_)
+            )
+    );
 
     let mut panel = div()
         .w(px(panel_w))
         .max_h(px(panel_max_h))
         .flex()
         .flex_col()
-        .gap(px(10.0))
-        .p(px(14.0))
+        .gap(px(space::S12))
+        .p(px(space::S16))
         .bg(c(p.surface))
         .border_1()
-        .border_color(alpha(p.accent, 0.45))
-        .rounded(px(3.0))
+        .border_color(alpha(p.accent, 0.5))
+        .rounded(px(size::RADIUS_PANEL))
         .text_color(c(p.fg))
         .on_mouse_down(
             MouseButton::Left,
@@ -81,44 +101,66 @@ fn render_modal(
         )
         .child(
             div()
-                .text_size(px(14.0))
+                .text_size(px(font::DIALOG_TITLE))
+                .line_height(relative(1.2))
                 .font_weight(FontWeight::BOLD)
                 .child(title),
         );
     if !hint.is_empty() {
-        panel = panel.child(div().text_size(px(10.5)).text_color(c(p.muted)).child(hint));
+        panel = panel.child(
+            div()
+                .text_size(px(font::CAPTION))
+                .line_height(relative(LINE_HEIGHT))
+                .text_color(c(p.muted))
+                .child(hint),
+        );
     }
     panel = panel.child(body);
     if let Some(err) = error {
-        panel = panel.child(div().text_size(px(11.0)).text_color(c(p.red)).child(err));
+        panel = panel.child(
+            div()
+                .text_size(px(font::LABEL))
+                .line_height(relative(LINE_HEIGHT))
+                .text_color(c(p.red))
+                .child(err),
+        );
     }
+    let cancel = soft_button("modal-cancel", &p, false)
+        .min_w(px(88.0))
+        .child("отмена")
+        .on_click(cx.listener(|app, _ev, _window, cx| app.close_modal(cx)));
+    let confirm = if destructive {
+        danger_button("modal-confirm", &p)
+            .min_w(px(88.0))
+            .child(confirm_label)
+            .on_click(cx.listener(move |app, _ev, _window, cx| {
+                if is_prompt {
+                    app.submit_prompt_public(cx);
+                } else {
+                    app.confirm_modal(cx);
+                }
+            }))
+            .into_any_element()
+    } else {
+        accent_button("modal-confirm", &p)
+            .min_w(px(88.0))
+            .child(confirm_label)
+            .on_click(cx.listener(move |app, _ev, _window, cx| {
+                if is_prompt {
+                    app.submit_prompt_public(cx);
+                } else {
+                    app.confirm_modal(cx);
+                }
+            }))
+            .into_any_element()
+    };
     let actions = div()
         .flex()
         .flex_row()
         .justify_end()
-        .gap(px(6.0))
-        .child(
-            crate::ui::soft_button(div(), &p, false)
-                .child("отмена")
-                .on_mouse_down(
-                    gpui::MouseButton::Left,
-                    cx.listener(|app, _ev, _window, cx| app.close_modal(cx)),
-                ),
-        )
-        .child(
-            crate::ui::accent_button(div(), &p)
-                .child(confirm_label)
-                .on_mouse_down(
-                    gpui::MouseButton::Left,
-                    cx.listener(move |app, _ev, _window, cx| {
-                        if is_prompt {
-                            app.submit_prompt_public(cx);
-                        } else {
-                            app.confirm_modal(cx);
-                        }
-                    }),
-                ),
-        );
+        .gap(px(space::S8))
+        .child(cancel)
+        .child(confirm);
     panel = panel.child(actions);
 
     let backdrop = div()
@@ -127,7 +169,7 @@ fn render_modal(
         .left_0()
         .top_0()
         .size_full()
-        .bg(gpui::rgba(0x00000099))
+        .bg(gpui::rgba(0x000000b8))
         .on_mouse_down(
             MouseButton::Left,
             cx.listener(|app, _ev, _window, cx| app.close_modal(cx)),
@@ -155,31 +197,34 @@ fn render_toast(
 ) -> AnyElement {
     let border = if toast.is_error { p.red } else { p.accent };
     let bottom = if keyboard_visible {
-        keyboard_height + 12.0 + safe_bottom
+        keyboard_height + space::S12 + safe_bottom
     } else {
-        16.0 + safe_bottom
+        space::S16 + safe_bottom
     };
-    let max_w = (viewport_width - 24.0).clamp(160.0, 520.0);
+    let max_w = (viewport_width - space::S24).clamp(160.0, 520.0);
     div()
         .absolute()
-        .left(px(12.0))
-        .right(px(12.0))
+        .left(px(space::S12))
+        .right(px(space::S12))
         .bottom(px(bottom))
         .flex()
         .justify_center()
         .child(
             div()
-                .w_full()
                 .max_w(px(max_w))
                 .min_w_0()
+                .min_h(px(size::TOAST_MIN))
                 .overflow_hidden()
-                .px(px(12.0))
-                .py(px(6.0))
-                .rounded(px(2.0))
-                .bg(alpha(p.surface, 0.96))
+                .flex()
+                .items_center()
+                .px(px(space::S12))
+                .py(px(space::S8))
+                .rounded(px(size::RADIUS_PANEL))
+                .bg(alpha(p.surface, 0.98))
                 .border_1()
-                .border_color(c(border))
-                .text_size(px(11.5))
+                .border_color(alpha(border, 0.8))
+                .text_size(px(font::LABEL))
+                .line_height(relative(LINE_HEIGHT))
                 .text_color(if toast.is_error { c(p.red) } else { c(p.fg) })
                 .child(toast.message.clone()),
         )
@@ -212,6 +257,8 @@ impl gpui::Render for AutarkApp {
             .relative()
             .bg(c(p.bg))
             .text_color(c(p.fg))
+            .text_size(px(font::BODY))
+            .line_height(relative(LINE_HEIGHT))
             .font_family(family)
             .track_focus(&self.focus_handle)
             .on_key_down(cx.listener(|app, ev, window, cx| app.on_key_down(ev, window, cx)))

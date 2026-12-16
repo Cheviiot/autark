@@ -217,9 +217,9 @@ pub fn render_keyboard(
     let landscape = viewport.width.as_f32() > viewport.height.as_f32();
     let opacity = app.config.keyboard.opacity.clamp(0.35, 1.0);
     let total_h = app.config.keyboard.height_for(landscape);
-    let pad = 4.0f32;
-    let gap = 3.0f32;
-    let toolbar_h = 36.0f32;
+    let pad = crate::ui::size::KEY_PAD;
+    let gap = crate::ui::size::KEY_GAP;
+    let toolbar_h = crate::ui::size::KEYBOARD_TOOLBAR;
     let row_h = ((total_h - pad * 2.0 - toolbar_h - gap * 4.0) / 4.0).max(34.0);
     let family = app.config.general.font_family.clone();
     build_keyboard_element(
@@ -286,7 +286,7 @@ fn build_keyboard_element(
                 .items_center()
                 .justify_center()
                 .overflow_hidden()
-                .rounded(px(2.0))
+                .rounded(px(crate::ui::size::RADIUS))
                 .border_1()
                 .text_size(px(font_size))
                 .font_family(family.clone())

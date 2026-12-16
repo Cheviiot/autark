@@ -1,23 +1,26 @@
-//! Unified Omarchy-style menu and compact header menu button.
+//! Unified Autark menu and its compact header button.
 
 use gpui::{
-    AnyElement, Context, FontWeight, MouseButton, MouseDownEvent, MouseUpEvent, Window, div,
-    prelude::*, px, rgba,
+    AnyElement, Context, ElementId, FontWeight, MouseButton, MouseDownEvent, MouseUpEvent, Window,
+    div, prelude::*, px, relative, rgba,
 };
 
 use crate::app::{AutarkApp, Tool, palette_for};
-use crate::ui::{Palette, alpha, c};
+use crate::ui::{
+    CONTROL_LINE_HEIGHT, Palette, alpha, c, font, icon_button, size, space,
+};
 
-/// Compact header button that opens the unified Autark menu from tool pages.
-pub fn menu_button(p: &Palette, cx: &mut Context<AutarkApp>) -> AnyElement {
-    crate::ui::soft_button(div(), p, false)
-        .w(px(40.0))
-        .flex_shrink_0()
+/// 40×40 header icon button that opens the unified Autark menu.
+pub fn menu_button<I: Into<ElementId>>(
+    id: I,
+    p: &Palette,
+    cx: &mut Context<AutarkApp>,
+) -> AnyElement {
+    icon_button(id, p, false)
+        .text_size(px(font::HERO))
+        .line_height(relative(1.0))
         .child("☰")
-        .on_mouse_down(
-            MouseButton::Left,
-            cx.listener(|app, _ev, _window, cx| app.toggle_menu(cx)),
-        )
+        .on_click(cx.listener(|app, _ev, _window, cx| app.toggle_menu(cx)))
         .into_any_element()
 }
 
@@ -37,10 +40,8 @@ enum MenuAction {
     SplitColumn,
     CloseTab,
     ClosePane,
-    Workspace(usize),
     ToggleKeyboard,
     SystemKeyboard,
-    Theme,
 }
 
 fn menu_row(
@@ -48,6 +49,7 @@ fn menu_row(
     index: usize,
     p: &Palette,
     show_hint: bool,
+    row_h: f32,
     cx: &mut Context<AutarkApp>,
 ) -> AnyElement {
     let hint = entry.hint;
@@ -60,31 +62,48 @@ fn menu_row(
     div()
         .id(("menu-row", index))
         .w_full()
-        .h(px(34.0))
+        .flex_shrink_0()
+        .h(px(row_h))
         .flex()
         .flex_row()
         .items_center()
-        .gap(px(10.0))
-        .px(px(10.0))
-        .rounded(px(1.0))
+        .gap(px(space::S10))
+        .px(px(space::S10))
+        .rounded(px(size::RADIUS))
+        .border_1()
+        .border_color(rgba(0x00000000))
         .cursor_pointer()
         .text_color(c(fg))
-        .hover(|s| s.bg(c(p.selection)))
+        .hover(|s| s.bg(c(p.selection)).border_color(alpha(p.accent, 0.35)))
+        .active(|s| s.bg(c(p.selection)).border_color(c(p.accent)))
         .child(
             div()
-                .w(px(28.0))
-                .text_size(px(10.5))
+                .w(px(26.0))
+                .flex_shrink_0()
+                .text_size(px(font::SECTION))
+                .line_height(relative(CONTROL_LINE_HEIGHT))
                 .font_weight(FontWeight::BOLD)
                 .text_color(if accent { c(p.accent) } else { c(p.muted) })
                 .child(icon),
         )
-        .child(div().flex_1().min_w_0().overflow_hidden().whitespace_nowrap().text_ellipsis().text_size(px(12.5)).child(label))
+        .child(
+            div()
+                .flex_1()
+                .min_w_0()
+                .overflow_hidden()
+                .whitespace_nowrap()
+                .text_ellipsis()
+                .text_size(px(font::BODY))
+                .line_height(relative(CONTROL_LINE_HEIGHT))
+                .child(label),
+        )
         .when(show_hint, |d| {
             d.child(
                 div()
                     .flex_shrink_0()
-                    .whitespace_nowrap().text_ellipsis()
-                    .text_size(px(10.0))
+                    .whitespace_nowrap()
+                    .text_size(px(font::SECTION))
+                    .line_height(relative(CONTROL_LINE_HEIGHT))
                     .text_color(c(p.muted))
                     .child(hint),
             )
@@ -117,9 +136,6 @@ impl AutarkApp {
                 self.menu_open = false;
                 self.close_active_pane(cx);
             }
-            MenuAction::Workspace(idx) => {
-                self.switch_workspace(idx, cx);
-            }
             MenuAction::ToggleKeyboard => {
                 self.menu_open = false;
                 self.toggle_keyboard(cx);
@@ -128,7 +144,6 @@ impl AutarkApp {
                 self.menu_open = false;
                 self.show_system_keyboard(cx);
             }
-            MenuAction::Theme => self.open_tool(Tool::Themes, cx),
         }
     }
 }
@@ -139,40 +154,62 @@ fn push_menu_entry(
     entry: MenuEntry,
     p: &Palette,
     show_hints: bool,
+    row_h: f32,
     cx: &mut Context<AutarkApp>,
 ) {
-    rows.push(menu_row(entry, *idx, p, show_hints, cx));
+    rows.push(menu_row(entry, *idx, p, show_hints, row_h, cx));
     *idx += 1;
 }
 
-fn menu_divider(p: &Palette, idx: &mut usize) -> AnyElement {
+fn menu_divider(p: &Palette, idx: &mut usize, margin: f32) -> AnyElement {
     *idx += 1;
     div()
-        .my(px(4.0))
+        .flex_shrink_0()
+        .my(px(margin))
         .h(px(1.0))
         .w_full()
         .bg(c(p.border))
         .into_any_element()
 }
 
+fn menu_section_label(text: &'static str, p: &Palette, height: f32) -> AnyElement {
+    div()
+        .h(px(height))
+        .flex_shrink_0()
+        .px(px(space::S10))
+        .flex()
+        .items_center()
+        .text_size(px(font::SECTION))
+        .line_height(relative(CONTROL_LINE_HEIGHT))
+        .font_weight(FontWeight::BOLD)
+        .text_color(c(p.muted))
+        .child(text)
+        .into_any_element()
+}
+
 fn workspaces_row(
     app: &AutarkApp,
     p: &Palette,
+    button_size: f32,
     cx: &mut Context<AutarkApp>,
 ) -> AnyElement {
     let ws_index = app.active_workspace;
     let mut ws_row = div()
         .w_full()
+        .flex_shrink_0()
+        .min_h(px(button_size + space::S4))
         .flex()
         .flex_row()
         .flex_wrap()
         .items_center()
-        .gap(px(4.0))
-        .px(px(10.0))
-        .py(px(6.0))
+        .gap(px(space::S6))
+        .px(px(space::S10))
+        .py(px(space::S2))
         .child(
             div()
-                .text_size(px(10.0))
+                .flex_shrink_0()
+                .text_size(px(font::SECTION))
+                .line_height(relative(CONTROL_LINE_HEIGHT))
                 .font_weight(FontWeight::BOLD)
                 .text_color(c(p.muted))
                 .child("ПРОСТРАНСТВА"),
@@ -181,27 +218,33 @@ fn workspaces_row(
         let active = i == ws_index;
         let mut b = div()
             .id(("ws", i))
-            .w(px(24.0))
-            .h(px(24.0))
+            .w(px(button_size))
+            .h(px(button_size))
             .flex()
             .items_center()
             .justify_center()
-            .rounded(px(1.0))
-            .text_size(px(11.0))
+            .rounded(px(size::RADIUS))
+            .border_1()
+            .text_size(px(font::LABEL))
+            .line_height(relative(CONTROL_LINE_HEIGHT))
             .cursor_pointer()
             .child(format!("{}", i + 1))
             .on_click(cx.listener(move |app, _ev, _window, cx| app.switch_workspace(i, cx)));
         if active {
             b = b
                 .bg(c(p.accent))
+                .border_color(c(p.accent))
                 .text_color(c(p.bg))
-                .font_weight(FontWeight::BOLD);
+                .font_weight(FontWeight::BOLD)
+                .hover(|s| s.opacity(0.92))
+                .active(|s| s.opacity(0.8));
         } else {
             b = b
                 .bg(c(p.overlay))
-                .border_1()
                 .border_color(c(p.border))
-                .text_color(c(p.fg));
+                .text_color(c(p.fg))
+                .hover(|s| s.bg(c(p.selection)).border_color(c(p.accent)))
+                .active(|s| s.bg(c(p.selection)).border_color(c(p.accent)));
         }
         ws_row = ws_row.child(b);
     }
@@ -218,19 +261,20 @@ pub fn render_menu(
     let vh = window.viewport_size().height.as_f32();
     let landscape = vw > vh;
     let panel_w = if landscape {
-        (vw - 24.0).clamp(300.0, 560.0)
+        (vw - space::S24).clamp(320.0, 600.0)
     } else {
-        (vw - 24.0).clamp(240.0, 380.0).min((vw - 16.0).max(200.0))
+        (vw - space::S24).clamp(240.0, 392.0).min((vw - space::S16).max(200.0))
     };
     let two_columns = landscape;
+    let dense = landscape && vh < 400.0;
+    let row_h = if dense { 36.0 } else { size::MENU_ROW };
+    let ws_button = if dense { 32.0 } else { size::WORKSPACE_BUTTON };
+    let col_gap = if dense { 1.0 } else { space::S2 };
+    let divider_margin = if dense { space::S2 } else { space::S4 };
+    let body_pad = if dense { space::S4 } else { space::S8 };
     let (sa_top, sa_bottom, _sa_left, _sa_right) = crate::ui::safe_area(window);
-    // The menu is a full-screen modal: it deliberately covers the on-screen
-    // keyboard (dimmed by the backdrop), so it can use the whole viewport
-    // height instead of being squeezed into the strip above the keyboard.
-    // In landscape it switches to two columns so every section stays visible
-    // without scrolling on a phone-height window.
-    let menu_max_h = (vh - sa_top - sa_bottom - 24.0).max(220.0);
-    let show_hints = !two_columns && panel_w >= 340.0;
+    let menu_max_h = (vh - sa_top - sa_bottom - space::S16).max(220.0);
+    let show_hints = !two_columns && panel_w >= 360.0;
 
     let ws_index = app.active_workspace;
     let tab_count = app.workspace().tabs.len();
@@ -250,6 +294,7 @@ pub fn render_menu(
         },
         &p,
         show_hints,
+        row_h,
         cx,
     );
     push_menu_entry(
@@ -264,6 +309,7 @@ pub fn render_menu(
         },
         &p,
         show_hints,
+        row_h,
         cx,
     );
     push_menu_entry(
@@ -278,6 +324,7 @@ pub fn render_menu(
         },
         &p,
         show_hints,
+        row_h,
         cx,
     );
     if tab_count > 1 {
@@ -293,6 +340,7 @@ pub fn render_menu(
             },
             &p,
             show_hints,
+            row_h,
             cx,
         );
     }
@@ -309,6 +357,7 @@ pub fn render_menu(
             },
             &p,
             show_hints,
+            row_h,
             cx,
         );
     }
@@ -342,6 +391,7 @@ pub fn render_menu(
             },
             &p,
             show_hints,
+            row_h,
             cx,
         );
     }
@@ -363,6 +413,7 @@ pub fn render_menu(
         },
         &p,
         show_hints,
+        row_h,
         cx,
     );
     if app.config.keyboard.allow_system_keyboard {
@@ -378,48 +429,67 @@ pub fn render_menu(
             },
             &p,
             show_hints,
+            row_h,
             cx,
         );
     }
 
     let header = div()
-        .px(px(14.0))
-        .pt(px(10.0))
-        .pb(px(8.0))
+        .px(px(space::S16))
+        .pt(px(if dense { space::S8 } else { space::S12 }))
+        .pb(px(if dense { space::S8 } else { space::S10 }))
         .flex()
         .flex_row()
         .items_center()
         .justify_between()
+        .gap(px(space::S12))
         .child(
             div()
+                .min_w_0()
                 .flex()
                 .flex_col()
-                .gap(px(1.0))
+                .gap(px(space::S2))
                 .child(
                     div()
-                        .text_size(px(15.0))
+                        .text_size(px(if dense { font::TITLE } else { font::HERO }))
+                        .line_height(relative(1.2))
                         .font_weight(FontWeight::BOLD)
                         .text_color(c(p.fg))
                         .child("Autark"),
                 )
-                .child(div().text_size(px(10.0)).text_color(c(p.muted)).child({
-                    let tabs_word = match tab_count {
-                        1 => "вкладка",
-                        2..=4 => "вкладки",
-                        _ => "вкладок",
-                    };
-                    format!(
-                        "пространство {} · {} {} · {}",
-                        ws_index + 1,
-                        tab_count,
-                        tabs_word,
-                        app.theme.name
-                    )
-                })),
+                .child(
+                    div()
+                        .overflow_hidden()
+                        .whitespace_nowrap()
+                        .text_ellipsis()
+                        .text_size(px(font::CAPTION))
+                        .line_height(relative(CONTROL_LINE_HEIGHT))
+                        .text_color(c(p.muted))
+                        .child({
+                            let tabs_word = match tab_count {
+                                1 => "вкладка",
+                                2..=4 => "вкладки",
+                                _ => "вкладок",
+                            };
+                            if panel_w < 340.0 {
+                                format!("пространство {} · {} {}", ws_index + 1, tab_count, tabs_word)
+                            } else {
+                                format!(
+                                    "пространство {} · {} {} · {}",
+                                    ws_index + 1,
+                                    tab_count,
+                                    tabs_word,
+                                    app.theme.name
+                                )
+                            }
+                        }),
+                ),
         )
         .child(
             div()
-                .text_size(px(10.0))
+                .flex_shrink_0()
+                .text_size(px(font::CAPTION))
+                .line_height(relative(CONTROL_LINE_HEIGHT))
                 .text_color(c(p.muted))
                 .child(format!("v{}", autark_core::VERSION)),
         );
@@ -428,28 +498,30 @@ pub fn render_menu(
         .id("menu-scroll")
         .flex_1()
         .min_h_0()
-        .p(px(6.0))
+        .p(px(body_pad))
         .flex()
         .overflow_y_scroll();
+
     if two_columns {
-        let divider_color = c(p.border);
-        let _ = divider_color;
         let mut left: Vec<AnyElement> = Vec::new();
         left.extend(actions);
-        left.push(menu_divider(&p, &mut idx));
+        left.push(menu_divider(&p, &mut idx, divider_margin));
         left.extend(keyboard);
-        left.push(menu_divider(&p, &mut idx));
-        left.push(workspaces_row(app, &p, cx));
+        let mut right: Vec<AnyElement> = Vec::new();
+        right.push(menu_section_label("ИНСТРУМЕНТЫ", &p, if dense { 18.0 } else { 24.0 }));
+        right.extend(tools);
+        right.push(menu_divider(&p, &mut idx, divider_margin));
+        right.push(workspaces_row(app, &p, ws_button, cx));
         body = body
             .flex_row()
-            .gap(px(8.0))
+            .gap(px(space::S12))
             .child(
                 div()
                     .flex_1()
                     .min_w_0()
                     .flex()
                     .flex_col()
-                    .gap(px(1.0))
+                    .gap(px(col_gap))
                     .children(left),
             )
             .child(
@@ -458,28 +530,18 @@ pub fn render_menu(
                     .min_w_0()
                     .flex()
                     .flex_col()
-                    .gap(px(1.0))
-                    .child(
-                        div()
-                            .px(px(10.0))
-                            .pt(px(4.0))
-                            .pb(px(3.0))
-                            .text_size(px(9.5))
-                            .font_weight(FontWeight::BOLD)
-                            .text_color(c(p.muted))
-                            .child("ИНСТРУМЕНТЫ"),
-                    )
-                    .children(tools),
+                    .gap(px(col_gap))
+                    .children(right),
             );
     } else {
         let mut rows: Vec<AnyElement> = Vec::new();
         rows.extend(actions);
-        rows.push(menu_divider(&p, &mut idx));
+        rows.push(menu_divider(&p, &mut idx, divider_margin));
         rows.extend(tools);
-        rows.push(menu_divider(&p, &mut idx));
+        rows.push(menu_divider(&p, &mut idx, divider_margin));
         rows.extend(keyboard);
-        rows.push(workspaces_row(app, &p, cx));
-        body = body.flex_col().gap(px(1.0)).children(rows);
+        rows.push(workspaces_row(app, &p, ws_button, cx));
+        body = body.flex_col().gap(px(col_gap)).children(rows);
     }
 
     let panel = div()
@@ -487,10 +549,10 @@ pub fn render_menu(
         .max_h(px(menu_max_h))
         .flex()
         .flex_col()
-        .bg(alpha(p.surface, 0.97))
+        .bg(alpha(p.surface, 0.98))
         .border_1()
-        .border_color(alpha(p.accent, 0.35))
-        .rounded(px(3.0))
+        .border_color(alpha(p.accent, 0.4))
+        .rounded(px(size::RADIUS_PANEL))
         .overflow_hidden()
         .child(header)
         .child(div().h(px(1.0)).w_full().bg(c(p.border)))
@@ -514,7 +576,7 @@ pub fn render_menu(
         .left_0()
         .top_0()
         .size_full()
-        .bg(rgba(0x00000088))
+        .bg(rgba(0x000000a8))
         .on_mouse_down(
             MouseButton::Left,
             cx.listener(|app, _ev: &MouseDownEvent, _window, cx| {
@@ -537,8 +599,8 @@ pub fn render_menu(
                 .flex()
                 .items_center()
                 .justify_center()
-                .pt(px(sa_top + 12.0))
-                .pb(px(sa_bottom + 12.0))
+                .pt(px(sa_top + space::S8))
+                .pb(px(sa_bottom + space::S8))
                 .child(panel),
         )
         .into_any_element()

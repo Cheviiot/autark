@@ -7,10 +7,13 @@ use autark_pkg::{
     IndexPayload, InstalledDb, InstalledPackage, PackageMeta, PkgManager, Progress, VersionKey,
 };
 use futures::channel::mpsc::UnboundedSender;
-use gpui::{AnyElement, Context, FontWeight, div, prelude::*, px};
+use gpui::{AnyElement, Context, FontWeight, div, prelude::*, px, relative};
 
 use crate::app::{AppMessage, AutarkApp, InputTarget, Tool, palette_for};
-use crate::ui::{ClickOnRelease as _, Palette, alpha, c, input_box};
+use crate::ui::{
+    CONTROL_LINE_HEIGHT, LINE_HEIGHT, Palette, accent_button, alpha, badge, c, card, empty_state,
+    font, header_bar, header_title, icon_button, input_box, size, soft_button, space,
+};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum PackagesTab {
@@ -326,14 +329,6 @@ impl AutarkApp {
     }
 }
 
-fn action_btn(label: &str, accent: bool, p: &Palette) -> gpui::Div {
-    if accent {
-        crate::ui::accent_button(div(), p).child(label.to_string())
-    } else {
-        crate::ui::soft_button(div(), p, false).child(label.to_string())
-    }
-}
-
 fn detail_panel(
     app: &mut AutarkApp,
     name: &str,
@@ -354,11 +349,7 @@ fn detail_panel(
         .cloned();
     let installed = app.packages.installed.get(name).cloned();
     let Some(meta) = latest else {
-        return div()
-            .p(px(10.0))
-            .text_size(px(11.0))
-            .text_color(c(p.muted))
-            .child("Пакет не найден в индексе")
+        return empty_state("Пакет не найден", "Его нет в загруженном индексе.", p)
             .into_any_element();
     };
     let is_installed = installed.is_some();
@@ -368,37 +359,37 @@ fn detail_panel(
         .unwrap_or(false);
     let busy = app.packages.busy.is_some();
     let spec_install = meta.name.clone();
-    let spec_upgrade = meta.name.clone();
     let spec_remove = meta.name.clone();
 
-    let mut buttons = Vec::new();
+    let mut buttons: Vec<AnyElement> = Vec::new();
     if !up_to_date {
-        let label = if is_installed {
-            "обновить"
-        } else {
-            "установить"
-        };
-        let mut b = action_btn(label, true, p);
+        let label = if is_installed { "обновить" } else { "установить" };
+        let mut b = accent_button("pkg-detail-install", p).child(label.to_string());
         if !busy {
             b = b.on_click(cx.listener(move |app, _ev, _window, cx| {
                 app.pkg_install(spec_install.clone(), is_installed, cx);
             }));
+        } else {
+            b = b.opacity(0.55);
         }
         buttons.push(b.into_any_element());
     }
     if is_installed {
-        let mut b = action_btn("удалить", false, p);
+        let mut b = soft_button("pkg-detail-remove", p, false).child("удалить");
         if !busy {
             b = b.on_click(cx.listener(move |app, _ev, _window, cx| {
                 app.pkg_remove(spec_remove.clone(), cx);
             }));
+        } else {
+            b = b.opacity(0.55);
         }
         buttons.push(b.into_any_element());
     }
     if let Some(home) = &meta.homepage {
         let url = home.clone();
         buttons.push(
-            action_btn("сайт", false, p)
+            soft_button("pkg-detail-site", p, false)
+                .child("сайт")
                 .on_click(cx.listener(move |app, _ev, _window, cx| {
                     crate::platform::open_url(&url);
                     app.show_toast("открыто в браузере", false, cx);
@@ -416,113 +407,121 @@ fn detail_panel(
             .collect::<Vec<_>>()
             .join(", ")
     };
-    let _ = spec_upgrade;
-    crate::ui::card(div(), p)
+    let meta_row = |label: &'static str, value: String| {
+        div()
+            .w_full()
+            .flex()
+            .flex_row()
+            .items_start()
+            .gap(px(space::S8))
+            .child(
+                div()
+                    .w(px(92.0))
+                    .flex_shrink_0()
+                    .text_size(px(font::CAPTION))
+                    .line_height(relative(LINE_HEIGHT))
+                    .text_color(c(p.muted))
+                    .child(label),
+            )
+            .child(
+                div()
+                    .flex_1()
+                    .min_w_0()
+                    .text_size(px(font::CAPTION))
+                    .line_height(relative(LINE_HEIGHT))
+                    .text_color(c(p.fg))
+                    .child(value),
+            )
+    };
+
+    let mut card_el = card(div(), p)
         .w_full()
-        .p(px(10.0))
+        .p(px(space::S12))
         .flex()
         .flex_col()
-        .gap(px(4.0))
+        .gap(px(space::S8))
         .child(
             div()
+                .w_full()
                 .flex()
                 .flex_row()
                 .items_center()
-                .gap(px(8.0))
+                .gap(px(space::S8))
                 .child(
                     div()
-                        .text_size(px(14.0))
+                        .min_w_0()
+                        .overflow_hidden()
+                        .whitespace_nowrap()
+                        .text_ellipsis()
+                        .text_size(px(font::TITLE))
+                        .line_height(relative(CONTROL_LINE_HEIGHT))
                         .font_weight(FontWeight::BOLD)
                         .child(meta.name.clone()),
                 )
                 .child(
                     div()
-                        .text_size(px(11.0))
+                        .flex_shrink_0()
+                        .text_size(px(font::LABEL))
+                        .line_height(relative(CONTROL_LINE_HEIGHT))
                         .text_color(c(p.accent))
                         .child(meta.display_version()),
                 )
                 .child(div().flex_1())
                 .child(if up_to_date {
-                    div()
-                        .text_size(px(10.0))
-                        .px(px(6.0))
-                        .py(px(2.0))
-                        .rounded(px(1.0))
-                        .bg(alpha(p.green, 0.2))
-                        .text_color(c(p.green))
-                        .child("установлен")
+                    badge("установлен", p.green, p).into_any_element()
                 } else if is_installed {
-                    div()
-                        .text_size(px(10.0))
-                        .px(px(6.0))
-                        .py(px(2.0))
-                        .rounded(px(1.0))
-                        .bg(alpha(p.yellow, 0.2))
-                        .text_color(c(p.yellow))
-                        .child(format!(
-                            "обновление с {}",
+                    badge(
+                        format!(
+                            "обновление {}",
                             installed
                                 .as_ref()
                                 .map(|i| i.display_version())
                                 .unwrap_or_default()
-                        ))
+                        ),
+                        p.yellow,
+                        p,
+                    )
+                    .into_any_element()
                 } else {
-                    div()
+                    div().into_any_element()
                 }),
         )
         .child(
             div()
-                .text_size(px(11.5))
+                .text_size(px(font::BODY))
+                .line_height(relative(LINE_HEIGHT))
                 .text_color(c(p.fg))
                 .child(meta.description.clone()),
-        )
-        .child(
-            div()
-                .flex()
-                .flex_row()
-                .flex_wrap()
-                .gap(px(12.0))
-                .text_size(px(10.0))
-                .text_color(c(p.muted))
-                .child(format!("лицензия: {}", meta.license))
-                .child(format!(
-                    "загрузка: {}",
-                    autark_pkg::human_bytes(meta.download_size)
-                ))
-                .child(format!(
-                    "установлено: {}",
-                    autark_pkg::human_bytes(meta.size)
-                ))
-                .child(format!("арх: {}", meta.arch))
-                .child(format!("зависимости: {deps}")),
-        )
-        .child(
-            div()
-                .flex()
-                .flex_row()
-                .flex_wrap()
-                .gap(px(6.0))
-                .children(buttons),
-        )
-        .into_any_element()
-}
-
-fn package_empty(title: &str, detail: &str, p: &Palette) -> AnyElement {
-    div()
-        .w_full()
-        .px(px(12.0))
-        .py(px(10.0))
-        .flex()
-        .flex_col()
-        .gap(px(3.0))
-        .child(div().text_size(px(12.0)).text_color(c(p.fg)).child(title.to_string()))
-        .child(
-            div()
-                .text_size(px(10.5))
-                .text_color(c(p.muted))
-                .child(detail.to_string()),
-        )
-        .into_any_element()
+        );
+    card_el = card_el.child(
+        div()
+            .w_full()
+            .flex()
+            .flex_col()
+            .gap(px(space::S4))
+            .child(meta_row("лицензия", meta.license.clone()))
+            .child(meta_row(
+                "загрузка",
+                autark_pkg::human_bytes(meta.download_size),
+            ))
+            .child(meta_row(
+                "установлено",
+                autark_pkg::human_bytes(meta.size),
+            ))
+            .child(meta_row("архитектура", meta.arch.clone()))
+            .child(meta_row("зависимости", deps)),
+    );
+    card_el = card_el.child(
+        div()
+            .w_full()
+            .flex()
+            .flex_row()
+            .flex_wrap()
+            .items_center()
+            .gap(px(space::S8))
+            .children(buttons),
+    );
+    card_el.into_any_element()
 }
 
 pub fn render_packages(
@@ -543,115 +542,108 @@ pub fn render_packages(
     let search = app.packages.search.to_lowercase();
     let tab = app.packages.tab;
 
-    let header = div()
-        .w_full()
-        .h(px(36.0))
-        .flex_shrink_0()
-        .flex()
-        .flex_row()
-        .items_center()
-        .gap(px(8.0))
-        .px(px(8.0))
-        .bg(c(p.surface))
-        .border_b_1()
-        .border_color(c(p.border))
+    let header = header_bar(&p)
         .child(
-            crate::ui::soft_button(div(), &p, false)
-                .child("← терминал")
+            icon_button("packages-back", &p, false)
+                .child("←")
                 .on_click(cx.listener(|app, _ev, _window, cx| app.open_tool(Tool::Terminal, cx))),
         )
-        .child(
-            div()
-                .text_size(px(13.0))
-                .font_weight(FontWeight::BOLD)
-                .child("Пакеты"),
-        )
+        .child(header_title("Пакеты", &p))
         .child(div().flex_1())
-        .child(crate::menu_view::menu_button(&p, cx));
+        .child(crate::menu_view::menu_button("packages-menu", &p, cx));
 
-    let tabs_row = div()
+    let tabs_buttons: Vec<AnyElement> = vec![
+        soft_button("pkg-tab-catalog", &p, tab == PackagesTab::Catalog)
+            .child(format!("Каталог ({})", latest.len()))
+            .on_click(cx.listener(|app, _ev, _window, cx| {
+                app.packages.tab = PackagesTab::Catalog;
+                cx.notify();
+            }))
+            .into_any_element(),
+        soft_button("pkg-tab-installed", &p, tab == PackagesTab::Installed)
+            .child(format!(
+                "Установлено ({})",
+                app.packages.installed.packages.len()
+            ))
+            .on_click(cx.listener(|app, _ev, _window, cx| {
+                app.packages.tab = PackagesTab::Installed;
+                cx.notify();
+            }))
+            .into_any_element(),
+        soft_button("pkg-tab-updates", &p, tab == PackagesTab::Updates)
+            .child(format!("Обновления ({})", upgradable.len()))
+            .on_click(cx.listener(|app, _ev, _window, cx| {
+                app.packages.tab = PackagesTab::Updates;
+                cx.notify();
+            }))
+            .into_any_element(),
+    ];
+    let action_buttons: Vec<AnyElement> = vec![
+        soft_button("pkg-action-refresh", &p, false)
+            .child("обновить")
+            .on_click(cx.listener(|app, _ev, _window, cx| {
+                let mgr = app.pkg_manager.clone();
+                let tx = app.bg_sender();
+                app.packages.refresh_index(cx, &mgr, tx);
+                let tx2 = app.bg_sender();
+                app.packages.refresh_installed(cx, &app.paths, tx2);
+                app.show_toast("обновление индекса пакетов…", false, cx);
+            }))
+            .into_any_element(),
+        soft_button("pkg-action-upgrade-all", &p, false)
+            .child("обновить всё")
+            .on_click(cx.listener(|app, _ev, _window, cx| app.pkg_upgrade_all(cx)))
+            .into_any_element(),
+        soft_button("pkg-action-repair", &p, false)
+            .child("восстановить")
+            .on_click(cx.listener(|app, _ev, _window, cx| app.pkg_repair(cx)))
+            .into_any_element(),
+    ];
+    let wide = window.viewport_size().width.as_f32() >= 720.0;
+    let top_row = if wide {
+        div()
+            .w_full()
+            .flex()
+            .flex_row()
+            .flex_wrap()
+            .items_center()
+            .justify_between()
+            .gap(px(space::S8))
+            .child(
+                div()
+                    .flex()
+                    .flex_row()
+                    .flex_wrap()
+                    .items_center()
+                    .gap(px(space::S6))
+                    .children(tabs_buttons),
+            )
+            .child(
+                div()
+                    .flex()
+                    .flex_row()
+                    .flex_wrap()
+                    .items_center()
+                    .gap(px(space::S6))
+                    .children(action_buttons),
+            )
+    } else {
+        div()
+            .w_full()
+            .flex()
+            .flex_row()
+            .flex_wrap()
+            .items_center()
+            .gap(px(space::S6))
+            .children(tabs_buttons.into_iter().chain(action_buttons))
+    };
+
+    let search_row = div()
         .w_full()
-        .flex_shrink_0()
         .flex()
         .flex_row()
-        .flex_wrap()
         .items_center()
-        .gap(px(6.0))
-        .px(px(8.0))
-        .pt(px(5.0))
-        .pb(px(3.0))
-        .child(
-            crate::ui::soft_button(div(), &p, tab == PackagesTab::Catalog)
-                .child(format!("Каталог ({})", latest.len()))
-                .on_click(cx.listener(|app, _ev, _window, cx| {
-                    app.packages.tab = PackagesTab::Catalog;
-                    cx.notify();
-                })),
-        )
-        .child(
-            crate::ui::soft_button(div(), &p, tab == PackagesTab::Installed)
-                .child(format!(
-                    "Установлено ({})",
-                    app.packages.installed.packages.len()
-                ))
-                .on_click(cx.listener(|app, _ev, _window, cx| {
-                    app.packages.tab = PackagesTab::Installed;
-                    cx.notify();
-                })),
-        )
-        .child(
-            crate::ui::soft_button(div(), &p, tab == PackagesTab::Updates)
-                .child(format!("Обновления ({})", upgradable.len()))
-                .on_click(cx.listener(|app, _ev, _window, cx| {
-                    app.packages.tab = PackagesTab::Updates;
-                    cx.notify();
-                })),
-        );
-
-    let actions_row = div()
-        .w_full()
-        .flex_shrink_0()
-        .flex()
-        .flex_row()
-        .items_center()
-        .gap(px(6.0))
-        .px(px(8.0))
-        .pb(px(5.0))
-        .child(
-            crate::ui::soft_button(div(), &p, false)
-                .child("обновить")
-                .on_click(cx.listener(|app, _ev, _window, cx| {
-                    let mgr = app.pkg_manager.clone();
-                    let tx = app.bg_sender();
-                    app.packages.refresh_index(cx, &mgr, tx);
-                    let tx2 = app.bg_sender();
-                    app.packages.refresh_installed(cx, &app.paths, tx2);
-                    app.show_toast("обновление индекса пакетов…", false, cx);
-                })),
-        )
-        .child(
-            crate::ui::soft_button(div(), &p, false)
-                .child("обновить всё")
-                .on_click(cx.listener(|app, _ev, _window, cx| {
-                    app.pkg_upgrade_all(cx);
-                })),
-        )
-        .child(
-            crate::ui::soft_button(div(), &p, false)
-                .child("восстановить")
-                .on_click(cx.listener(|app, _ev, _window, cx| app.pkg_repair(cx))),
-        );
-
-    // Search bar for catalog/installed/updates.
-    let search_bar = div()
-        .w_full()
-        .flex_shrink_0()
-        .flex()
-        .flex_row()
-        .items_center()
-        .gap(px(6.0))
-        .px(px(8.0))
-        .py(px(5.0))
+        .gap(px(space::S6))
         .child(
             div()
                 .id("pkg-search")
@@ -673,7 +665,7 @@ pub fn render_packages(
         )
         .when(!app.packages.search.is_empty(), |d| {
             d.child(
-                crate::ui::soft_button(div(), &p, false)
+                soft_button("pkg-search-clear", &p, false)
                     .child("очистить")
                     .on_click(cx.listener(|app, _ev, _window, cx| {
                         app.packages.search.clear();
@@ -690,35 +682,35 @@ pub fn render_packages(
             )
         });
 
-    // Build rows for the active tab.
+    let controls = div()
+        .w_full()
+        .flex_shrink_0()
+        .flex()
+        .flex_col()
+        .gap(px(space::S8))
+        .px(px(space::S12))
+        .py(px(space::S8))
+        .bg(c(p.bg))
+        .border_b_1()
+        .border_color(alpha(p.border, 0.65))
+        .child(top_row)
+        .child(search_row);
+
     let mut rows: Vec<AnyElement> = Vec::new();
     match tab {
         PackagesTab::Catalog => {
             if app.packages.index_error.is_some() && latest.is_empty() {
+                let err = app.packages.index_error.clone().unwrap_or_default();
                 rows.push(
-                    crate::ui::card(div(), &p)
-                        .p(px(12.0))
-                        .flex()
-                        .flex_col()
-                        .gap(px(6.0))
-                        .child(
-                            div()
-                                .text_size(px(12.0))
-                                .text_color(c(p.red))
-                                .child("Индекс пакетов недоступен"),
-                        )
-                        .child(
-                            div()
-                                .text_size(px(11.0))
-                                .text_color(c(p.muted))
-                                .child(app.packages.index_error.clone().unwrap_or_default()),
-                        )
-                        .child(
-                            div()
-                                .text_size(px(10.5))
-                                .text_color(c(p.muted))
-                                .child(format!("репозиторий: {}", app.package_index_url())),
-                        )
+                    div()
+                        .w_full()
+                        .flex_shrink_0()
+                        .px(px(space::S12))
+                        .py(px(space::S12))
+                        .child(card(div(), &p).w_full().p(px(space::S12)).flex().flex_col().gap(px(space::S6))
+                            .child(div().text_size(px(font::BODY)).font_weight(FontWeight::BOLD).text_color(c(p.red)).child("Индекс пакетов недоступен"))
+                            .child(div().text_size(px(font::CAPTION)).line_height(relative(LINE_HEIGHT)).text_color(c(p.muted)).child(err))
+                            .child(div().text_size(px(font::CAPTION)).text_color(c(p.muted)).child(format!("репозиторий: {}", app.package_index_url()))))
                         .into_any_element(),
                 );
             }
@@ -738,38 +730,46 @@ pub fn render_packages(
                     Some(_) => "update",
                     None => "",
                 };
+                let hash = name.bytes().fold(1469598103934665603u64, |a, b| {
+                    (a ^ b as u64).wrapping_mul(1099511628211)
+                });
                 let name_click = name.clone();
                 let mut row = div()
-                    .id((
-                        "pkg-row",
-                        name.bytes().fold(1469598103934665603u64, |a, b| {
-                            (a ^ b as u64).wrapping_mul(1099511628211)
-                        }),
-                    ))
+                    .id(("pkg-row", hash))
+                    .flex_shrink_0()
                     .w_full()
-                    .min_h(px(36.0))
+                    .h(px(size::ROW))
                     .flex()
                     .flex_row()
                     .items_center()
-                    .gap(px(8.0))
-                    .px(px(10.0))
-                    .py(px(4.0))
-                    .cursor_pointer();
+                    .gap(px(space::S8))
+                    .px(px(space::S10))
+                    .cursor_pointer()
+                    .on_click(cx.listener(move |app, _ev, _window, cx| {
+                        app.packages.selected = Some(name_click.clone());
+                        cx.notify();
+                    }))
+                    .child(
+                        div()
+                            .w(px(2.0))
+                            .h(px(18.0))
+                            .flex_shrink_0()
+                            .rounded(px(1.0))
+                            .bg(if selected { c(p.accent) } else { alpha(p.accent, 0.0) }),
+                    );
                 if show_desc {
                     row = row.child(
                         div()
-                            .w(px(150.0))
-                            .flex()
-                            .flex_row()
-                            .gap(px(6.0))
-                            .items_center()
-                            .child(
-                                div()
-                                    .text_size(px(12.0))
-                                    .font_weight(FontWeight::BOLD)
-                                    .text_color(c(p.fg))
-                                    .child(name.clone()),
-                            ),
+                            .w(px(160.0))
+                            .flex_shrink_0()
+                            .overflow_hidden()
+                            .whitespace_nowrap()
+                            .text_ellipsis()
+                            .text_size(px(font::BODY))
+                            .line_height(relative(CONTROL_LINE_HEIGHT))
+                            .font_weight(FontWeight::BOLD)
+                            .text_color(c(p.fg))
+                            .child(name.clone()),
                     );
                 } else {
                     row = row.child(
@@ -777,8 +777,10 @@ pub fn render_packages(
                             .flex_1()
                             .min_w_0()
                             .overflow_hidden()
-                            .whitespace_nowrap().text_ellipsis()
-                            .text_size(px(12.0))
+                            .whitespace_nowrap()
+                            .text_ellipsis()
+                            .text_size(px(font::BODY))
+                            .line_height(relative(CONTROL_LINE_HEIGHT))
                             .font_weight(FontWeight::BOLD)
                             .text_color(c(p.fg))
                             .child(name.clone()),
@@ -787,7 +789,9 @@ pub fn render_packages(
                 row = row.child(
                     div()
                         .w(px(64.0))
-                        .text_size(px(10.5))
+                        .flex_shrink_0()
+                        .text_size(px(font::CAPTION))
+                        .line_height(relative(CONTROL_LINE_HEIGHT))
                         .text_color(c(p.accent))
                         .child(meta.version.clone()),
                 );
@@ -797,71 +801,54 @@ pub fn render_packages(
                             .flex_1()
                             .min_w_0()
                             .overflow_hidden()
-                            .whitespace_nowrap().text_ellipsis()
-                            .text_size(px(10.5))
+                            .whitespace_nowrap()
+                            .text_ellipsis()
+                            .text_size(px(font::CAPTION))
+                            .line_height(relative(CONTROL_LINE_HEIGHT))
                             .text_color(c(p.muted))
                             .child(meta.description.clone()),
                     );
                 }
-                if !status.is_empty() {
-                    let color = if status == "installed" {
-                        p.green
-                    } else {
-                        p.yellow
-                    };
-                    row = row.child(
-                        div()
-                            .px(px(6.0))
-                            .py(px(2.0))
-                            .rounded(px(1.0))
-                            .border_1()
-                            .border_color(alpha(color, 0.45))
-                            .bg(alpha(color, 0.2))
-                            .text_color(c(color))
-                            .text_size(px(9.5))
-                            .child(match status {
-                                "installed" => "установлен",
-                                "update" => "обновление",
-                                other => other,
-                            }),
-                    );
+                if status == "installed" {
+                    row = row.child(badge("установлен", p.green, &p).flex_shrink_0());
+                } else if status == "update" {
+                    row = row.child(badge("обновление", p.yellow, &p).flex_shrink_0());
                 }
-                let mut row = row.on_click(cx.listener(move |app, _ev, _window, cx| {
-                    app.packages.selected = Some(name_click.clone());
-                    cx.notify();
-                }));
                 if selected {
-                    row = row.bg(alpha(p.selection, 0.8));
+                    row = row
+                        .bg(alpha(p.selection, 0.9))
+                        .hover(|s| s.bg(c(p.selection)))
+                        .active(|s| s.bg(c(p.selection)));
                 } else {
-                    row = row.hover(|s| s.bg(alpha(p.selection, 0.35)));
+                    row = row
+                        .bg(alpha(p.selection, 0.0))
+                        .hover(|s| s.bg(alpha(p.overlay, 0.75)))
+                        .active(|s| s.bg(c(p.selection)));
                 }
                 rows.push(row.into_any_element());
             }
             if rows.is_empty() {
                 if !app.packages.loaded {
-                    rows.push(package_empty(
+                    rows.push(empty_state(
                         "Загрузка каталога…",
                         "Проверяем подписанный индекс пакетов.",
                         &p,
-                    ));
+                    ).into_any_element());
                 } else if !search.is_empty() {
-                    rows.push(package_empty(
+                    rows.push(empty_state(
                         "Ничего не найдено",
-                        &format!(
-                            "В каталоге нет пакетов по запросу «{}».",
-                            app.packages.search
-                        ),
+                        format!("В каталоге нет пакетов по запросу «{}».", app.packages.search),
                         &p,
-                    ));
+                    ).into_any_element());
                 } else {
-                    rows.push(package_empty(
+                    rows.push(empty_state(
                         "Каталог пуст",
-                        &format!(
+                        format!(
                             "В индексе нет пакетов для архитектуры {}. Нажмите «обновить».",
                             app.pkg_manager.arch
                         ),
                         &p,
-                    ));
+                    ).into_any_element());
                 }
             }
         }
@@ -878,29 +865,45 @@ pub fn render_packages(
                     continue;
                 }
                 let selected = app.packages.selected.as_deref() == Some(inst.name.as_str());
+                let hash = inst.name.bytes().fold(1469598103934665603u64, |a, b| {
+                    (a ^ b as u64).wrapping_mul(1099511628211)
+                });
                 let name_click = inst.name.clone();
                 let mut row = div()
-                    .id((
-                        "pkg-inst",
-                        inst.name.bytes().fold(1469598103934665603u64, |a, b| {
-                            (a ^ b as u64).wrapping_mul(1099511628211)
-                        }),
-                    ))
+                    .id(("pkg-inst", hash))
+                    .flex_shrink_0()
                     .w_full()
-                    .min_h(px(36.0))
+                    .h(px(size::ROW))
                     .flex()
                     .flex_row()
                     .items_center()
-                    .gap(px(8.0))
-                    .px(px(10.0))
-                    .py(px(4.0))
-                    .cursor_pointer();
+                    .gap(px(space::S8))
+                    .px(px(space::S10))
+                    .cursor_pointer()
+                    .on_click(cx.listener(move |app, _ev, _window, cx| {
+                        app.packages.selected = Some(name_click.clone());
+                        cx.notify();
+                    }))
+                    .child(
+                        div()
+                            .w(px(2.0))
+                            .h(px(18.0))
+                            .flex_shrink_0()
+                            .rounded(px(1.0))
+                            .bg(if selected { c(p.accent) } else { alpha(p.accent, 0.0) }),
+                    );
                 if show_desc {
                     row = row.child(
                         div()
-                            .w(px(150.0))
-                            .text_size(px(12.0))
+                            .w(px(160.0))
+                            .flex_shrink_0()
+                            .overflow_hidden()
+                            .whitespace_nowrap()
+                            .text_ellipsis()
+                            .text_size(px(font::BODY))
+                            .line_height(relative(CONTROL_LINE_HEIGHT))
                             .font_weight(FontWeight::BOLD)
+                            .text_color(c(p.fg))
                             .child(inst.name.clone()),
                     );
                 } else {
@@ -909,16 +912,21 @@ pub fn render_packages(
                             .flex_1()
                             .min_w_0()
                             .overflow_hidden()
-                            .whitespace_nowrap().text_ellipsis()
-                            .text_size(px(12.0))
+                            .whitespace_nowrap()
+                            .text_ellipsis()
+                            .text_size(px(font::BODY))
+                            .line_height(relative(CONTROL_LINE_HEIGHT))
                             .font_weight(FontWeight::BOLD)
+                            .text_color(c(p.fg))
                             .child(inst.name.clone()),
                     );
                 }
                 row = row.child(
                     div()
                         .w(px(64.0))
-                        .text_size(px(10.5))
+                        .flex_shrink_0()
+                        .text_size(px(font::CAPTION))
+                        .line_height(relative(CONTROL_LINE_HEIGHT))
                         .text_color(c(p.green))
                         .child(inst.display_version()),
                 );
@@ -928,39 +936,40 @@ pub fn render_packages(
                             .flex_1()
                             .min_w_0()
                             .overflow_hidden()
-                            .whitespace_nowrap().text_ellipsis()
-                            .text_size(px(10.5))
+                            .whitespace_nowrap()
+                            .text_ellipsis()
+                            .text_size(px(font::CAPTION))
+                            .line_height(relative(CONTROL_LINE_HEIGHT))
                             .text_color(c(p.muted))
                             .child(inst.description.clone()),
                     );
                 }
-                let mut row = row.on_click(cx.listener(move |app, _ev, _window, cx| {
-                    app.packages.selected = Some(name_click.clone());
-                    cx.notify();
-                }));
                 if selected {
-                    row = row.bg(alpha(p.selection, 0.8));
+                    row = row
+                        .bg(alpha(p.selection, 0.9))
+                        .hover(|s| s.bg(c(p.selection)))
+                        .active(|s| s.bg(c(p.selection)));
                 } else {
-                    row = row.hover(|s| s.bg(alpha(p.selection, 0.35)));
+                    row = row
+                        .bg(alpha(p.selection, 0.0))
+                        .hover(|s| s.bg(alpha(p.overlay, 0.75)))
+                        .active(|s| s.bg(c(p.selection)));
                 }
                 rows.push(row.into_any_element());
             }
             if rows.is_empty() {
                 if !search.is_empty() && installed_total > 0 {
-                    rows.push(package_empty(
+                    rows.push(empty_state(
                         "Ничего не найдено",
-                        &format!(
-                            "Среди установленных пакетов нет совпадений по запросу «{}».",
-                            app.packages.search
-                        ),
+                        format!("Среди установленных пакетов нет совпадений по запросу «{}».", app.packages.search),
                         &p,
-                    ));
+                    ).into_any_element());
                 } else if installed_total == 0 {
-                    rows.push(package_empty(
+                    rows.push(empty_state(
                         "Пакеты ещё не установлены",
                         "Откройте «Каталог» и установите нужный пакет.",
                         &p,
-                    ));
+                    ).into_any_element());
                 }
             }
         }
@@ -976,47 +985,70 @@ pub fn render_packages(
                 }
                 let spec = old.name.clone();
                 let name_click = old.name.clone();
+                let hash = old.name.bytes().fold(1469598103934665603u64, |a, b| {
+                    (a ^ b as u64).wrapping_mul(1099511628211)
+                });
                 rows.push(
                     div()
-                        .id((
-                            "pkg-upd",
-                            old.name.bytes().fold(1469598103934665603u64, |a, b| {
-                                (a ^ b as u64).wrapping_mul(1099511628211)
-                            }),
-                        ))
+                        .id(("pkg-upd", hash))
                         .w_full()
-                        .min_h(px(34.0))
+                        .min_h(px(size::ROW))
                         .flex()
                         .flex_row()
                         .items_center()
-                        .gap(px(8.0))
-                        .px(px(10.0))
-                        .py(px(4.0))
+                        .gap(px(space::S8))
+                        .px(px(space::S10))
+                        .cursor_pointer()
+                        .on_click(cx.listener(move |app, _ev, _window, cx| {
+                            app.packages.selected = Some(name_click.clone());
+                            cx.notify();
+                        }))
+                        .child(
+                            div()
+                                .w(px(2.0))
+                                .h(px(18.0))
+                                .flex_shrink_0()
+                                .rounded(px(1.0))
+                                .bg(alpha(p.accent, 0.0)),
+                        )
                         .child(if show_desc {
                             div()
-                                .w(px(150.0))
-                                .text_size(px(12.0))
+                                .w(px(160.0))
+                                .flex_shrink_0()
+                                .overflow_hidden()
+                                .whitespace_nowrap()
+                                .text_ellipsis()
+                                .text_size(px(font::BODY))
+                                .line_height(relative(CONTROL_LINE_HEIGHT))
                                 .font_weight(FontWeight::BOLD)
+                                .text_color(c(p.fg))
                                 .child(old.name.clone())
                         } else {
                             div()
                                 .flex_1()
                                 .min_w_0()
                                 .overflow_hidden()
-                                .whitespace_nowrap().text_ellipsis()
-                                .text_size(px(12.0))
+                                .whitespace_nowrap()
+                                .text_ellipsis()
+                                .text_size(px(font::BODY))
+                                .line_height(relative(CONTROL_LINE_HEIGHT))
                                 .font_weight(FontWeight::BOLD)
+                                .text_color(c(p.fg))
                                 .child(old.name.clone())
                         })
                         .child(
                             div()
-                                .text_size(px(10.5))
+                                .flex_shrink_0()
+                                .text_size(px(font::CAPTION))
+                                .line_height(relative(CONTROL_LINE_HEIGHT))
                                 .text_color(c(p.muted))
                                 .child(format!("{} → ", old.display_version())),
                         )
                         .child(
                             div()
-                                .text_size(px(10.5))
+                                .flex_shrink_0()
+                                .text_size(px(font::CAPTION))
+                                .line_height(relative(CONTROL_LINE_HEIGHT))
                                 .text_color(c(p.accent))
                                 .child(new.display_version()),
                         )
@@ -1025,43 +1057,39 @@ pub fn render_packages(
                                 div()
                                     .flex_1()
                                     .min_w_0()
-                                    .text_size(px(10.5))
-                                    .text_color(c(p.muted))
                                     .overflow_hidden()
-                                    .whitespace_nowrap().text_ellipsis()
+                                    .whitespace_nowrap()
+                                    .text_ellipsis()
+                                    .text_size(px(font::CAPTION))
+                                    .line_height(relative(CONTROL_LINE_HEIGHT))
+                                    .text_color(c(p.muted))
                                     .child(new.description.clone()),
                             )
                         })
                         .child(
-                            crate::ui::accent_button(div(), &p)
+                            accent_button(("pkg-update", hash), &p)
+                                .flex_shrink_0()
                                 .child("обновить")
                                 .on_click(cx.listener(move |app, _ev, _window, cx| {
                                     app.pkg_install(spec.clone(), true, cx);
                                 })),
                         )
-                        .on_click(cx.listener(move |app, _ev, _window, cx| {
-                            app.packages.selected = Some(name_click.clone());
-                            cx.notify();
-                        }))
                         .into_any_element(),
                 );
             }
             if rows.is_empty() {
                 if !search.is_empty() && updates_total > 0 {
-                    rows.push(package_empty(
+                    rows.push(empty_state(
                         "Ничего не найдено",
-                        &format!(
-                            "Среди обновлений нет совпадений по запросу «{}».",
-                            app.packages.search
-                        ),
+                        format!("Среди обновлений нет совпадений по запросу «{}».", app.packages.search),
                         &p,
-                    ));
+                    ).into_any_element());
                 } else if updates_total == 0 {
-                    rows.push(package_empty(
+                    rows.push(empty_state(
                         "Обновлений нет",
                         "Все установленные пакеты соответствуют подписанному индексу.",
                         &p,
-                    ));
+                    ).into_any_element());
                 }
             }
         }
@@ -1075,6 +1103,7 @@ pub fn render_packages(
         .overflow_y_scroll()
         .flex()
         .flex_col()
+        .py(px(space::S4))
         .children(rows);
 
     let selected_name = app.packages.selected.clone();
@@ -1091,15 +1120,15 @@ pub fn render_packages(
         })
         .map(|(_, el)| el);
 
-    let mut main = if landscape {
+    let main = if landscape {
         let mut row = div()
             .flex()
             .flex_row()
             .flex_1()
             .min_w_0()
             .min_h_0()
-            .gap(px(6.0))
-            .p(px(6.0))
+            .gap(px(space::S8))
+            .p(px(space::S8))
             .child(list);
         if let Some(d) = details {
             row = row.child(
@@ -1120,21 +1149,22 @@ pub fn render_packages(
             .flex_1()
             .min_w_0()
             .min_h_0()
-            .gap(px(6.0))
-            .p(px(6.0))
+            .gap(px(space::S8))
+            .p(px(space::S8))
             .child(list);
         if let Some(d) = details {
             col = col.child(
                 div()
                     .id("pkg-detail-narrow")
-                    .max_h(px(230.0))
+                    .w_full()
+                    .flex_shrink_0()
+                    .max_h(px(236.0))
                     .overflow_y_scroll()
                     .child(d),
             );
         }
         col
     };
-    let _ = &mut main;
 
     let clip = |s: &str, max: usize| -> String {
         if s.chars().count() <= max {
@@ -1151,21 +1181,23 @@ pub fn render_packages(
         .flex_shrink_0()
         .min_w_0()
         .overflow_hidden()
-        .px(px(8.0))
-        .py(px(4.0))
+        .px(px(space::S12))
+        .py(px(space::S6))
         .flex()
         .flex_col()
-        .gap(px(1.0))
+        .gap(px(space::S2))
         .bg(c(p.surface))
         .border_t_1()
         .border_color(c(p.border))
-        .text_size(px(9.5))
+        .text_size(px(font::CAPTION))
+        .line_height(relative(CONTROL_LINE_HEIGHT))
         .text_color(c(p.muted))
         .child(
             div()
                 .w_full()
                 .overflow_hidden()
-                .whitespace_nowrap().text_ellipsis()
+                .whitespace_nowrap()
+                .text_ellipsis()
                 .child(clip(&format!("источник: {}", app.packages.index_url), 56)),
         )
         .when_some(last_log, |d, line| {
@@ -1173,7 +1205,8 @@ pub fn render_packages(
                 div()
                     .w_full()
                     .overflow_hidden()
-                    .whitespace_nowrap().text_ellipsis()
+                    .whitespace_nowrap()
+                    .text_ellipsis()
                     .child(line),
             )
         });
@@ -1181,12 +1214,17 @@ pub fn render_packages(
     let busy_bar = busy.map(|label| {
         div()
             .w_full()
-            .px(px(8.0))
-            .py(px(3.0))
-            .bg(alpha(p.accent, 0.16))
+            .flex_shrink_0()
+            .min_h(px(32.0))
+            .px(px(space::S12))
+            .py(px(space::S6))
+            .flex()
+            .items_center()
+            .bg(alpha(p.accent, 0.12))
             .border_b_1()
-            .border_color(alpha(p.accent, 0.5))
-            .text_size(px(10.5))
+            .border_color(alpha(p.accent, 0.45))
+            .text_size(px(font::CAPTION))
+            .line_height(relative(CONTROL_LINE_HEIGHT))
             .text_color(c(p.accent))
             .child(format!("{label}…"))
     });
@@ -1198,9 +1236,7 @@ pub fn render_packages(
         .bg(c(p.bg))
         .text_color(c(p.fg))
         .child(header)
-        .child(tabs_row)
-        .child(actions_row)
-        .child(search_bar);
+        .child(controls);
     if let Some(b) = busy_bar {
         root = root.child(b);
     }

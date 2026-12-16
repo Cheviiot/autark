@@ -8,12 +8,15 @@ use autark_core::{Color, TerminalPalette};
 use gpui::{
     AnyElement, Bounds, Context, Font, FontStyle, FontWeight, MouseButton, MouseDownEvent,
     MouseMoveEvent, MouseUpEvent, Pixels, ScrollDelta, ScrollEvent, SharedString, TextAlign,
-    TextRun, Window, canvas, div, fill, point, prelude::*, px, rgb, rgba, size,
+    TextRun, Window, canvas, div, fill, point, prelude::*, px, relative, rgb, rgba, size,
 };
 
 use crate::app::{AutarkApp, PaneNode, SelectionDrag, SplitDir};
 use crate::terminal::{TerminalEngine, cell_style};
-use crate::ui::{Palette, alpha, c};
+use crate::ui::{
+    CONTROL_LINE_HEIGHT, LINE_HEIGHT, Palette, accent_button, alpha, c, card, font, icon_button,
+    size, space,
+};
 
 fn render_pane(
     app: &mut AutarkApp,
@@ -454,46 +457,46 @@ pub fn render_terminal(
     if let Some(err) = app.boot_error.clone() {
         let has_panes = !app.panes.is_empty();
         if !has_panes {
-            let mut root = div()
+            return div()
                 .size_full()
                 .flex()
                 .flex_col()
                 .items_center()
                 .justify_center()
-                .gap(px(10.0))
+                .gap(px(space::S12))
+                .p(px(space::S24))
                 .bg(c(p.bg))
                 .text_color(c(p.fg))
                 .child(
                     div()
                         .text_size(px(20.0))
+                        .line_height(relative(1.2))
                         .font_weight(FontWeight::BOLD)
                         .child("Autark"),
                 )
                 .child(
                     div()
-                        .text_size(px(12.0))
+                        .text_size(px(font::BODY))
+                        .line_height(relative(LINE_HEIGHT))
                         .text_color(c(p.red))
                         .child("Не удалось запустить окружение"),
                 )
                 .child(
-                    div()
+                    card(div(), &p)
+                        .w_full()
                         .max_w(px(520.0))
-                        .px(px(12.0))
-                        .py(px(8.0))
-                        .rounded(px(2.0))
-                        .bg(c(p.surface))
-                        .border_1()
-                        .border_color(c(p.border))
-                        .text_size(px(11.0))
+                        .p(px(space::S12))
+                        .text_size(px(font::LABEL))
+                        .line_height(relative(LINE_HEIGHT))
                         .text_color(c(p.muted))
                         .child(err),
                 )
                 .child(
-                    crate::ui::accent_button(div(), &p)
+                    accent_button("terminal-retry", &p)
+                        .min_w(px(200.0))
                         .child("Повторить запуск")
-                        .on_mouse_down(
-                            gpui::MouseButton::Left,
-                            cx.listener(|app, _ev, _window, cx| match app.spawn_shell_pane(cx) {
+                        .on_click(cx.listener(|app, _ev, _window, cx| {
+                            match app.spawn_shell_pane(cx) {
                                 Ok(pane_id) => {
                                     app.boot_error = None;
                                     let next_tab_id = app.next_tab_id.max(1);
@@ -516,17 +519,17 @@ pub fn render_terminal(
                                     cx.notify();
                                 }
                                 Err(e) => app.show_toast(e, true, cx),
-                            }),
-                        ),
-                );
-            root = root.child(
-                div()
-                    .mt(px(8.0))
-                    .text_size(px(10.0))
-                    .text_color(c(p.muted))
-                    .child(format!("префикс: {}", app.paths.prefix.display())),
-            );
-            return root.into_any_element();
+                            }
+                        })),
+                )
+                .child(
+                    div()
+                        .text_size(px(font::CAPTION))
+                        .line_height(relative(LINE_HEIGHT))
+                        .text_color(c(p.muted))
+                        .child(format!("префикс: {}", app.paths.prefix.display())),
+                )
+                .into_any_element();
         }
     }
 
@@ -544,16 +547,16 @@ pub fn render_terminal(
     {
         let mut strip = div()
             .w_full()
-            .h(px(44.0))
+            .h(px(size::TAB_STRIP))
+            .flex_shrink_0()
             .flex()
             .flex_row()
             .items_center()
-            .gap(px(2.0))
-            .px(px(4.0))
+            .gap(px(space::S4))
+            .px(px(space::S6))
             .bg(c(p.surface))
             .border_b_1()
-            .border_color(c(p.border))
-            .text_size(px(11.0));
+            .border_color(c(p.border));
         let active_tab_idx = ws.active_tab.min(ws.tabs.len() - 1);
         for (idx, t) in ws.tabs.iter().enumerate() {
             let active = idx == active_tab_idx;
@@ -565,14 +568,20 @@ pub fn render_terminal(
             };
             let mut tab_el = div()
                 .id(("tab", t.id))
-                .px(px(8.0))
-                .h(px(40.0))
-                .min_w_0()
+                .h(px(size::TAB))
+                .min_w(px(56.0))
+                .max_w(px(180.0))
+                .px(px(space::S12))
+                .flex_shrink_1()
                 .overflow_hidden()
                 .flex()
                 .items_center()
-                .rounded(px(1.0))
+                .justify_center()
+                .rounded(px(size::RADIUS))
+                .border_1()
                 .cursor_pointer()
+                .text_size(px(font::LABEL))
+                .line_height(relative(CONTROL_LINE_HEIGHT))
                 .child(
                     div()
                         .min_w_0()
@@ -581,68 +590,47 @@ pub fn render_terminal(
                         .text_ellipsis()
                         .child(title),
                 )
-                .on_mouse_down(
-                    gpui::MouseButton::Left,
-                    cx.listener(move |app, _ev, _window, cx| app.switch_tab(idx, cx)),
-                );
+                .on_click(cx.listener(move |app, _ev, _window, cx| app.switch_tab(idx, cx)));
             if active {
                 tab_el = tab_el
-                    .bg(alpha(p.selection, 0.8))
+                    .bg(alpha(p.selection, 0.9))
+                    .border_color(alpha(p.accent, 0.6))
                     .text_color(c(p.fg))
-                    .border_b_1()
-                    .border_color(c(p.accent));
+                    .font_weight(FontWeight::BOLD)
+                    .hover(|s| s.bg(c(p.selection)).border_color(c(p.accent)))
+                    .active(|s| s.bg(c(p.selection)).border_color(c(p.accent)));
             } else {
-                tab_el = tab_el.text_color(c(p.muted)).hover(|s| s.bg(c(p.overlay)));
+                tab_el = tab_el
+                    .bg(rgba(0x00000000))
+                    .border_color(rgba(0x00000000))
+                    .text_color(c(p.muted))
+                    .hover(|s| {
+                        s.bg(c(p.overlay))
+                            .border_color(alpha(p.accent, 0.35))
+                            .text_color(c(p.fg))
+                    })
+                    .active(|s| s.bg(c(p.selection)).border_color(c(p.accent)));
             }
             strip = strip.child(tab_el);
         }
         strip = strip.child(
-            div()
-                .id("tab-new")
-                .flex_shrink_0()
-                .px(px(8.0))
-                .h(px(40.0))
-                .flex()
-                .items_center()
-                .rounded(px(1.0))
+            icon_button("tab-new", &p, false)
                 .text_color(c(p.accent))
-                .cursor_pointer()
+                .text_size(px(font::HERO))
                 .child("+")
-                .on_mouse_down(
-                    gpui::MouseButton::Left,
-                    cx.listener(|app, _ev, _window, cx| {
-                        app.new_tab(cx);
-                    }),
-                ),
+                .on_click(cx.listener(|app, _ev, _window, cx| {
+                    let _ = app.new_tab(cx);
+                })),
         );
-        // spacer
         strip = strip.child(div().flex_1());
         strip = strip.child(
-            div()
-                .id("tab-close")
-                .flex_shrink_0()
-                .px(px(8.0))
-                .h(px(40.0))
-                .flex()
-                .items_center()
-                .rounded(px(1.0))
+            icon_button("tab-close", &p, false)
                 .text_color(c(p.muted))
-                .cursor_pointer()
+                .text_size(px(font::HERO))
                 .child("×")
-                .on_mouse_down(
-                    gpui::MouseButton::Left,
-                    cx.listener(|app, _ev, _window, cx| app.close_active_tab(cx)),
-                ),
+                .on_click(cx.listener(|app, _ev, _window, cx| app.close_active_tab(cx))),
         );
-        strip = strip.child(
-            crate::ui::soft_button(div(), &p, app.menu_open)
-                .flex_shrink_0()
-                .child("☰")
-                .on_mouse_down(
-                    gpui::MouseButton::Left,
-                    cx.listener(|app, _ev, _window, cx| app.toggle_menu(cx)),
-                ),
-        );
+        strip = strip.child(crate::menu_view::menu_button("terminal-menu", &p, cx));
         root = root.child(strip);
     }
 

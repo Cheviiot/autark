@@ -1,65 +1,97 @@
-//! Shared visual language for Autark: an independent, compact, monospace
-//! design system inspired by Omarchy (no Material Design / Material You).
-
-use std::cell::RefCell;
-use std::rc::Rc;
+//! Autark design system: tokens, typography, controls and layout primitives.
+//!
+//! The interface is a compact, square, monospace AMOLED system inspired by
+//! Omarchy.  Every control is built from the metrics below so heights,
+//! paddings, radii, borders and label sizes stay identical across tools.
+//! Screens should compose these primitives instead of hard-coding new sizes.
+//! The full specification lives in `docs/DESIGN_SYSTEM.md`.
 
 use autark_core::{Color, Theme};
 use gpui::{
-    ClickEvent, Div, FontWeight, MouseButton, MouseClickEvent, MouseDownEvent, Rgba,
-    SharedString, Window, div, prelude::*, px, rgb, rgba,
+    Div, ElementId, FontWeight, Rgba, SharedString, Stateful, Window, div, prelude::*, px,
+    relative, rgb, rgba,
 };
 
-/// Maximum pointer travel (in logical pixels) still treated as a tap.
-pub const TAP_SLOP: f32 = 12.0;
-
-/// Attach a release-based click to a plain Div.
-///
-/// GPUI's stateful `on_click` requires an element id to keep per-element state.
-/// Autark's compact controls are intentionally stateless, so this attaches the
-/// same tap semantics directly: record the press, and fire on release only when
-/// the pointer is still over the element and has not travelled far enough to
-/// count as a drag. Touch pans never synthesize a release tap, so scrolling a
-/// list does not accidentally activate rows.
-pub trait ClickOnRelease {
-    fn on_click(
-        self,
-        listener: impl Fn(&ClickEvent, &mut Window, &mut gpui::App) + 'static,
-    ) -> Self;
+/// Spacing scale on a 2/4-pixel grid (logical pixels).
+pub mod space {
+    pub const S2: f32 = 2.0;
+    pub const S4: f32 = 4.0;
+    pub const S6: f32 = 6.0;
+    pub const S8: f32 = 8.0;
+    pub const S10: f32 = 10.0;
+    pub const S12: f32 = 12.0;
+    pub const S16: f32 = 16.0;
+    pub const S20: f32 = 20.0;
+    pub const S24: f32 = 24.0;
 }
 
-impl ClickOnRelease for Div {
-    fn on_click(
-        mut self,
-        listener: impl Fn(&ClickEvent, &mut Window, &mut gpui::App) + 'static,
-    ) -> Self {
-        let pending: Rc<RefCell<Option<MouseDownEvent>>> = Rc::new(RefCell::new(None));
-        let listener: Rc<dyn Fn(&ClickEvent, &mut Window, &mut gpui::App)> = Rc::new(listener);
-
-        let down_pending = pending.clone();
-        self = self.on_mouse_down(MouseButton::Left, move |ev, _window, _cx| {
-            *down_pending.borrow_mut() = Some(ev.clone());
-        });
-
-        let up_pending = pending;
-        self = self.on_mouse_up(MouseButton::Left, move |ev, window, cx| {
-            let Some(down) = up_pending.borrow_mut().take() else {
-                return;
-            };
-            let dx = ev.position.x.as_f32() - down.position.x.as_f32();
-            let dy = ev.position.y.as_f32() - down.position.y.as_f32();
-            if dx * dx + dy * dy > TAP_SLOP * TAP_SLOP {
-                return;
-            }
-            let click = ClickEvent::Mouse(MouseClickEvent {
-                down,
-                up: ev.clone(),
-            });
-            listener(&click, window, cx);
-        });
-        self
-    }
+/// Shared component dimensions (logical pixels).
+pub mod size {
+    /// Persistent tool header: back/title/actions/menu.
+    pub const HEADER: f32 = 48.0;
+    /// Terminal tab strip.
+    pub const TAB_STRIP: f32 = 48.0;
+    /// Embedded terminal tab inside the strip.
+    pub const TAB: f32 = 40.0;
+    /// Default interactive control (button, tab, input, chip).
+    pub const CONTROL: f32 = 40.0;
+    /// Square icon/stepper button.
+    pub const ICON_BUTTON: f32 = 40.0;
+    /// Long settings/package/profile row.
+    pub const ROW: f32 = 44.0;
+    /// File list directory/file row.
+    pub const FILE_ROW: f32 = 40.0;
+    /// Unified menu row.
+    pub const MENU_ROW: f32 = 40.0;
+    /// Pane/chrome header inside a panel.
+    pub const PANE_HEADER: f32 = 32.0;
+    /// Bottom status strip (hint/footer).
+    pub const FOOTER: f32 = 30.0;
+    /// Text input height.
+    pub const INPUT: f32 = 40.0;
+    /// Workspace switcher button in the menu.
+    pub const WORKSPACE_BUTTON: f32 = 36.0;
+    /// Palette swatch in theme cards.
+    pub const SWATCH: f32 = 16.0;
+    /// Compact border radius for controls and rows.
+    pub const RADIUS: f32 = 2.0;
+    /// Elevated surface radius (dialogs, menu panel).
+    pub const RADIUS_PANEL: f32 = 3.0;
+    /// Hairline border width.
+    pub const BORDER: f32 = 1.0;
+    /// Horizontal page inset for tool content.
+    pub const PAGE_PAD: f32 = 12.0;
+    /// Horizontal inset for persistent headers.
+    pub const HEADER_PAD: f32 = 12.0;
+    /// Height of the keyboard toolbar row.
+    pub const KEYBOARD_TOOLBAR: f32 = 36.0;
+    /// Gap between keyboard keys.
+    pub const KEY_GAP: f32 = 4.0;
+    /// Padding around the keyboard grid.
+    pub const KEY_PAD: f32 = 4.0;
+    /// Minimum toast height.
+    pub const TOAST_MIN: f32 = 38.0;
 }
+
+/// Typography scale (font size in logical pixels).  Line height is a shared
+/// 1.35 multiplier, tightened to 1.2 for single-line controls.
+pub mod font {
+    pub const SECTION: f32 = 10.0;
+    pub const CAPTION: f32 = 10.5;
+    pub const LABEL: f32 = 11.5;
+    pub const BODY: f32 = 12.5;
+    pub const BUTTON: f32 = 11.5;
+    pub const CARD_TITLE: f32 = 13.0;
+    pub const TITLE: f32 = 14.0;
+    pub const PAGE_TITLE: f32 = 14.5;
+    pub const DIALOG_TITLE: f32 = 15.0;
+    pub const HERO: f32 = 16.0;
+}
+
+/// Root line-height multiplier for readable multi-line text.
+pub const LINE_HEIGHT: f32 = 1.35;
+/// Tight line-height multiplier for single-line labels inside fixed controls.
+pub const CONTROL_LINE_HEIGHT: f32 = 1.2;
 
 #[derive(Clone, Copy, Debug)]
 pub struct Palette {
@@ -112,15 +144,9 @@ pub fn alpha(v: u32, a: f32) -> Rgba {
     rgba(((v & 0x00ff_ffff) << 8) | a)
 }
 
-pub fn color_rgba(color: Color) -> Rgba {
-    rgb(color.to_u32())
-}
-
 pub fn color_alpha(color: Color, a: f32) -> Rgba {
     rgba(color.with_alpha(a))
 }
-
-/// Base surface style for tool panels and cards.
 
 /// Logical-pixel safe-area insets (top, bottom, left, right) reported by the
 /// platform: display cutout, status area and gesture/navigation bar.
@@ -134,67 +160,70 @@ pub fn safe_area(window: &Window) -> (f32, f32, f32, f32) {
     )
 }
 
+/// Base application surface.
 pub fn panel(div: Div, p: &Palette) -> Div {
     div.bg(c(p.bg)).text_color(c(p.fg))
 }
 
+/// Elevated surface for cards, dialogs and grouped content.
 pub fn card(div: Div, p: &Palette) -> Div {
     div.bg(c(p.surface))
         .border_1()
         .border_color(c(p.border))
-        .rounded(px(2.0))
+        .rounded(px(size::RADIUS))
 }
 
-pub fn soft_button(div: Div, p: &Palette, active: bool) -> Div {
-    let base = div
-        .px(px(8.0))
-        .py(px(8.0))
-        .min_h(px(40.0))
+/// Persistent tool header bar: 48 px, 12 px horizontal inset, bottom hairline.
+pub fn header_bar(p: &Palette) -> Div {
+    div()
+        .w_full()
+        .h(px(size::HEADER))
+        .flex_shrink_0()
         .flex()
+        .flex_row()
         .items_center()
-        .justify_center()
-        .rounded(px(2.0))
-        .border_1()
-        .border_color(alpha(p.border, 0.0))
-        .text_size(px(11.5))
-        .cursor_pointer();
-    if active {
-        base.bg(c(p.accent))
-            .border_color(c(p.accent))
-            .text_color(c(p.bg))
-    } else {
-        base.bg(c(p.surface))
-            .text_color(c(p.fg))
-            .hover(|s| s.bg(c(p.overlay)).border_color(c(p.accent)))
-    }
+        .gap(px(space::S8))
+        .px(px(size::HEADER_PAD))
+        .bg(c(p.surface))
+        .border_b_1()
+        .border_color(c(p.border))
 }
 
-pub fn accent_button(div: Div, p: &Palette) -> Div {
-    div.px(px(10.0))
-        .py(px(5.0))
-        .rounded(px(2.0))
-        .bg(c(p.accent))
-        .text_color(c(p.bg))
-        .text_size(px(11.5))
+/// Page/tool title inside the header.
+pub fn header_title(text: impl Into<SharedString>, p: &Palette) -> Div {
+    div()
+        .min_w_0()
+        .overflow_hidden()
+        .whitespace_nowrap()
+        .text_ellipsis()
+        .text_size(px(font::PAGE_TITLE))
+        .line_height(relative(CONTROL_LINE_HEIGHT))
         .font_weight(FontWeight::BOLD)
-        .cursor_pointer()
-        .hover(|s| s.opacity(0.9))
+        .text_color(c(p.fg))
+        .child(text.into())
 }
 
-pub fn danger_button(div: Div, p: &Palette) -> Div {
-    div.px(px(10.0))
-        .py(px(5.0))
-        .rounded(px(2.0))
-        .bg(c(p.red))
-        .text_color(c(p.bg))
-        .text_size(px(11.5))
-        .font_weight(FontWeight::BOLD)
-        .cursor_pointer()
+/// Muted caption under a header or section.
+pub fn caption(text: impl Into<SharedString>, p: &Palette) -> Div {
+    div()
+        .min_w_0()
+        .overflow_hidden()
+        .whitespace_nowrap()
+        .text_ellipsis()
+        .text_size(px(font::CAPTION))
+        .line_height(relative(CONTROL_LINE_HEIGHT))
+        .text_color(c(p.muted))
+        .child(text.into())
 }
 
+/// Uppercase section label used by settings and grouped lists.
 pub fn section_label(text: impl Into<String>, p: &Palette) -> Div {
     div()
-        .text_size(px(10.0))
+        .h(px(14.0))
+        .flex()
+        .items_center()
+        .text_size(px(font::SECTION))
+        .line_height(relative(CONTROL_LINE_HEIGHT))
         .font_weight(FontWeight::BOLD)
         .text_color(c(p.muted))
         .child(text.into())
@@ -204,7 +233,179 @@ pub fn divider(p: &Palette) -> Div {
     div().h(px(1.0)).w_full().bg(c(p.border))
 }
 
-/// Render a single-line text input box with a cursor marker at the end.
+fn control_base<I: Into<ElementId>>(
+    id: I,
+    height: f32,
+    pad_x: f32,
+    text_size: f32,
+) -> Stateful<Div> {
+    div()
+        .id(id)
+        .h(px(height))
+        .px(px(pad_x))
+        .flex()
+        .flex_row()
+        .items_center()
+        .justify_center()
+        .gap(px(space::S6))
+        .rounded(px(size::RADIUS))
+        .border_1()
+        .overflow_hidden()
+        .whitespace_nowrap()
+        .text_size(px(text_size))
+        .line_height(relative(CONTROL_LINE_HEIGHT))
+        .cursor_pointer()
+}
+
+/// Secondary control (40 px) with accent selected state.
+///
+/// Inactive: `surface` fill, hairline border, body text.  Hover: `overlay`
+/// fill + accent border.  Pressed: `selection` fill + accent border.  Active:
+/// accent fill, background-coloured bold label.
+pub fn soft_button<I: Into<ElementId>>(id: I, p: &Palette, active: bool) -> Stateful<Div> {
+    let base = control_base(id, size::CONTROL, space::S10, font::BUTTON);
+    if active {
+        base.bg(c(p.accent))
+            .border_color(c(p.accent))
+            .text_color(c(p.bg))
+            .font_weight(FontWeight::BOLD)
+            .hover(|s| s.opacity(0.92))
+            .active(|s| s.opacity(0.8))
+    } else {
+        base.bg(c(p.surface))
+            .border_color(c(p.border))
+            .text_color(c(p.fg))
+            .hover(|s| s.bg(c(p.overlay)).border_color(c(p.accent)))
+            .active(|s| s.bg(c(p.selection)).border_color(c(p.accent)))
+    }
+}
+
+/// Primary action: accent fill, bold background-coloured label.
+pub fn accent_button<I: Into<ElementId>>(id: I, p: &Palette) -> Stateful<Div> {
+    control_base(id, size::CONTROL, space::S12, font::BUTTON)
+        .bg(c(p.accent))
+        .border_color(c(p.accent))
+        .text_color(c(p.bg))
+        .font_weight(FontWeight::BOLD)
+        .hover(|s| s.opacity(0.92))
+        .active(|s| s.opacity(0.8))
+}
+
+/// Destructive primary action: red fill, bold background-coloured label.
+pub fn danger_button<I: Into<ElementId>>(id: I, p: &Palette) -> Stateful<Div> {
+    control_base(id, size::CONTROL, space::S12, font::BUTTON)
+        .bg(c(p.red))
+        .border_color(c(p.red))
+        .text_color(c(p.bg))
+        .font_weight(FontWeight::BOLD)
+        .hover(|s| s.opacity(0.92))
+        .active(|s| s.opacity(0.8))
+}
+
+/// Low-emphasis action on cards and rows: no visible box until hovered.
+pub fn ghost_button<I: Into<ElementId>>(id: I, p: &Palette) -> Stateful<Div> {
+    control_base(id, size::CONTROL, space::S8, font::BUTTON)
+        .bg(rgba(0x00000000))
+        .border_color(rgba(0x00000000))
+        .text_color(c(p.fg))
+        .hover(|s| s.bg(c(p.overlay)).border_color(alpha(p.accent, 0.55)))
+        .active(|s| s.bg(c(p.selection)).border_color(c(p.accent)))
+}
+
+/// Dense toolbar action: 40 px tall, flat until hovered; `active` is accent.
+pub fn toolbar_button<I: Into<ElementId>>(id: I, p: &Palette, active: bool) -> Stateful<Div> {
+    let base = control_base(id, size::CONTROL, space::S8, font::CAPTION);
+    if active {
+        base.bg(c(p.accent))
+            .border_color(c(p.accent))
+            .text_color(c(p.bg))
+            .font_weight(FontWeight::BOLD)
+            .hover(|s| s.opacity(0.92))
+            .active(|s| s.opacity(0.8))
+    } else {
+        base.bg(rgba(0x00000000))
+            .border_color(rgba(0x00000000))
+            .text_color(c(p.fg))
+            .hover(|s| s.bg(c(p.overlay)).border_color(alpha(p.accent, 0.45)))
+            .active(|s| s.bg(c(p.selection)).border_color(c(p.accent)))
+    }
+}
+
+/// Square 40x40 icon button for headers, steppers and close/menu controls.
+pub fn icon_button<I: Into<ElementId>>(id: I, p: &Palette, active: bool) -> Stateful<Div> {
+    let base = control_base(id, size::ICON_BUTTON, 0.0, font::TITLE)
+        .w(px(size::ICON_BUTTON))
+        .flex_shrink_0();
+    if active {
+        base.bg(c(p.accent))
+            .border_color(c(p.accent))
+            .text_color(c(p.bg))
+            .font_weight(FontWeight::BOLD)
+            .hover(|s| s.opacity(0.92))
+            .active(|s| s.opacity(0.8))
+    } else {
+        base.bg(c(p.surface))
+            .border_color(c(p.border))
+            .text_color(c(p.fg))
+            .hover(|s| s.bg(c(p.overlay)).border_color(c(p.accent)))
+            .active(|s| s.bg(c(p.selection)).border_color(c(p.accent)))
+    }
+}
+
+/// Small status badge (22 px tall) with a tinted border/background.
+pub fn badge(text: impl Into<SharedString>, color: u32, p: &Palette) -> Div {
+    let _ = p;
+    div()
+        .h(px(22.0))
+        .flex_shrink_0()
+        .px(px(space::S6))
+        .flex()
+        .items_center()
+        .justify_center()
+        .rounded(px(size::RADIUS))
+        .border_1()
+        .border_color(alpha(color, 0.45))
+        .bg(alpha(color, 0.14))
+        .text_color(c(color))
+        .text_size(px(font::SECTION))
+        .line_height(relative(CONTROL_LINE_HEIGHT))
+        .font_weight(FontWeight::BOLD)
+        .whitespace_nowrap()
+        .child(text.into())
+}
+
+/// Centered empty/unavailable state for lists and panes.
+pub fn empty_state(title: impl Into<SharedString>, detail: impl Into<SharedString>, p: &Palette) -> Div {
+    div()
+        .w_full()
+        .flex_shrink_0()
+        .flex()
+        .flex_col()
+        .items_center()
+        .justify_center()
+        .gap(px(space::S6))
+        .px(px(space::S16))
+        .py(px(space::S24))
+        .text_align(gpui::TextAlign::Center)
+        .child(
+            div()
+                .text_size(px(font::BODY))
+                .line_height(relative(LINE_HEIGHT))
+                .font_weight(FontWeight::BOLD)
+                .text_color(c(p.fg))
+                .child(title.into()),
+        )
+        .child(
+            div()
+                .max_w(px(320.0))
+                .text_size(px(font::CAPTION))
+                .line_height(relative(LINE_HEIGHT))
+                .text_color(c(p.muted))
+                .child(detail.into()),
+        )
+}
+
+/// Single-line input: 40 px tall, 10 px horizontal padding, accent focus border.
 pub fn input_box(
     text: &str,
     placeholder: &str,
@@ -223,32 +424,95 @@ pub fn input_box(
     } else {
         shown
     };
-    let mut body = div()
-        .px(px(8.0))
-        .py(px(5.0))
-        .rounded(px(2.0))
+    let empty = text.is_empty() && !focused;
+    let suffix = if focused { "▏" } else { "" };
+    let mut field_text = div()
+        .flex_1()
+        .min_w_0()
+        .overflow_hidden()
+        .whitespace_nowrap()
+        .text_size(px(12.0))
+        .line_height(relative(CONTROL_LINE_HEIGHT))
+        .text_color(if empty { c(p.muted) } else { c(p.fg) });
+    // Keep the caret visible in long single-line fields by trimming the start
+    // while focused, and show a trailing ellipsis when unfocused.
+    field_text = if focused {
+        field_text.text_ellipsis_start()
+    } else {
+        field_text.text_ellipsis()
+    };
+    let body = div()
+        .h(px(size::INPUT))
+        .px(px(space::S10))
+        .flex()
+        .flex_row()
+        .items_center()
+        .rounded(px(size::RADIUS))
         .border_1()
         .border_color(if focused { c(p.accent) } else { c(p.border) })
         .bg(c(p.bg))
-        .text_size(px(12.0))
-        .text_color(if text.is_empty() && !focused {
-            c(p.muted)
-        } else {
-            c(p.fg)
-        })
-        .overflow_hidden()
-        .whitespace_nowrap();
-    // Keep the caret visible in long single-line fields by trimming the start
-    // while focused, and show a trailing ellipsis when unfocused.
-    body = if focused {
-        body.text_ellipsis_start()
-    } else {
-        body.text_ellipsis()
-    };
-    let body = body.child(format!("{display}{}", if focused { "▏" } else { "" }));
+        .child(field_text.child(format!("{display}{suffix}")));
     if width_full { body.w_full() } else { body }
 }
 
-pub fn font_family(name: &str) -> SharedString {
-    SharedString::from(name.to_string())
+/// Label shown above an input field.
+pub fn field_label(text: impl Into<SharedString>, p: &Palette) -> Div {
+    div()
+        .text_size(px(font::CAPTION))
+        .line_height(relative(CONTROL_LINE_HEIGHT))
+        .text_color(c(p.muted))
+        .child(text.into())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn spacing_and_radii_follow_the_square_grid() {
+        for value in [
+            space::S2,
+            space::S4,
+            space::S6,
+            space::S8,
+            space::S10,
+            space::S12,
+            space::S16,
+            space::S20,
+            space::S24,
+        ] {
+            assert!(value >= 2.0);
+            assert_eq!(value % 2.0, 0.0, "spacing {value} must sit on the 2px grid");
+        }
+        assert!(size::RADIUS <= 2.0);
+        assert!(size::RADIUS_PANEL <= 3.0);
+        assert_eq!(size::BORDER, 1.0);
+    }
+
+    #[test]
+    fn interactive_controls_are_touch_sized() {
+        assert_eq!(size::CONTROL, 40.0);
+        assert_eq!(size::ICON_BUTTON, 40.0);
+        assert_eq!(size::INPUT, 40.0);
+        assert!(size::ROW >= size::CONTROL);
+        assert!(size::FILE_ROW >= size::CONTROL);
+        assert!(size::MENU_ROW >= 36.0);
+        assert!(size::WORKSPACE_BUTTON >= 32.0);
+        assert!(size::HEADER >= size::ICON_BUTTON);
+        assert!(size::TAB_STRIP >= size::TAB);
+    }
+
+    #[test]
+    fn typography_scale_is_ordered() {
+        assert!(font::SECTION < font::CAPTION);
+        assert!(font::CAPTION < font::LABEL);
+        assert!(font::BUTTON <= font::LABEL);
+        assert!(font::LABEL < font::BODY);
+        assert!(font::BODY < font::CARD_TITLE);
+        assert!(font::CARD_TITLE < font::TITLE);
+        assert!(font::TITLE <= font::PAGE_TITLE);
+        assert!(font::PAGE_TITLE < font::DIALOG_TITLE);
+        assert!(font::DIALOG_TITLE < font::HERO);
+        assert!(LINE_HEIGHT > 1.0 && LINE_HEIGHT < 1.5);
+    }
 }
