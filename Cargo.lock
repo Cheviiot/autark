@@ -544,7 +544,7 @@ dependencies = [
 
 [[package]]
 name = "autark"
-version = "0.5.0"
+version = "0.6.0"
 dependencies = [
  "alacritty_terminal",
  "android-activity",
@@ -574,7 +574,7 @@ dependencies = [
 
 [[package]]
 name = "autark-cli"
-version = "0.5.0"
+version = "0.6.0"
 dependencies = [
  "autark-core",
  "autark-mcp",
@@ -585,7 +585,7 @@ dependencies = [
 
 [[package]]
 name = "autark-core"
-version = "0.5.0"
+version = "0.6.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -595,14 +595,14 @@ dependencies = [
 
 [[package]]
 name = "autark-exec"
-version = "0.5.0"
+version = "0.6.0"
 dependencies = [
  "libc",
 ]
 
 [[package]]
 name = "autark-mcp"
-version = "0.5.0"
+version = "0.6.0"
 dependencies = [
  "autark-core",
  "autark-pkg",
@@ -616,7 +616,7 @@ dependencies = [
 
 [[package]]
 name = "autark-pkg"
-version = "0.5.0"
+version = "0.6.0"
 dependencies = [
  "anyhow",
  "autark-core",
@@ -638,7 +638,7 @@ dependencies = [
 
 [[package]]
 name = "autark-runtime"
-version = "0.5.0"
+version = "0.6.0"
 dependencies = [
  "autark-core",
  "futures",
@@ -648,7 +648,7 @@ dependencies = [
 
 [[package]]
 name = "autark-ssh"
-version = "0.5.0"
+version = "0.6.0"
 dependencies = [
  "autark-core",
  "futures",

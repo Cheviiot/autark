@@ -624,6 +624,12 @@ pub fn render_terminal(
         );
         strip = strip.child(div().flex_1());
         strip = strip.child(
+            icon_button("tab-keyboard", &p, app.keyboard.visible)
+                .text_size(px(font::CARD_TITLE))
+                .child("⌨")
+                .on_click(cx.listener(|app, _ev, _window, cx| app.toggle_keyboard(cx))),
+        );
+        strip = strip.child(
             icon_button("tab-close", &p, false)
                 .text_color(c(p.muted))
                 .text_size(px(font::HERO))

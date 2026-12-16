@@ -66,7 +66,7 @@ pub mod size {
     /// Height of the keyboard toolbar row.
     pub const KEYBOARD_TOOLBAR: f32 = 36.0;
     /// Gap between keyboard keys.
-    pub const KEY_GAP: f32 = 4.0;
+    pub const KEY_GAP: f32 = 2.0;
     /// Padding around the keyboard grid.
     pub const KEY_PAD: f32 = 4.0;
     /// Minimum toast height.
