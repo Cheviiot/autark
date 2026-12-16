@@ -10,8 +10,8 @@
   "deps": [],
   "conflicts": [],
   "provides": [],
-  "size": 8945854,
-  "download_size": 2834683,
-  "sha256": "31eb57e5fc9a01dfb5014932269db8b74a91d0cc2977816362a90ddac4fd467a",
+  "size": 9166894,
+  "download_size": 2840694,
+  "sha256": "6f4915543c3b6b574b6b820722514e96e1cfed928a40d4302330a6707d29e042",
   "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/autark-0.6.0-1-x86_64.tar.zst"
 }

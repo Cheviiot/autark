@@ -11,7 +11,7 @@
   "conflicts": [],
   "provides": [],
   "size": 5093021,
-  "download_size": 553748,
-  "sha256": "93bb020afee60031ac23291205cad537730a8c777bc72513f40cc3479dabec20",
+  "download_size": 553777,
+  "sha256": "2c178cd06e2e47136121387e677458db5ecc78f5692695be4386186c6570d120",
   "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/ncurses-6.5-1-x86_64.tar.zst"
 }

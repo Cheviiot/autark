@@ -11,7 +11,7 @@
   "conflicts": [],
   "provides": [],
   "size": 9599630,
-  "download_size": 3147077,
-  "sha256": "b677e05637c8e0f59402f7827db15976f752b7916be5ac64c4b24c56a6459851",
+  "download_size": 3147076,
+  "sha256": "6b0939884d54ad0731e6c9952554c5e2873f89d1e9826a2da3c7fdbaa4f2c5b3",
   "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/starship-1.28.0-1-aarch64.tar.zst"
 }

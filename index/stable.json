@@ -4,7 +4,7 @@
   "payload": {
     "repository": "autark",
     "channel": "stable",
-    "generated_at": "2026-12-16T18:00:07Z",
+    "generated_at": "2026-12-16T18:20:28Z",
     "architectures": [
       "aarch64",
       "x86_64"
@@ -644,9 +644,9 @@
         "deps": [],
         "conflicts": [],
         "provides": [],
-        "size": 6966622,
-        "download_size": 2672798,
-        "sha256": "b47cf951f556b63db4f1da271f3301b02db2df429f8a48aad852a9b463d94cbe",
+        "size": 7142174,
+        "download_size": 2650011,
+        "sha256": "19a9e59701e6c5d62d6304b460c01133f01a38e40bf15dde7ca5e82f2e9cbcad",
         "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/autark-0.6.0-1-aarch64.tar.zst"
       },
       {
@@ -661,9 +661,9 @@
         "deps": [],
         "conflicts": [],
         "provides": [],
-        "size": 8945854,
-        "download_size": 2834683,
-        "sha256": "31eb57e5fc9a01dfb5014932269db8b74a91d0cc2977816362a90ddac4fd467a",
+        "size": 9166894,
+        "download_size": 2840694,
+        "sha256": "6f4915543c3b6b574b6b820722514e96e1cfed928a40d4302330a6707d29e042",
         "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/autark-0.6.0-1-x86_64.tar.zst"
       },
       {
@@ -1147,8 +1147,8 @@
         "conflicts": [],
         "provides": [],
         "size": 1181702,
-        "download_size": 588078,
-        "sha256": "5c335c46a3c8469407c9005eefcc8abf1ab43ee4e2f86993e8a97793222aaba4",
+        "download_size": 588067,
+        "sha256": "024df63bb14766136a6af50b422c7a6051f3f43e1ede2e78412f6be84391be00",
         "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/busybox-1.37.0-1-aarch64.tar.zst"
       },
       {
@@ -1164,8 +1164,8 @@
         "conflicts": [],
         "provides": [],
         "size": 1253838,
-        "download_size": 612199,
-        "sha256": "be63e94f994adbcb90d84891ae150cd3883acae8cc184db1c659fb7c6efb1b33",
+        "download_size": 612201,
+        "sha256": "54553923b99e6683c15ca3c136dee324fd87c9d36b0b6f853495af6141f8206e",
         "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/busybox-1.37.0-1-x86_64.tar.zst"
       },
       {
@@ -7604,8 +7604,8 @@
         "conflicts": [],
         "provides": [],
         "size": 5137197,
-        "download_size": 551891,
-        "sha256": "03e55fb1d775bf341942dc5da83b898cea9f25226765b0748a62a179bc430c9e",
+        "download_size": 552134,
+        "sha256": "a79237aac6e1bb016141c3d27d92bf1594c8ea809051543be40b8e3bbc08749e",
         "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/ncurses-6.5-1-aarch64.tar.zst"
       },
       {
@@ -7621,8 +7621,8 @@
         "conflicts": [],
         "provides": [],
         "size": 5093021,
-        "download_size": 553748,
-        "sha256": "93bb020afee60031ac23291205cad537730a8c777bc72513f40cc3479dabec20",
+        "download_size": 553777,
+        "sha256": "2c178cd06e2e47136121387e677458db5ecc78f5692695be4386186c6570d120",
         "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/ncurses-6.5-1-x86_64.tar.zst"
       },
       {
@@ -10903,8 +10903,8 @@
         "conflicts": [],
         "provides": [],
         "size": 9599630,
-        "download_size": 3147077,
-        "sha256": "b677e05637c8e0f59402f7827db15976f752b7916be5ac64c4b24c56a6459851",
+        "download_size": 3147076,
+        "sha256": "6b0939884d54ad0731e6c9952554c5e2873f89d1e9826a2da3c7fdbaa4f2c5b3",
         "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/starship-1.28.0-1-aarch64.tar.zst"
       },
       {
@@ -10920,8 +10920,8 @@
         "conflicts": [],
         "provides": [],
         "size": 11373414,
-        "download_size": 3423243,
-        "sha256": "0508e0a2364aca124a44e82c83f1cd3131b066a1c7e1e2115f467cd8763a58c1",
+        "download_size": 3423242,
+        "sha256": "4ceb6ed3d2753364c5108034b827389941e2c0f1428abbbd68482b2fe885d821",
         "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/starship-1.28.0-1-x86_64.tar.zst"
       },
       {
@@ -13700,5 +13700,5 @@
       }
     ]
   },
-  "signature": "weIVOwtpaJN+oVEz8y7OTDMUWcotLvpxtVMZ4bwui8pyMUcBb5nS+epY/+VhiwdcdSXZn1N3YF2CKoc0zNVOAw=="
+  "signature": "QQ2S5j/CTcwaUEd+6gaZNeBceJ63nwayH/0T3kSKzEGpaEXfFOc7fVgq288GUkQb7/mNxsJ4CcRS3gKFal+KCA=="
 }
