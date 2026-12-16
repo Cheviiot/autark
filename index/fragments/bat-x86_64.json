@@ -10,8 +10,8 @@
   "deps": [],
   "conflicts": [],
   "provides": [],
-  "size": 5737525,
-  "download_size": 2625181,
-  "sha256": "1878f2f7caba437b136ad630f548ba68d94bfd60152b2b34f75c4bec1b0f0059",
+  "size": 5979525,
+  "download_size": 2630519,
+  "sha256": "c5060a93d08ca10c2d5bdfb75959b2fd7ea16e961c3579b6526264450717713e",
   "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/bat-0.27.0-1-x86_64.tar.zst"
 }

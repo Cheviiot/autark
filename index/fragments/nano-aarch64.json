@@ -12,8 +12,8 @@
   ],
   "conflicts": [],
   "provides": [],
-  "size": 879203,
-  "download_size": 289537,
-  "sha256": "f687f781f8f1c7562ffb25ceeb8c99c431657ecb37c302a2f5c33568db499006",
+  "size": 890345,
+  "download_size": 289895,
+  "sha256": "9ef0523418c1e65341a8f9e4cb3b26c0bb96141e10b8bef39baf8f78bd8bc3a4",
   "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/nano-8.6-1-aarch64.tar.zst"
 }

@@ -10,8 +10,8 @@
   "deps": [],
   "conflicts": [],
   "provides": [],
-  "size": 1395912,
-  "download_size": 423670,
-  "sha256": "ed6adcd1ab6db9ea4a831b81d6a253d82ebb32d3ba2ef99dd90608ae863ebfe4",
+  "size": 1421150,
+  "download_size": 422215,
+  "sha256": "682ca943d0c704622073043c82d66b652d0f8103b02abf31d469871c85178d01",
   "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/tar-1.35-1-x86_64.tar.zst"
 }

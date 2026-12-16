@@ -10,8 +10,8 @@
   "deps": [],
   "conflicts": [],
   "provides": [],
-  "size": 305908,
-  "download_size": 111685,
-  "sha256": "669ac543b51d99eba7a8474500f704357080b2395b545f642e8b43f55812ed33",
+  "size": 309388,
+  "download_size": 112956,
+  "sha256": "979917bf18bb6e4d1b72c708eb96efa4800ed1a73888ed371fe23fc5c546df9d",
   "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/gzip-1.13-1-x86_64.tar.zst"
 }

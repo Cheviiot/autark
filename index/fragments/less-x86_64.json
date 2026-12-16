@@ -12,8 +12,8 @@
   ],
   "conflicts": [],
   "provides": [],
-  "size": 438610,
-  "download_size": 153725,
-  "sha256": "cc2d593c10f43b39f1eed93c21161ec0929ed18e082c544aac300cec12c348ef",
+  "size": 456922,
+  "download_size": 154365,
+  "sha256": "3bafd296cbdf94bd3650c19415d8e2319bdaa360b4f21a0d455759c5399a356b",
   "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/less-668-1-x86_64.tar.zst"
 }

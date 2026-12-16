@@ -10,8 +10,8 @@
   "deps": [],
   "conflicts": [],
   "provides": [],
-  "size": 6966622,
-  "download_size": 2672933,
-  "sha256": "beb62a6d6b4f557efc3b8af5c707c0228717ca829ba976cc9d5bf5710a69d067",
+  "size": 7142174,
+  "download_size": 2647920,
+  "sha256": "de2be550621832596772d80d879d0ef99637ddc76cd5e38a81d7083b6be615c7",
   "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/autark-0.5.0-1-aarch64.tar.zst"
 }

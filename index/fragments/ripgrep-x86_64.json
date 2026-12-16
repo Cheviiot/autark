@@ -10,8 +10,8 @@
   "deps": [],
   "conflicts": [],
   "provides": [],
-  "size": 31614321,
-  "download_size": 5484663,
-  "sha256": "24e7cd5f585bdf9db12c25d1acac8ab1b005b35d24ac4f829b0cd94886273869",
+  "size": 5394249,
+  "download_size": 1483371,
+  "sha256": "9765eaac35a4899c15a60c48de9264e8c7bfcaa37a8a15911c5b51f93cbe38ee",
   "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/ripgrep-16.0.0-1-x86_64.tar.zst"
 }

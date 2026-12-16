@@ -12,8 +12,8 @@
   ],
   "conflicts": [],
   "provides": [],
-  "size": 438326,
-  "download_size": 161234,
-  "sha256": "7ddcf043cc62e3103244603b57382c3450093193f87feb619449c1f3a0b29252",
+  "size": 441302,
+  "download_size": 151639,
+  "sha256": "d083b7e0354256efd305d5a03cb82cd3cce3de9682bbd4ddc5a1780692f1c368",
   "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/htop-3.4.1-1-aarch64.tar.zst"
 }

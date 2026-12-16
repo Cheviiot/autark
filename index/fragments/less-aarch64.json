@@ -12,8 +12,8 @@
   ],
   "conflicts": [],
   "provides": [],
-  "size": 446898,
-  "download_size": 151148,
-  "sha256": "d28ad210555fb45e82ec43d7146c569a788fb11559a7642471355f1e7e5032a0",
+  "size": 468570,
+  "download_size": 151912,
+  "sha256": "5a68b3851ed2701643a0b8daa56386848ddcb773ea7450acf2161cba56e53047",
   "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/less-668-1-aarch64.tar.zst"
 }

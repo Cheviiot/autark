@@ -4,7 +4,7 @@
   "payload": {
     "repository": "autark",
     "channel": "stable",
-    "generated_at": "2026-12-16T17:22:46Z",
+    "generated_at": "2026-12-16T17:52:50Z",
     "architectures": [
       "aarch64",
       "x86_64"
@@ -644,9 +644,9 @@
         "deps": [],
         "conflicts": [],
         "provides": [],
-        "size": 6966622,
-        "download_size": 2672933,
-        "sha256": "beb62a6d6b4f557efc3b8af5c707c0228717ca829ba976cc9d5bf5710a69d067",
+        "size": 7142174,
+        "download_size": 2647920,
+        "sha256": "de2be550621832596772d80d879d0ef99637ddc76cd5e38a81d7083b6be615c7",
         "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/autark-0.5.0-1-aarch64.tar.zst"
       },
       {
@@ -661,9 +661,9 @@
         "deps": [],
         "conflicts": [],
         "provides": [],
-        "size": 8945854,
-        "download_size": 2835068,
-        "sha256": "6995a2b96cab0560d4981e6dcd39f8e6b015875af270d7beebba00e52aab92aa",
+        "size": 9166894,
+        "download_size": 2841454,
+        "sha256": "a7a3c3778266d994512207fb0db14686065c63e0ca46c517251ea003ecd360be",
         "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/autark-0.5.0-1-x86_64.tar.zst"
       },
       {
@@ -824,9 +824,9 @@
         ],
         "conflicts": [],
         "provides": [],
-        "size": 1369524,
-        "download_size": 518637,
-        "sha256": "0809798eaa4709415e7fa1b6facb07634374ad4604d00c30f0c75ad4a6a58a99",
+        "size": 1443452,
+        "download_size": 523396,
+        "sha256": "efac028e88a8707d04ff3e950924c845167816b51c604e2922f57318c3278288",
         "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/bash-5.2.37-1-aarch64.tar.zst"
       },
       {
@@ -843,9 +843,9 @@
         ],
         "conflicts": [],
         "provides": [],
-        "size": 1344700,
-        "download_size": 545662,
-        "sha256": "24ff35dbd4e167d7ff7575736acac38b7a9d3c75b254a0418895da1c2df1ca49",
+        "size": 1409540,
+        "download_size": 545646,
+        "sha256": "77f6c8e8a58176c941f8265a1da69cfa678ab7f378f166fc972fd6509943ea7d",
         "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/bash-5.2.37-1-x86_64.tar.zst"
       },
       {
@@ -860,9 +860,9 @@
         "deps": [],
         "conflicts": [],
         "provides": [],
-        "size": 5249285,
-        "download_size": 2524751,
-        "sha256": "1edf20ced49041da6d66a1c23ca4e7c1fcf54b11092f7f25dfdb6f7cbd27a9cc",
+        "size": 5491149,
+        "download_size": 2518701,
+        "sha256": "73655f2f3fd3125214f3850d21501f80504730d6cbe823391cc7e20bd8e9d08b",
         "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/bat-0.27.0-1-aarch64.tar.zst"
       },
       {
@@ -877,9 +877,9 @@
         "deps": [],
         "conflicts": [],
         "provides": [],
-        "size": 5737525,
-        "download_size": 2625181,
-        "sha256": "1878f2f7caba437b136ad630f548ba68d94bfd60152b2b34f75c4bec1b0f0059",
+        "size": 5979525,
+        "download_size": 2630519,
+        "sha256": "c5060a93d08ca10c2d5bdfb75959b2fd7ea16e961c3579b6526264450717713e",
         "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/bat-0.27.0-1-x86_64.tar.zst"
       },
       {
@@ -1146,9 +1146,9 @@
         "deps": [],
         "conflicts": [],
         "provides": [],
-        "size": 1158844,
-        "download_size": 585569,
-        "sha256": "08a8a4bd819cb77780fe81c46a5e66ef46f75222f0234c45d83ddd6530d0f163",
+        "size": 1181702,
+        "download_size": 588078,
+        "sha256": "5c335c46a3c8469407c9005eefcc8abf1ab43ee4e2f86993e8a97793222aaba4",
         "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/busybox-1.37.0-1-aarch64.tar.zst"
       },
       {
@@ -1163,9 +1163,9 @@
         "deps": [],
         "conflicts": [],
         "provides": [],
-        "size": 1234308,
-        "download_size": 610577,
-        "sha256": "7197b7c09e96843f6b0d6ffc48cb9ec5d61c2e624b99c477156acc9f19e75e84",
+        "size": 1253838,
+        "download_size": 612199,
+        "sha256": "be63e94f994adbcb90d84891ae150cd3883acae8cc184db1c659fb7c6efb1b33",
         "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/busybox-1.37.0-1-x86_64.tar.zst"
       },
       {
@@ -2515,9 +2515,9 @@
         "provides": [
           "utils"
         ],
-        "size": 12506744,
-        "download_size": 4218150,
-        "sha256": "5800a72b4507cab4fc284e5033b23864e00efb5f07f44be26008d86cb6eec2d6",
+        "size": 11128864,
+        "download_size": 3974016,
+        "sha256": "68c2f99aa0df7963a91d4bca17c458cf9be25d2e9c0ab014750db52a6d8f4924",
         "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/coreutils-0.13.0-1-aarch64.tar.zst"
       },
       {
@@ -2534,9 +2534,9 @@
         "provides": [
           "utils"
         ],
-        "size": 13395960,
-        "download_size": 4307274,
-        "sha256": "be7d89328a6591a6cb8a6a7c9c62fac5caceac0ec6a38f02a0b4d0a1a408b408",
+        "size": 12673248,
+        "download_size": 4172947,
+        "sha256": "928cb03495b0d9467b16d665df860b96bfd5dad079bd27e3adec371845c4c966",
         "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/coreutils-0.13.0-1-x86_64.tar.zst"
       },
       {
@@ -3696,9 +3696,9 @@
         "deps": [],
         "conflicts": [],
         "provides": [],
-        "size": 1498319,
-        "download_size": 636771,
-        "sha256": "9f4f92aa78a284ed49c6c79654b88546ad7b63c953079b5ada596bdaff1a25c5",
+        "size": 1579760,
+        "download_size": 644554,
+        "sha256": "aa68584aa0cad88554b273beef9e9b085dac16bfd0ad483ef54b75ca1b39ed6e",
         "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/eza-0.23.5-1-aarch64.tar.zst"
       },
       {
@@ -3713,9 +3713,9 @@
         "deps": [],
         "conflicts": [],
         "provides": [],
-        "size": 1752271,
-        "download_size": 670777,
-        "sha256": "14ef849e3774afeb938db87b1a3eb93e54a18cd49171dc93504f3c6193d773d7",
+        "size": 1834440,
+        "download_size": 678622,
+        "sha256": "965dd6a5a3384c9e2977c60677f1b9c4cca77ffff1116201f2c831fe7808bbef",
         "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/eza-0.23.5-1-x86_64.tar.zst"
       },
       {
@@ -3821,9 +3821,9 @@
         "deps": [],
         "conflicts": [],
         "provides": [],
-        "size": 2911102,
-        "download_size": 1049399,
-        "sha256": "f77021cf5a136faa3592508ad1f4a343dc14fe4d601f8c2f1488f9f2073cbdbe",
+        "size": 3120838,
+        "download_size": 1062137,
+        "sha256": "1990d6746d2cd14225f4144c917277122bf382901ad4c02d9777eda0160f6009",
         "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/fd-find-10.5.2-1-aarch64.tar.zst"
       },
       {
@@ -3838,9 +3838,9 @@
         "deps": [],
         "conflicts": [],
         "provides": [],
-        "size": 3306598,
-        "download_size": 1143618,
-        "sha256": "c81f56e7bfb5f41869059f85a6787af400afe57177555e85f591b3a8fcdb8aa9",
+        "size": 3517958,
+        "download_size": 1154189,
+        "sha256": "66ac17be9377ba30dbc0e6f603609a87d45a131cc9943003cc33bd1d34532426",
         "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/fd-find-10.5.2-1-x86_64.tar.zst"
       },
       {
@@ -4822,9 +4822,9 @@
         "deps": [],
         "conflicts": [],
         "provides": [],
-        "size": 298244,
-        "download_size": 105472,
-        "sha256": "b48d4e0024e09d14b082caa680ffbc009f3daf4f9b8da98c71ccd339b20ec743",
+        "size": 303324,
+        "download_size": 107025,
+        "sha256": "0cfe4d3ecf71e7b9ba6579daa49e6e2b23bd881d75b630d1fd60ff3af1793586",
         "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/gzip-1.13-1-aarch64.tar.zst"
       },
       {
@@ -4839,9 +4839,9 @@
         "deps": [],
         "conflicts": [],
         "provides": [],
-        "size": 305908,
-        "download_size": 111685,
-        "sha256": "669ac543b51d99eba7a8474500f704357080b2395b545f642e8b43f55812ed33",
+        "size": 309388,
+        "download_size": 112956,
+        "sha256": "979917bf18bb6e4d1b72c708eb96efa4800ed1a73888ed371fe23fc5c546df9d",
         "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/gzip-1.13-1-x86_64.tar.zst"
       },
       {
@@ -5172,9 +5172,9 @@
         ],
         "conflicts": [],
         "provides": [],
-        "size": 438326,
-        "download_size": 161234,
-        "sha256": "7ddcf043cc62e3103244603b57382c3450093193f87feb619449c1f3a0b29252",
+        "size": 441302,
+        "download_size": 151639,
+        "sha256": "d083b7e0354256efd305d5a03cb82cd3cce3de9682bbd4ddc5a1780692f1c368",
         "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/htop-3.4.1-1-aarch64.tar.zst"
       },
       {
@@ -5191,9 +5191,9 @@
         ],
         "conflicts": [],
         "provides": [],
-        "size": 430870,
-        "download_size": 161801,
-        "sha256": "1910a11ad12077ca42ce13dd99fc714ae7034de9b3cf0f4126fa82e83e4f3fe2",
+        "size": 437182,
+        "download_size": 152531,
+        "sha256": "d29e4901985f36cb3b81fb66f7688bd8f2b581d0c7fe7e8b452a8f3c6f5feda4",
         "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/htop-3.4.1-1-x86_64.tar.zst"
       },
       {
@@ -5784,9 +5784,9 @@
         "deps": [],
         "conflicts": [],
         "provides": [],
-        "size": 1059190,
-        "download_size": 333304,
-        "sha256": "3d37fbd74d02c0a3f976ea3a4db9da1af62203cdf345b32ed18904246cbb327c",
+        "size": 1092486,
+        "download_size": 334620,
+        "sha256": "883352bed144c7432f59015b5d532bb3d8f956eae22f0c5a3e56555a7b566dc9",
         "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/jq-1.7.1-1-aarch64.tar.zst"
       },
       {
@@ -5801,9 +5801,9 @@
         "deps": [],
         "conflicts": [],
         "provides": [],
-        "size": 1075182,
-        "download_size": 351505,
-        "sha256": "83991efe17822c56bc6f02a29a8260a4c457962101e61ef722ef396cd4e1a81d",
+        "size": 1109470,
+        "download_size": 349152,
+        "sha256": "dca3e85cc2529fb61188cf9a72dae03b15cd10f64cbb9e4c3edf8e24d293c784",
         "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/jq-1.7.1-1-x86_64.tar.zst"
       },
       {
@@ -6334,9 +6334,9 @@
         ],
         "conflicts": [],
         "provides": [],
-        "size": 446898,
-        "download_size": 151148,
-        "sha256": "d28ad210555fb45e82ec43d7146c569a788fb11559a7642471355f1e7e5032a0",
+        "size": 468570,
+        "download_size": 151912,
+        "sha256": "5a68b3851ed2701643a0b8daa56386848ddcb773ea7450acf2161cba56e53047",
         "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/less-668-1-aarch64.tar.zst"
       },
       {
@@ -6353,9 +6353,9 @@
         ],
         "conflicts": [],
         "provides": [],
-        "size": 438610,
-        "download_size": 153725,
-        "sha256": "cc2d593c10f43b39f1eed93c21161ec0929ed18e082c544aac300cec12c348ef",
+        "size": 456922,
+        "download_size": 154365,
+        "sha256": "3bafd296cbdf94bd3650c19415d8e2319bdaa360b4f21a0d455759c5399a356b",
         "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/less-668-1-x86_64.tar.zst"
       },
       {
@@ -7514,9 +7514,9 @@
         ],
         "conflicts": [],
         "provides": [],
-        "size": 879203,
-        "download_size": 289537,
-        "sha256": "f687f781f8f1c7562ffb25ceeb8c99c431657ecb37c302a2f5c33568db499006",
+        "size": 890345,
+        "download_size": 289895,
+        "sha256": "9ef0523418c1e65341a8f9e4cb3b26c0bb96141e10b8bef39baf8f78bd8bc3a4",
         "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/nano-8.6-1-aarch64.tar.zst"
       },
       {
@@ -7533,9 +7533,9 @@
         ],
         "conflicts": [],
         "provides": [],
-        "size": 891499,
-        "download_size": 305168,
-        "sha256": "785f2d630322e140dcf86029b39893e6315984f11f19d31e84696ed478acfb15",
+        "size": 901273,
+        "download_size": 303696,
+        "sha256": "3c31ab71cc6d98575cdbb61caffa5238accf7abfe0bfdab6cefb0a355fd254ee",
         "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/nano-8.6-1-x86_64.tar.zst"
       },
       {
@@ -7603,9 +7603,9 @@
         "deps": [],
         "conflicts": [],
         "provides": [],
-        "size": 5085733,
-        "download_size": 549856,
-        "sha256": "374f0e1dd974c334f7af84695057ef8ed6f29be9139beb9fa582a5d933f4d982",
+        "size": 5137197,
+        "download_size": 551891,
+        "sha256": "03e55fb1d775bf341942dc5da83b898cea9f25226765b0748a62a179bc430c9e",
         "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/ncurses-6.5-1-aarch64.tar.zst"
       },
       {
@@ -7620,9 +7620,9 @@
         "deps": [],
         "conflicts": [],
         "provides": [],
-        "size": 5041921,
-        "download_size": 553026,
-        "sha256": "cd4eb6e07b116bb3ccca503c526a8ad48261290dd3ddf12b6109f670e4692d3a",
+        "size": 5093021,
+        "download_size": 553748,
+        "sha256": "93bb020afee60031ac23291205cad537730a8c777bc72513f40cc3479dabec20",
         "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/ncurses-6.5-1-x86_64.tar.zst"
       },
       {
@@ -9473,9 +9473,9 @@
         "deps": [],
         "conflicts": [],
         "provides": [],
-        "size": 32788025,
-        "download_size": 5504281,
-        "sha256": "5238abff4cf43801a7950fdb111a7a990a03a4951bcc4cb09e5b9f946b764120",
+        "size": 5048521,
+        "download_size": 1388024,
+        "sha256": "dea66a181949211af34e891757f0c3bd1b9d82b4ef5efd96b4007a50eb2d2429",
         "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/ripgrep-16.0.0-1-aarch64.tar.zst"
       },
       {
@@ -9490,9 +9490,9 @@
         "deps": [],
         "conflicts": [],
         "provides": [],
-        "size": 31614321,
-        "download_size": 5484663,
-        "sha256": "24e7cd5f585bdf9db12c25d1acac8ab1b005b35d24ac4f829b0cd94886273869",
+        "size": 5394249,
+        "download_size": 1483371,
+        "sha256": "9765eaac35a4899c15a60c48de9264e8c7bfcaa37a8a15911c5b51f93cbe38ee",
         "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/ripgrep-16.0.0-1-x86_64.tar.zst"
       },
       {
@@ -10902,9 +10902,9 @@
         "deps": [],
         "conflicts": [],
         "provides": [],
-        "size": 9354174,
-        "download_size": 3161464,
-        "sha256": "613be8918d6e433437d89860500a27f84b8a24f24de2dd4496045e4506ca890f",
+        "size": 9599630,
+        "download_size": 3147077,
+        "sha256": "b677e05637c8e0f59402f7827db15976f752b7916be5ac64c4b24c56a6459851",
         "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/starship-1.28.0-1-aarch64.tar.zst"
       },
       {
@@ -10919,9 +10919,9 @@
         "deps": [],
         "conflicts": [],
         "provides": [],
-        "size": 11126614,
-        "download_size": 3413489,
-        "sha256": "9f6cb64992c514cee1b1cce6e458a82ee1f55b982de2151f103b03e470d936ed",
+        "size": 11373414,
+        "download_size": 3423243,
+        "sha256": "0508e0a2364aca124a44e82c83f1cd3131b066a1c7e1e2115f467cd8763a58c1",
         "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/starship-1.28.0-1-x86_64.tar.zst"
       },
       {
@@ -11141,9 +11141,9 @@
         "deps": [],
         "conflicts": [],
         "provides": [],
-        "size": 1404232,
-        "download_size": 415195,
-        "sha256": "91cbed35a74db698c5844414f9e65e8d8d22197329109331ef8b0d9a179bb1b2",
+        "size": 1431078,
+        "download_size": 415314,
+        "sha256": "904abfce0bb1206466817a3ee3747a14ae895258a7838f0c7f749a388c0caf46",
         "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/tar-1.35-1-aarch64.tar.zst"
       },
       {
@@ -11158,9 +11158,9 @@
         "deps": [],
         "conflicts": [],
         "provides": [],
-        "size": 1395912,
-        "download_size": 423670,
-        "sha256": "ed6adcd1ab6db9ea4a831b81d6a253d82ebb32d3ba2ef99dd90608ae863ebfe4",
+        "size": 1421150,
+        "download_size": 422215,
+        "sha256": "682ca943d0c704622073043c82d66b652d0f8103b02abf31d469871c85178d01",
         "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/tar-1.35-1-x86_64.tar.zst"
       },
       {
@@ -13642,9 +13642,9 @@
         "deps": [],
         "conflicts": [],
         "provides": [],
-        "size": 986125,
-        "download_size": 428731,
-        "sha256": "4284e0eb224be3bddf1264ee089ac91c114f4292f525ed363f7d8ea22167936d",
+        "size": 1016597,
+        "download_size": 429908,
+        "sha256": "74bff5e599956a5b2b6fb85c68bb81b88196ed8bc39b7bb2039401805edac462",
         "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/zoxide-0.11.0-1-aarch64.tar.zst"
       },
       {
@@ -13659,9 +13659,9 @@
         "deps": [],
         "conflicts": [],
         "provides": [],
-        "size": 1133733,
-        "download_size": 455386,
-        "sha256": "a5356b9a8cfcc8787a49f973681a7fd5e05abdd0b2ac063fea03bbdb0d279e6f",
+        "size": 1165061,
+        "download_size": 456870,
+        "sha256": "5b7acbeb1e0add7508d0adaf969fcde876c26ff17ea757799c2d8e709f79cbaa",
         "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/zoxide-0.11.0-1-x86_64.tar.zst"
       },
       {
@@ -13700,5 +13700,5 @@
       }
     ]
   },
-  "signature": "3D33kcjLkaLEwWAEs+NawxKPmpyfk9RSFBecGhv7JWkEHuFpZr5xSyENwGlQQ+OLH09Nta4ytF/0txHClxb7Dw=="
+  "signature": "dYmcPE9v+APZNhhpNYg5LyzaMzA9zUwflrSVwetVfD6R+ihU6HKcleffk1lu55HaQXrNSrZ4FqmyFEjSOp2wCQ=="
 }

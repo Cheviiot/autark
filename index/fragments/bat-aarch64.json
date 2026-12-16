@@ -10,8 +10,8 @@
   "deps": [],
   "conflicts": [],
   "provides": [],
-  "size": 5249285,
-  "download_size": 2524751,
-  "sha256": "1edf20ced49041da6d66a1c23ca4e7c1fcf54b11092f7f25dfdb6f7cbd27a9cc",
+  "size": 5491149,
+  "download_size": 2518701,
+  "sha256": "73655f2f3fd3125214f3850d21501f80504730d6cbe823391cc7e20bd8e9d08b",
   "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/bat-0.27.0-1-aarch64.tar.zst"
 }

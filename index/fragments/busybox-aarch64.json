@@ -10,8 +10,8 @@
   "deps": [],
   "conflicts": [],
   "provides": [],
-  "size": 1158844,
-  "download_size": 585569,
-  "sha256": "08a8a4bd819cb77780fe81c46a5e66ef46f75222f0234c45d83ddd6530d0f163",
+  "size": 1181702,
+  "download_size": 588078,
+  "sha256": "5c335c46a3c8469407c9005eefcc8abf1ab43ee4e2f86993e8a97793222aaba4",
   "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/busybox-1.37.0-1-aarch64.tar.zst"
 }

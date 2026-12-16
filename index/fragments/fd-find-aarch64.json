@@ -10,8 +10,8 @@
   "deps": [],
   "conflicts": [],
   "provides": [],
-  "size": 2911102,
-  "download_size": 1049399,
-  "sha256": "f77021cf5a136faa3592508ad1f4a343dc14fe4d601f8c2f1488f9f2073cbdbe",
+  "size": 3120838,
+  "download_size": 1062137,
+  "sha256": "1990d6746d2cd14225f4144c917277122bf382901ad4c02d9777eda0160f6009",
   "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/fd-find-10.5.2-1-aarch64.tar.zst"
 }

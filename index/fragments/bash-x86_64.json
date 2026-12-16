@@ -12,8 +12,8 @@
   ],
   "conflicts": [],
   "provides": [],
-  "size": 1344700,
-  "download_size": 545662,
-  "sha256": "24ff35dbd4e167d7ff7575736acac38b7a9d3c75b254a0418895da1c2df1ca49",
+  "size": 1409540,
+  "download_size": 545646,
+  "sha256": "77f6c8e8a58176c941f8265a1da69cfa678ab7f378f166fc972fd6509943ea7d",
   "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/bash-5.2.37-1-x86_64.tar.zst"
 }
