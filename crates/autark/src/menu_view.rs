@@ -1,11 +1,12 @@
 //! Unified Autark menu and its compact header button.
 
 use gpui::{
-    AnyElement, Context, ElementId, FontWeight, MouseButton, MouseDownEvent, MouseUpEvent, Window,
-    div, prelude::*, px, relative, rgba,
+    AnimationExt, AnyElement, Context, ElementId, FontWeight, MouseButton, MouseDownEvent,
+    MouseUpEvent, Window, div, prelude::*, px, relative, rgba,
 };
 
 use crate::app::{AutarkApp, Tool, palette_for};
+use crate::motion;
 use crate::ui::{
     CONTROL_LINE_HEIGHT, Palette, alpha, c, font, icon_button, size, space,
 };
@@ -544,6 +545,8 @@ pub fn render_menu(
         body = body.flex_col().gap(px(col_gap)).children(rows);
     }
 
+    let closing = app.menu_closing;
+    let close_token = app.menu_close_token;
     let panel = div()
         .w(px(panel_w))
         .max_h(px(menu_max_h))
@@ -568,6 +571,32 @@ pub fn render_menu(
             cx.listener(|_, _ev: &MouseUpEvent, _window, cx| cx.stop_propagation()),
         );
 
+    let panel: AnyElement = if closing {
+        panel
+            .with_animation(
+                format!("menu-panel-exit-{close_token}"),
+                motion::exit(motion::MENU_EXIT),
+                |el, t| {
+                    el.opacity(1.0 - t)
+                        .relative()
+                        .top(px(t * motion::LIFT))
+                },
+            )
+            .into_any_element()
+    } else {
+        panel
+            .with_animation(
+                "menu-panel-enter",
+                motion::enter(motion::MENU_PANEL),
+                |el, t| {
+                    el.opacity(t)
+                        .relative()
+                        .top(px((1.0 - t) * motion::LIFT))
+                },
+            )
+            .into_any_element()
+    };
+
     // Full-screen overlay: translucent backdrop behind, panel above. Taps on
     // the backdrop dismiss; taps on the panel are handled by its rows.
     let backdrop = div()
@@ -584,6 +613,24 @@ pub fn render_menu(
                 cx.stop_propagation();
             }),
         );
+    let backdrop: AnyElement = if closing {
+        backdrop
+            .with_animation(
+                format!("menu-backdrop-exit-{close_token}"),
+                motion::exit(motion::MENU_EXIT),
+                |el, t| el.opacity(1.0 - t),
+            )
+            .into_any_element()
+    } else {
+        backdrop
+            .with_animation(
+                "menu-backdrop-enter",
+                motion::enter(motion::MENU_BACKDROP),
+                |el, t| el.opacity(t),
+            )
+            .into_any_element()
+    };
+
     div()
         .absolute()
         .left_0()

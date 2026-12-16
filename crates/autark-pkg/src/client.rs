@@ -649,18 +649,30 @@ impl PkgManager {
     }
 }
 
-const NETWORK_RETRIES: usize = 3;
+const NETWORK_RETRIES: usize = 6;
 
 fn network_agent() -> ureq::Agent {
     ureq::AgentBuilder::new()
-        .timeout_connect(std::time::Duration::from_secs(30))
-        .timeout_read(std::time::Duration::from_secs(300))
+        .timeout_connect(std::time::Duration::from_secs(12))
+        .timeout_read(std::time::Duration::from_secs(45))
         .user_agent(concat!("autark/", env!("CARGO_PKG_VERSION")))
         .build()
 }
 
 fn network_retry_delay(attempt: usize) {
-    std::thread::sleep(std::time::Duration::from_secs(1 << attempt));
+    let millis = (500u64 << attempt.min(3)).min(3_000);
+    std::thread::sleep(std::time::Duration::from_millis(millis));
+}
+
+/// Retry transport failures and transient HTTP statuses; a clean 4xx answer
+/// (for example 404 for a removed asset) will not change on the next attempt.
+fn is_retryable_network_error(err: &ureq::Error) -> bool {
+    match err {
+        ureq::Error::Status(code, _) => {
+            *code == 408 || *code == 425 || *code == 429 || *code >= 500
+        }
+        ureq::Error::Transport(_) => true,
+    }
 }
 
 /// Read a URL (`https://` via ureq, `file://` from disk) with a size cap.
@@ -682,11 +694,13 @@ pub fn fetch_url(url: &str, max_bytes: u64) -> Result<Vec<u8>, PkgError> {
         let response = match network_agent().get(url).call() {
             Ok(response) => response,
             Err(err) => {
+                let retryable = is_retryable_network_error(&err);
                 last = Some(PkgError::Network(format!("{url}: {err}")));
-                if attempt + 1 < NETWORK_RETRIES {
+                if retryable && attempt + 1 < NETWORK_RETRIES {
                     network_retry_delay(attempt);
+                    continue;
                 }
-                continue;
+                break;
             }
         };
         let mut reader = response.into_reader().take(max_bytes + 1);
@@ -720,11 +734,17 @@ fn download_to_file(
     for attempt in 0..NETWORK_RETRIES {
         match download_to_file_once(url, dest, expected_total, package, progress) {
             Ok(done) => return Ok(done),
-            Err(err) => {
+            Err((err, retryable)) => {
                 let _ = fs::remove_file(dest);
                 last = Some(err);
-                if attempt + 1 < NETWORK_RETRIES {
+                if retryable && attempt + 1 < NETWORK_RETRIES {
+                    progress(Progress::Message(format!(
+                        "повтор загрузки {package} (попытка {})",
+                        attempt + 2
+                    )));
                     network_retry_delay(attempt);
+                } else {
+                    break;
                 }
             }
         }
@@ -738,42 +758,62 @@ fn download_to_file_once(
     expected_total: u64,
     package: &str,
     progress: &mut dyn FnMut(Progress),
-) -> Result<u64, PkgError> {
+) -> Result<u64, (PkgError, bool)> {
     let agent = network_agent();
-    let response = agent
-        .get(url)
-        .call()
-        .map_err(|e| PkgError::Network(format!("{url}: {e}")))?;
+    let response = agent.get(url).call().map_err(|e| {
+        let retryable = is_retryable_network_error(&e);
+        (PkgError::Network(format!("{url}: {e}")), retryable)
+    })?;
     let total = response
         .header("Content-Length")
         .and_then(|v| v.parse::<u64>().ok())
         .unwrap_or(expected_total);
     if total > MAX_ARCHIVE_BYTES {
-        return Err(PkgError::Message(format!("{package}: архив слишком большой ({total} байт)")));
+        return Err((
+            PkgError::Message(format!("{package}: архив слишком большой ({total} байт)")),
+            false,
+        ));
     }
     let mut reader = response.into_reader();
-    let mut file = fs::File::create(dest)?;
+    let mut file = fs::File::create(dest).map_err(|e| (PkgError::Io(e), false))?;
     let mut buf = vec![0u8; 32 * 1024];
     let mut done: u64 = 0;
     let mut last_report: u64 = 0;
+    let step = (total / 20).max(64 * 1024);
     loop {
-        let n = reader.read(&mut buf).map_err(|e| PkgError::Network(format!("{url}: {e}")))?;
+        let n = reader.read(&mut buf).map_err(|e| {
+            (
+                PkgError::Network(format!("{url}: {e}")),
+                true,
+            )
+        })?;
         if n == 0 {
             break;
         }
         done += n as u64;
         if done > MAX_ARCHIVE_BYTES {
             let _ = fs::remove_file(dest);
-            return Err(PkgError::Message(format!("{package}: архив превышает лимит размера")));
+            return Err((
+                PkgError::Message(format!("{package}: архив превышает лимит размера")),
+                false,
+            ));
         }
-        file.write_all(&buf[..n])?;
-        if done - last_report >= 128 * 1024 || done == total {
+        file.write_all(&buf[..n]).map_err(|e| (PkgError::Io(e), false))?;
+        if done - last_report >= step || done == total {
             last_report = done;
-            progress(Progress::Downloading { package: package.to_string(), done, total: total.max(done) });
+            progress(Progress::Downloading {
+                package: package.to_string(),
+                done,
+                total: total.max(done),
+            });
         }
     }
-    file.sync_all()?;
-    progress(Progress::Downloading { package: package.to_string(), done, total: total.max(done) });
+    file.sync_all().map_err(|e| (PkgError::Io(e), false))?;
+    progress(Progress::Downloading {
+        package: package.to_string(),
+        done,
+        total: total.max(done),
+    });
     Ok(done)
 }
 
@@ -1001,6 +1041,36 @@ mod tests {
         assert!(explicit && req.matches("5.2.0"));
         assert!(PkgManager::parse_spec("").is_err());
         assert!(PkgManager::parse_spec("bad name").is_err());
+    }
+
+    #[test]
+    fn retries_transient_http_connection_reset() {
+        use std::io::{Read, Write};
+        use std::net::TcpListener;
+
+        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+        let addr = listener.local_addr().unwrap();
+        let server = std::thread::spawn(move || {
+            // First connection is closed before sending any HTTP response.
+            let (mut first, _) = listener.accept().unwrap();
+            let mut req = [0u8; 512];
+            let _ = first.read(&mut req);
+            drop(first);
+            // Second connection gets the real answer.
+            let (mut second, _) = listener.accept().unwrap();
+            let _ = second.read(&mut req);
+            let body = b"index-bytes";
+            let response = format!(
+                "HTTP/1.1 200 OK\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",
+                body.len()
+            );
+            second.write_all(response.as_bytes()).unwrap();
+            second.write_all(body).unwrap();
+        });
+        let url = format!("http://{addr}/index.json");
+        let bytes = fetch_url(&url, 1024).unwrap();
+        assert_eq!(bytes, b"index-bytes");
+        server.join().unwrap();
     }
 
     #[test]

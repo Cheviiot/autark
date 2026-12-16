@@ -5,11 +5,12 @@ use std::path::PathBuf;
 
 use autark_core::AutarkPaths;
 use autark_ssh::{AuthMethod, KeyInfo, SshConfig, SshPaths, SshProfile, TunnelDef};
-use gpui::{AnyElement, Context, FontWeight, div, prelude::*, px, relative, rgba};
+use gpui::{AnimationExt, AnyElement, Context, FontWeight, div, prelude::*, px, relative, rgba};
 
 use crate::app::{
     AppMessage, AutarkApp, ConfirmAction, InputTarget, PromptAction, Tool, palette_for,
 };
+use crate::motion;
 use crate::platform;
 use crate::terminal::spawn_command_session;
 use crate::ui::{
@@ -1196,6 +1197,12 @@ pub fn render_ssh(
         }
     }
 
+    let tab_key = match app.ssh.tab {
+        SshTab::Profiles => "profiles",
+        SshTab::Keys => "keys",
+        SshTab::Tunnels => "tunnels",
+        SshTab::KnownHosts => "hosts",
+    };
     let page = div()
         .w_full()
         .max_w(px(880.0))
@@ -1204,7 +1211,16 @@ pub fn render_ssh(
         .flex_shrink_0()
         .gap(px(space::S12))
         .p(px(space::S12))
-        .children(body);
+        .children(body)
+        .with_animation(
+            format!("ssh-tab-{tab_key}"),
+            motion::enter(motion::TAB),
+            |el, t| {
+                el.opacity(t)
+                    .relative()
+                    .top(px((1.0 - t) * motion::LIFT * 0.6))
+            },
+        );
 
     div()
         .size_full()

@@ -122,8 +122,10 @@ pub enum FilesMessage {
         generation: u64,
         location: FileLocation,
         message: Result<String, String>,
+        /// Reload the pane whose location is stored in `location`.
         refresh: bool,
-        other_pane: Option<(usize, Vec<ListEntry>)>,
+        /// Also reload the peer pane (for copy/move between local and SFTP).
+        refresh_other: Option<usize>,
     },
     OperationDone(Result<String, String>),
 }
@@ -483,17 +485,14 @@ impl FilesState {
                 location,
                 message,
                 refresh,
-                other_pane,
+                refresh_other,
             } => {
                 let mut toast = None;
                 match message {
                     Ok(msg) => toast = Some((msg, false)),
                     Err(err) => toast = Some((err, true)),
                 }
-                if let Some((other, entries)) = other_pane {
-                    self.panes[other].entries = entries;
-                }
-                if refresh && !matches!(location, FileLocation::Local(_)) {
+                if refresh {
                     // Reload the pane using its updated location.
                     match location {
                         FileLocation::Sftp { profile_id, path } => {
@@ -504,8 +503,15 @@ impl FilesState {
                                 config.files.show_hidden,
                                 ssh_paths,
                                 ssh_config,
-                                tx,
+                                tx.clone(),
                             );
+                        }
+                        FileLocation::Local(path) => {
+                            if let Some((msg, is_err)) =
+                                self.load_local(pane, path, config.files.show_hidden)
+                            {
+                                toast = Some((msg, is_err));
+                            }
                         }
                         FileLocation::Saf {
                             root_uri,
@@ -513,13 +519,23 @@ impl FilesState {
                             path,
                             stack,
                         } => {
-                            self.load_saf(pane, root_uri, doc_uri, path, stack, tx);
-                        }
-                        FileLocation::Local(_) => {
-                            let _ = (config, paths, generation);
+                            self.load_saf(pane, root_uri, doc_uri, path, stack, tx.clone());
                         }
                     }
                 }
+                if let Some(other) = refresh_other {
+                    if other < self.panes.len() {
+                        self.refresh_pane_async(
+                            other,
+                            paths,
+                            config,
+                            ssh_paths,
+                            ssh_config,
+                            tx,
+                        );
+                    }
+                }
+                let _ = generation;
                 toast
             }
         }
@@ -574,7 +590,7 @@ impl FilesState {
                 location,
                 message: msg,
                 refresh: true,
-                other_pane: None,
+                refresh_other: None,
             }));
         });
     }
@@ -900,7 +916,7 @@ impl AutarkApp {
                         location,
                         message: msg,
                         refresh: true,
-                        other_pane: None,
+                        refresh_other: None,
                     }));
                     let _ = &err_tx;
                 });
@@ -992,15 +1008,20 @@ impl AutarkApp {
             (FileLocation::Local(_), FileLocation::Local(dst_dir)) => {
                 let Some(src_path) = entry.local else { return };
                 let dest = fsops::unique_destination(&dst_dir, &entry.name);
-                let result = if move_it {
-                    fsops::copy_recursive(&src_path, &dest).and_then(|_| {
-                        fsops::remove_any(&src_path).or_else(|_| {
-                            // If removal partially fails after copy, keep the copy.
-                            Ok(())
+                let result: Result<(), String> = if move_it {
+                    fsops::copy_recursive(&src_path, &dest)
+                        .map_err(|e| format!("ошибка копирования: {e}"))
+                        .and_then(|_| {
+                            fsops::remove_any(&src_path).map_err(|e| {
+                                format!(
+                                    "скопировано в {}, но не удалось удалить исходный элемент: {e}",
+                                    dest.display()
+                                )
+                            })
                         })
-                    })
                 } else {
                     fsops::copy_recursive(&src_path, &dest)
+                        .map_err(|e| format!("ошибка копирования: {e}"))
                 };
                 match result {
                     Ok(()) => {
@@ -1021,7 +1042,18 @@ impl AutarkApp {
                         }
                         self.show_toast(msg, false, cx);
                     }
-                    Err(e) => self.show_toast(format!("ошибка передачи: {e}"), true, cx),
+                    Err(e) => {
+                        for i in [src_pane, dst_pane] {
+                            if let Some(dir) = self.files.panes[i]
+                                .location
+                                .local_path()
+                                .map(|p| p.to_path_buf())
+                            {
+                                self.files.load_local(i, dir, self.config.files.show_hidden);
+                            }
+                        }
+                        self.show_toast(format!("ошибка передачи: {e}"), true, cx);
+                    }
                 }
             }
             (
@@ -1074,7 +1106,7 @@ impl AutarkApp {
                         location,
                         message: msg,
                         refresh: true,
-                        other_pane: None,
+                        refresh_other: if move_it { Some(src_pane) } else { None },
                     }));
                 });
             }
@@ -1129,7 +1161,7 @@ impl AutarkApp {
                         location: src_location,
                         message: msg,
                         refresh: move_it,
-                        other_pane: None,
+                        refresh_other: Some(dst_pane),
                     }));
                 });
             }

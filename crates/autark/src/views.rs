@@ -1,10 +1,12 @@
 //! Root view, modal dialogs and toast notifications.
 
 use gpui::{
-    AnyElement, Context, FontWeight, MouseButton, Window, div, prelude::*, px, relative,
+    AnimationExt, AnyElement, Context, FontWeight, MouseButton, Window, div, prelude::*, px,
+    relative,
 };
 
 use crate::app::{AutarkApp, ConfirmAction, Modal, Tool, palette_for};
+use crate::motion;
 use crate::files_tool::render_files;
 use crate::keyboard_view::render_keyboard;
 use crate::menu_view::render_menu;
@@ -28,8 +30,20 @@ fn render_modal(
         return div().into_any_element();
     };
     let viewport = window.viewport_size();
+    let landscape = viewport.width.as_f32() > viewport.height.as_f32();
+    let prompt_keyboard = matches!(&modal, Modal::Prompt(_))
+        && app.input.is_some()
+        && app.keyboard.visible
+        && app.config.keyboard.enabled;
+    let kb_h = if prompt_keyboard {
+        app.config.keyboard.height_for(landscape)
+    } else {
+        0.0
+    };
+    let avail_h = viewport.height.as_f32() - kb_h;
+    let compact = avail_h < 250.0;
     let panel_w = (viewport.width.as_f32() - space::S24 * 2.0).clamp(240.0, 360.0);
-    let panel_max_h = (viewport.height.as_f32() - space::S24 * 3.0).max(160.0);
+    let panel_max_h = (avail_h - space::S24).max(110.0);
     let (title, body, error, confirm_label, is_prompt) = match &modal {
         Modal::Prompt(m) => {
             let text = app
@@ -80,12 +94,14 @@ fn render_modal(
     );
 
     let mut panel = div()
+        .id("modal-panel")
         .w(px(panel_w))
         .max_h(px(panel_max_h))
+        .overflow_y_scroll()
         .flex()
         .flex_col()
-        .gap(px(space::S12))
-        .p(px(space::S16))
+        .gap(px(if compact { space::S6 } else { space::S12 }))
+        .p(px(if compact { space::S8 } else { space::S16 }))
         .bg(c(p.surface))
         .border_1()
         .border_color(alpha(p.accent, 0.5))
@@ -101,14 +117,20 @@ fn render_modal(
         )
         .child(
             div()
-                .text_size(px(font::DIALOG_TITLE))
+                .flex_shrink_0()
+                .text_size(px(if compact {
+                    font::CARD_TITLE
+                } else {
+                    font::DIALOG_TITLE
+                }))
                 .line_height(relative(1.2))
                 .font_weight(FontWeight::BOLD)
                 .child(title),
         );
-    if !hint.is_empty() {
+    if !hint.is_empty() && !compact {
         panel = panel.child(
             div()
+                .flex_shrink_0()
                 .text_size(px(font::CAPTION))
                 .line_height(relative(LINE_HEIGHT))
                 .text_color(c(p.muted))
@@ -155,6 +177,7 @@ fn render_modal(
             .into_any_element()
     };
     let actions = div()
+        .flex_shrink_0()
         .flex()
         .flex_row()
         .justify_end()
@@ -168,22 +191,48 @@ fn render_modal(
         .absolute()
         .left_0()
         .top_0()
-        .size_full()
+        .right_0()
+        .bottom(px(kb_h))
         .bg(gpui::rgba(0x000000b8))
         .on_mouse_down(
             MouseButton::Left,
             cx.listener(|app, _ev, _window, cx| app.close_modal(cx)),
+        )
+        .with_animation(
+            "modal-backdrop-enter",
+            motion::enter(motion::MODAL_BACKDROP),
+            |el, t| el.opacity(t),
         );
+    let panel = panel.with_animation(
+        "modal-panel-enter",
+        motion::enter(motion::MODAL_PANEL),
+        |el, t| {
+            el.opacity(t)
+                .relative()
+                .top(px((1.0 - t) * motion::LIFT))
+        },
+    );
+    // Keep the prompt dialog and its backdrop above the built-in keyboard so
+    // the on-screen keys stay tappable on short landscape windows.
     div()
         .absolute()
         .left_0()
         .top_0()
         .size_full()
-        .flex()
-        .items_center()
-        .justify_center()
         .child(backdrop)
-        .child(panel)
+        .child(
+            div()
+                .absolute()
+                .left_0()
+                .top_0()
+                .right_0()
+                .bottom(px(kb_h))
+                .p(px(space::S12))
+                .flex()
+                .items_center()
+                .justify_center()
+                .child(panel),
+        )
         .into_any_element()
 }
 
@@ -202,7 +251,7 @@ fn render_toast(
         space::S16 + safe_bottom
     };
     let max_w = (viewport_width - space::S24).clamp(160.0, 520.0);
-    div()
+    let body = div()
         .absolute()
         .left(px(space::S12))
         .right(px(space::S12))
@@ -227,8 +276,28 @@ fn render_toast(
                 .line_height(relative(LINE_HEIGHT))
                 .text_color(if toast.is_error { c(p.red) } else { c(p.fg) })
                 .child(toast.message.clone()),
+        );
+    if toast.closing {
+        body.with_animation(
+            format!("toast-exit-{}", toast.token),
+            motion::exit(motion::TOAST_EXIT),
+            move |el, t| {
+                el.opacity(1.0 - t)
+                    .bottom(px(bottom + motion::LIFT * t))
+            },
         )
         .into_any_element()
+    } else {
+        body.with_animation(
+            format!("toast-enter-{}", toast.token),
+            motion::enter(motion::TOAST_ENTER),
+            move |el, t| {
+                el.opacity(t)
+                    .bottom(px(bottom - motion::LIFT * (1.0 - t)))
+            },
+        )
+        .into_any_element()
+    }
 }
 
 impl gpui::Render for AutarkApp {
@@ -272,6 +341,19 @@ impl gpui::Render for AutarkApp {
                 }),
             );
         let (sa_top, sa_bottom, sa_left, sa_right) = crate::ui::safe_area(window);
+        let screen = div()
+            .size_full()
+            .relative()
+            .child(content)
+            .with_animation(
+                format!("tool-screen-{}", self.tool.id()),
+                motion::enter(motion::SCREEN),
+                |el, t| {
+                    el.opacity(t)
+                        .relative()
+                        .top(px((1.0 - t) * motion::LIFT * 0.8))
+                },
+            );
         let mut column = div()
             .size_full()
             .flex()
@@ -286,10 +368,23 @@ impl gpui::Render for AutarkApp {
                     .min_h_0()
                     .relative()
                     .overflow_hidden()
-                    .child(content),
+                    .child(screen),
             );
         if keyboard_visible {
-            column = column.child(render_keyboard(self, window, cx));
+            let keyboard = div()
+                .w_full()
+                .flex_shrink_0()
+                .child(render_keyboard(self, window, cx))
+                .with_animation(
+                    "keyboard-enter",
+                    motion::enter(motion::KEYBOARD),
+                    |el, t| {
+                        el.opacity(t)
+                            .relative()
+                            .top(px((1.0 - t) * motion::LIFT * 1.2))
+                    },
+                );
+            column = column.child(keyboard);
         }
         stack = stack.child(column);
         if self.menu_open {

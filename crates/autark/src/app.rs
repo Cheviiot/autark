@@ -271,6 +271,7 @@ pub struct Toast {
     pub message: String,
     pub is_error: bool,
     pub token: u64,
+    pub closing: bool,
 }
 
 pub enum AppMessage {
@@ -297,6 +298,9 @@ pub struct AutarkApp {
 
     pub tool: Tool,
     pub menu_open: bool,
+    pub menu_closing: bool,
+    pub menu_close_token: u64,
+    pub menu_close_task: Option<Task<()>>,
     pub workspaces: Vec<Workspace>,
     pub active_workspace: usize,
     pub panes: HashMap<usize, TerminalEngine>,
@@ -410,6 +414,9 @@ impl AutarkApp {
             boot_error: None,
             tool: Tool::Terminal,
             menu_open: false,
+            menu_closing: false,
+            menu_close_token: 0,
+            menu_close_task: None,
             workspaces,
             active_workspace: 0,
             panes: HashMap::new(),
@@ -474,11 +481,39 @@ impl AutarkApp {
     pub fn show_toast(&mut self, message: impl Into<String>, is_error: bool, cx: &mut Context<Self>) {
         self.toast_token = self.toast_token.wrapping_add(1);
         let token = self.toast_token;
-        self.toast = Some(Toast { message: message.into(), is_error, token });
+        self.toast = Some(Toast {
+            message: message.into(),
+            is_error,
+            token,
+            closing: false,
+        });
         self.toast_task = Some(cx.spawn(async move |this, cx| {
-            cx.background_executor().timer(Duration::from_millis(3200)).await;
+            cx.background_executor()
+                .timer(crate::motion::TOAST_LIFETIME)
+                .await;
+            let still_visible = this
+                .update(cx, |app, cx| {
+                    if let Some(toast) = app.toast.as_mut().filter(|t| t.token == token) {
+                        toast.closing = true;
+                        cx.notify();
+                        true
+                    } else {
+                        false
+                    }
+                })
+                .unwrap_or(false);
+            if !still_visible {
+                return;
+            }
+            cx.background_executor()
+                .timer(crate::motion::TOAST_EXIT)
+                .await;
             let _ = this.update(cx, |app, cx| {
-                if app.toast.as_ref().is_some_and(|t| t.token == token) {
+                if app
+                    .toast
+                    .as_ref()
+                    .is_some_and(|t| t.token == token && t.closing)
+                {
                     app.toast = None;
                     cx.notify();
                 }
@@ -776,6 +811,7 @@ impl AutarkApp {
         // on-screen keyboard visible (or keep receiving text) in the new tool.
         self.input = None;
         self.menu_open = false;
+        self.menu_closing = false;
         self.tool = tool;
         self.selection_drag = None;
         if tool != Tool::Terminal {
@@ -807,15 +843,37 @@ impl AutarkApp {
     }
 
     pub fn toggle_menu(&mut self, cx: &mut Context<Self>) {
-        self.menu_open = !self.menu_open;
-        cx.notify();
-    }
-
-    pub fn close_menu(&mut self, cx: &mut Context<Self>) {
         if self.menu_open {
-            self.menu_open = false;
+            self.close_menu(cx);
+        } else {
+            self.menu_open = true;
+            self.menu_closing = false;
             cx.notify();
         }
+    }
+
+    /// Dismiss the menu with a short exit animation. Menu navigation actions
+    /// that immediately switch tools/screens still close synchronously.
+    pub fn close_menu(&mut self, cx: &mut Context<Self>) {
+        if !self.menu_open || self.menu_closing {
+            return;
+        }
+        self.menu_closing = true;
+        self.menu_close_token = self.menu_close_token.wrapping_add(1);
+        let token = self.menu_close_token;
+        self.menu_close_task = Some(cx.spawn(async move |this, cx| {
+            cx.background_executor()
+                .timer(crate::motion::MENU_EXIT)
+                .await;
+            let _ = this.update(cx, |app, cx| {
+                if app.menu_closing && app.menu_close_token == token {
+                    app.menu_open = false;
+                    app.menu_closing = false;
+                    cx.notify();
+                }
+            });
+        }));
+        cx.notify();
     }
 
     pub fn set_theme(&mut self, slug: &str, cx: &mut Context<Self>) {
@@ -873,10 +931,15 @@ impl AutarkApp {
                 self.packages.search = text;
             }
             InputTarget::SettingsIndexUrl => {
-                if self.config.packages.index_url != text {
-                    self.config.packages.index_url = text;
+                let url = text.trim().to_string();
+                if self.config.packages.index_url != url {
+                    self.config.packages.index_url = url;
                     self.save_config();
                     self.pkg_manager.index_url = self.config.packages.index_url.clone();
+                    self.packages.loaded = false;
+                    self.packages.catalog.clear();
+                    self.packages.selected = None;
+                    self.packages.index_error = None;
                 }
             }
             InputTarget::SettingsShell => {

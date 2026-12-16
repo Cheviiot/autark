@@ -4,7 +4,7 @@
   "payload": {
     "repository": "autark",
     "channel": "stable",
-    "generated_at": "2026-12-15T10:51:46Z",
+    "generated_at": "2026-12-16T17:22:46Z",
     "architectures": [
       "aarch64",
       "x86_64"
@@ -634,7 +634,7 @@
       },
       {
         "name": "autark",
-        "version": "0.4.2",
+        "version": "0.5.0",
         "revision": 1,
         "description": "CLI Autark, менеджер пакетов и инструменты среды",
         "license": "Apache-2.0",
@@ -644,14 +644,14 @@
         "deps": [],
         "conflicts": [],
         "provides": [],
-        "size": 6965918,
-        "download_size": 2672379,
-        "sha256": "97ba31a9458b9ed3c7757dff0cc9384e9654b51c2f01e326b14eeb1e0cc0ad0e",
-        "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/autark-0.4.2-1-aarch64.tar.zst"
+        "size": 6966622,
+        "download_size": 2672933,
+        "sha256": "beb62a6d6b4f557efc3b8af5c707c0228717ca829ba976cc9d5bf5710a69d067",
+        "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/autark-0.5.0-1-aarch64.tar.zst"
       },
       {
         "name": "autark",
-        "version": "0.4.2",
+        "version": "0.5.0",
         "revision": 1,
         "description": "CLI Autark, менеджер пакетов и инструменты среды",
         "license": "Apache-2.0",
@@ -661,10 +661,10 @@
         "deps": [],
         "conflicts": [],
         "provides": [],
-        "size": 8945150,
-        "download_size": 2834581,
-        "sha256": "6034fd4523d5953e3e6c5d342f1d9f503495362e007aeefcee4691eb0128e8b4",
-        "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/autark-0.4.2-1-x86_64.tar.zst"
+        "size": 8945854,
+        "download_size": 2835068,
+        "sha256": "6995a2b96cab0560d4981e6dcd39f8e6b015875af270d7beebba00e52aab92aa",
+        "url": "https://github.com/Cheviiot/autark/releases/download/packages-v1/autark-0.5.0-1-x86_64.tar.zst"
       },
       {
         "name": "autocshell",
@@ -13700,5 +13700,5 @@
       }
     ]
   },
-  "signature": "2p8P+DavXNL2niYNxbBLdIGLc+hlabwvDaZ05/B0RfqzlQ7vjB50DRdrdj+Xjd3pJTYSEMrLw6ogW+ENlKOjDQ=="
+  "signature": "3D33kcjLkaLEwWAEs+NawxKPmpyfk9RSFBecGhv7JWkEHuFpZr5xSyENwGlQQ+OLH09Nta4ytF/0txHClxb7Dw=="
 }

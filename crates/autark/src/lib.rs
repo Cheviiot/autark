@@ -12,6 +12,7 @@ pub mod input;
 pub mod ipc;
 pub mod keyboard_view;
 pub mod menu_view;
+pub mod motion;
 pub mod packages_tool;
 pub mod platform;
 pub mod settings_tool;

@@ -7,9 +7,10 @@ use autark_pkg::{
     IndexPayload, InstalledDb, InstalledPackage, PackageMeta, PkgManager, Progress, VersionKey,
 };
 use futures::channel::mpsc::UnboundedSender;
-use gpui::{AnyElement, Context, FontWeight, div, prelude::*, px, relative};
+use gpui::{AnimationExt, AnyElement, Context, FontWeight, div, prelude::*, px, relative};
 
 use crate::app::{AppMessage, AutarkApp, InputTarget, Tool, palette_for};
+use crate::motion;
 use crate::ui::{
     CONTROL_LINE_HEIGHT, LINE_HEIGHT, Palette, accent_button, alpha, badge, c, card, empty_state,
     font, header_bar, header_title, icon_button, input_box, size, soft_button, space,
@@ -199,10 +200,15 @@ impl AutarkApp {
                         "скачано {package} ({})",
                         autark_pkg::human_bytes(done)
                     ))
-                } else if done == 0 {
-                    Some(format!("скачивание {package}…"))
+                } else if done > 0 && total > 0 {
+                    let percent = ((done as u128 * 100) / total as u128).min(99);
+                    Some(format!(
+                        "скачано {package}: {percent}% ({} из {})",
+                        autark_pkg::human_bytes(done),
+                        autark_pkg::human_bytes(total)
+                    ))
                 } else {
-                    None
+                    Some(format!("скачивание {package}…"))
                 }
             }
             Progress::Verifying { package } => Some(format!("проверка {package}…")),
@@ -530,8 +536,9 @@ pub fn render_packages(
     cx: &mut Context<AutarkApp>,
 ) -> AnyElement {
     let p = palette_for(app);
-    let landscape = window.viewport_size().width.as_f32() > window.viewport_size().height.as_f32();
-    let show_desc = window.viewport_size().width.as_f32() >= 520.0;
+    let viewport_w = window.viewport_size().width.as_f32();
+    let landscape = viewport_w > window.viewport_size().height.as_f32();
+    let show_desc = viewport_w >= 520.0;
     let search_focused = matches!(
         app.input.as_ref().map(|i| &i.target),
         Some(InputTarget::PackagesSearch)
@@ -829,11 +836,19 @@ pub fn render_packages(
             }
             if rows.is_empty() {
                 if !app.packages.loaded {
-                    rows.push(empty_state(
-                        "Загрузка каталога…",
-                        "Проверяем подписанный индекс пакетов.",
-                        &p,
-                    ).into_any_element());
+                    rows.push(
+                        empty_state(
+                            "Загрузка каталога…",
+                            "Проверяем подписанный индекс пакетов.",
+                            &p,
+                        )
+                        .with_animation(
+                            "pkg-loading-pulse",
+                            motion::loading_pulse(),
+                            |el, t| el.opacity(t),
+                        )
+                        .into_any_element(),
+                    );
                 } else if !search.is_empty() {
                     rows.push(empty_state(
                         "Ничего не найдено",
@@ -1118,7 +1133,24 @@ pub fn render_packages(
                 None
             }
         })
-        .map(|(_, el)| el);
+        .map(|(name, el)| {
+            let hash = name.bytes().fold(1469598103934665603u64, |a, b| {
+                (a ^ b as u64).wrapping_mul(1099511628211)
+            });
+            div()
+                .w_full()
+                .child(el)
+                .with_animation(
+                    format!("pkg-detail-{hash}"),
+                    motion::enter(motion::DETAIL),
+                    |el, t| {
+                        el.opacity(t)
+                            .relative()
+                            .top(px((1.0 - t) * motion::LIFT * 0.7))
+                    },
+                )
+                .into_any_element()
+        });
 
     let main = if landscape {
         let mut row = div()
@@ -1215,6 +1247,8 @@ pub fn render_packages(
         div()
             .w_full()
             .flex_shrink_0()
+            .relative()
+            .overflow_hidden()
             .min_h(px(32.0))
             .px(px(space::S12))
             .py(px(space::S6))
@@ -1223,10 +1257,32 @@ pub fn render_packages(
             .bg(alpha(p.accent, 0.12))
             .border_b_1()
             .border_color(alpha(p.accent, 0.45))
-            .text_size(px(font::CAPTION))
-            .line_height(relative(CONTROL_LINE_HEIGHT))
-            .text_color(c(p.accent))
-            .child(format!("{label}…"))
+            .child(
+                div()
+                    .text_size(px(font::CAPTION))
+                    .line_height(relative(CONTROL_LINE_HEIGHT))
+                    .text_color(c(p.accent))
+                    .child(format!("{label}…"))
+                    .with_animation(
+                        "pkg-busy-pulse",
+                        motion::loading_pulse(),
+                        |el, t| el.opacity(t),
+                    ),
+            )
+            .child(
+                div()
+                    .absolute()
+                    .bottom_0()
+                    .left(px(-motion::BUSY_INDICATOR))
+                    .h(px(2.0))
+                    .w(px(motion::BUSY_INDICATOR))
+                    .bg(c(p.accent))
+                    .with_animation("pkg-busy-sweep", motion::sweep(), move |el, t| {
+                        el.left(px(
+                            -motion::BUSY_INDICATOR + (viewport_w + motion::BUSY_INDICATOR) * t,
+                        ))
+                    }),
+            )
     });
 
     let mut root = div()
