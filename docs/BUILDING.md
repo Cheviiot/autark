@@ -57,6 +57,44 @@ AUTARK_KEY_ALIAS=autark
 AUTARK_KEY_PASSWORD=…
 ```
 
+## Нативная разработка UI на Linux (без эмулятора)
+
+`crates/autark` помимо Android-библиотеки собирает отдельный Linux-бинарник `autark-preview` на `gpui-pre-linux` (features `wayland`, `x11`, рендер wgpu). Он использует те же `AutarkApp`, терминал, клавиатуру и инструменты, что и APK, но не требует Android SDK, эмулятора или NDK.
+
+Требования: Rust 1.85+ (edition 2024), Linux с Wayland или X11 (для headless-запуска — `Xvfb`, для скриншотов — ImageMagick `import`/`magick`). На хосте с Xvfb рендер идёт через программный Vulkan/lavapipe; `run_ui.py` выставляет `LIBGL_ALWAYS_SOFTWARE=1`.
+
+```sh
+# 1. Собрать бинарник превью
+cargo build -p autark --bin autark-preview
+
+# 2. Открыть окно на текущем рабочем столе (Wayland или X11)
+python3 tools/run_ui.py
+
+# 3. Изолированный профиль с демо-файлами для проверки экранов
+python3 tools/run_ui.py --profile ~/.cache/agent-work/scratch/autark/ui-review \
+  --fresh --demo
+
+# 4. Headless-скриншот под Xvfb (безопасно для агентов и CI)
+python3 tools/run_ui.py --headless --fresh --demo --size 412x915 \
+  --screenshot /tmp/autark-ui.png --delay 1.5
+python3 tools/run_ui.py --headless --fresh --demo --landscape \
+  --screenshot /tmp/autark-ui-landscape.png
+```
+
+Полезные опции `tools/run_ui.py`: `--build` (собрать перед запуском), `--profile DIR`, `--fresh` (пересоздать только профиль превью), `--demo` (создать `Документы/`, `проекты/`, `заметки.md` в `<profile>/home`), `--size WxH` (от 200×240 до 1600×1600), `--landscape` (915×412), `--screenshot FILE`, `--delay SEC`, `--title`. `AUTARK_UI_WIDTH`, `AUTARK_UI_HEIGHT`, `AUTARK_UI_TITLE` также читаются бинарником напрямую.
+
+Профиль превью изолирован: `<profile>/prefix` — userland-префикс, `<profile>/home` — домашний каталог, `<profile>/run` — `XDG_RUNTIME_DIR`. По умолчанию используется `~/.cache/agent-work/scratch/autark/ui-profile`, поэтому запуск не трогает настоящие `~/.config/autark` и dotfiles. `bootstrap::prepare_native` создаёт каталоги и конфигурацию по умолчанию; если `$PREFIX/bin` ещё пуст, терминал запускает host-оболочку (`bash` из `PATH`), а «Настройки» показывают доступные host-оболочки. Пакетный менеджер работает с реальным подписанным индексом и пишет только в `<profile>/prefix`; SSH-ключи и профили — в `<profile>/home/.config/autark`.
+
+Ограничения превью: SAF, системная клавиатура/IME, вибрация и буфер обмена на Linux являются заглушками; это инструмент для разработки и визуальной проверки интерфейса, а не пользовательская Linux-сборка Autark. Для проверки на реальном Android по-прежнему нужна кросс-сборка APK ниже.
+
+Проверка перед коммитом:
+
+```sh
+cargo test --workspace --exclude autark     # тесты ядра/CLI/MCP/SSH
+cargo test -p autark --lib                  # тесты приложения (редактор, терминал, fsops, platform)
+cargo check -p autark --bin autark-preview  # Linux-цель
+```
+
 ## Проверка на эмуляторе
 
 ```sh

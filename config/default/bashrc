@@ -40,5 +40,5 @@ take() { mkdir -p -- "$1" && cd -- "$1"; }
 if [ -n "$BASH_VERSION" ] && command -v starship >/dev/null 2>&1; then
   eval "$(starship init bash)"
 else
-  PS1='\[\e[38;5;75m\]\u@autark\[\e[0m\] \[\e[38;5;141m\]\w\[\e[0m\] ❯ '
+  PS1='\[\e[1;34m\]\u@autark\[\e[0m\] \w ❯ '
 fi

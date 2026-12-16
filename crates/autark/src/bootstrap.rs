@@ -271,6 +271,51 @@ fn refresh_runtime_from_bootstrap(bytes: &[u8], paths: &AutarkPaths) -> Result<(
     Ok(())
 }
 
+/// Prepare an isolated userland for running the UI natively on a Linux desktop.
+/// This is a developer preview path: it writes the same default configuration
+/// as the Android bootstrap but does not extract Android binaries or an exec shim.
+#[cfg(not(target_os = "android"))]
+pub fn prepare_native(paths: &AutarkPaths) -> Result<BootInfo, String> {
+    paths
+        .ensure_base_dirs()
+        .map_err(|e| format!("не удалось создать каталоги Autark: {e}"))?;
+    let mut created_defaults = Vec::new();
+    let defaults: [(&Path, &str); 7] = [
+        (Path::new(".bashrc"), DEFAULT_BASHRC),
+        (Path::new(".bash_profile"), DEFAULT_BASH_PROFILE),
+        (Path::new(".config/autark/config.toml"), DEFAULT_CONFIG),
+        (Path::new(".config/autark/starship.toml"), DEFAULT_STARSHIP),
+        (
+            Path::new(".config/autark/layouts/en.toml"),
+            DEFAULT_LAYOUT_EN,
+        ),
+        (
+            Path::new(".config/autark/layouts/ru.toml"),
+            DEFAULT_LAYOUT_RU,
+        ),
+        (Path::new(".hushlogin"), ""),
+    ];
+    for (rel, content) in defaults {
+        let target = paths.home.join(rel);
+        if !target.exists() {
+            write_default(&target, content)
+                .map_err(|e| format!("не удалось записать {}: {e}", target.display()))?;
+            created_defaults.push(rel.display().to_string());
+        }
+    }
+    if let Ok(status) = autark_core::opencode::ensure_config(paths) {
+        if status.created {
+            created_defaults.push(".config/autark/opencode.json".to_string());
+        }
+    }
+    Ok(BootInfo {
+        arch: arch_name().to_string(),
+        extracted_bootstrap: false,
+        created_defaults,
+        warnings: Vec::new(),
+    })
+}
+
 fn write_default(path: &Path, content: &str) -> io::Result<()> {
     write_atomic(path, content.as_bytes())
 }
@@ -350,6 +395,25 @@ mod tests {
         let paths2 = AutarkPaths::new(root.join("usr2"), root.join("home2"));
         let err = ensure_environment(&paths2, "aarch64", |_| None).unwrap_err();
         assert!(err.contains("bootstrap-aarch64.tar.zst"));
+        fs::remove_dir_all(&root).unwrap();
+    }
+
+    #[cfg(not(target_os = "android"))]
+    #[test]
+    fn prepare_native_writes_defaults_without_bootstrap_archive() {
+        let root = std::env::temp_dir().join(format!("autark-native-test-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&root);
+        let paths = AutarkPaths::new(root.join("prefix"), root.join("home"));
+        let info = prepare_native(&paths).unwrap();
+        assert!(!info.extracted_bootstrap);
+        assert!(paths.home.join(".bashrc").is_file());
+        assert!(paths.config_file().is_file());
+        assert!(paths.layouts_dir().join("en.toml").is_file());
+        assert!(paths.layouts_dir().join("ru.toml").is_file());
+        assert!(paths.themes_dir().is_dir());
+        assert!(paths.ssh_dir().is_dir());
+        let again = prepare_native(&paths).unwrap();
+        assert!(again.created_defaults.is_empty());
         fs::remove_dir_all(&root).unwrap();
     }
 }

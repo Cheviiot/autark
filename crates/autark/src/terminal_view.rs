@@ -567,11 +567,20 @@ pub fn render_terminal(
                 .id(("tab", t.id))
                 .px(px(8.0))
                 .h(px(40.0))
+                .min_w_0()
+                .overflow_hidden()
                 .flex()
                 .items_center()
                 .rounded(px(1.0))
                 .cursor_pointer()
-                .child(title)
+                .child(
+                    div()
+                        .min_w_0()
+                        .overflow_hidden()
+                        .whitespace_nowrap()
+                        .text_ellipsis()
+                        .child(title),
+                )
                 .on_mouse_down(
                     gpui::MouseButton::Left,
                     cx.listener(move |app, _ev, _window, cx| app.switch_tab(idx, cx)),
@@ -590,6 +599,7 @@ pub fn render_terminal(
         strip = strip.child(
             div()
                 .id("tab-new")
+                .flex_shrink_0()
                 .px(px(8.0))
                 .h(px(40.0))
                 .flex()
@@ -610,6 +620,7 @@ pub fn render_terminal(
         strip = strip.child(
             div()
                 .id("tab-close")
+                .flex_shrink_0()
                 .px(px(8.0))
                 .h(px(40.0))
                 .flex()
@@ -625,6 +636,7 @@ pub fn render_terminal(
         );
         strip = strip.child(
             crate::ui::soft_button(div(), &p, app.menu_open)
+                .flex_shrink_0()
                 .child("☰")
                 .on_mouse_down(
                     gpui::MouseButton::Left,

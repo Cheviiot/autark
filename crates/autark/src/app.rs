@@ -267,13 +267,6 @@ pub struct SelectionDrag {
 }
 
 #[derive(Clone, Debug)]
-pub struct WidgetDrag {
-    pub grab_dx: f32,
-    pub grab_dy: f32,
-    pub moved: bool,
-}
-
-#[derive(Clone, Debug)]
 pub struct Toast {
     pub message: String,
     pub is_error: bool,
@@ -314,7 +307,6 @@ pub struct AutarkApp {
     pub keyboard: KeyboardState,
     pub input: Option<ActiveInput>,
     pub modal: Option<Modal>,
-    pub widget_drag: Option<WidgetDrag>,
     pub selection_drag: Option<SelectionDrag>,
     pub toast: Option<Toast>,
     pub toast_token: u64,
@@ -427,7 +419,6 @@ impl AutarkApp {
             keyboard,
             input: None,
             modal: None,
-            widget_drag: None,
             selection_drag: None,
             toast: None,
             toast_token: 0,
@@ -781,10 +772,13 @@ impl AutarkApp {
 
     pub fn open_tool(&mut self, tool: Tool, cx: &mut Context<Self>) {
         self.commit_input(cx);
+        // A field that belonged to the previous screen must not keep the
+        // on-screen keyboard visible (or keep receiving text) in the new tool.
+        self.input = None;
         self.menu_open = false;
         self.tool = tool;
         self.selection_drag = None;
-        if tool != Tool::Terminal && !matches!(self.input, Some(ActiveInput { target: InputTarget::SettingsIndexUrl, .. })) {
+        if tool != Tool::Terminal {
             self.keyboard.visible = false;
         }
         match tool {
@@ -922,7 +916,7 @@ impl AutarkApp {
                         self.ssh.reload(&sp);
                         self.ssh.new_key_name.clear();
                         self.input = None;
-                        self.show_toast(format!("ключ {} создан ({})", info.name, info.fingerprint), false, cx);
+                        self.show_toast(format!("ключ {} создан", info.name), false, cx);
                     }
                     Err(err) => self.show_toast(err.to_string(), true, cx),
                 }
@@ -1024,7 +1018,7 @@ impl AutarkApp {
                 match autark_ssh::import_key(&sp, &name, std::path::Path::new(&source)) {
                     Ok(info) => {
                         self.ssh.reload(&self.ssh_paths);
-                        Ok(Some(format!("ключ {} импортирован ({})", info.name, info.fingerprint)))
+                        Ok(Some(format!("ключ {} импортирован", info.name)))
                     }
                     Err(e) => Err(e.to_string()),
                 }
@@ -1032,7 +1026,7 @@ impl AutarkApp {
             PromptAction::SshNewKey => {
                 let sp = self.ssh_paths.clone();
                 autark_ssh::generate_key(&sp, &value)
-                    .map(|info| Some(format!("ключ {} создан ({})", info.name, info.fingerprint)))
+                    .map(|info| Some(format!("ключ {} создан", info.name)))
                     .map_err(|e| e.to_string())
             }
             _ => Ok(None),
@@ -1227,7 +1221,9 @@ impl AutarkApp {
             }
             return;
         }
-        if self.menu_open && self.modal.is_none() && self.input.is_none() {
+        if self.menu_open && self.modal.is_none() {
+            // The menu is modal: Escape dismisses it and other keys must not
+            // leak into a text field hidden behind the menu backdrop.
             if event.keystroke.key == "escape" {
                 self.close_menu(cx);
             }

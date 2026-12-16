@@ -405,17 +405,72 @@ pub fn shell_command_spec(
     } else {
         shell_name
     };
-    let program = paths.bin_dir().join(shell_name);
-    if !program.exists() {
+    let Some(program) = resolve_shell_program(paths, shell_name) else {
+        let missing = paths.bin_dir().join(shell_name);
         return Err(format!(
             "оболочка {} ещё не установлена. Установите пакеты: autark pkg install bash ncurses",
-            program.display()
+            missing.display()
         ));
+    };
+    #[cfg(not(target_os = "android"))]
+    {
+        // Native Linux preview: keep host tools on PATH when the Android prefix
+        // is not populated, and tell child tools which shell actually runs.
+        if let Some(host_path) = std::env::var_os("PATH") {
+            let mut parts = vec![paths.bin_dir().to_string_lossy().into_owned()];
+            parts.push(host_path.to_string_lossy().into_owned());
+            env.insert("PATH".into(), parts.join(":"));
+        }
+        env.insert("SHELL".into(), program.to_string_lossy().into_owned());
     }
-    let args = vec!["--login".to_string()];
+    let args = if android {
+        vec!["--login".to_string()]
+    } else {
+        vec!["-i".to_string()]
+    };
     let spec = CommandSpec::new(program, args, env, cwd, &paths.prefix, android).with_size(80, 24);
     let _ = title;
     Ok(spec)
+}
+
+/// Locate an installed shell in the Autark prefix.  On a Linux host preview
+/// this falls back to the host PATH so the UI can be developed against a real
+/// shell before an Android bootstrap is present.
+pub fn resolve_shell_program(paths: &AutarkPaths, name: &str) -> Option<std::path::PathBuf> {
+    let program = paths.bin_dir().join(name);
+    if program.is_file() {
+        return Some(program);
+    }
+    #[cfg(not(target_os = "android"))]
+    {
+        find_host_program(name)
+    }
+    #[cfg(target_os = "android")]
+    {
+        None
+    }
+}
+
+#[cfg(not(target_os = "android"))]
+fn find_host_program(name: &str) -> Option<std::path::PathBuf> {
+    let candidate = std::path::PathBuf::from(name);
+    if candidate.is_absolute() {
+        return candidate.is_file().then_some(candidate);
+    }
+    let path = std::env::var_os("PATH")?;
+    for dir in std::env::split_paths(&path) {
+        let candidate = dir.join(name);
+        if candidate.is_file() {
+            return Some(candidate);
+        }
+    }
+    for dir in ["/bin", "/usr/bin", "/usr/local/bin"] {
+        let candidate = std::path::Path::new(dir).join(name);
+        if candidate.is_file() {
+            return Some(candidate);
+        }
+    }
+    None
 }
 
 /// Spawn the default interactive shell session.
@@ -483,8 +538,14 @@ pub fn resolve_color(
     let ansi = |idx: usize| -> Color {
         if let Some(rgb) = overrides[idx] {
             Color::new(rgb.r, rgb.g, rgb.b)
+        } else if idx < 16 {
+            palette_ansi(palette)[idx]
         } else {
-            palette_ansi(palette)[idx.min(15)]
+            // Standard xterm 256-colour cube and greyscale ramp.  Clamping
+            // indexed colours to the 16-colour theme palette made every
+            // 256-colour prompt (e.g. bold blue or magenta) render as
+            // bright white — invisible on light themes.
+            ansi256(idx.min(255) as u8)
         }
     };
     match color {
@@ -615,6 +676,19 @@ mod tests {
     }
 
     #[test]
+    fn resolves_shell_in_prefix_before_host() {
+        let root = std::env::temp_dir().join(format!("autark-shell-test-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        let paths = AutarkPaths::new(root.join("usr"), root.join("home"));
+        std::fs::create_dir_all(paths.bin_dir()).unwrap();
+        let fake = paths.bin_dir().join("my-shell");
+        std::fs::write(&fake, b"#!/bin/sh\n").unwrap();
+        assert_eq!(resolve_shell_program(&paths, "my-shell"), Some(fake));
+        assert!(resolve_shell_program(&paths, "missing-shell").is_none());
+        std::fs::remove_dir_all(&root).unwrap();
+    }
+
+    #[test]
     fn resolves_theme_colors() {
         let theme = autark_core::ThemeRegistry::builtin()
             .resolve("tokyo-night")
@@ -629,6 +703,15 @@ mod tests {
         assert_eq!(fg, theme.terminal.foreground);
         let red = resolve_color(AnsiColor::Indexed(1), &theme.terminal, &colors, false);
         assert_eq!(red, theme.terminal.red);
+        // xterm 256-colour indices are not clamped to the 16-colour palette.
+        assert_eq!(
+            resolve_color(AnsiColor::Indexed(75), &theme.terminal, &colors, false),
+            ansi256(75)
+        );
+        assert_eq!(
+            resolve_color(AnsiColor::Indexed(250), &theme.terminal, &colors, false),
+            ansi256(250)
+        );
         let bright_red = resolve_color(AnsiColor::Indexed(9), &theme.terminal, &colors, false);
         assert_eq!(bright_red, theme.terminal.bright_red);
         let spec = resolve_color(

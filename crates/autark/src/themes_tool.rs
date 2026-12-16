@@ -7,10 +7,17 @@ use crate::ui::{ClickOnRelease as _, Palette, alpha, c};
 
 pub fn render_themes(
     app: &mut AutarkApp,
-    _window: &mut gpui::Window,
+    window: &mut gpui::Window,
     cx: &mut Context<AutarkApp>,
 ) -> AnyElement {
     let p = palette_for(app);
+    let viewport_w = window.viewport_size().width.as_f32();
+    let two_columns = viewport_w >= 680.0;
+    let card_w = if two_columns {
+        ((viewport_w - 24.0) / 2.0).min(560.0)
+    } else {
+        (viewport_w - 16.0).min(560.0)
+    };
     let geist = app.config.general.font_family.clone();
     let current_slug = app.theme.slug.clone();
 
@@ -24,6 +31,7 @@ pub fn render_themes(
     let header = div()
         .w_full()
         .h(px(36.0))
+        .flex_shrink_0()
         .flex()
         .flex_row()
         .items_center()
@@ -63,6 +71,7 @@ pub fn render_themes(
         .child(crate::menu_view::menu_button(&p, cx));
 
     let mut grid = div()
+        .w_full()
         .flex()
         .flex_row()
         .flex_wrap()
@@ -160,8 +169,8 @@ pub fn render_themes(
                         .bytes()
                         .fold(0u64, |a, b| a.wrapping_mul(31).wrapping_add(b as u64)),
                 ))
-                .w_full()
-                .max_w(px(560.0))
+                .w(px(card_w))
+                .flex_none()
                 .flex()
                 .flex_col()
                 .gap(px(6.0))
@@ -243,17 +252,24 @@ pub fn render_themes(
 
     let footer = div()
         .w_full()
+        .flex_shrink_0()
         .px(px(10.0))
         .py(px(5.0))
         .border_t_1()
         .border_color(c(p.border))
         .bg(c(p.surface))
-        .text_size(px(10.0))
+        .text_size(px(9.5))
         .text_color(c(p.muted))
-        .child(format!(
-            "тем: {} · палитра терминала, клавиатуры и интерфейса меняется сразу · добавляйте TOML в ~/.config/autark/themes/",
-            app.themes.len()
-        ));
+        .child(
+            div()
+                .w_full()
+                .overflow_hidden()
+                .whitespace_nowrap().text_ellipsis()
+                .child(format!(
+                    "тем: {} · свои темы: ~/.config/autark/themes/",
+                    app.themes.len()
+                )),
+        );
 
     div()
         .size_full()

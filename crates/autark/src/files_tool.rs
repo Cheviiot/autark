@@ -652,7 +652,7 @@ fn pane_header(app: &AutarkApp, pane_idx: usize, p: &Palette) -> AnyElement {
                 .flex_1()
                 .min_w_0()
                 .overflow_hidden()
-                .whitespace_nowrap()
+                .whitespace_nowrap().text_ellipsis()
                 .child(if pane.loading {
                     format!("{label} …")
                 } else {
@@ -1366,7 +1366,7 @@ fn render_pane(
         let mut row = div()
             .id(("file-row", pane_idx * 100_000 + idx))
             .w_full()
-            .h(px(23.0))
+            .h(px(32.0))
             .flex()
             .flex_row()
             .items_center()
@@ -1389,7 +1389,7 @@ fn render_pane(
                 div()
                     .flex_1()
                     .overflow_hidden()
-                    .whitespace_nowrap()
+                    .whitespace_nowrap().text_ellipsis()
                     .text_color(if entry.is_dir { c(p.fg) } else { c(p.fg) })
                     .child(format!(
                         "{}{}",
@@ -1457,6 +1457,7 @@ pub fn render_files(
     let header = div()
         .w_full()
         .h(px(36.0))
+        .flex_shrink_0()
         .flex()
         .flex_row()
         .items_center()
@@ -1521,6 +1522,7 @@ pub fn render_files(
 
     let toolbar = div()
         .w_full()
+        .flex_shrink_0()
         .flex()
         .flex_col()
         .gap(px(3.0))
@@ -1560,6 +1562,7 @@ pub fn render_files(
 
     let hint = div()
         .w_full()
+        .flex_shrink_0()
         .px(px(8.0))
         .py(px(3.0))
         .flex()
@@ -1576,8 +1579,19 @@ pub fn render_files(
                 .flex_1()
                 .min_w_0()
                 .overflow_hidden()
-                .whitespace_nowrap()
+                .whitespace_nowrap().text_ellipsis()
                 .child("двойное касание — открыть · → другая панель"),
+        )
+        .child(
+            div()
+                .flex_shrink_0()
+                .whitespace_nowrap()
+                .text_color(c(p.muted))
+                .child(if app.files.active == 0 {
+                    "активна: левая"
+                } else {
+                    "активна: правая"
+                }),
         );
 
     div()

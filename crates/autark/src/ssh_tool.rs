@@ -726,7 +726,7 @@ pub fn render_ssh(
                         .child(
                             div().w_full().min_w_0().flex().flex_col().gap(px(1.0))
                                 .child(div().text_size(px(12.0)).font_weight(FontWeight::BOLD).child(profile.display_name()))
-                                .child(div().w_full().min_w_0().text_size(px(10.5)).text_color(c(p.muted)).whitespace_nowrap().overflow_hidden().child(format!(
+                                .child(div().w_full().min_w_0().text_size(px(10.5)).text_color(c(p.muted)).whitespace_nowrap().text_ellipsis().overflow_hidden().child(format!(
                                     "{} · {} · ключ={}",
                                     profile.target(),
                                     if profile.auth == AuthMethod::Key { "открытый ключ" } else { "пароль (запрос)" },
@@ -806,10 +806,7 @@ pub fn render_ssh(
                                             app.input = None;
                                             app.ssh.reload(&app.ssh_paths);
                                             app.show_toast(
-                                                format!(
-                                                    "ключ {} создан · {}",
-                                                    info.name, info.fingerprint
-                                                ),
+                                                format!("ключ {} создан", info.name),
                                                 false,
                                                 cx,
                                             );
@@ -902,7 +899,7 @@ pub fn render_ssh(
                                 .w_full()
                                 .min_w_0()
                                 .overflow_hidden()
-                                .whitespace_nowrap()
+                                .whitespace_nowrap().text_ellipsis()
                                 .text_size(px(10.0))
                                 .text_color(c(p.muted))
                                 .child(fingerprint.clone()),
@@ -912,10 +909,20 @@ pub fn render_ssh(
                                 .w_full()
                                 .min_w_0()
                                 .overflow_hidden()
-                                .whitespace_nowrap()
+                                .whitespace_nowrap().text_ellipsis()
                                 .text_size(px(9.5))
                                 .text_color(c(p.cyan))
-                                .child(key.public_key.chars().take(110).collect::<String>()),
+                                .child({
+                                    let full = key.public_key.clone();
+                                    if full.chars().count() > 64 {
+                                        let mut short: String =
+                                            full.chars().take(63).collect();
+                                        short.push('…');
+                                        short
+                                    } else {
+                                        full
+                                    }
+                                }),
                         )
                         .into_any_element(),
                 );
@@ -997,7 +1004,7 @@ pub fn render_ssh(
                                             },
                                         )
                                         .overflow_hidden()
-                                        .whitespace_nowrap()
+                                        .whitespace_nowrap().text_ellipsis()
                                         .child(format!("{profile_name} · {status}")),
                                 ),
                         )

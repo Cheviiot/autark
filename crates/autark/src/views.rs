@@ -15,13 +15,16 @@ use crate::ui::{Palette, alpha, c, input_box};
 
 fn render_modal(
     app: &mut AutarkApp,
-    _window: &mut Window,
+    window: &mut Window,
     cx: &mut Context<AutarkApp>,
 ) -> AnyElement {
     let p = palette_for(app);
     let Some(modal) = app.modal.clone() else {
         return div().into_any_element();
     };
+    let viewport = window.viewport_size();
+    let panel_w = (viewport.width.as_f32() - 32.0).clamp(200.0, 360.0);
+    let panel_max_h = (viewport.height.as_f32() - 48.0).max(160.0);
     let (title, body, error, confirm_label, is_prompt) = match &modal {
         Modal::Prompt(m) => {
             let text = app
@@ -57,8 +60,8 @@ fn render_modal(
     };
 
     let mut panel = div()
-        .w(px(360.0))
-        .max_w(px(92.0))
+        .w(px(panel_w))
+        .max_h(px(panel_max_h))
         .flex()
         .flex_col()
         .gap(px(10.0))
@@ -68,6 +71,14 @@ fn render_modal(
         .border_color(alpha(p.accent, 0.45))
         .rounded(px(3.0))
         .text_color(c(p.fg))
+        .on_mouse_down(
+            MouseButton::Left,
+            cx.listener(|_, _ev, _window, cx| cx.stop_propagation()),
+        )
+        .on_mouse_up(
+            MouseButton::Left,
+            cx.listener(|_, _ev, _window, cx| cx.stop_propagation()),
+        )
         .child(
             div()
                 .text_size(px(14.0))
@@ -139,23 +150,29 @@ fn render_toast(
     p: &Palette,
     keyboard_visible: bool,
     keyboard_height: f32,
+    safe_bottom: f32,
+    viewport_width: f32,
 ) -> AnyElement {
     let border = if toast.is_error { p.red } else { p.accent };
     let bottom = if keyboard_visible {
-        keyboard_height + 12.0
+        keyboard_height + 12.0 + safe_bottom
     } else {
-        16.0
+        16.0 + safe_bottom
     };
+    let max_w = (viewport_width - 24.0).clamp(160.0, 520.0);
     div()
         .absolute()
-        .left_0()
-        .right_0()
+        .left(px(12.0))
+        .right(px(12.0))
         .bottom(px(bottom))
         .flex()
         .justify_center()
         .child(
             div()
-                .max_w(px(520.0))
+                .w_full()
+                .max_w(px(max_w))
+                .min_w_0()
+                .overflow_hidden()
                 .px(px(12.0))
                 .py(px(6.0))
                 .rounded(px(2.0))
@@ -235,7 +252,14 @@ impl gpui::Render for AutarkApp {
             stack = stack.child(render_modal(self, window, cx));
         }
         if let Some(toast) = self.toast.clone() {
-            stack = stack.child(render_toast(&toast, &p, keyboard_visible, kb_cfg_height));
+            stack = stack.child(render_toast(
+                &toast,
+                &p,
+                keyboard_visible,
+                kb_cfg_height,
+                sa_bottom,
+                vp.width.as_f32(),
+            ));
         }
         stack
     }

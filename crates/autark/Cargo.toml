@@ -10,6 +10,10 @@ repository.workspace = true
 name = "autark"
 crate-type = ["cdylib", "staticlib", "rlib"]
 
+[[bin]]
+name = "autark-preview"
+path = "src/preview.rs"
+
 [dependencies]
 autark-core = { path = "../autark-core" }
 autark-runtime = { path = "../autark-runtime" }
@@ -30,6 +34,9 @@ tokio = { version = "1", features = ["rt", "rt-multi-thread", "sync", "time"] }
 zip = { version = "2", default-features = false, features = ["deflate"] }
 zstd.workspace = true
 tar.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+gpui_linux = { package = "gpui-pre-linux", version = "=0.3.12", default-features = false, features = ["wayland", "x11"] }
 
 [target.'cfg(target_os = "android")'.dependencies]
 android_logger = "0.15"

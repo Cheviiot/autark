@@ -1,17 +1,26 @@
 //! Shared visual language for Autark: an independent, compact, monospace
 //! design system inspired by Omarchy (no Material Design / Material You).
 
+use std::cell::RefCell;
+use std::rc::Rc;
+
 use autark_core::{Color, Theme};
 use gpui::{
-    ClickEvent, Div, FontWeight, Rgba, SharedString, Window, div, prelude::*, px, rgb, rgba,
+    ClickEvent, Div, FontWeight, MouseButton, MouseClickEvent, MouseDownEvent, Rgba,
+    SharedString, Window, div, prelude::*, px, rgb, rgba,
 };
+
+/// Maximum pointer travel (in logical pixels) still treated as a tap.
+pub const TAP_SLOP: f32 = 12.0;
 
 /// Attach a release-based click to a plain Div.
 ///
-/// GPUI exposes fluent click handlers on stateful elements, while most of
-/// Autark's compact controls are intentionally stateless. Registering through
-/// Interactivity keeps those controls lightweight and lets GPUI distinguish
-/// taps from touch-scroll gestures.
+/// GPUI's stateful `on_click` requires an element id to keep per-element state.
+/// Autark's compact controls are intentionally stateless, so this attaches the
+/// same tap semantics directly: record the press, and fire on release only when
+/// the pointer is still over the element and has not travelled far enough to
+/// count as a drag. Touch pans never synthesize a release tap, so scrolling a
+/// list does not accidentally activate rows.
 pub trait ClickOnRelease {
     fn on_click(
         self,
@@ -24,7 +33,30 @@ impl ClickOnRelease for Div {
         mut self,
         listener: impl Fn(&ClickEvent, &mut Window, &mut gpui::App) + 'static,
     ) -> Self {
-        self.interactivity().on_click(listener);
+        let pending: Rc<RefCell<Option<MouseDownEvent>>> = Rc::new(RefCell::new(None));
+        let listener: Rc<dyn Fn(&ClickEvent, &mut Window, &mut gpui::App)> = Rc::new(listener);
+
+        let down_pending = pending.clone();
+        self = self.on_mouse_down(MouseButton::Left, move |ev, _window, _cx| {
+            *down_pending.borrow_mut() = Some(ev.clone());
+        });
+
+        let up_pending = pending;
+        self = self.on_mouse_up(MouseButton::Left, move |ev, window, cx| {
+            let Some(down) = up_pending.borrow_mut().take() else {
+                return;
+            };
+            let dx = ev.position.x.as_f32() - down.position.x.as_f32();
+            let dy = ev.position.y.as_f32() - down.position.y.as_f32();
+            if dx * dx + dy * dy > TAP_SLOP * TAP_SLOP {
+                return;
+            }
+            let click = ClickEvent::Mouse(MouseClickEvent {
+                down,
+                up: ev.clone(),
+            });
+            listener(&click, window, cx);
+        });
         self
     }
 }
@@ -191,7 +223,7 @@ pub fn input_box(
     } else {
         shown
     };
-    let body = div()
+    let mut body = div()
         .px(px(8.0))
         .py(px(5.0))
         .rounded(px(2.0))
@@ -205,8 +237,15 @@ pub fn input_box(
             c(p.fg)
         })
         .overflow_hidden()
-        .whitespace_nowrap()
-        .child(format!("{display}{}", if focused { "▏" } else { "" }));
+        .whitespace_nowrap();
+    // Keep the caret visible in long single-line fields by trimming the start
+    // while focused, and show a trailing ellipsis when unfocused.
+    body = if focused {
+        body.text_ellipsis_start()
+    } else {
+        body.text_ellipsis()
+    };
+    let body = body.child(format!("{display}{}", if focused { "▏" } else { "" }));
     if width_full { body.w_full() } else { body }
 }
 

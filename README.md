@@ -4,6 +4,8 @@
 
 Autark превращает Android-устройство в автономную терминальную рабочую станцию — без root, proot, контейнеров, эмуляции, WebView, Compose и Material Design. Интерфейс рисуется нативно через [GPUI Mobile](https://github.com/itsbalamurali/gpui-mobile) поверх Vulkan/wgpu, ядро терминала — `alacritty_terminal`, а все инструменты (Файлы, SSH, Пакеты, Настройки, Темы) написаны на Rust в этом репозитории. Интерфейс полностью на русском языке и учитывает безопасные зоны экрана (вырез камеры и системные панели).
 
+Для разработки интерфейса без эмулятора Android `crates/autark` собирается ещё и как нативный Linux-бинарник `autark-preview` (GPUI поверх Wayland/X11) — см. [docs/BUILDING.md](docs/BUILDING.md#нативная-разработка-ui-на-linux-без-эмулятора).
+
 <p align="center">
   <img src="docs/screenshots/terminal.png" width="30%" alt="Терминал Autark со встроенной клавиатурой">
   <img src="docs/screenshots/files.png" width="30%" alt="Файловый менеджер с двумя панелями">
@@ -42,7 +44,7 @@ APK подписан и выровнен по страницам 16 КБ. При
 
 ## Использование
 
-- Плавающий виджет **Λ** можно перетаскивать. Нажатие открывает единое меню: новая вкладка, разделить вправо/вниз, закрыть панель, инструменты, клавиатура и рабочие столы. В инструментах то же меню доступно кнопкой **Λ меню** в заголовке.
+- Кнопка **☰** в полосе вкладок терминала и в заголовках инструментов открывает единое меню: новая вкладка, разделить вправо/вниз, закрыть панель, инструменты, клавиатура и рабочие столы. В альбомной ориентации меню раскладывается в две колонки; на узких экранах подсказки скрываются, а списки и панели инструментов переносятся.
 - **Терминал:** клавиши встроенной клавиатуры, `ctrl`/`alt`/`super` (один тап — фиксация, два — блокировка), `доп.` — F-клавиши, навигация, буфер и быстрые команды, `?123` — символы, `EN`/`RU` — раскладка.
 - **Пакеты** — из GUI или оболочки:
 
@@ -90,13 +92,13 @@ APK подписан и выровнен по страницам 16 КБ. При
 | `crates/autark-ssh` | SSH-профили/ключи/TOFU `known_hosts`, сессии, туннели, SFTP |
 | `crates/autark-mcp` | Нативный MCP-сервер (`autark mcp`): инструменты, ресурсы, JSON-RPC 2.0 поверх stdio |
 | `crates/autark-cli` | Команды `autark`, `pkg` и `autark mcp` |
-| `crates/autark` | Приложение GPUI Mobile: терминал, клавиатура, меню, Файлы, SSH, Пакеты, Настройки, Темы, JNI-мост, bootstrap |
+| `crates/autark` | Приложение GPUI Mobile: терминал, клавиатура, меню, Файлы, SSH, Пакеты, Настройки, Темы, JNI-мост, bootstrap; нативный Linux-бинарник `autark-preview` для разработки интерфейса |
 | `android/` | Минимальный Android-проект: манифест, ресурсы, Java-адаптеры (`AutarkActivity`, `AutarkStorage`) — без Gradle/AndroidX |
 | `recipes/` | Рецепты 500+ пакетов: базовые (bash, ncurses, coreutils, busybox, tar, gzip, less, nano, htop, jq, ripgrep, fd-find, bat, eza, zoxide, starship, autark), `opencode`, 238 апплетов BusyBox и утилиты из crates.io |
 | `themes/` | 24 темы из Omarchy + `autark-oled.toml` |
 | `config/default/` | `config.toml`, `bashrc`, `starship.toml`, раскладки EN/RU |
 | `index/` | Фрагменты `fragments/*.json` и подписанный `stable.json` |
-| `tools/` | Python-инструменты сборки (APK, пакеты, bootstrap, подпись индекса, импорт тем, загрузка зависимостей, `crate_farm.py`/`farm_workspace.py` для массовой сборки утилит из crates.io, `publish_packages.py` для публикации архивов) |
+| `tools/` | Python-инструменты сборки (APK, пакеты, bootstrap, подпись индекса, импорт тем, загрузка зависимостей, `crate_farm.py`/`farm_workspace.py` для массовой сборки утилит из crates.io, `publish_packages.py` для публикации архивов) и `run_ui.py` для нативного Linux-превью UI |
 | `docs/` | Архитектура, формат пакетов и сборка |
 
 ## Сборка из исходников
@@ -106,6 +108,9 @@ APK подписан и выровнен по страницам 16 КБ. При
 ```sh
 python3 tools/fetch_deps.py                       # закреплённая копия gpui-mobile в external/
 cargo test --workspace --exclude autark           # тесты хоста
+cargo build -p autark --bin autark-preview         # нативное Linux-превью UI
+python3 tools/run_ui.py --fresh --demo            # окно превью на текущем Wayland/X11
+python3 tools/run_ui.py --headless --screenshot ui.png --size 412x915 --fresh --demo
 python3 tools/package_build.py --arch aarch64 \
   --packages ncurses,bash,coreutils,busybox,tar,gzip,less,nano,htop,jq,ripgrep,fd-find,bat,eza,zoxide,starship,autark,opencode
 python3 tools/package_build.py --arch any --packages sed,awk,find,vi,wget
@@ -125,6 +130,7 @@ GitHub Actions проверяет тесты хоста и кросс-сборк
 
 ## Состояние и ограничения
 
+- Нативное Linux-превью (`autark-preview`, `tools/run_ui.py`) проверено под изолированным Xvfb в портретных (412×915, 320×640) и альбомных (915×412, 640×360) размерах, а также в Wayland (Weston): меню, экранная клавиатура, «Файлы», SSH, «Пакеты» (загрузка подписанного индекса, выбор и установка), «Настройки», «Темы» и переключение тем на лету. Превью использует отдельный профиль и host-оболочку, когда Android-префикс пуст; SAF, вибрация и буфер обмена на Linux — заглушки. Это инструмент разработки UI, а не Linux-сборка продукта.
 - Проверено на реальном ARM64-устройстве (Android 16): bootstrap, терминал и оболочка, встроенная русская клавиатура, меню, «Файлы», «Пакеты», «Настройки», русский интерфейс и отступы под вырез камеры (сборка до добавления новых пакетов и MCP).
 - Проверено на эмуляторе Android 16 (API 36) x86_64 с Vulkan llvmpipe: сборка 0.4.2 — bootstrap (17 базовых пакетов, включая busybox); обновление существующего префикса синхронизирует недостающие базовые пакеты из встроенного bootstrap и сохраняет `installed.json` с пользовательскими пакетами (резервная копия `installed.json.pre-bootstrap-v2`), загрузка индекса и архивов повторяется при временных сетевых сбоях TLS, работа `tar`/`gzip`/`jq`/`less`/`nano`/`htop`, русский интерфейс и инструменты, SFTP к локальному OpenSSH, обновление подписанного индекса и установка/удаление пакетов; `autark mcp` (хендшейк MCP 2025-11-25, `tools/list`, `autark_status`, `autark_doctor`, `autark_run_command`, файлы, конфигурация/темы, пакеты) и локальный IPC с запущенным приложением (открытие файла в «Файлах», переключение темы, новая вкладка и разделение терминала, ввод команды и чтение экрана). Установленный `autark` из bootstrap получает `OPENCODE_CONFIG=~/.config/autark/opencode.json`.
 - APK 0.4.2 для `arm64-v8a` и `x86_64` собраны с release-подписью (APK Signature Scheme v3) и выравниванием 16 КБ; запуск ARM64-сборки на реальном телефоне после добавления MCP не проверялся — телефон недоступен.

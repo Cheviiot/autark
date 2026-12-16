@@ -1,12 +1,12 @@
-//! Floating Autark widget and the unified Omarchy-style menu.
+//! Unified Omarchy-style menu and compact header menu button.
 
 use gpui::{
-    AnyElement, Context, FontWeight, MouseButton, MouseDownEvent, MouseMoveEvent, MouseUpEvent,
-    Window, div, prelude::*, px, rgb, rgba,
+    AnyElement, Context, FontWeight, MouseButton, MouseDownEvent, MouseUpEvent, Window, div,
+    prelude::*, px, rgba,
 };
 
 use crate::app::{AutarkApp, Tool, palette_for};
-use crate::ui::{ClickOnRelease as _, Palette, alpha, c};
+use crate::ui::{Palette, alpha, c};
 
 /// Compact header button that opens the unified Autark menu from tool pages.
 pub fn menu_button(p: &Palette, cx: &mut Context<AutarkApp>) -> AnyElement {
@@ -19,129 +19,6 @@ pub fn menu_button(p: &Palette, cx: &mut Context<AutarkApp>) -> AnyElement {
             cx.listener(|app, _ev, _window, cx| app.toggle_menu(cx)),
         )
         .into_any_element()
-}
-
-pub fn render_widget(
-    app: &mut AutarkApp,
-    window: &mut Window,
-    cx: &mut Context<AutarkApp>,
-) -> AnyElement {
-    let p = palette_for(app);
-    let viewport = window.viewport_size();
-    let vw = viewport.width.as_f32();
-    let vh = viewport.height.as_f32();
-    let size = 44.0f32;
-    let margin = 10.0f32;
-    let keyboard_h = if app.keyboard.visible {
-        let landscape = vw > vh;
-        app.config.keyboard.height_for(landscape)
-    } else {
-        0.0
-    };
-    let (sa_top, sa_bottom, sa_left, sa_right) = crate::ui::safe_area(window);
-    let free_w = (vw - sa_left - sa_right - size - margin * 2.0).max(1.0);
-    let free_h = (vh - sa_top - sa_bottom - keyboard_h - size - margin * 2.0).max(1.0);
-    let x = sa_left + margin + app.ui_state.widget_x * free_w;
-    let y = sa_top + margin + app.ui_state.widget_y * free_h;
-    let active = app.menu_open;
-    let accent = p.accent;
-    let bg = if active { accent } else { p.surface };
-    let fg = if active { p.bg } else { p.accent };
-
-    let mut widget = div()
-        .id("autark-widget")
-        .absolute()
-        .left(px(x))
-        .top(px(y))
-        .w(px(size))
-        .h(px(size))
-        .flex()
-        .items_center()
-        .justify_center()
-        .rounded(px(1.0))
-        .bg(alpha(bg, 0.96))
-        .border_1()
-        .border_color(if active {
-            c(accent)
-        } else {
-            alpha(accent, 0.65)
-        })
-        .text_color(c(fg))
-        .text_size(px(19.0))
-        .font_weight(FontWeight::BOLD)
-        .cursor_pointer()
-        .child("Λ")
-        .on_mouse_down(
-            MouseButton::Left,
-            cx.listener(move |app, ev: &MouseDownEvent, window, cx| {
-                let wx = app.ui_state.widget_x;
-                let wy = app.ui_state.widget_y;
-                // Record grab offset relative to the widget origin in pixels so
-                // dragging feels attached to the finger.
-                let vp = window.viewport_size();
-                let (st, sb, sl, sr) = crate::ui::safe_area(window);
-                let free_w = (vp.width.as_f32() - sl - sr - size - margin * 2.0).max(1.0);
-                let free_h = (vp.height.as_f32() - st - sb - margin * 2.0 - size).max(1.0);
-                let px0 = sl + margin + wx * free_w;
-                let py0 = st + margin + wy * free_h;
-                app.widget_drag = Some(crate::app::WidgetDrag {
-                    grab_dx: ev.position.x.as_f32() - px0,
-                    grab_dy: ev.position.y.as_f32() - py0,
-                    moved: false,
-                });
-                cx.notify();
-            }),
-        )
-        .on_mouse_move(cx.listener(move |app, ev: &MouseMoveEvent, window, cx| {
-            let Some(drag) = app.widget_drag.clone() else {
-                return;
-            };
-            if ev.pressed_button != Some(MouseButton::Left) {
-                return;
-            }
-            let vp = window.viewport_size();
-            let vw = vp.width.as_f32();
-            let vh = vp.height.as_f32();
-            let (st, sb, sl, sr) = crate::ui::safe_area(window);
-            let keyboard_h = if app.keyboard.visible {
-                app.config.keyboard.height_for(vw > vh)
-            } else {
-                0.0
-            };
-            let free_w = (vw - sl - sr - size - margin * 2.0).max(1.0);
-            let free_h = (vh - st - sb - keyboard_h - size - margin * 2.0).max(1.0);
-            let nx =
-                ((ev.position.x.as_f32() - drag.grab_dx - sl - margin) / free_w).clamp(0.0, 1.0);
-            let ny =
-                ((ev.position.y.as_f32() - drag.grab_dy - st - margin) / free_h).clamp(0.0, 1.0);
-            if (nx - app.ui_state.widget_x).abs() > 0.005
-                || (ny - app.ui_state.widget_y).abs() > 0.005
-            {
-                app.widget_drag = Some(crate::app::WidgetDrag {
-                    moved: true,
-                    ..drag
-                });
-            }
-            app.ui_state.widget_x = nx;
-            app.ui_state.widget_y = ny;
-            cx.notify();
-        }))
-        .on_mouse_up(
-            MouseButton::Left,
-            cx.listener(move |app, _ev: &MouseUpEvent, _window, cx| {
-                let Some(drag) = app.widget_drag.take() else {
-                    return;
-                };
-                if drag.moved {
-                    let _ = app.ui_state.save(&app.paths);
-                } else {
-                    app.toggle_menu(cx);
-                }
-                cx.notify();
-            }),
-        );
-    let _ = &mut widget;
-    widget.into_any_element()
 }
 
 struct MenuEntry {
@@ -169,8 +46,8 @@ enum MenuAction {
 fn menu_row(
     entry: MenuEntry,
     index: usize,
-    app: &AutarkApp,
     p: &Palette,
+    show_hint: bool,
     cx: &mut Context<AutarkApp>,
 ) -> AnyElement {
     let hint = entry.hint;
@@ -179,6 +56,7 @@ fn menu_row(
     let action = entry.action;
     let accent = entry.accent;
     let fg = if accent { p.accent } else { p.fg };
+    let show_hint = show_hint && !hint.is_empty();
     div()
         .id(("menu-row", index))
         .w_full()
@@ -200,8 +78,17 @@ fn menu_row(
                 .text_color(if accent { c(p.accent) } else { c(p.muted) })
                 .child(icon),
         )
-        .child(div().flex_1().text_size(px(12.5)).child(label))
-        .child(div().text_size(px(10.0)).text_color(c(p.muted)).child(hint))
+        .child(div().flex_1().min_w_0().overflow_hidden().whitespace_nowrap().text_ellipsis().text_size(px(12.5)).child(label))
+        .when(show_hint, |d| {
+            d.child(
+                div()
+                    .flex_shrink_0()
+                    .whitespace_nowrap().text_ellipsis()
+                    .text_size(px(10.0))
+                    .text_color(c(p.muted))
+                    .child(hint),
+            )
+        })
         .on_click(cx.listener(move |app, _ev, _window, cx| {
             app.menu_action(action.clone(), cx);
         }))
@@ -246,162 +133,39 @@ impl AutarkApp {
     }
 }
 
-pub fn render_menu(
-    app: &mut AutarkApp,
-    window: &mut Window,
+fn push_menu_entry(
+    rows: &mut Vec<AnyElement>,
+    idx: &mut usize,
+    entry: MenuEntry,
+    p: &Palette,
+    show_hints: bool,
+    cx: &mut Context<AutarkApp>,
+) {
+    rows.push(menu_row(entry, *idx, p, show_hints, cx));
+    *idx += 1;
+}
+
+fn menu_divider(p: &Palette, idx: &mut usize) -> AnyElement {
+    *idx += 1;
+    div()
+        .my(px(4.0))
+        .h(px(1.0))
+        .w_full()
+        .bg(c(p.border))
+        .into_any_element()
+}
+
+fn workspaces_row(
+    app: &AutarkApp,
+    p: &Palette,
     cx: &mut Context<AutarkApp>,
 ) -> AnyElement {
-    let p = palette_for(app);
-    let vw = window.viewport_size().width.as_f32();
-    let vh = window.viewport_size().height.as_f32();
-    let landscape = vw > vh;
-    let panel_w = (vw - 24.0).min(380.0).max(260.0);
-    let (sa_top, sa_bottom, _sa_left, _sa_right) = crate::ui::safe_area(window);
-    let keyboard_h = if app.keyboard.visible {
-        app.config.keyboard.height_for(landscape)
-    } else {
-        0.0
-    };
-    let available_h = (vh - sa_top - sa_bottom - keyboard_h - 24.0).max(240.0);
-    let menu_max_h = (available_h - 24.0).max(220.0);
-
-    let mut rows: Vec<AnyElement> = Vec::new();
-    let mut idx = 0usize;
-    let mut push = |entry: MenuEntry, rows: &mut Vec<AnyElement>, idx: &mut usize| {
-        rows.push(menu_row(entry, *idx, app, &p, cx));
-        *idx += 1;
-    };
-
     let ws_index = app.active_workspace;
-    let tab_count = app.workspace().tabs.len();
-    let pane_active = app.active_engine().is_some();
-
-    push(
-        MenuEntry {
-            icon: ">_",
-            label: "Новая вкладка".into(),
-            hint: "оболочка",
-            action: MenuAction::NewTab,
-            accent: true,
-        },
-        &mut rows,
-        &mut idx,
-    );
-    push(
-        MenuEntry {
-            icon: "|",
-            label: "Разделить вправо".into(),
-            hint: "",
-            action: MenuAction::SplitRow,
-            accent: false,
-        },
-        &mut rows,
-        &mut idx,
-    );
-    push(
-        MenuEntry {
-            icon: "-",
-            label: "Разделить вниз".into(),
-            hint: "",
-            action: MenuAction::SplitColumn,
-            accent: false,
-        },
-        &mut rows,
-        &mut idx,
-    );
-    if tab_count > 1 {
-        push(
-            MenuEntry {
-                icon: "x",
-                label: "Закрыть вкладку".into(),
-                hint: "",
-                action: MenuAction::CloseTab,
-                accent: false,
-            },
-            &mut rows,
-            &mut idx,
-        );
-    }
-    if pane_active {
-        push(
-            MenuEntry {
-                icon: "x",
-                label: "Закрыть панель".into(),
-                hint: "",
-                action: MenuAction::ClosePane,
-                accent: false,
-            },
-            &mut rows,
-            &mut idx,
-        );
-    }
-
-    rows.push(div().h(px(1.0)).w_full().bg(c(p.border)).into_any_element());
-
-    for tool in [
-        Tool::Files,
-        Tool::Ssh,
-        Tool::Packages,
-        Tool::Settings,
-        Tool::Themes,
-    ] {
-        let label = tool.label().to_string();
-        let hint = match tool {
-            Tool::Files => "локально · архивы · SAF · SFTP",
-            Tool::Ssh => "профили · ключи · туннели",
-            Tool::Packages => "установка · обновление",
-            Tool::Settings => "настройки · окружение",
-            Tool::Themes => "палитра интерфейса",
-            Tool::Terminal => "",
-        };
-        push(
-            MenuEntry {
-                icon: tool.icon(),
-                label,
-                hint,
-                action: MenuAction::Tool(tool),
-                accent: false,
-            },
-            &mut rows,
-            &mut idx,
-        );
-    }
-
-    rows.push(div().h(px(1.0)).w_full().bg(c(p.border)).into_any_element());
-
-    push(
-        MenuEntry {
-            icon: "kb",
-            label: if app.keyboard.visible {
-                "Скрыть клавиатуру".into()
-            } else {
-                "Показать клавиатуру".into()
-            },
-            hint: "",
-            action: MenuAction::ToggleKeyboard,
-            accent: false,
-        },
-        &mut rows,
-        &mut idx,
-    );
-    if app.config.keyboard.allow_system_keyboard {
-        push(
-            MenuEntry {
-                icon: "ime",
-                label: "Системная клавиатура".into(),
-                hint: "",
-                action: MenuAction::SystemKeyboard,
-                accent: false,
-            },
-            &mut rows,
-            &mut idx,
-        );
-    }
-
-    // Workspaces row.
     let mut ws_row = div()
+        .w_full()
         .flex()
         .flex_row()
+        .flex_wrap()
         .items_center()
         .gap(px(4.0))
         .px(px(10.0))
@@ -426,10 +190,7 @@ pub fn render_menu(
             .text_size(px(11.0))
             .cursor_pointer()
             .child(format!("{}", i + 1))
-            .on_mouse_down(
-                gpui::MouseButton::Left,
-                cx.listener(move |app, _ev, _window, cx| app.switch_workspace(i, cx)),
-            );
+            .on_click(cx.listener(move |app, _ev, _window, cx| app.switch_workspace(i, cx)));
         if active {
             b = b
                 .bg(c(p.accent))
@@ -444,40 +205,186 @@ pub fn render_menu(
         }
         ws_row = ws_row.child(b);
     }
-    rows.push(ws_row.into_any_element());
+    ws_row.into_any_element()
+}
 
-    let current_theme = app.theme.name.clone();
-    let theme_entry = div()
-        .id(("menu-theme", idx))
-        .px(px(10.0))
-        .pb(px(8.0))
-        .pt(px(2.0))
-        .flex()
-        .flex_row()
-        .items_center()
-        .gap(px(8.0))
-        .child(
-            div()
-                .text_size(px(11.0))
-                .text_color(c(p.muted))
-                .child("Тема"),
-        )
-        .child(
-            div()
-                .text_size(px(11.5))
-                .text_color(c(p.accent))
-                .child(current_theme),
-        )
-        .cursor_pointer()
-        .on_mouse_down(
-            gpui::MouseButton::Left,
-            cx.listener(|app, _ev, _window, cx| app.open_tool(Tool::Themes, cx)),
+pub fn render_menu(
+    app: &mut AutarkApp,
+    window: &mut Window,
+    cx: &mut Context<AutarkApp>,
+) -> AnyElement {
+    let p = palette_for(app);
+    let vw = window.viewport_size().width.as_f32();
+    let vh = window.viewport_size().height.as_f32();
+    let landscape = vw > vh;
+    let panel_w = if landscape {
+        (vw - 24.0).clamp(300.0, 560.0)
+    } else {
+        (vw - 24.0).clamp(240.0, 380.0).min((vw - 16.0).max(200.0))
+    };
+    let two_columns = landscape;
+    let (sa_top, sa_bottom, _sa_left, _sa_right) = crate::ui::safe_area(window);
+    // The menu is a full-screen modal: it deliberately covers the on-screen
+    // keyboard (dimmed by the backdrop), so it can use the whole viewport
+    // height instead of being squeezed into the strip above the keyboard.
+    // In landscape it switches to two columns so every section stays visible
+    // without scrolling on a phone-height window.
+    let menu_max_h = (vh - sa_top - sa_bottom - 24.0).max(220.0);
+    let show_hints = !two_columns && panel_w >= 340.0;
+
+    let ws_index = app.active_workspace;
+    let tab_count = app.workspace().tabs.len();
+    let pane_active = app.active_engine().is_some();
+    let mut idx = 0usize;
+
+    let mut actions: Vec<AnyElement> = Vec::new();
+    push_menu_entry(
+        &mut actions,
+        &mut idx,
+        MenuEntry {
+            icon: ">_",
+            label: "Новая вкладка".into(),
+            hint: "оболочка",
+            action: MenuAction::NewTab,
+            accent: true,
+        },
+        &p,
+        show_hints,
+        cx,
+    );
+    push_menu_entry(
+        &mut actions,
+        &mut idx,
+        MenuEntry {
+            icon: "|",
+            label: "Разделить вправо".into(),
+            hint: "",
+            action: MenuAction::SplitRow,
+            accent: false,
+        },
+        &p,
+        show_hints,
+        cx,
+    );
+    push_menu_entry(
+        &mut actions,
+        &mut idx,
+        MenuEntry {
+            icon: "-",
+            label: "Разделить вниз".into(),
+            hint: "",
+            action: MenuAction::SplitColumn,
+            accent: false,
+        },
+        &p,
+        show_hints,
+        cx,
+    );
+    if tab_count > 1 {
+        push_menu_entry(
+            &mut actions,
+            &mut idx,
+            MenuEntry {
+                icon: "x",
+                label: "Закрыть вкладку".into(),
+                hint: "",
+                action: MenuAction::CloseTab,
+                accent: false,
+            },
+            &p,
+            show_hints,
+            cx,
         );
-    let _ = theme_entry;
+    }
+    if pane_active {
+        push_menu_entry(
+            &mut actions,
+            &mut idx,
+            MenuEntry {
+                icon: "x",
+                label: "Закрыть панель".into(),
+                hint: "",
+                action: MenuAction::ClosePane,
+                accent: false,
+            },
+            &p,
+            show_hints,
+            cx,
+        );
+    }
+
+    let mut tools: Vec<AnyElement> = Vec::new();
+    for tool in [
+        Tool::Files,
+        Tool::Ssh,
+        Tool::Packages,
+        Tool::Settings,
+        Tool::Themes,
+    ] {
+        let label = tool.label().to_string();
+        let hint = match tool {
+            Tool::Files => "локально · архивы · SAF · SFTP",
+            Tool::Ssh => "профили · ключи · туннели",
+            Tool::Packages => "установка · обновление",
+            Tool::Settings => "настройки · окружение",
+            Tool::Themes => "палитра интерфейса",
+            Tool::Terminal => "",
+        };
+        push_menu_entry(
+            &mut tools,
+            &mut idx,
+            MenuEntry {
+                icon: tool.icon(),
+                label,
+                hint,
+                action: MenuAction::Tool(tool),
+                accent: false,
+            },
+            &p,
+            show_hints,
+            cx,
+        );
+    }
+
+    let mut keyboard: Vec<AnyElement> = Vec::new();
+    push_menu_entry(
+        &mut keyboard,
+        &mut idx,
+        MenuEntry {
+            icon: "kb",
+            label: if app.keyboard.visible {
+                "Скрыть клавиатуру".into()
+            } else {
+                "Показать клавиатуру".into()
+            },
+            hint: "",
+            action: MenuAction::ToggleKeyboard,
+            accent: false,
+        },
+        &p,
+        show_hints,
+        cx,
+    );
+    if app.config.keyboard.allow_system_keyboard {
+        push_menu_entry(
+            &mut keyboard,
+            &mut idx,
+            MenuEntry {
+                icon: "ime",
+                label: "Системная клавиатура".into(),
+                hint: "",
+                action: MenuAction::SystemKeyboard,
+                accent: false,
+            },
+            &p,
+            show_hints,
+            cx,
+        );
+    }
 
     let header = div()
         .px(px(14.0))
-        .pt(px(12.0))
+        .pt(px(10.0))
         .pb(px(8.0))
         .flex()
         .flex_row()
@@ -517,6 +424,64 @@ pub fn render_menu(
                 .child(format!("v{}", autark_core::VERSION)),
         );
 
+    let mut body = div()
+        .id("menu-scroll")
+        .flex_1()
+        .min_h_0()
+        .p(px(6.0))
+        .flex()
+        .overflow_y_scroll();
+    if two_columns {
+        let divider_color = c(p.border);
+        let _ = divider_color;
+        let mut left: Vec<AnyElement> = Vec::new();
+        left.extend(actions);
+        left.push(menu_divider(&p, &mut idx));
+        left.extend(keyboard);
+        left.push(menu_divider(&p, &mut idx));
+        left.push(workspaces_row(app, &p, cx));
+        body = body
+            .flex_row()
+            .gap(px(8.0))
+            .child(
+                div()
+                    .flex_1()
+                    .min_w_0()
+                    .flex()
+                    .flex_col()
+                    .gap(px(1.0))
+                    .children(left),
+            )
+            .child(
+                div()
+                    .flex_1()
+                    .min_w_0()
+                    .flex()
+                    .flex_col()
+                    .gap(px(1.0))
+                    .child(
+                        div()
+                            .px(px(10.0))
+                            .pt(px(4.0))
+                            .pb(px(3.0))
+                            .text_size(px(9.5))
+                            .font_weight(FontWeight::BOLD)
+                            .text_color(c(p.muted))
+                            .child("ИНСТРУМЕНТЫ"),
+                    )
+                    .children(tools),
+            );
+    } else {
+        let mut rows: Vec<AnyElement> = Vec::new();
+        rows.extend(actions);
+        rows.push(menu_divider(&p, &mut idx));
+        rows.extend(tools);
+        rows.push(menu_divider(&p, &mut idx));
+        rows.extend(keyboard);
+        rows.push(workspaces_row(app, &p, cx));
+        body = body.flex_col().gap(px(1.0)).children(rows);
+    }
+
     let panel = div()
         .w(px(panel_w))
         .max_h(px(menu_max_h))
@@ -529,18 +494,7 @@ pub fn render_menu(
         .overflow_hidden()
         .child(header)
         .child(div().h(px(1.0)).w_full().bg(c(p.border)))
-        .child(
-            div()
-                .flex()
-                .flex_col()
-                .id("menu-scroll")
-                .flex_1()
-                .min_h_0()
-                .p(px(6.0))
-                .gap(px(1.0))
-                .overflow_y_scroll()
-                .children(rows),
-        )
+        .child(body)
         // Overlapping GPUI hitboxes all receive mouse events. Stop bubbling at
         // the menu surface so an item tap cannot activate hidden content below.
         .on_mouse_down(
@@ -552,7 +506,7 @@ pub fn render_menu(
             cx.listener(|_, _ev: &MouseUpEvent, _window, cx| cx.stop_propagation()),
         );
 
-    // Full-screen overlay: translucent backdrop behind, panel above.  Taps on
+    // Full-screen overlay: translucent backdrop behind, panel above. Taps on
     // the backdrop dismiss; taps on the panel are handled by its rows.
     let backdrop = div()
         .id("menu-backdrop")
@@ -583,8 +537,8 @@ pub fn render_menu(
                 .flex()
                 .items_center()
                 .justify_center()
-                .pt(px(sa_top))
-                .pb(px(sa_bottom + keyboard_h))
+                .pt(px(sa_top + 12.0))
+                .pb(px(sa_bottom + 12.0))
                 .child(panel),
         )
         .into_any_element()

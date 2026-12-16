@@ -507,6 +507,24 @@ fn detail_panel(
         .into_any_element()
 }
 
+fn package_empty(title: &str, detail: &str, p: &Palette) -> AnyElement {
+    div()
+        .w_full()
+        .px(px(12.0))
+        .py(px(10.0))
+        .flex()
+        .flex_col()
+        .gap(px(3.0))
+        .child(div().text_size(px(12.0)).text_color(c(p.fg)).child(title.to_string()))
+        .child(
+            div()
+                .text_size(px(10.5))
+                .text_color(c(p.muted))
+                .child(detail.to_string()),
+        )
+        .into_any_element()
+}
+
 pub fn render_packages(
     app: &mut AutarkApp,
     window: &mut gpui::Window,
@@ -528,6 +546,7 @@ pub fn render_packages(
     let header = div()
         .w_full()
         .h(px(36.0))
+        .flex_shrink_0()
         .flex()
         .flex_row()
         .items_center()
@@ -552,8 +571,10 @@ pub fn render_packages(
 
     let tabs_row = div()
         .w_full()
+        .flex_shrink_0()
         .flex()
         .flex_row()
+        .flex_wrap()
         .items_center()
         .gap(px(6.0))
         .px(px(8.0))
@@ -589,6 +610,7 @@ pub fn render_packages(
 
     let actions_row = div()
         .w_full()
+        .flex_shrink_0()
         .flex()
         .flex_row()
         .items_center()
@@ -623,6 +645,7 @@ pub fn render_packages(
     // Search bar for catalog/installed/updates.
     let search_bar = div()
         .w_full()
+        .flex_shrink_0()
         .flex()
         .flex_row()
         .items_center()
@@ -633,6 +656,7 @@ pub fn render_packages(
             div()
                 .id("pkg-search")
                 .flex_1()
+                .min_w_0()
                 .cursor_pointer()
                 .child(input_box(
                     &app.packages.search,
@@ -753,7 +777,7 @@ pub fn render_packages(
                             .flex_1()
                             .min_w_0()
                             .overflow_hidden()
-                            .whitespace_nowrap()
+                            .whitespace_nowrap().text_ellipsis()
                             .text_size(px(12.0))
                             .font_weight(FontWeight::BOLD)
                             .text_color(c(p.fg))
@@ -773,7 +797,7 @@ pub fn render_packages(
                             .flex_1()
                             .min_w_0()
                             .overflow_hidden()
-                            .whitespace_nowrap()
+                            .whitespace_nowrap().text_ellipsis()
                             .text_size(px(10.5))
                             .text_color(c(p.muted))
                             .child(meta.description.clone()),
@@ -813,21 +837,39 @@ pub fn render_packages(
                 }
                 rows.push(row.into_any_element());
             }
+            if rows.is_empty() {
+                if !app.packages.loaded {
+                    rows.push(package_empty(
+                        "Загрузка каталога…",
+                        "Проверяем подписанный индекс пакетов.",
+                        &p,
+                    ));
+                } else if !search.is_empty() {
+                    rows.push(package_empty(
+                        "Ничего не найдено",
+                        &format!(
+                            "В каталоге нет пакетов по запросу «{}».",
+                            app.packages.search
+                        ),
+                        &p,
+                    ));
+                } else {
+                    rows.push(package_empty(
+                        "Каталог пуст",
+                        &format!(
+                            "В индексе нет пакетов для архитектуры {}. Нажмите «обновить».",
+                            app.pkg_manager.arch
+                        ),
+                        &p,
+                    ));
+                }
+            }
         }
         PackagesTab::Installed => {
             let mut installed_list: Vec<InstalledPackage> =
                 app.packages.installed.packages.values().cloned().collect();
             installed_list.sort_by(|a, b| a.name.cmp(&b.name));
-            if installed_list.is_empty() {
-                rows.push(
-                    div()
-                        .p(px(12.0))
-                        .text_size(px(11.0))
-                        .text_color(c(p.muted))
-                        .child("Пакеты ещё не установлены. Откройте «Каталог» и установите пакет.")
-                        .into_any_element(),
-                );
-            }
+            let installed_total = installed_list.len();
             for inst in installed_list {
                 if !search.is_empty()
                     && !inst.name.to_lowercase().contains(&search)
@@ -867,7 +909,7 @@ pub fn render_packages(
                             .flex_1()
                             .min_w_0()
                             .overflow_hidden()
-                            .whitespace_nowrap()
+                            .whitespace_nowrap().text_ellipsis()
                             .text_size(px(12.0))
                             .font_weight(FontWeight::BOLD)
                             .child(inst.name.clone()),
@@ -886,7 +928,7 @@ pub fn render_packages(
                             .flex_1()
                             .min_w_0()
                             .overflow_hidden()
-                            .whitespace_nowrap()
+                            .whitespace_nowrap().text_ellipsis()
                             .text_size(px(10.5))
                             .text_color(c(p.muted))
                             .child(inst.description.clone()),
@@ -903,19 +945,35 @@ pub fn render_packages(
                 }
                 rows.push(row.into_any_element());
             }
+            if rows.is_empty() {
+                if !search.is_empty() && installed_total > 0 {
+                    rows.push(package_empty(
+                        "Ничего не найдено",
+                        &format!(
+                            "Среди установленных пакетов нет совпадений по запросу «{}».",
+                            app.packages.search
+                        ),
+                        &p,
+                    ));
+                } else if installed_total == 0 {
+                    rows.push(package_empty(
+                        "Пакеты ещё не установлены",
+                        "Откройте «Каталог» и установите нужный пакет.",
+                        &p,
+                    ));
+                }
+            }
         }
         PackagesTab::Updates => {
-            if upgradable.is_empty() {
-                rows.push(
-                    div()
-                        .p(px(12.0))
-                        .text_size(px(11.0))
-                        .text_color(c(p.muted))
-                        .child("Все установленные пакеты соответствуют подписанному индексу.")
-                        .into_any_element(),
-                );
-            }
+            let updates_total = upgradable.len();
             for (old, new) in upgradable {
+                if !search.is_empty()
+                    && !old.name.to_lowercase().contains(&search)
+                    && !old.description.to_lowercase().contains(&search)
+                    && !new.description.to_lowercase().contains(&search)
+                {
+                    continue;
+                }
                 let spec = old.name.clone();
                 let name_click = old.name.clone();
                 rows.push(
@@ -945,7 +1003,7 @@ pub fn render_packages(
                                 .flex_1()
                                 .min_w_0()
                                 .overflow_hidden()
-                                .whitespace_nowrap()
+                                .whitespace_nowrap().text_ellipsis()
                                 .text_size(px(12.0))
                                 .font_weight(FontWeight::BOLD)
                                 .child(old.name.clone())
@@ -970,7 +1028,7 @@ pub fn render_packages(
                                     .text_size(px(10.5))
                                     .text_color(c(p.muted))
                                     .overflow_hidden()
-                                    .whitespace_nowrap()
+                                    .whitespace_nowrap().text_ellipsis()
                                     .child(new.description.clone()),
                             )
                         })
@@ -988,12 +1046,31 @@ pub fn render_packages(
                         .into_any_element(),
                 );
             }
+            if rows.is_empty() {
+                if !search.is_empty() && updates_total > 0 {
+                    rows.push(package_empty(
+                        "Ничего не найдено",
+                        &format!(
+                            "Среди обновлений нет совпадений по запросу «{}».",
+                            app.packages.search
+                        ),
+                        &p,
+                    ));
+                } else if updates_total == 0 {
+                    rows.push(package_empty(
+                        "Обновлений нет",
+                        "Все установленные пакеты соответствуют подписанному индексу.",
+                        &p,
+                    ));
+                }
+            }
         }
     }
 
     let list = div()
         .id("pkg-list")
         .flex_1()
+        .min_w_0()
         .min_h_0()
         .overflow_y_scroll()
         .flex()
@@ -1019,6 +1096,7 @@ pub fn render_packages(
             .flex()
             .flex_row()
             .flex_1()
+            .min_w_0()
             .min_h_0()
             .gap(px(6.0))
             .p(px(6.0))
@@ -1028,6 +1106,7 @@ pub fn render_packages(
                 div()
                     .id("pkg-detail-wide")
                     .w(px(360.0))
+                    .flex_shrink_0()
                     .max_h_full()
                     .overflow_y_scroll()
                     .child(d),
@@ -1039,6 +1118,7 @@ pub fn render_packages(
             .flex()
             .flex_col()
             .flex_1()
+            .min_w_0()
             .min_h_0()
             .gap(px(6.0))
             .p(px(6.0))
@@ -1068,6 +1148,7 @@ pub fn render_packages(
     let last_log = app.packages.log.last().cloned().map(|l| clip(&l, 75));
     let footer = div()
         .w_full()
+        .flex_shrink_0()
         .min_w_0()
         .overflow_hidden()
         .px(px(8.0))
@@ -1084,7 +1165,7 @@ pub fn render_packages(
             div()
                 .w_full()
                 .overflow_hidden()
-                .whitespace_nowrap()
+                .whitespace_nowrap().text_ellipsis()
                 .child(clip(&format!("источник: {}", app.packages.index_url), 56)),
         )
         .when_some(last_log, |d, line| {
@@ -1092,7 +1173,7 @@ pub fn render_packages(
                 div()
                     .w_full()
                     .overflow_hidden()
-                    .whitespace_nowrap()
+                    .whitespace_nowrap().text_ellipsis()
                     .child(line),
             )
         });

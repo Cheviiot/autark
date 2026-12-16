@@ -63,6 +63,7 @@ pub fn render_settings(
     let header = div()
         .w_full()
         .h(px(36.0))
+        .flex_shrink_0()
         .flex()
         .flex_row()
         .items_center()
@@ -90,6 +91,7 @@ pub fn render_settings(
                 .flex_shrink_0()
                 .child("сохранить")
                 .on_click(cx.listener(|app, _ev, _window, cx| {
+                    app.commit_input(cx);
                     app.save_config();
                     app.show_toast("настройки сохранены", false, cx);
                 })),
@@ -502,7 +504,7 @@ pub fn render_settings(
     let shells = ["bash", "sh", "dash", "mksh"];
     let mut shell_buttons: Vec<AnyElement> = Vec::new();
     for shell in shells {
-        let installed = app.paths.bin_dir().join(shell).exists();
+        let installed = crate::terminal::resolve_shell_program(&app.paths, shell).is_some();
         let current = app.config.general.shell == shell;
         let shell_name = shell.to_string();
         let mut b = text_btn(
@@ -542,7 +544,7 @@ pub fn render_settings(
                         app.open_confirm("Сбросить настройки?", "Все значения вернутся к умолчаниям. Темы и пакеты сохранятся.", "Сбросить", ConfirmAction::ResetConfig, cx);
                     })))
                     .child(text_btn("сброс интерфейса", false, &p).on_click(cx.listener(|app, _ev, _window, cx| {
-                        app.open_confirm("Сбросить интерфейс?", "Положение виджета, раскладка и рабочие столы вернутся к умолчаниям.", "Сбросить", ConfirmAction::ResetState, cx);
+                        app.open_confirm("Сбросить интерфейс?", "Раскладка и рабочие столы вернутся к умолчаниям.", "Сбросить", ConfirmAction::ResetState, cx);
                     })))
                     .into_any_element(),
             ),
@@ -598,7 +600,7 @@ pub fn render_settings(
                     .text_size(px(10.0))
                     .text_color(c(p.muted))
                     .overflow_hidden()
-                    .whitespace_nowrap()
+                    .whitespace_nowrap().text_ellipsis()
                     .child(format!(
                         "…/{}",
                         app.paths
@@ -617,7 +619,7 @@ pub fn render_settings(
                     .text_size(px(10.0))
                     .text_color(c(p.muted))
                     .overflow_hidden()
-                    .whitespace_nowrap()
+                    .whitespace_nowrap().text_ellipsis()
                     .child(format!(
                         "…/{}",
                         app.paths
@@ -674,15 +676,62 @@ pub fn render_settings(
         ],
     ));
 
-    let page = div()
-        .flex()
-        .flex_col()
-        .flex_shrink_0()
-        .gap(px(12.0))
-        .p(px(10.0))
-        .w_full()
-        .max_w(px(760.0))
-        .children(content);
+    let landscape = window.viewport_size().width.as_f32() > window.viewport_size().height.as_f32();
+    let mut sections = content.into_iter();
+    let appearance = sections.next().unwrap_or_else(|| div().into_any_element());
+    let keyboard_section = sections.next().unwrap_or_else(|| div().into_any_element());
+    let packages_section = sections.next().unwrap_or_else(|| div().into_any_element());
+    let environment = sections.next().unwrap_or_else(|| div().into_any_element());
+    let about = sections.next().unwrap_or_else(|| div().into_any_element());
+
+    let page = if landscape {
+        // Two balanced columns use the short landscape height instead of
+        // spreading sparse settings rows across the full width.
+        div()
+            .w_full()
+            .max_w(px(1000.0))
+            .flex_shrink_0()
+            .flex()
+            .flex_row()
+            .items_start()
+            .gap(px(14.0))
+            .p(px(10.0))
+            .child(
+                div()
+                    .flex_1()
+                    .min_w_0()
+                    .flex()
+                    .flex_col()
+                    .gap(px(12.0))
+                    .child(appearance)
+                    .child(packages_section)
+                    .child(environment),
+            )
+            .child(
+                div()
+                    .flex_1()
+                    .min_w_0()
+                    .flex()
+                    .flex_col()
+                    .gap(px(12.0))
+                    .child(keyboard_section)
+                    .child(about),
+            )
+    } else {
+        div()
+            .flex()
+            .flex_col()
+            .flex_shrink_0()
+            .gap(px(12.0))
+            .p(px(10.0))
+            .w_full()
+            .max_w(px(760.0))
+            .child(appearance)
+            .child(keyboard_section)
+            .child(packages_section)
+            .child(environment)
+            .child(about)
+    };
 
     let _ = PromptAction::FilesNewDir { pane: 0 };
     let _ = family;
@@ -700,6 +749,9 @@ pub fn render_settings(
                 .flex_1()
                 .min_h_0()
                 .overflow_y_scroll()
+                .flex()
+                .flex_col()
+                .items_center()
                 .child(page),
         )
         .into_any_element()

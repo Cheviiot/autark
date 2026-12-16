@@ -197,12 +197,12 @@ mod tests {
         f.home();
         f.move_right();
         f.delete();
-        assert_eq!(f.text, "пт мир");
+        assert_eq!(f.text, "пивет мир");
         f.end();
         f.insert("!");
-        assert_eq!(f.text, "пт мир!");
+        assert_eq!(f.text, "пивет мир!");
         f.backspace();
-        assert_eq!(f.text, "пт мир");
+        assert_eq!(f.text, "пивет мир");
     }
 
     #[test]
